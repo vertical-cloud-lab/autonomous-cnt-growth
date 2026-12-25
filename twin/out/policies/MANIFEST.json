@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-25T13:02:03Z",
-  "git_commit": "a2a567a34b92ee52f1a09a7a8c104645e250ff37",
+  "generated_utc": "2026-12-25T18:15:32Z",
+  "git_commit": "5f910b17330c0f368a79d7f0075d34b641e2ebb0",
   "git_dirty": false,
   "sources": [
     "twin/policies.py",
@@ -10,7 +10,7 @@
     "twin/figures/policies_regret.py",
     "simulation/campaign"
   ],
-  "command": "truth2 (redone 2026-12-25 with both BO fixes, issue 72): OMP_NUM_THREADS=1 PYTHONHASHSEED=0 python twin/out/checks/acqopt/grid.py truth2 140 0-11 4 twin/out/checks/acqopt/grid_truth2 qnipv,qnipv~old,random,sobol,conventional,qlognei,qlognei~old ucb,ucb~old,nipv_then_lognei,nipv_then_lognei~old (workers loaded cdc6116's code; AMD EPYC 7763, Python 3.14.4, env-freeze-truth2.txt), then python twin/figures/policies_regret.py <a folder of the untagged rows of grid_truth2> twin/out/policies. virtual (not redone, the old code, provisional): python twin/figures/policies_regret.py <rows folder of: python twin/policy_loop.py --arms random,sobol,grid,heuristic,tiered,tiered_mis,conventional,cost_aware,qnipv,qlognei,ucb,pigp_qlognei,hybrid_ucb,nipv_then_lognei,mf_qnipv,sparse_ei,sparse_qnipv --seeds 0-11 --runs 140 --batch 7 --lab virtual --workers 4 (rows at b8e8374)>",
+  "command": "truth2 (redone 2026-12-25 with both BO fixes, issue 72): OMP_NUM_THREADS=1 PYTHONHASHSEED=0 python twin/out/checks/acqopt/grid.py truth2 140 0-11 4 twin/out/checks/acqopt/grid_truth2 qnipv,qnipv~old,random,sobol,conventional,qlognei,qlognei~old ucb,ucb~old,nipv_then_lognei,nipv_then_lognei~old (workers loaded cdc6116's code; AMD EPYC 7763, Python 3.14.4, env-freeze-truth2.txt), then python twin/figures/policies_regret.py <a folder of the untagged rows of grid_truth2> twin/out/policies. virtual (not redone, the old code, provisional): python twin/figures/policies_regret.py <rows folder of: python twin/policy_loop.py --arms random,sobol,grid,heuristic,tiered,tiered_mis,conventional,cost_aware,qnipv,qlognei,ucb,pigp_qlognei,hybrid_ucb,nipv_then_lognei,mf_qnipv,sparse_ei,sparse_qnipv --seeds 0-11 --runs 140 --batch 7 --lab virtual --workers 4 (rows at b8e8374)> || Re-stamped on 2026-12-25 (issue 72, campaign engine fix) without regenerating: since a2a567a its sources changed only in simulation/campaign/engine.py and campaign.py (the campaign engine's search, which the truth2 arms never call) and twin/acqopt.py (a stripes argument to SparseRun whose default runs the same operations; SparseRun serves only the sparse arms). Spot check: twin/out/checks/acqopt/grid.py truth2 140 0 1 <dir> qnipv (seed 0, 140 runs) rerun with this branch's code at d890d14 matches the committed row in every field apart from its timing, code identity and versions.",
   "python": "3.14.4",
   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {

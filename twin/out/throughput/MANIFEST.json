@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-12T23:55:23Z",
-  "git_commit": "53f7cc015ce64020a287e8d13611d08e5710c252",
+  "generated_utc": "2026-12-25T18:15:32Z",
+  "git_commit": "5f910b17330c0f368a79d7f0075d34b641e2ebb0",
   "git_dirty": false,
   "sources": [
     "twin/__init__.py",
@@ -14,9 +14,9 @@
     "operations/model",
     "operations/data"
   ],
-  "command": "rm -f twin/out/throughput/rows_*.jsonl; python -m twin.throughput run --seeds 16 --procs 4 && python -m twin.throughput decade --seeds 16 --procs 4 && python -m twin.throughput report (rows made at 6b2c45d, each row's seed_record says so)",
-  "python": "3.12.16",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "command": "rm -f twin/out/throughput/rows_*.jsonl; python -m twin.throughput run --seeds 16 --procs 2 && python -m twin.throughput decade --seeds 16 --procs 2 && python -m twin.throughput report (rerun 2026-12-25 for issue 72 after PR 107 changed twin/facility.py; was rerun on 2026-12-25 with the fixed code (16 seeds, the grid and the decade): every row matches the committed one apart from its timing and code identity (integers exactly, floating-point sums to 5e-14 relative: the rerun ran on Python 3.14, the committed rows on 3.12), and `summary.md` is byte-identical, so its numbers stand; its manifest is rewritten)",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {
     "numpy": "2.5.5",
     "scipy": "1.18.1",
@@ -25,18 +25,18 @@
   "files": [
     {
       "path": "rows_decade.jsonl",
-      "bytes": 230376,
-      "sha256": "7afae1d16c5b93c612fb76bbdf4f4d5985458003f35e608db81f27d57781fd34"
+      "bytes": 230373,
+      "sha256": "46d1d5a8511512adb9dd87aa8a9ccd6eaae71865b9430ac7c9e7b931283b0e6b"
     },
     {
       "path": "rows_grid.jsonl",
-      "bytes": 1364391,
-      "sha256": "49ee0111a0d3707530a911903ede055b310704201e24868d4a60bb586be812d3"
+      "bytes": 1364265,
+      "sha256": "9744c3b888539e054879c1d884a9ff8dc6304c7066ea298cbd750e167f68d7ab"
     },
     {
       "path": "summary.json",
-      "bytes": 27122,
-      "sha256": "5a049b2854f54ccec5061fc6142cbfee73a690cd9286c2f00a5c09c1de30edf7"
+      "bytes": 27156,
+      "sha256": "ca262fb3d2b614b0b7378465fe82605fb74f32581f6763cb1de89a9690bfaa66"
     },
     {
       "path": "summary.md",
