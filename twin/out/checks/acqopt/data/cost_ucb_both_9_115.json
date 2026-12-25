@@ -1,0 +1,25 @@
+[
+ {
+  "arm": "ucb",
+  "k": 9,
+  "m": 115,
+  "stripes": 9,
+  "readings": 33,
+  "n_cond": 33,
+  "pending_runs": 119,
+  "acq_search": "optimize",
+  "pending_match": "id",
+  "picks": 16,
+  "search_nit_median": 52.5,
+  "search_converged": 1.0,
+  "cpu_s": 1564.15,
+  "wall_s": 2471.46,
+  "parts": {
+   "fit": 1.27,
+   "candidates": 0.01,
+   "search": 1562.86
+  },
+  "maxrss_mb": 1063.1,
+  "cpu": "AMD EPYC 7763 64-Core Processor"
+ }
+]

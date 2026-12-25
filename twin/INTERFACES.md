@@ -121,10 +121,15 @@ policy.catalyst_lots(history, budget, rng)               # optional: cleanroom l
 - `budget`: `dict(n, t_now_h, horizon_h, runs_done, runs_inflight, fidelities, approved_box,
   coupon_route, catalyst_lots, ready_h, staffed_now, interfaces)`. `n` is how many requests the facility
   takes now (at most `n` are used). `fidelities` lists what this facility can do. `catalyst_lots` (cleanroom
-  route) lists `dict(lot, Fe, AlOx, n_hotel, n_cabinet)` of the coupons in the hotel.
+  route) lists `dict(lot, Fe, AlOx, n_hotel, n_cabinet)` of the coupons in the hotel. `open_requests` (added
+  2026-12-25, no version bump: an added field) lists the `req_id` of every request the facility accepted and has
+  not reported back (queued, held for a sign-off, being coated, growing or waiting for a test).
 - `rng`: the policy's own `numpy.random.Generator` (the `policy` stream). Torch fits take
   `seed = streams.fit_seed()` inside `torch.random.fork_rng()` with `torch.manual_seed(seed)` (section 6).
-- A request is `dict(recipe=<10 physical values>, fidelity=<str>, tag=<str, optional>)`. Values outside the
+- A request is `dict(recipe=<10 physical values>, fidelity=<str>, tag=<str, optional>, req_id=<str, optional>)`.
+  The facility keeps the request dict in the run's `Result` (`request`), so a policy that sets `req_id` hears back
+  on each request by id: a result (a fault included), or its absence from `budget["open_requests"]` (issue 72,
+  2026-12-25: `twin/policies.py` clears its pending runs this way). Values outside the
   box are clipped. A fidelity the facility doesn't offer becomes the nearest it does: `insitu` (grow only) is
   `final` in the conventional lab and `final` is `insitu` in the autonomous one; anything else becomes `indent`.
 

@@ -1,0 +1,71 @@
+[
+ {
+  "arm": "ucb",
+  "k": 100,
+  "m": 0,
+  "stripes": 282,
+  "readings": 954,
+  "n_cond": 954,
+  "pending_runs": 4,
+  "acq_search": "optimize",
+  "pending_match": "id",
+  "picks": 16,
+  "search_nit_median": 72.5,
+  "search_converged": 1.0,
+  "cpu_s": 99.74,
+  "wall_s": 4898.17,
+  "parts": {
+   "fit": 36.72,
+   "candidates": 0.11,
+   "search": 62.86
+  },
+  "maxrss_mb": 776.0,
+  "cpu": "AMD EPYC 7763 64-Core Processor"
+ },
+ {
+  "arm": "ucb",
+  "k": 200,
+  "m": 0,
+  "stripes": 576,
+  "readings": 1953,
+  "n_cond": 1953,
+  "pending_runs": 4,
+  "acq_search": "optimize",
+  "pending_match": "id",
+  "picks": 16,
+  "search_nit_median": 84.0,
+  "search_converged": 1.0,
+  "cpu_s": 176.82,
+  "wall_s": 5972.19,
+  "parts": {
+   "fit": 36.26,
+   "candidates": 0.9,
+   "search": 139.57
+  },
+  "maxrss_mb": 855.5,
+  "cpu": "AMD EPYC 7763 64-Core Processor"
+ },
+ {
+  "arm": "ucb",
+  "k": 400,
+  "m": 16,
+  "stripes": 1140,
+  "readings": 3867,
+  "n_cond": 3867,
+  "pending_runs": 20,
+  "acq_search": "optimize",
+  "pending_match": "id",
+  "picks": 16,
+  "search_nit_median": 86.5,
+  "search_converged": 1.0,
+  "cpu_s": 1200.06,
+  "wall_s": 2221.38,
+  "parts": {
+   "fit": 40.27,
+   "candidates": 5.89,
+   "search": 1153.71
+  },
+  "maxrss_mb": 1250.6,
+  "cpu": "AMD EPYC 7763 64-Core Processor"
+ }
+]

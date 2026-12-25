@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-12T23:55:54Z",
-  "git_commit": "233874ae1d83f881c87edf73f28ee25c27f35eff",
+  "generated_utc": "2026-12-25T13:14:11Z",
+  "git_commit": "5efdedbc4d7e3f769692d55bf060787103c8cec0",
   "git_dirty": false,
   "sources": [
     "twin/__init__.py",
@@ -14,9 +14,9 @@
     "operations/data",
     "twin/records.py"
   ],
-  "command": "python -m twin.records",
-  "python": "3.12.16",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "command": "python -m twin.records (regenerated 2026-12-25 at the merge of issue 72's BO fix, after twin/facility.py gained the open-request bookkeeping; the two econ_records CSVs differ from the 2026-12-12 files only in the last digit of some gas volumes, floating point on this runner's AMD EPYC 7763)",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {
     "numpy": "2.5.5",
     "scipy": "1.18.1",
@@ -30,13 +30,13 @@
     },
     {
       "path": "econ_records_2weeks_conventional_s0.csv",
-      "bytes": 24108,
-      "sha256": "2efe5ca6c51fa0fc4961a38ef256ee8f7b4cc146f2b30bd19a91835afdb67c18"
+      "bytes": 24107,
+      "sha256": "95e3fe9bd94c2df1ead9973ebc17c9f144aaf30e0337b4302b5b2de5d1617305"
     },
     {
       "path": "econ_records_2weeks_proposed_s0.csv",
-      "bytes": 238297,
-      "sha256": "b3be7baca109577bb9a521a1e113a0ccac34bdb2d5e33aeeb3802caf48a46d2d"
+      "bytes": 238309,
+      "sha256": "52216d2caf6271737e266b7f677d6615da494ed0a9282414a1674df0a316018b"
     },
     {
       "path": "ledger_days_conventional_s0.csv",

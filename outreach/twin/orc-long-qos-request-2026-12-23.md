@@ -1,6 +1,6 @@
 # DRAFT, NOT SENT: request for ORC's `long` QOS (the twin's one-year UCB rows)
 
-> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind this draft's premise (UCB rows of 167 to 834 h) had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. The fixes are in progress on issue 72; hold this draft until they're in. Status and the full list: [`twin/PROVISIONAL.md`](../../twin/PROVISIONAL.md).
+> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind this draft's premise (UCB rows of 167 to 834 h) had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. Both are fixed; until it is redone, treat it; hold the draft as provisional. Status and the full list: [`twin/PROVISIONAL.md`](../../twin/PROVISIONAL.md). With both fixes a UCB year is about 279 m12 hours in four chained 72 h jobs ([`twin/orc/FIX_PLAN.md`](../../twin/orc/FIX_PLAN.md)), so this request is likely not needed.
 
 | | |
 |---|---|

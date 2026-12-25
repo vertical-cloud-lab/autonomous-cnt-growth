@@ -1,0 +1,96 @@
+{
+ "orc_factor": 1.73,
+ "probe": {
+  "first_decision_day": 101.5139,
+  "last_day": 109.778,
+  "decisions": 18,
+  "cpu_s": 891.2,
+  "pending_first": 115,
+  "pending_last": 2,
+  "pending_log": {
+   "issued": 285,
+   "landed": 274,
+   "faulted": 8,
+   "dropped": 0,
+   "expired": 0,
+   "by_recipe": 0
+  }
+ },
+ "decision_rate": 1.74,
+ "arms": {
+  "qnipv": {
+   "arm": "qnipv",
+   "decisions_a_day": 1.74,
+   "decisions": 463,
+   "results_a_day": 19.2,
+   "results_at_year_end": 5176,
+   "refit_share": 0.27,
+   "fit_cpu_s": 37.2,
+   "steady_decision_cpu_s": 221.8,
+   "early_cpu_s": 891.2,
+   "runner_cpu_h": 27.5,
+   "m12_hours": 47.5,
+   "m12_hours_by_day": {
+    "120": 1.9,
+    "150": 7.6,
+    "200": 16.8,
+    "250": 26.1,
+    "300": 35.4,
+    "365": 47.5
+   },
+   "peak_mb_measured": 1154.0,
+   "jobs_of_72h": 1,
+   "range_m12_hours": [
+    25.2,
+    70.7
+   ]
+  },
+  "ucb": {
+   "arm": "ucb",
+   "decisions_a_day": 1.74,
+   "decisions": 463,
+   "results_a_day": 19.2,
+   "results_at_year_end": 5176,
+   "refit_share": 0.27,
+   "fit_cpu_s": 37.8,
+   "steady_decision_cpu_s": 1298.2,
+   "early_cpu_s": 7524.8,
+   "runner_cpu_h": 161.4,
+   "m12_hours": 279.1,
+   "m12_hours_by_day": {
+    "120": 12.1,
+    "150": 45.2,
+    "200": 99.5,
+    "250": 153.8,
+    "300": 208.0,
+    "365": 279.1
+   },
+   "peak_mb_measured": 1251.0,
+   "jobs_of_72h": 4,
+   "range_m12_hours": [
+    148.5,
+    414.7
+   ]
+  }
+ },
+ "before": {
+  "qnipv": {
+   "m12_hours": 69.5,
+   "fix1_alone_m12_hours": 5.1,
+   "peak_gb_at_day": {
+    "120": 1.4,
+    "200": 2.9,
+    "365": 9.4
+   }
+  },
+  "ucb": {
+   "m12_hours": 20878.4,
+   "fix1_alone_m12_hours": 6.5,
+   "peak_gb_at_day": {
+    "120": 8.8,
+    "200": 129.0,
+    "365": 837.4
+   }
+  }
+ }
+}

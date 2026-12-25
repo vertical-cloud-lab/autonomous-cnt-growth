@@ -527,6 +527,8 @@ def estimate(c: dict, tm=None) -> float | None:
     if c["engine"] == "twin":
         e = twin_estimate(c["arm"], c["years"])
         return None if e is None else e["cpu_s"]
+    if c["engine"] == "loop":                  # policy-loop campaigns: the plan states its own estimates
+        return None
     return _c70_estimate(c)
 
 

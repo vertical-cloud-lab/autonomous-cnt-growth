@@ -1,6 +1,6 @@
 # How fast an exact-GP twin row runs after the memory fix, and where its time goes (issue 72, 2026-12-23)
 
-> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind this page (it measures the old code, with both faults) had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. The fixes are in progress on issue 72; until its numbers are redone, treat them as provisional. Status and the full list: [`twin/PROVISIONAL.md`](../../../PROVISIONAL.md).
+> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind this page (it measures the old code, with both faults) had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. Both are fixed; until its numbers are redone, treat them as provisional. Status and the full list: [`twin/PROVISIONAL.md`](../../../PROVISIONAL.md).
 
 Sterling asked (issue 72, 2026-12-23) to time UCB and qNIPV rows before and after the memory fix (PR 104) on one CPU,
 say where the time goes as the data grow, update the hours a one-year row takes, take any speed-up that leaves rows

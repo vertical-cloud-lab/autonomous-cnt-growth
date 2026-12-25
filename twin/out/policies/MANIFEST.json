@@ -1,15 +1,16 @@
 {
-  "generated_utc": "2026-12-23T02:50:10Z",
-  "git_commit": "4f5cad9f6ef94b35986652c9c25f36e2f0b15935",
+  "generated_utc": "2026-12-25T13:02:03Z",
+  "git_commit": "a2a567a34b92ee52f1a09a7a8c104645e250ff37",
   "git_dirty": false,
   "sources": [
     "twin/policies.py",
     "twin/surrogates.py",
     "twin/policy_loop.py",
+    "twin/acqopt.py",
     "twin/figures/policies_regret.py",
     "simulation/campaign"
   ],
-  "command": "for lab in virtual truth2: python -I twin/out/checks/memory/policies_rows.py . $lab /tmp/rows_$lab && python twin/figures/policies_regret.py /tmp/rows_$lab  (rerun at 4f5cad9 after the memory fix, issue 72, on the committed rows; every file came out byte for byte the same; replays of every exact-GP arm in twin/out/checks/memory/policies_replay.json). The rows themselves: python twin/figures/policies_regret.py <rows folder of: python twin/policy_loop.py --arms random,sobol,grid,heuristic,tiered,tiered_mis,conventional,cost_aware,qnipv,qlognei,ucb,pigp_qlognei,hybrid_ucb,nipv_then_lognei,mf_qnipv,sparse_ei,sparse_qnipv --seeds 0-11 --runs 140 --batch 7 --lab virtual --workers 4 (rows at b8e8374)>; python twin/figures/policies_regret.py <rows folder of: PYTHONPATH=<claude/twin-truth at 787867a> python twin/policy_loop.py --arms random,sobol,conventional,qnipv,qlognei,ucb,pigp_qlognei,nipv_then_lognei --seeds 0-11 --runs 140 --batch 7 --lab truth2 --workers 4 (rows at d4d8875)>",
+  "command": "truth2 (redone 2026-12-25 with both BO fixes, issue 72): OMP_NUM_THREADS=1 PYTHONHASHSEED=0 python twin/out/checks/acqopt/grid.py truth2 140 0-11 4 twin/out/checks/acqopt/grid_truth2 qnipv,qnipv~old,random,sobol,conventional,qlognei,qlognei~old ucb,ucb~old,nipv_then_lognei,nipv_then_lognei~old (workers loaded cdc6116's code; AMD EPYC 7763, Python 3.14.4, env-freeze-truth2.txt), then python twin/figures/policies_regret.py <a folder of the untagged rows of grid_truth2> twin/out/policies. virtual (not redone, the old code, provisional): python twin/figures/policies_regret.py <rows folder of: python twin/policy_loop.py --arms random,sobol,grid,heuristic,tiered,tiered_mis,conventional,cost_aware,qnipv,qlognei,ucb,pigp_qlognei,hybrid_ucb,nipv_then_lognei,mf_qnipv,sparse_ei,sparse_qnipv --seeds 0-11 --runs 140 --batch 7 --lab virtual --workers 4 (rows at b8e8374)>",
   "python": "3.14.4",
   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -24,8 +25,13 @@
   "files": [
     {
       "path": "SOURCES.md",
-      "bytes": 6455,
-      "sha256": "795fa18483917b0fea03819680833258a9991eef0228762e738da502a98e8072"
+      "bytes": 7819,
+      "sha256": "890807f25270f37cfe204efb94ff1dcdbec1586f95d70a2fb291a50931608d05"
+    },
+    {
+      "path": "env-freeze-truth2.txt",
+      "bytes": 2502,
+      "sha256": "0aff70fb0cad375b3f4d4e6f8b7e3a551608ae752c18dc3152c9b696af23eefa"
     },
     {
       "path": "env-freeze.txt",
@@ -34,33 +40,33 @@
     },
     {
       "path": "prelim_truth2_140.csv",
-      "bytes": 108460,
-      "sha256": "f26a5a648508d166c9736e68ca705e38398de288f06956c8450f2d9d7e26a946"
+      "bytes": 93337,
+      "sha256": "e841e1d7a026c89dfa937428966651c524047e120244a59cf9644d90e90dc4d6"
     },
     {
       "path": "prelim_truth2_140.json",
-      "bytes": 227324,
-      "sha256": "7aed043322f7d5867fb30e92f09d62cc1a07d6e7466180edabded9f27fd4970c"
+      "bytes": 198335,
+      "sha256": "1ee7072c36f5b42e33716c4760cc2fab1f7e74416346efd0e071865c73e59d4c"
     },
     {
       "path": "prelim_truth2_140_curves.png",
-      "bytes": 438515,
-      "sha256": "ae4d94acf40023477222723f9d562bef9794d49aaf8525f0e028d2d5a0d8f7f3"
+      "bytes": 422005,
+      "sha256": "afca47d699889e64767765df94a9ac9ab15f53c31f9489e474e4f50cf9a05744"
     },
     {
       "path": "prelim_truth2_140_dots.png",
-      "bytes": 210391,
-      "sha256": "d3088d50e2e9f7bb850e1ce0c7edc1e511fe83b0d9c4784cc0ecfbf8891378ee"
+      "bytes": 198301,
+      "sha256": "92668f2d9380f4e6fcfa3a0d88aa917ab1a01c5b9e69cd59ecd5ee0cbeef72c7"
     },
     {
       "path": "prelim_truth2_140_summary.json",
-      "bytes": 5344,
-      "sha256": "955933d8c77272af28b976eeea1ed1e5b8b1365f6c5d5f3a529865cb19886e01"
+      "bytes": 4669,
+      "sha256": "f4cce92e7c7af1e23318d9e78442a94a84f4925d550d2838365ee4ed0c6aca6b"
     },
     {
       "path": "prelim_truth2_140_tradeoff.png",
-      "bytes": 193699,
-      "sha256": "dfd6b5e05610b4f7fb58c94815b66bf421752b9ab9b3c8212da934c25831fa95"
+      "bytes": 188867,
+      "sha256": "8b29a0f77cba817411c8f2ac8687885aca8ffc25509aabae8d4bc93c60149457"
     },
     {
       "path": "prelim_virtual_140.csv",
@@ -94,8 +100,8 @@
     },
     {
       "path": "rows_truth2_140.jsonl",
-      "bytes": 831769,
-      "sha256": "7b2546c15f77f78652ac88a750d869130bfce12ffc3e61adebb963a385c1c519"
+      "bytes": 733388,
+      "sha256": "7b72b7c1fb11aec5f342f1da1d86591f35b2abe1adca65c7aaff0f2722496b49"
     },
     {
       "path": "rows_virtual_140.jsonl",

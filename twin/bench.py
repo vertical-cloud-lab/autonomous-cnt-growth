@@ -124,6 +124,27 @@ EXPERIMENTS = {
     "tiny": dict(engine="campaign70", arms=("sobol", "qnipv"), seeds=[0, 1], years=60 / YEAR_RUNS),
     # measured cost curves for sizing: one ten-year row of every arm (seed 0), timed at every checkpoint
     "scaling": dict(engine="campaign70", arms=C70_ARMS, seeds=[0], years=10.0),
+    # issue 72, 2026-12-25: the two BO fixes (landed runs cleared from the pending set by request id; the acquisition
+    # optimized over the continuous recipe space, twin/acqopt.py). The 24 exact-GP one-year rows with both fixes, as
+    # chained 72 h jobs (twin/out/checks/acqopt/pace_both.json)
+    "fix_gp_1y": dict(engine="twin", arms="TWIN_GP_WINDOW", seeds=list(range(12)), years=1.0),
+    # what the runner could not redo: child 4's policy grid as loop-engine rows (the virtual lab's 17 arms with both
+    # fixes and its 10 BO arms' old code on the same seeds; child 2's truth's physics-mean GP arm, new and old) ...
+    "fix_loop_virtual": dict(engine="loop", arms="LOOP_VIRTUAL", seeds=list(range(12)), years=140 / YEAR_RUNS),
+    "fix_loop_truth2": dict(engine="loop", arms=("truth2.pigp_qlognei", "truth2.pigp_qlognei~old"),
+                            seeds=list(range(12)), years=140 / YEAR_RUNS),
+    # ... and child 6's twin year, whose autonomous and like-with-like arms are the sparse-GP qNIPV-then-EI arm
+    "fix_child6": dict(engine="twin", arms=("proposed+sparse_hybrid", "conventional+sparse_hybrid"),
+                       seeds=list(range(16)), years=1.0),
+    # each fix alone and the old code in the facility, where the pending fix acts (in the clockless loop every batch
+    # lands before the next decision, so there it changes nothing): one year with the pending fix alone (~list), and
+    # the old pending matching (~recipe: the new search alone; ~old: both faults) to day 120, the first weeks of
+    # operation, before UCB's old code slows past what a job holds (twin/out/checks/pace)
+    "fix_modes_1y": dict(engine="twin", arms=("proposed+qnipv~list-w24", "proposed+ucb~list-w24"),
+                         seeds=list(range(12)), years=1.0),
+    "fix_modes_120d": dict(engine="twin", arms=("proposed+qnipv~recipe-w24", "proposed+qnipv~old-w24",
+                                                "proposed+ucb~recipe-w24", "proposed+ucb~old-w24"),
+                           seeds=list(range(12)), years=120 / 365.25),
 }
 
 
@@ -152,7 +173,7 @@ def _years_tag(y: float, engine: str = "campaign70") -> str:
 
 
 def run_id(c: dict) -> str:
-    short = {"campaign70": "c70", "twin": "twin"}[c["engine"]]
+    short = {"campaign70": "c70", "twin": "twin", "loop": "loop"}[c["engine"]]
     return f"{short}_{c['arm']}_s{c['seed']}_{_years_tag(c['years'], c['engine'])}"
 
 
@@ -160,7 +181,7 @@ def parse_id(rid: str) -> dict:
     eng, rest = rid.split("_", 1)
     arm, s, tag = rest.rsplit("_", 2)
     years = {"y": 1.0, "d": 1 / 365.25, "r": 1 / YEAR_RUNS}[tag[-1]] * float(tag[:-1])
-    return cfg({"c70": "campaign70", "twin": "twin"}[eng], arm, int(s[1:]), years)
+    return cfg({"c70": "campaign70", "twin": "twin", "loop": "loop"}[eng], arm, int(s[1:]), years)
 
 
 # ------------------------------------------------------------------------------------------------------ the engines
@@ -321,6 +342,13 @@ TWIN_WINDOW_INITIAL = TWIN_SPARSE_WINDOW + TWIN_GP_WINDOW
 TWIN_DECADE = TWIN_CHEAP + TWIN_SPARSE_WINDOW
 # the exact-GP arms whose one-year row fits a three-day ORC job as written (decision_cost.json, twin/sizing.py)
 TWIN_GP_ORC = ("proposed+qnipv",)
+# issue 72, 2026-12-25: child 4's policy grid as loop-engine rows ("<lab>.<policy>", twin/policy_loop.py): the virtual
+# lab's 17 arms with both fixes, then its 10 BO arms' old code (mode tag ~old: as on main at ade0b72, same seeds)
+LOOP_VIRTUAL_BASE = ("random", "sobol", "grid", "heuristic", "tiered", "tiered_mis", "conventional")
+LOOP_VIRTUAL_BO = ("cost_aware", "qnipv", "qlognei", "ucb", "pigp_qlognei", "hybrid_ucb", "nipv_then_lognei",
+                   "mf_qnipv", "sparse_ei", "sparse_qnipv")
+LOOP_VIRTUAL = tuple(f"virtual.{a}" for a in LOOP_VIRTUAL_BASE + LOOP_VIRTUAL_BO) + tuple(
+    f"virtual.{a}~old" for a in LOOP_VIRTUAL_BO)
 H_YEAR = 365.25 * 24.0
 
 
@@ -500,6 +528,7 @@ def _sim_twin(c: dict) -> dict:
     from twin.seeding import SeedRecord, master_seed
     case, pol_name = c["arm"].split("+", 1)
     pol_name, _, w = pol_name.partition("-w")             # "qnipv-w24": child 4's decision window of 24 h
+    # "qnipv~list-w24": a mode tag (twin/policies.py MODE_TAGS) selects the old code paths on the same seeds
     window = dict(window_h=float(w), plan_runs=PLAN_RUNS) if w else {}
     seed = master_seed(c["seed"])
     try:
@@ -590,7 +619,23 @@ def _seed_log(pol):
                 if txt.startswith("[") else None)
 
 
-ENGINES = {"campaign70": _sim_campaign70, "twin": _sim_twin}
+def _sim_loop(c: dict) -> dict:
+    """A campaign of twin/policy_loop.py, the clockless loop of child 4's policy grid (issue 72, 2026-12-25), as a
+    bench row, so the grid's arms can go into an ORC plan with the twin's rows. The arm is "<lab>.<policy>" (a mode
+    tag allowed: "virtual.qnipv~old"); the horizon is runs (years x YEAR_RUNS, the tag "140r"); batches of 7. The
+    campaign's own record (curve, decisions, seeds, versions) is kept whole under "loop"; twin/out/checks/acqopt/
+    fold_loop.py writes it back as policy_loop.py's file for twin/figures/policies_regret.py and effect.py."""
+    from twin import policy_loop as PL
+    lab, pol = c["arm"].split(".", 1)
+    n = int(round(c["years"] * YEAR_RUNS))
+    t0, c0 = time.time(), time.process_time()
+    r = PL.run(pol, int(c["seed"]), n, batch=7, lab=lab)
+    r.pop("code", None)                                  # the row's own "code" (R.code()) describes it
+    return dict(loop=r, timing=dict(total_s=round(time.time() - t0, 2), cpu_s=round(time.process_time() - c0, 2),
+                                    policy_s=round(r["timing"]["policy_s"], 2)))
+
+
+ENGINES = {"campaign70": _sim_campaign70, "twin": _sim_twin, "loop": _sim_loop}
 
 
 def simulate(c: dict) -> dict:
