@@ -1,6 +1,6 @@
 # Twin policies and surrogates (child 4, issue 72)
 
-> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind the results on this page had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. Both are fixed; until they are redone, treat them as provisional. Status and the full list: [`twin/PROVISIONAL.md`](PROVISIONAL.md).
+> **Partly redone (issue 72, 2026-12-25).** The Bayesian-optimization arms behind these results had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. Both are fixed. **The child 2 truth table and figures below are redone with both fixes** (7 of their 8 arms; the physics-mean GP arm is not). **The virtual-lab table and figures still rest on the old code and stay provisional** until ORC reruns them (tier 2 of [`twin/orc/FIX_PLAN.md`](orc/FIX_PLAN.md)). What each fix changed: [`twin/out/checks/acqopt/README.md`](out/checks/acqopt/README.md). Status of every affected page: [`twin/PROVISIONAL.md`](PROVISIONAL.md).
 
 What decides the next growth runs in the CNT twin, and the models those decisions learn from. The CNT counterpart
 of byu-vcl's `vertical-lab/twin/policies.py` and its round-2 and round-3 policies (`twin/opt/policies2.py`,
@@ -248,6 +248,8 @@ the maximum come from child 5's bench with child 1's facility.
 
 ### The campaign run's virtual lab: 17 arms, 12 seeds, 140 runs
 
+*Provisional: made with the old code (both faults), not yet redone; ORC tier 2 reruns it.*
+
 Files: [`out/policies/`](out/policies/) (rows, aggregates, [`SOURCES.md`](out/policies/SOURCES.md),
 [`MANIFEST.json`](out/policies/MANIFEST.json)).
 
@@ -284,41 +286,48 @@ The other five arms are in [`prelim_virtual_140_summary.json`](out/policies/prel
 
 ![curves](out/policies/prelim_virtual_140_curves.png)
 
-### Child 2's truth: 8 arms, 12 seeds, 140 runs
+### Child 2's truth: 7 arms, 12 seeds, 140 runs (redone with both fixes)
 
 Seed s plays on child 2's hidden landscape s, so the 12 seeds are 12 landscapes. Their maxima are 9.8 to 12.1 mm,
 at the edge of the recipe box (850 °C, 70 % ethylene, 2,000 sccm): much taller than the virtual lab's 2.5 mm, and
-harder to reach. The arms are the ones child 5's bench and child 6's comparison use. Files:
-[`rows_truth2_140.jsonl`](out/policies/rows_truth2_140.jsonl) and the `prelim_truth2_140` aggregates in
-[`out/policies/`](out/policies/), made with child 2's branch at `787867a` on `PYTHONPATH` (see
-[`SOURCES.md`](out/policies/SOURCES.md)).
+harder to reach. Redone on 2026-12-25 with both fixes (issue 72): every Bayesian-optimization arm optimizes its
+acquisition over the continuous recipe space (`twin/acqopt.py`). In this loop every batch lands before the next
+decision, so the pending-run fix changes nothing here. Files: [`rows_truth2_140.jsonl`](out/policies/rows_truth2_140.jsonl)
+and the `prelim_truth2_140` aggregates in [`out/policies/`](out/policies/) (see [`SOURCES.md`](out/policies/SOURCES.md));
+the same campaigns, with the old code rerun on the same seeds beside them, are in
+[`out/checks/acqopt/grid_truth2/`](out/checks/acqopt/grid_truth2/).
 
 ![trade-off](out/policies/prelim_truth2_140_tradeoff.png)
 
 | Arm | Recommended recipe, % of the tallest (median, quartiles) | Held-out RMSE of ln H | 90 % coverage |
 |---|---|---|---|
-| qLogNEI | 74 (64–80) | 1.25 | 0.82 |
-| qLogNEI, physics-mean GP | 68 (52–79) | 1.33 | 0.77 |
-| qNIPV, then qLogNEI | 67 (62–72) | 0.87 | 0.88 |
-| UCB | 64 (59–72) | 0.87 | 0.86 |
-| conventional lab | 29 (27–33) | 1.95 | 0.65 |
-| qNIPV | 19 (14–22) | 0.68 | 0.84 |
-| Sobol design | 16 (13–18) | 0.68 | 0.83 |
-| random | 16 (14–19) | 0.68 | 0.84 |
+| qLogNEI | 80 (71–85) | 1.43 | 0.83 |
+| qNIPV, then qLogNEI | 77 (70–81) | 0.94 | 0.90 |
+| UCB | 72 (64–78) | 1.03 | 0.83 |
+| conventional lab | 29 (26–33) | 1.88 | 0.67 |
+| Sobol design | 16 (13–17) | 0.69 | 0.83 |
+| random | 15 (14–18) | 0.68 | 0.85 |
+| qNIPV | 15 (10–23) | 0.68 | 0.85 |
 
-- **The virtual lab's picture holds.** qLogNEI recommends the tallest forests. qNIPV-then-qLogNEI again comes
-  closest to both goals: 7 points behind on height, with a model error of 0.87 against the dataset builders'
-  0.68 and qLogNEI's 1.25. The conventional sweeps again end lowest of the optimizing arms (29 %), with the
-  worst model (1.95, 65 % coverage).
-- **No arm gets within 5 % of the maximum in any seed by 140 runs.** The decade rows in child 5's bench measure
-  how long it takes.
-- **The physics-mean GP is the least predictable arm.** Its quartiles run from 52 to 79 %, the widest of any arm.
-  Seed by seed it beats plain qLogNEI on 6 of the 12 landscapes and falls far behind on others (34 against 79 %
-  on landscape 0, 44 against 83 % on landscape 4). Its mean is the campaign run's kinetic model, not child 2's
-  truth, so the mean helps where the two agree and misleads where they don't. A physics-informed model is only
-  as good as its physics.
+- **The picture before the fix holds.** qLogNEI recommends the tallest forests. qNIPV-then-qLogNEI again comes
+  closest to both goals: 3 points behind on height, with a model error of 0.94 against the dataset builders' 0.68
+  and qLogNEI's 1.43. The conventional sweeps again end lowest of the optimizing arms (29 %), with the worst model
+  (1.88, 67 % coverage).
+- **What the fix changed, seed by seed** ([`effect_truth2.md`](out/checks/acqopt/effect_truth2.md)): the
+  optimizers' recommendations rose by 3 to 6 points on average (qLogNEI +3.1 [−4.6, +10.7], UCB +3.6 [−3.1, +9.2],
+  qNIPV-then-qLogNEI +6.0 [−2.3, +15.1]; 95 % intervals over seeds), none of them clear of zero; UCB's model got
+  worse (+0.10 [+0.04, +0.17] in RMSE), and qNIPV's is unchanged. No ranking's leader changed.
+- **Only qLogNEI gets within 5 % of the maximum by 140 runs, in 1 of 12 seeds.** The decade rows in child 5's bench
+  measure how long it takes.
 - **The dataset builders are indistinguishable here.** qNIPV, Sobol and random reach the same model error by
-  140 runs (0.68). qNIPV's advantage on the virtual lab was small too (0.55 against 0.58 to 0.60).
+  140 runs (0.68 to 0.69).
+- **Not redone: qLogNEI on the physics-mean GP.** Its search takes finite-difference gradients (its kinetic mean is
+  numpy), about an hour a campaign on the runner, so its 24 rows (new and old) are in the ORC plan. Before the fix
+  it reached 68 (52–79) with a model error of 1.33 (the committed rows before this commit).
+- **Rows made on another computer differ seed by seed.** The rows these replaced (the old code, made on 2026-12-13
+  with Python 3.12 on another runner) and this runner's reruns of the same old code on the same seeds have close
+  medians but differ by 8 to 14 points of height seed by seed, as large as the fix's effect. So old and new are
+  compared only on one runner.
 
 ![curves](out/policies/prelim_truth2_140_curves.png)
 

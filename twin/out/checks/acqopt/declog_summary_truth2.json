@@ -1,0 +1,78 @@
+{
+ "nipv_then_lognei": {
+  "campaigns": 12,
+  "decisions": 228,
+  "picks": 1596,
+  "beat_list": 1596,
+  "tied_list": 0,
+  "below_list": 0,
+  "share_beat": 1.0,
+  "gain_kind": "difference (log scale)",
+  "gain_median": 1.3648,
+  "gain_quartiles": [
+   1.1134,
+   1.9029
+  ],
+  "starts_within_0p1pct_median": 0.25,
+  "polish_improved_share": 0.741,
+  "optimizer_status_nonzero": 0,
+  "cpu_s_a_pick_median": 1.291
+ },
+ "qlognei": {
+  "campaigns": 12,
+  "decisions": 228,
+  "picks": 1596,
+  "beat_list": 1596,
+  "tied_list": 0,
+  "below_list": 0,
+  "share_beat": 1.0,
+  "gain_kind": "difference (log scale)",
+  "gain_median": 1.1803,
+  "gain_quartiles": [
+   0.7738,
+   1.7898
+  ],
+  "starts_within_0p1pct_median": 0.25,
+  "polish_improved_share": 0.997,
+  "optimizer_status_nonzero": 4,
+  "cpu_s_a_pick_median": 1.485
+ },
+ "qnipv": {
+  "campaigns": 12,
+  "decisions": 228,
+  "picks": 1596,
+  "beat_list": 1596,
+  "tied_list": 0,
+  "below_list": 0,
+  "share_beat": 1.0,
+  "gain_kind": "ratio, or difference when negative",
+  "gain_median": 1.4399,
+  "gain_quartiles": [
+   1.3044,
+   1.6097
+  ],
+  "starts_within_0p1pct_median": 0.125,
+  "polish_improved_share": 0.065,
+  "optimizer_status_nonzero": 0,
+  "cpu_s_a_pick_median": 0.371
+ },
+ "ucb": {
+  "campaigns": 12,
+  "decisions": 228,
+  "picks": 1596,
+  "beat_list": 1596,
+  "tied_list": 0,
+  "below_list": 0,
+  "share_beat": 1.0,
+  "gain_kind": "ratio, or difference when negative",
+  "gain_median": 1.014,
+  "gain_quartiles": [
+   1.0085,
+   1.0237
+  ],
+  "starts_within_0p1pct_median": 0.125,
+  "polish_improved_share": 0.918,
+  "optimizer_status_nonzero": 16,
+  "cpu_s_a_pick_median": 0.971
+ }
+}
