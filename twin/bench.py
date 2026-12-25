@@ -500,6 +500,7 @@ def _sim_twin(c: dict) -> dict:
     from twin.seeding import SeedRecord, master_seed
     case, pol_name = c["arm"].split("+", 1)
     pol_name, _, w = pol_name.partition("-w")             # "qnipv-w24": child 4's decision window of 24 h
+    # "qnipv~list-w24": a mode tag (twin/policies.py MODE_TAGS) selects the old code paths on the same seeds
     window = dict(window_h=float(w), plan_runs=PLAN_RUNS) if w else {}
     seed = master_seed(c["seed"])
     try:

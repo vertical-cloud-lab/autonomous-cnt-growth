@@ -1544,12 +1544,30 @@ POLICIES = {
 }
 
 
+# Mode tags (issue 72, 2026-12-25): "<arm>~<tag>" runs the arm with one or both of the old code paths, on the same
+# seeds as the arm itself (the tag is not part of the policy's name, from which its streams derive). No tag: both
+# fixes. "~list": the old candidate list (pending runs cleared by id). "~recipe": the old pending matching (the
+# acquisition optimized). "~old": both old paths, the code as it was on main at ade0b72.
+MODE_TAGS = {"": {}, "list": dict(acq_search="list"), "recipe": dict(pending_match="recipe"),
+             "old": dict(acq_search="list", pending_match="recipe")}
+
+
+def split_tag(name):
+    """"qnipv~list" -> ("qnipv", {"acq_search": "list"}); an untagged name -> (name, {})."""
+    base, _, tag = str(name).partition("~")
+    if tag not in MODE_TAGS:
+        raise KeyError(f"unknown mode tag {tag!r} in {name!r}; one of {sorted(t for t in MODE_TAGS if t)}")
+    return base, dict(MODE_TAGS[tag])
+
+
 def make(name, seed=0, seed_record=None, seeding=None, **kw):
-    """A policy by name (the arms above). ``seed_record``: child 5's twin.seeding.SeedRecord (streams and fit seeds);
-    ``seeding``: a common seed-design set (e.g. "cnt7", twin/seeding.py) every arm starts from, as byu-vcl's
-    policies2.make(..., seeding=...) does (DAL #275); None keeps each arm's own start."""
+    """A policy by name (the arms above), optionally with a mode tag (``MODE_TAGS``). ``seed_record``: child 5's
+    twin.seeding.SeedRecord (streams and fit seeds); ``seeding``: a common seed-design set (e.g. "cnt7",
+    twin/seeding.py) every arm starts from, as byu-vcl's policies2.make(..., seeding=...) does (DAL #275); None keeps
+    each arm's own start."""
+    name, modes = split_tag(name)
     cls, base = POLICIES[name]
-    return cls(seed=seed, name=name, seed_record=seed_record, seeding=seeding, **{**base, **kw})
+    return cls(seed=seed, name=name, seed_record=seed_record, seeding=seeding, **{**base, **modes, **kw})
 
 
 if __name__ == "__main__":
