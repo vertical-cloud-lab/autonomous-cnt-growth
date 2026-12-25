@@ -500,6 +500,22 @@ def tables(s) -> str:
 
 
 # ------------------------------------------------------------------ figures
+def _spread(ys, lo, hi, gap):
+    """Direct-label positions (axis fractions) for line ends at ``ys``: in order, at least ``gap`` apart, inside
+    [lo, hi]."""
+    order = sorted(range(len(ys)), key=lambda k: ys[k])
+    pos = [0.0] * len(ys)
+    last = None
+    for k in order:
+        y = max(ys[k], lo) if last is None else max(ys[k], last + gap)
+        pos[k] = last = y
+    over = (last or 0.0) - hi
+    if over > 0:                                   # push the stack down from the top, keeping the gaps
+        for n, k in enumerate(reversed(order)):
+            pos[k] = min(pos[k], hi - n * gap)
+    return pos
+
+
 def figures(s):
     import matplotlib
     matplotlib.use("Agg")
@@ -513,38 +529,29 @@ def figures(s):
     style = {"cell_new": (F.BLUE, "-", 2.6), "cell_old": (F.BLUE, (0, (5, 3)), 1.8),
              "cell_random": ("#8fb8ea", (0, (1, 2)), 2.2), "furn_w": (F.GRAY, (0, (5, 3)), 1.8),
              "furn": (F.GRAY, "-", 1.8)}
-    end = {"cell_new": "Cell, each pick\noptimized", "cell_old": "Cell, old\ncandidate list",
-           "cell_random": "Cell, random\nsearch", "furn_w": "Furnace,\nwater set", "furn": "Furnace, no\nwater control"}
+    end = {"cell_new": "Cell, each pick optimized", "cell_old": "Cell, old candidate list",
+           "cell_random": "Cell, random search", "furn_w": "Furnace, water set", "furn": "Furnace, no water control"}
     per = s["per_arm"]
+    n_new = per.get("cell_new", {}).get("y1", {}).get("n", len(A.get("cell_new", {})))
 
-    def finish(fig, ax, title, sub, name, ends, ylab, ylim=None, logy=False):
+    def finish(fig, ax, title, sub, name, ends, ylab, ylim):
+        assert len(title.split()) <= 19, title
         top = F._header(fig, title, sub)
-        bot = F._footer(fig, "stand-in labs on the campaign run's virtual lab, 16 seeds per arm, medians; the ORC "
-                             "grid has not run")
+        bot = F._footer(fig, f"stand-in labs on the campaign run's virtual lab, {n_new} to 16 seeds per arm, medians; "
+                             "the ORC grid has not run")
         ax.set_xlabel("Days from the start (the cell is ready on day 60 to 100)")
         ax.set_ylabel(ylab)
         ax.set_xlim(0, 365)
-        if ylim:
-            ax.set_ylim(*ylim)
-        if logy:
-            ax.set_yscale("log")
-        items = sorted(ends.items(), key=lambda kv: kv[1][0])
-        # direct labels at the right end, nudged apart
-        ys = [v[0] for _, v in items]
-        span = (ax.get_ylim()[1] - ax.get_ylim()[0]) if not logy else None
-        placed = []
-        for (k, (y, col)), _ in zip(items, ys):
-            yy = y
-            for p in placed:
-                gap = (0.09 * span) if span else None
-                if span and abs(yy - p) < gap:
-                    yy = p + gap
-                elif logy and abs(math.log10(yy) - math.log10(p)) < 0.12:
-                    yy = p * 10 ** 0.12
-            placed.append(yy)
-            ax.annotate(end[k], (365, y), xytext=(370, yy), textcoords="data", color=col, fontsize=F.SMALL_PT,
+        ax.set_ylim(*ylim)
+        fig.subplots_adjust(left=0.10, right=0.74, top=top - 0.02, bottom=bot + 0.13)
+        keys = list(ends)
+        y0, y1 = ax.get_ylim()
+        fr = [(ends[k][0] - y0) / (y1 - y0) for k in keys]
+        pos = _spread(fr, 0.02, 0.98, 0.09)
+        for k, yf in zip(keys, pos):
+            ax.annotate(end[k], (1.0, (ends[k][0] - y0) / (y1 - y0)), xycoords="axes fraction",
+                        xytext=(1.02, yf), textcoords="axes fraction", color=ends[k][1], fontsize=F.SMALL_PT,
                         va="center", ha="left", annotation_clip=False)
-        fig.subplots_adjust(left=0.11, right=0.80, top=top, bottom=bot + 0.13)
         layout[name] = F.check_layout(fig)
         fig.savefig(fig_dir / name, dpi=F.DPI, facecolor="white")
         plt.close(fig)
@@ -565,41 +572,45 @@ def figures(s):
     ax.axhline(95, color=F.LIGHT, lw=1, zorder=0)
     ax.text(5, 96, "within 5 % of the tallest forest", color=F.INK2, fontsize=F.SMALL_PT, va="bottom")
     bn, bo = per["cell_new"]["y1"]["best"]["median"], per["cell_old"]["y1"]["best"]["median"]
-    title = (f"With each pick optimized, the cell's best recipe reaches {100 * bn:.0f} % of the tallest forest in a year,"
-             f" against {100 * bo:.0f} % before")
-    if len(title.split()) > 19:
-        title = f"Optimized picks: the cell's best recipe reaches {100 * bn:.0f} % of the maximum in a year, {100 * bo:.0f} % before"
-    sub = (f"True height of each lab's recommended recipe, share of the tallest forest possible ({s['H_max_um']:,.0f} µm);"
-           " band: the middle half of the new search's seeds")
-    finish(fig, ax, title, sub, "best_recipe_year1.png", ends, "Best recipe, % of the tallest forest", (0, 105))
+    bw = per["furn_w"]["y1"]["best"]["median"]
+    e = s["effects"].get("cell_y1", {}).get("best_points") or {}
+    verb = ("don't move" if not e or e["lo"] <= 0 <= e["hi"] else "lower" if e["hi"] < 0 else "raise")
+    if verb == "don't move":
+        title = (f"Optimized picks don't move the cell's best recipe: {100 * bn:.0f} % of the maximum after a year, "
+                 f"{100 * bo:.0f} % before")
+    else:
+        title = (f"Optimized picks {verb} the cell's best recipe to {100 * bn:.0f} % of the maximum after a year, "
+                 f"from {100 * bo:.0f} %")
+    sub = (f"True height of each lab's recommended recipe, share of the tallest forest possible ({s['H_max_um']:,.0f} "
+           f"µm); the furnace with a bubbler: {100 * bw:.0f} %. Band: middle half of the new search's seeds")
+    finish(fig, ax, title, sub, "best_recipe_year1.png", ends, "Best recipe, % of maximum", (0, 105))
 
-    # 2. model error on held-out furnace recipes over the first year
+    # 2. model error on held-out furnace recipes over the first year (median over the seeds that have a model)
     fig, ax = plt.subplots(figsize=(F.W, F.H))
-    ends = {}
+    ends, ymax = {}, 0.0
     for k in ("furn", "furn_w", "cell_random", "cell_old", "cell_new"):
         if k not in A:
             continue
         col, ls, lw = style[k]
-        xs, curves = None, []
-        for r in A[k].values():
-            x, y = C.quality_curve(r, "rmse_logH_furnace")
-            m = x <= 366
-            xs = x[m]
-            curves.append(100 * (np.exp(y[m]) - 1))
-        L = min(len(c) for c in curves)
-        Mq = np.array([c[:L] for c in curves])
-        med = np.median(Mq, 0)
-        ax.plot(xs[:L], med, color=col, ls=ls, lw=lw, marker="o" if k == "cell_new" else None, ms=4)
-        ends[k] = (float(med[-1]), col)
+        rows = list(A[k].values())
+        days = sorted({q["day"] for r in rows for q in r["quality"] if q["day"] <= 366})
+        xs, med = [], []
+        for d in days:
+            v = [100 * (math.exp(q["rmse_logH_furnace"]) - 1) for r in rows for q in r["quality"]
+                 if q["day"] == d and q.get("rmse_logH_furnace") is not None]
+            if len(v) >= max(1, math.ceil(len(rows) / 2)):
+                xs.append(d)
+                med.append(float(np.median(v)))
+        ax.plot(xs, med, color=col, ls=ls, lw=lw, marker="o" if k == "cell_new" else None, ms=4)
+        ends[k] = (med[-1], col)
+        ymax = max(ymax, max(med))
     en, eo = per["cell_new"]["y1"]["err_furnace"]["median"], per["cell_old"]["y1"]["err_furnace"]["median"]
     ef = per["furn"]["y1"]["err_furnace"]["median"]
     title = (f"After a year the cell's model misses held-out furnace recipes by {en:.0f} % with optimized picks, "
              f"{eo:.0f} % before")
-    if len(title.split()) > 19:
-        title = f"After a year the cell's model misses held-out recipes by {en:.0f} %, {eo:.0f} % before the fix"
-    sub = (f"Model error on 2,048 held-out recipes a furnace can run (100 × (e^RMSE − 1) of ln height), medians of 16 "
-           f"seeds; the furnace without water control: {ef:.0f} %")
-    finish(fig, ax, title, sub, "model_error_year1.png", ends, "Model error, % (log scale)", None, logy=True)
+    sub = (f"Model error on 2,048 held-out recipes a furnace can run (100 × (exp RMSE − 1) of ln height), median "
+           f"over seeds with a model; the furnace without water control: {ef:.0f} %")
+    finish(fig, ax, title, sub, "model_error_year1.png", ends, "Model error, %", (0, 50 * math.ceil(ymax * 1.04 / 50)))
     return layout
 
 
