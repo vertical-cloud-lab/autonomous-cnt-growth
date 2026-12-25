@@ -42,7 +42,9 @@ ARMS = [
     ("furn_w", OLD, "conv_w", "Furnace, water set (bubbler), one factor at a time"),
     ("furn_bo_new", NEW, "conv_bo", "Furnace, optimizer (each pick optimized)"),
     ("furn_bo_old", NEW, "conv_bo~list", "Furnace, optimizer (old candidate list)"),
+    ("cell_old_c6", OLD, "auto", "Cell, optimizer (old list, child 6's ten-year rows)"),
 ]
+LONG_ONLY = {"cell_old_c6"}            # the same runs as cell_old for its two years: reported at years 5 and 10 only
 LABEL = {k: lab for k, _, _, lab in ARMS}
 
 
@@ -306,10 +308,11 @@ def c70_log_ei(bench_runs=Path(__file__).resolve().parents[1] / "out" / "bench" 
     A = {"new": {sd: new[sd] for sd in both}, "old": {sd: old[sd] for sd in both}}
     best = lambda r: 100 * r["reports"]["1y"]["rec_frac"]
     err = lambda r: C5._rel(r["reports"]["1y"]["rmse_logH"])
-    return dict(old=one(old), new=one(new), paired_seeds=len(both),
+    return dict(old=one(old), old_same_seeds=one(A["old"]), new=one(new), paired_seeds=len(both),
                 best_points=paired(A, "new", "old", best) if len(both) >= 2 else None,
                 err_points=paired(A, "new", "old", err, higher_better=False) if len(both) >= 2 else None,
-                new_timing_s=[float(r["timing"]["total_s"]) for r in new.values()])
+                new_timing_s=[float((r.get("timing") or {}).get("total_s", r.get("wall_s", 0.0)) or 0.0)
+                              for r in new.values()])
 
 
 # ------------------------------------------------------------------ the summary
@@ -513,11 +516,12 @@ def tables(s) -> str:
                      "checkpoint and yearly count).")
         L.append("")
     per = s["per_arm"]
-    for y in (1, 2):
-        keys = [k for k in LABEL if k in per and f"y{y}" in per[k]]
+    for y in (1, 2, 5, 10):
+        keys = [k for k in LABEL if k in per and f"y{y}" in per[k] and (y > 2 or k not in LONG_ONLY)]
         if not keys:
             continue
-        L += [f"## Year {y}, every arm that reaches it", "",
+        L += [f"## Year {y}, every arm that reaches it" + ("" if y <= 2 else " (none uses the new search: it was "
+                                                           "run for one year in the cell, two in the furnace)"), "",
               "| Arm | Seeds | Best recipe's true height | Within 5 % | Model error, held-out furnace recipes | "
               "the same, all ten inputs | Truths inside the 90 % interval (furnace recipes) | Tested forests | "
               "Cost per tested forest, with capital | the same, without capital |",
@@ -552,9 +556,18 @@ def tables(s) -> str:
     for k, e in s["effects"].items():
         arm, y = k.rsplit("_y", 1)
         name = {"cell": "Cell", "furn_bo": "Furnace, optimizer"}[arm]
+        ea = "– (see below)" if arm == "furn_bo" else _eff(e['err_all_points'])
         L.append(f"| {name}, year {y} | {_eff(e['best_points'])} | {_eff(e['within5'], 2)} | "
-                 f"{_eff(e['err_furnace_points'])} | {_eff(e['err_all_points'])} | {_eff(e['cover_furnace'], 3)} | "
+                 f"{_eff(e['err_furnace_points'])} | {ea} | {_eff(e['cover_furnace'], 3)} | "
                  f"{_eff(e['tested'], 0)} | {_eff(e.get('cost_per_tested'), 2, '') if e.get('cost_per_tested') else '–'} |")
+    if any(k.startswith("furn_bo") for k in s["effects"]):
+        md = [per[k][f"y{y}"]["err_all"]["median"] for k in ("furn_bo_new", "furn_bo_old") for y in (1, 2)
+              if k in per and f"y{y}" in per[k] and per[k][f"y{y}"]["err_all"]]
+        L += ["", "Paired effects are means, so a few seeds with large errors can dominate them; compare them with the "
+                  "medians in the tables above. The furnace's error over all ten inputs is left out: it never varies "
+                  "helium or a separate preheat, so its model extrapolates over those inputs by orders of magnitude on "
+                  f"either search (medians of {min(md):,.0f} % to {max(md):,.0f} % at years 1 and 2, and a few seeds "
+                  "far beyond)."]
     L.append("")
     rk = s["rankings"]
     if "new" in rk:
@@ -611,7 +624,12 @@ def tables(s) -> str:
               "157 %)", "",
               "| Search | Seeds | Model error, all inputs | Truths inside 90 % interval | Best recipe, share of the "
               "maximum | Seeds within 5 % |", "|---|---|---|---|---|---|"]
-        for lab, a in (("old candidate list (`ei`, child 5's rows)", o), ("each pick optimized (`ei~opt`, this run)", n)):
+        rows_ = [("old candidate list (`ei`, child 5's rows)", o)]
+        if ce.get("old_same_seeds") and ce["old_same_seeds"]["seeds"] != o["seeds"]:
+            rows_.append((f"the same, on the {ce['old_same_seeds']['seeds']} seeds the new search finished",
+                          ce["old_same_seeds"]))
+        rows_.append(("each pick optimized (`ei~opt`, this run)", n))
+        for lab, a in rows_:
             e, c, b = a["err_pct"], a["cover90"], a["best_frac"]
             L.append(f"| {lab} | {a['seeds']} | {e[1]:.0f} % ({e[0]:.0f} to {e[2]:.0f}) | {100 * c[1]:.0f} % | "
                      f"{100 * b[1]:.0f} % ({100 * b[0]:.0f} to {100 * b[2]:.0f}) | {a['within5']} of {a['seeds']} |")
