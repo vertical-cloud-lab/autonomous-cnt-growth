@@ -16,6 +16,20 @@ Issue 72, 2026-12-25. Two faults sat in every Bayesian-optimization (BO) arm of 
    `mf_qnipv`, the sparse arms, the campaign engine's arms (`simulation/campaign/engine.py`, which the stand-ins
    and the `c70` rows use), and the film choice in `GPArm.catalyst_lots`.
 
+<!-- engine-fix:start -->
+**The campaign engine, fixed on 2026-12-25.** PR 107 fixed the twin's arms; `simulation/campaign/engine.py` kept the
+fixed list until branch `claude/issue-72-20261225-1350`, which optimizes each pick over the continuous recipe space
+(`search_batch`; the old list stays selectable as `search="list"`, and reproduces child 6's rows exactly). Redone with
+it on the runner: the stand-ins' first year for the cell's optimizer and the first two for the furnace's (16 seeds),
+random search in the cell (new); see [`twin/report/README.md`](report/README.md), section "The campaign engine's
+search, fixed", and [`twin/report/out_engine_fix/`](report/out_engine_fix/tables.md). The rest (the stand-ins past
+those years and the `c70` grid) is planned in [`twin/orc/ENGINE_PLAN.md`](orc/ENGINE_PLAN.md), not submitted. The raw
+record of every optimized decision (the list and its values, every start and where it ended, the optimizer's path, the
+picks, and the sparse GP every tenth decision) is kept out of git, in the pre-release
+[`engine-search-decision-logs-2026-12-25`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/tag/engine-search-decision-logs-2026-12-25)
+(the size and sha256 of every file in its `LOGS_MANIFEST.csv`).
+<!-- engine-fix:end -->
+
 Each page below carries a "Provisional" note at its top until its results are redone with both fixes; the note
 comes off only then. Non-BO arms (random, Sobol, grid, heuristic, tiered, the conventional sweeps) are unaffected,
 but tables that rank them against BO arms are not.
@@ -25,15 +39,15 @@ but tables that rank them against BO arms are not.
 | Page | Rests on | Status |
 |---|---|---|
 | [`twin/POLICIES.md`](POLICIES.md) (results tables) and its figures in `twin/out/policies/` | child 4's 140-run grid in `policy_loop.py`: fault 2 | **child 2's truth: redone** with both fixes (7 of 8 arms, 12 seeds, 2026-12-25; the physics-mean GP arm is in the ORC plan); the virtual lab's table and figures: provisional |
-| [`twin/report/README.md`](report/README.md) and `twin/report/out/` (tables, headline, `child5_initial.md`, the sweep diagnostic) | child 6's twin year (sparse-GP qNIPV then EI in the facility) and the stand-ins (campaign engine's sparse arms): fault 2; the twin year's GP arms also fault 1 | provisional |
+| [`twin/report/README.md`](report/README.md) and `twin/report/out/` (tables, headline, `child5_initial.md`, the sweep diagnostic) | child 6's twin year (sparse-GP qNIPV then EI in the facility) and the stand-ins (campaign engine's sparse arms): fault 2; the twin year's GP arms also fault 1 | provisional, except the section "The campaign engine's search, fixed" and [`twin/report/out_engine_fix/`](report/out_engine_fix/tables.md): **redone** with the fixed engine (2026-12-25; the cell's first year, the furnace optimizer's first two, random search) |
 | [`twin/out/bench/sizing.md`](out/bench/sizing.md), `sizing.json` | exact-GP row costs measured with fault 1 | provisional; the rows with both fixes are re-timed in [`twin/orc/FIX_PLAN.md`](orc/FIX_PLAN.md) (2026-12-25), this page is not rewritten |
 | [`twin/orc/BRIEF.md`](orc/BRIEF.md) and its template | the same sizes | provisional; the plan for the fixed code is [`twin/orc/FIX_PLAN.md`](orc/FIX_PLAN.md) |
 | [`twin/out/checks/pace/README.md`](out/checks/pace/README.md) | measures the old code by design | stays as the "before" record |
-| [`design/growth/options/twin-ops-cost.md`](../design/growth/options/twin-ops-cost.md) | quotes child 6's twin year (56 % of hours growing) and "qNIPV then EI" | provisional |
+| [`design/growth/options/twin-ops-cost.md`](../design/growth/options/twin-ops-cost.md) | quotes child 6's twin year (56 % of hours growing) and "qNIPV then EI" | provisional until the twin year is redone (tier 2 of `FIX_PLAN.md`); its note says so since 2026-12-25 |
 | [`outreach/twin/orc-long-qos-request-2026-12-23.md`](../outreach/twin/orc-long-qos-request-2026-12-23.md) (a draft, never sent) | UCB rows of 167 to 834 h, which come from fault 1 | hold; premise changed: with both fixes a UCB year is about 279 m12 hours in 4 chained 72 h jobs (`FIX_PLAN.md`), so the plan needs no long QOS |
 | `twin/orc/session-2026-12-14.md`, `-18.md`, `-23.md` | BO rows run or sized on the old code | a note at the top (PR 106); otherwise not edited |
 | the work log, the slice status pages | records of what ran | historical; not edited |
-| `twin/policies.py`, `simulation/campaign/engine.py` (warning comments from PR 106) | the code itself | `policies.py`'s removed: this branch's fix replaces that code; `engine.py`'s kept: its arms are not fixed here |
+| `twin/policies.py`, `simulation/campaign/engine.py` (warning comments from PR 106) | the code itself | `policies.py`'s removed in PR 107, whose fix replaces that code; `engine.py`'s removed on 2026-12-25 with its own fix (`search_batch`) |
 
 ## Figures
 
@@ -47,6 +61,8 @@ but tables that rank them against BO arms are not.
   `like_with_like.png`, `labor.png`, `cost_by_category.png`, and the animation frames in `twin/report/out/anim/`:
   the stand-ins (campaign engine's sparse arms).
 - `twin/out/checks/pace/pace.png`: the old code's pace, kept as the "before".
+- `twin/report/out_engine_fix/fig/best_recipe_year1.png` and `model_error_year1.png`: **new**, the stand-ins' first
+  year with the fixed engine (2026-12-25).
 
 ## Videos (none re-rendered or uploaded here)
 
@@ -64,6 +80,9 @@ but tables that rank them against BO arms are not.
 The cost-only cards (child 3's ten-year costs, `twin/econ_out/`) use the random policy on child 1's facility and
 are not affected.
 
+The exact cards and spoken lines that would change, with old and new numbers where the first year is redone:
+[`twin/report/out_engine_fix/videos.md`](report/out_engine_fix/videos.md).
+
 ## Proposal numbers
 
 None. `proposal/` (the national-priorities mapping, the shared-use plan, the strategy pages, the timeline) quotes
@@ -72,9 +91,11 @@ should cite only redone results.
 
 ## ORC rows made on the old code
 
-Array 16646278 (the twin's exact-GP qNIPV one-year rows, plan `d3341fc`), the 2026-12-14 tier-1 rows
-(`twin-decade` sparse rows, `twin-window-1y*`, `c70-decade`) and the calibration rows all ran with both faults.
-They stay as "before" comparisons and are not mixed with new rows.
+Array 16646278 (the twin's exact-GP qNIPV one-year rows, plan `d3341fc`), the 2026-12-14 tier-1 rows (`twin-decade`
+sparse rows, `twin-window-1y*`, `c70-decade`) and the calibration rows all ran with both faults. They stay as "before"
+comparisons and are not mixed with new rows. The fixed engine's remaining rows (the stand-ins' cell decade, old list
+and new search, the furnace optimizer's five years, and the `c70` grid with `~opt`) are planned in
+[`twin/orc/ENGINE_PLAN.md`](orc/ENGINE_PLAN.md), not submitted; `FIX_PLAN.md` is unchanged.
 
 ## Not affected
 
@@ -82,3 +103,8 @@ They stay as "before" comparisons and are not mixed with new rows.
 facility with the random policy), `twin/out/truth/` (child 2's truth and oracle), and the determinism checks in
 `twin/out/checks/cross_cpu/`, `integration/`, `memory/` and `orc/` (they show the old code reproduces itself, which
 still holds).
+
+`twin/out/throughput/` was rerun on 2026-12-25 with the fixed code (16 seeds, the grid and the decade): every row
+matches the committed one apart from its timing and code identity (integers exactly, floating-point sums to 5e-14
+relative: the rerun ran on Python 3.14, the committed rows on 3.12), and `summary.md` is byte-identical, so its
+numbers stand; its manifest is rewritten.

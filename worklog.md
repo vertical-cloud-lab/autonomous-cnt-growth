@@ -4,6 +4,64 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-25: agent run, issue 72, the campaign engine's acquisition search fixed and the stand-ins' first year redone ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/51794937612))
+
+- **Asked for:** Sterling, on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72):
+  finish the BO fix in `simulation/campaign/engine.py` (optimize each pick with `twin/acqopt.py`'s `SparseRun`, keep
+  the old search selectable, show on the same fitted models that the new picks score higher and what a decision
+  costs); time it, then redo what fits in order (child 6's BO stand-in arms old and new on the same 16 seeds, the
+  videos' twin numbers, the `c70` rows), the rest as an ORC plan not submitted; a random-search arm for the cell;
+  check the year-one claims with their uncertainty; rerun `twin/out/throughput`; update text, figures, manifests and
+  `twin/PROVISIONAL.md`; keep every decision's log out of git; leave `FIX_PLAN.md` alone; list the video cards and
+  lines that would change without re-rendering. A background sub-agent watched the issue every 2 minutes (no
+  follow-ups came).
+- **Changed:**
+  - `simulation/campaign/engine.py`: `search_batch` (each pick optimized, the old list kept as `search="list"`, each
+    pick's objective scaled to order one, `DecisionLog`); `campaign.py` and `twin/acqopt.py` (`SparseRun`'s `stripes`
+    argument) to match; `twin/report/standin.py` (`~list` tag, `auto_random`); `twin/bench.py` (`C70_OPT_ARMS`,
+    `engine_opt_1y`, `engine_opt_10y`); `twin/tests/test_engine_search.py` (new, 4 tests).
+  - `twin/report/out_engine_fix/` (new, with its manifest): the stand-in rows, `summary.json`, `tables.md`, two
+    figures, `videos.md`, a README; made by `twin/report/search_fix.py` (new). The interim outputs first committed
+    under `twin/report/out/` moved there, so `twin/report/out/`'s manifest still covers only child 6's old-code
+    outputs.
+  - `twin/out/checks/engine_search/` (new): the same-model probes, `pick_cost.py` and its JSON, README.
+  - `twin/orc/engine_plan.py`, `standin_engine.sbatch`, `ENGINE_PLAN.md` and two plan files (not submitted).
+  - `twin/report/README.md` (new section, note, three sentences), `twin/PROVISIONAL.md`, the notes in
+    `design/growth/options/twin-ops-cost.md` and both narrated videos' READMEs.
+  - `twin/out/throughput/`: rerun (16 seeds, the grid and the decade): every row matches the committed one apart from
+    its timing and code identity (counts exactly, floating-point sums to 5e-14 relative, from Python 3.12 to 3.14),
+    and `summary.md` is byte-identical, so its numbers stand; its manifest is rewritten
+  - `twin/out/policies/MANIFEST.json`: re-stamped without regenerating (DEC-620; spot check:
+    twin/out/checks/acqopt/grid.py truth2 qnipv, seed 0, 140 runs, rerun at d890d14 matches the committed row in every
+    field but timing, code identity and versions).
+  - Decision logs (out of git): pre-release `engine-search-decision-logs-2026-12-25` (?, sha256 `?...`).
+- **Found:**
+  - No conclusion flips. After a year the cell's best recipe is 83 % of the maximum with each pick optimized against
+    86 % on the old list (-3.5 points [-6.2 to -0.9], 16 seeds); it trails the bubbler furnace by 10.1 points seed by
+    seed. Its model error on held-out furnace recipes rises from 51 % to 69 % (+15.9 [+8.9 to +23.6]), still far below
+    the hand-run furnace's 155 %.
+  - Every optimized pick scores higher than the list's best on the same model (54,960 of 54,960); whole batches too,
+    on every probed decision. The optimized qNIPV picks sit near the box's bounds (43 % of inputs within 0.02, the
+    list 6 %), fewer runs give testable forests, and the best recipe lags after the switch to EI (45 % against 67 % at
+    day 200) without fully catching up by day 365.
+  - Random search: 52 % of the maximum after a year, model error 39 %; over ten years within 5 % in 0 of 16.
+  - The furnace's optimizer with the new search (16 seeds, 2 years): its model misses its own held-out recipes by a
+    median 48 % against 35 % on the old list (a quarter of seeds above 117 %), and its best recipe is 13 % against
+    15 %.
+  - The engine's log-EI year with the new search (`c70_ei~opt`), 2 of 12 seeds, about 80 min a row on the runner: seed
+    0 best recipe 89 % against 85 % on the old list, model error 182 % against 133 %; seed 1 82 % against 88 %, 303 %
+    against 148 %. Too few to compare; the other 10 seeds are in the ORC plan.
+  - Tests: ?. `check_all.py`: ?.
+- **Decided (working):** DEC-614 to DEC-621 (the search, the objective scaling, the mode tags, the horizons and the
+  ORC plan, random search, what the report says about the cell's picking, where outputs and manifests go, where the
+  logs are kept); all agent-proposed.
+- **Unsure / blocked:** the cell's years 2 to 10 with the new search (so the decade's "within 5 %" counts, the year-5
+  best recipe and the animation past year one), the engine's log-EI year with the new search, the rest of the `c70`
+  grid and child 6's twin year are not redone; every page keeps its provisional note.
+- **Next:** Sterling reviews the PR and decides whether to submit `twin/orc/ENGINE_PLAN.md`; a later run re-renders
+  the videos once the decade is redone.
+- **Time:** agent about 6 h (13:50 to about 19:40 UTC), one background watcher sub-agent; person hands-on 0 h.
+
 ## 2026-12-25: agent run, issue 72, the BO fixes measured, child 2's results redone, ORC plan re-cut ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/51758137883))
 
 - **Asked for:** Sterling, on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72): finish

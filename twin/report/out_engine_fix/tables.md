@@ -52,7 +52,7 @@ Made by `twin/report/search_fix.py` from `out_engine_fix/rows/` (this run) and `
 | Furnace, water set (bubbler), one factor at a time | 16 | 96 % (94 % to 97 %) | 14 of 16 | 390 % (311 % to 476 %) | 1,039 % (575 % to 1,247 %) | 53 % (36 % to 75 %) | 242 (238 to 252) | – | – |
 | Cell, optimizer (old list, child 6's ten-year rows) | 16 | 88 % (88 % to 89 %) | 6 of 16 | 72 % (68 % to 82 %) | 63 % (59 % to 73 %) | 46 % (39 % to 51 %) | 3,612 (3,484 to 3,792) | – | – |
 
-Costs are child 3's `econ` (`twin/econ.py`, this tree at ebaa5fd) on each seed's own counts at mid prices, then the median over seeds. Capital is this tree's BOM (`bom/bom.csv`), $67.9k a year amortized ($52.3k to $83.4k); the report's comparison table used $56.6k, from the BOM when it was made, so compare the costs with capital within this page only.
+Costs are child 3's `econ` (`twin/econ.py`, this tree at 7f47da2) on each seed's own counts at mid prices, then the median over seeds. Capital is this tree's BOM (`bom/bom.csv`), $67.9k a year amortized ($52.3k to $83.4k); the report's comparison table used $56.6k, from the BOM when it was made, so compare the costs with capital within this page only.
 
 ## The cell's best recipe along year one (same seeds)
 
@@ -93,12 +93,12 @@ Means over seeds, so a few seeds with large errors move them away from the media
 | auto | 2910 | 54960 | 54960 | 0 | 0 | 0 | 1.33 / 1.47 / 1.65 | 0.01 / 0.04 / 0.19 | 0.11 / 0.34 / 0.45 s |
 | conv_bo | 1619 | 16190 | 16190 | 0 | 0 | 0 | 1.13 / 1.28 / 1.52 | 0.01 / 0.02 / 0.09 | 0.05 / 0.07 / 0.13 s |
 
-Where the picks sit: the share of a pick's ten inputs within 0.02 of a bound of the recipe box (unit terms; a uniform list puts about 4 % there), the optimized pick against the list's best run at the same pick, with the three inputs most often there; then the share exactly on a bound.
+Where the picks sit: the share of a pick's ten inputs within 0.02 of a bound of the recipe box (unit terms; a uniform list puts about 4 % there), the optimized pick against the list's best run at the same pick, with the three inputs most often there (and the optimized picks' share within 0.02 of the low face); then the share exactly on a bound.
 
-- auto, qnipv: optimized 43 %, the list's best 6 % (29,600 picks); most often f_He 77 % (4 %), Q 68 % (5 %), AlOx 61 % (5 %); exactly on a bound 42 % against 0 %
-- auto, ei: optimized 39 %, the list's best 36 % (25,360 picks); most often t_g 98 % (96 %), x_C2H4 71 % (71 %), AlOx 67 % (61 %); exactly on a bound 38 % against 28 %
-- conv_bo, qnipv: optimized 47 %, the list's best 14 % (2,610 picks); most often f_He 100 % (100 %), AlOx 63 % (4 %), Q 61 % (5 %); exactly on a bound 46 % against 10 %
-- conv_bo, ei: optimized 39 %, the list's best 35 % (13,580 picks); most often f_He 100 % (100 %), AlOx 76 % (68 %), Q 71 % (59 %); exactly on a bound 37 % against 29 %
+- auto, qnipv: optimized 43 %, the list's best 6 % (29,600 picks); most often f_He 77 % (4 %; low face 38 %), Q 68 % (5 %; low face 34 %), AlOx 61 % (5 %; low face 31 %); exactly on a bound 42 % against 0 %
+- auto, ei: optimized 39 %, the list's best 36 % (25,360 picks); most often t_g 98 % (96 %; low face 0 %), x_C2H4 71 % (71 %; low face 0 %), AlOx 67 % (61 %; low face 0 %); exactly on a bound 38 % against 28 %
+- conv_bo, qnipv: optimized 47 %, the list's best 14 % (2,610 picks); most often f_He 100 % (100 %; low face 100 %), AlOx 63 % (4 %; low face 32 %), Q 61 % (5 %; low face 31 %); exactly on a bound 46 % against 10 %
+- conv_bo, ei: optimized 39 %, the list's best 35 % (13,580 picks); most often f_He 100 % (100 %; low face 100 %), AlOx 76 % (68 %; low face 0 %), Q 71 % (59 %; low face 47 %); exactly on a bound 37 % against 29 %
 
 ## Whole batches on the same fitted models (twin/out/checks/engine_search)
 
@@ -110,6 +110,16 @@ Where the picks sit: the share of a pick's ten inputs within 0.02 of a bound of 
 | auto:ei (before scaling) | 1 | 1 | 1 | +0.31 | 0.14 → 2.99 s (16 picks) |
 | conv_bo:qnipv | 4 | 4 | 4 | x3.13 | 0.05 → 1.79 s (10 picks) |
 | conv_bo:ei | 17 | 17 | 17 | +0.88 | 0.04 → 2.05 s (10 picks) |
+
+## The campaign engine's own grid: log EI from day 0, a year (child 5's grid; the videos' 96 % and 157 %)
+
+| Search | Seeds | Model error, all inputs | Truths inside 90 % interval | Best recipe, share of the maximum | Seeds within 5 % |
+|---|---|---|---|---|---|
+| old candidate list (`ei`, child 5's rows) | 12 | 157 % (143 to 180) | 43 % | 96 % (88 to 97) | 7 of 12 |
+| the same, on the 2 seeds the new search finished | 2 | 140 % (136 to 144) | 42 % | 87 % (86 to 87) | 0 of 2 |
+| each pick optimized (`ei~opt`, this run) | 2 | 237 % (208 to 268) | 45 % | 86 % (84 to 87) | 0 of 2 |
+
+Only 2 seeds with both searches, too few for an interval; seed by seed (new against old): seed 0: best recipe 89 % against 85 %, model error 182 % against 133 %; seed 1: best recipe 82 % against 88 %, model error 303 % against 148 %.
 
 ## Head to head (same seeds)
 

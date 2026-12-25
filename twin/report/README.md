@@ -1,6 +1,6 @@
 # The autonomous lab against the conventional lab (twin child 6, issue 72)
 
-> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind this report (the sparse-GP arms and the campaign engine's stand-ins included) had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. Both are fixed; until its results are redone, treat them as provisional. Status and the full list: [`twin/PROVISIONAL.md`](../PROVISIONAL.md).
+> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind this report (the sparse-GP arms and the campaign engine's stand-ins included) had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. Both are fixed now: the twin's arms in PR 107, and the campaign engine behind the stand-ins on 2026-12-25 (branch `claude/issue-72-20261225-1350`). Redone with the fixed engine: the stand-ins' first year for the cell's optimizer and the first two for the furnace's, on 16 seeds (section "The campaign engine's search, fixed" below). Everything else here (the stand-ins past those years, the decade, the twin year) still rests on the old code: treat it as provisional. Status and the full list: [`twin/PROVISIONAL.md`](../PROVISIONAL.md).
 
 > **PRELIMINARY.** Most of this report rests on stand-in campaigns run on the GitHub runner: 16 seeds per arm on the
 > campaign run's virtual lab (PR 70), with stand-ins for the twin's facility, truth and policies. A first year on the
@@ -14,17 +14,82 @@
   ($145k against $65k in the stand-ins' second year, with capital).
 - In the twin the cell grows forests 56 % of the year and the furnace 10 %; the furnace stands closed outside working
   hours 62 % of the year. The rest of the gap is more forests per growing hour and testing every forest.
-- After a year the cell's model misses held-out recipes by 51 % (stand-ins, furnace recipes) to 64 % (twin, all
-  inputs), the hand-run lab's by 155 % to 528 %. Run by the cell's policy, the hand-run lab's model does about as well
-  in the first year, and run by child 4's sweeps the cell's is worse than the furnace's (1,381 % against 530 %), so
-  most of that gap is how recipes are chosen.
+- After a year the cell's model misses held-out recipes by 51 % (stand-ins, furnace recipes; 69 % with each pick
+  optimized, below) to 64 % (twin, all inputs), the hand-run lab's by 155 % to 528 %. Run by the cell's policy, the
+  hand-run lab's model does about as well in the first year, and run by child 4's sweeps the cell's is worse than the
+  furnace's (1,381 % against 530 %), so most of that gap is how recipes are chosen.
 - Which lab finds the tallest forest first depends on the truth. On the stand-in truth a furnace with a bubbler gets
-  within 5 % sooner than the cell's optimizer. On child 2's truth a single-zone furnace with a bubbler tops out near
-  85 % of the maximum, and in the twin's first year the cell's best recipe is already ahead (65 % against 30 %,
-  or 37 % with child 4's sweep bug fixed).
+  within 5 % sooner than the cell's optimizer, with the engine's search fixed too (year one, below). On child 2's
+  truth a single-zone furnace with a bubbler tops out near 85 % of the maximum, and in the twin's first year the
+  cell's best recipe is already ahead (65 % against 30 %, or 37 % with child 4's sweep bug fixed).
 - Open: the twin covers one year, with a sparse-GP stand-in for the cell's exact-GP policy; child 1's furnace has no
   faults; two bugs (a sparse-GP fit, and child 4's sweep matching, which also costs the furnace) are described below
   for children 4 and 5.
+
+<!-- engine-fix:start -->
+## The campaign engine's search, fixed (issue 72, 2026-12-25)
+
+The stand-ins' optimizer is the campaign engine (`simulation/campaign/engine.py`). It used to pick each run from a
+fixed list of 512 or 1,024 Sobol candidates (plus 256 local ones for log EI). It now optimizes every pick over the
+continuous recipe space (`search_batch`: twin/acqopt.py's `SparseRun` scores and its multi-start L-BFGS-B), with the
+old list still selectable. On this runner the cell's optimizer was rerun both ways on the same 16 seeds for a year
+(the longest horizon that fit), and the furnace's for two years. On the old list the reruns reproduce child 6's
+committed rows exactly (16 of 16 cell seeds and 16 of 16 furnace seeds). Random search in the cell, on the same seeds
+and schedule, is new. Medians over seeds; paired differences (new minus old, same seed) with bootstrap 95 % intervals;
+every table is in [`out_engine_fix/tables.md`](out_engine_fix/tables.md).
+
+- **The search works as intended.** Every optimized pick scores higher than the list's best on the same model (54,960
+  of 54,960 picks; qNIPV by a median factor of 1.47, log EI by 0.043 in log units), and whole batches score higher on
+  the same fitted models ([`twin/out/checks/engine_search/`](../out/checks/engine_search/README.md)). A decision's
+  search took a median 9 s on this runner (2 to 13 CPU-seconds by batch size), against 1.6 days between decisions in
+  the cell's first year: cheap for the instrument, but a simulated cell year now takes about half an hour, which is
+  why only the first year was redone here.
+- **The cell's best recipe falls slightly:** 83 % of the maximum after a year, against 86 % on the old list (paired
+  change -3.5 points, 95 % interval -6.2 to -0.9). On the way it lags further: after the switch from qNIPV to EI
+  (about day 130) the optimized picks leave the best recipe near 45 % at day 200 while the old list's climbs to 67 %
+  (paired change -16.0 points, 95 % interval -24.8 to -7.4). The furnace with a bubbler is at 94 % and gets within 5 %
+  in 5 of 16 seeds by day 365; the cell in 0 of 16 (old list: 0 of 16). Seed by seed the cell's best recipe trails the
+  bubbler furnace's by 10.1 points (95 % interval 6.8 to 13.6; 6.7 on the old list), so on the stand-in truth the cell
+  still loses the race to the tallest forest in year one.
+- **The cell's model gets worse on furnace recipes:** it misses held-out furnace recipes by 69 % after a year, against
+  51 % on the old list (paired change +15.9 points, 95 % interval +8.9 to +23.6), and all ten inputs by 61 % against
+  46 % (paired change +15.0 points, 95 % interval +12.7 to +17.6). It still beats the hand-run furnace with the water
+  not set (155 %) on the same seeds by 96 points (95 % interval 68 to 128).
+- **The likely reason is where the optimized picks go.** 43 % of the qNIPV picks' inputs sit within 0.02 of a bound of
+  the recipe box, against 6 % for the old list's picks. The helium share is near a bound in 77 % of picks (4 % on the
+  list), the total flow in 68 % (5 %), the alumina thickness in 61 % (5 %), on the low and high faces about equally
+  (50 % of those on the low face). The variance criterion's optimum often lies on the box's faces, which the list's
+  points rarely reached. Those runs grow fewer forests worth testing (2,226 tested in year one against 2,406, paired
+  change -184, 95 % interval -200 to -169) and teach the model less about the recipes in between, so its error rises
+  on both held-out sets. That is a property of the criterion, not of the search. Log EI's picks already sat near the
+  faces on the old list (36 %, now 39 %).
+- **A tested forest costs more:** $66 against $61 with capital in year one (paired change +5.1 dollars, 95 % interval
+  +4.7 to +5.5), $35 against $32 without. The year's costs barely change; fewer forests are tested. These use this
+  tree's BOM for capital, which is higher than the one in the comparison table below, so compare them with each other
+  only.
+- **Random search** gives the cell its best map of furnace recipes (39 %) but the worst recipe (52 % of the maximum):
+  the optimizer gives up some model accuracy for much better recipes. Random search also fits more runs into the same
+  cell time (4,252 in year one against 3,404), since its growth times are shorter on average (the optimizer's log-EI
+  picks put the growth time at or near its longest in 98 % of picks). Over ten years random search gets within 5 % in
+  0 of 16 seeds and ends at 53 % (the cell's optimizer on the old list: 6 of 16 and 88 %; the furnace with a bubbler:
+  14 of 16).
+- **The furnace run by the optimizer gets a worse model too** (like with like, 16 seeds). At day 365 it misses its own
+  held-out recipes by a median 48 % with each pick optimized against 35 % on the old list, and the same at year 2. A
+  quarter of its seeds miss by more than 117 %, which pulls the paired mean up to +83.6 points (95 % interval +23.3 to
+  +163.5). It still has the best model on furnace recipes of the like-with-like arms (the cell's optimizer: 69 %), and
+  its best recipe stays at the ceiling of a furnace without water control (13 % against 15 %).
+- **Not redone here:** the cell's years 2 to 10 with the new search (so the decade's "within 5 %" counts and the
+  year-5 best recipe), the twin year (tier 2 of [`twin/orc/FIX_PLAN.md`](../orc/FIX_PLAN.md)) and the engine's own
+  `c70` rows (only 2 of the log-EI year's 12 seeds finished here. On both the model's error rose with the new search,
+  to 182 % and 303 % from 133 % and 148 %, and the best recipe moved both ways; too few to compare,
+  [`out_engine_fix/tables.md`](out_engine_fix/tables.md)). They are planned for ORC in
+  [`twin/orc/ENGINE_PLAN.md`](../orc/ENGINE_PLAN.md), not submitted. The rest of this report still uses the old list.
+
+![The cell's best recipe in year one, each pick optimized against the old list, with random search and the two
+furnaces](out_engine_fix/fig/best_recipe_year1.png)
+
+![The model's error on held-out furnace recipes in year one](out_engine_fix/fig/model_error_year1.png)
+<!-- engine-fix:end -->
 
 ## What is compared
 
@@ -46,7 +111,8 @@
 
 ## The comparison
 
-Medians over 16 seeds; 10th to 90th percentile for counts, interquartile range otherwise.
+Medians over 16 seeds; 10th to 90th percentile for counts, interquartile range otherwise. The autonomous lab here is
+the old candidate-list search; its first year with the search fixed is in the section above.
 
 | Measure | Autonomous lab | Furnace, water not set | Furnace, water set (bubbler) |
 |---|---|---|---|
@@ -204,8 +270,8 @@ at the operations model's rate, seven policies, 12 seeds each. Three policies ha
 
 The trade is the policy's: log EI finds the tallest forests within a year but leaves a poor map, and qNIPV maps well
 but doesn't look for the top. This report's cell switches from qNIPV to log EI after 129 days and lands between them:
-86 % of the maximum and a 46 % error over all inputs at day 365. It ran about 3,400 runs in its first year to child
-5's 5,854.
+86 % of the maximum and a 46 % error over all inputs at day 365. With each pick optimized it lands at 83 % and 61 %.
+It ran about 3,400 runs in its first year to child 5's 5,854.
 
 Child 4's grid on child 2's truth ([`POLICIES.md`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/blob/d42b1c6/twin/POLICIES.md)
 at `d42b1c6`) compares the policies alone, with no facility, at 140 runs each: 8 policies and 12 seeds, each seed its
@@ -234,7 +300,8 @@ The same model error over all ten inputs: [`out/fig/quality_all_inputs.png`](out
 
 **Like with like.** Swapping the policies separates the lab from the policy. On furnace recipes at day 365 the model's
 error follows the policy: 51 % in the cell with the optimizer and 128 % with sweeps; 35 % in the furnace with the
-optimizer and 155 % with sweeps. The furnace run by the optimizer has the best model on its own recipes, but misses by
+optimizer and 155 % with sweeps. Those are the old list's; with each pick optimized the cell's optimizer misses by
+69 % and the furnace's by 48 %. The furnace run by the optimizer has the best model on its own recipes, but misses by
 1,029 % over all ten inputs, because it never varies He or a separate preheat. The best height follows water control:
 at year 1, 376 µm (sweeps) and 371 µm (optimizer) in the furnace without it, 2,368 µm with a bubbler, and 2,182 and
 2,179 µm in the cell.
@@ -250,10 +317,10 @@ stays higher.
   ([`furnace_ceiling.py`](furnace_ceiling.py),
   [`out/standin/furnace_ceilings.json`](out/standin/furnace_ceilings.json)). The furnace with a bubbler and sweeps
   gets within 5 % of the maximum in 14 of 16 seeds (median day 588) and ends year 5 at 96 %. The cell's optimizer gets
-  there in 6 of 16 and levels off at 86 to 88 %. The plateau is the policy's: with log EI from day 0, child 5's grid
-  reaches 96 % within a year on the same engine and truth (above), but its model misses by 157 % (46 % here). Run
-  count alone doesn't explain it, since the cell's own policy stays under 90 % through ten years and about 36,000
-  runs.
+  there in 6 of 16 and levels off at 86 to 88 % (old list; with each pick optimized it ends year one at 83 %). The
+  plateau is the policy's: with log EI from day 0, child 5's grid reaches 96 % within a year on the same engine and
+  truth (above), but its model misses by 157 % (46 % here). Run count alone doesn't explain it, since the cell's own
+  policy stays under 90 % through ten years and about 36,000 runs.
 - That depends on the truth. On child 2's truth (`twin/truth.py`, fitted to published growth data; maxima of 9.8 to
   12.1 mm), the furnace compared here, which has no He line, gets within 5 % of the tallest forest on none of 16 truth
   seeds ([`furnace_ceiling_twin.py`](furnace_ceiling_twin.py),
@@ -269,10 +336,10 @@ stays higher.
   advantage is the cost per tested forest.
 - The cell needs about 1,040 person-hours in year 2, against 1,290 by hand, and more of them are undergraduate hours
   (628 against 419).
-- Its model gets worse after year 1. The error on furnace recipes rises from 51 % at day 365 to 76 % at year 5, and
-  the share of truths inside the 90 % interval falls from 84 % to 49 %. The steps line up with the campaign engine's
-  refits, which come on a doubling schedule. Whether a policy that keeps spending runs on the map holds the error down
-  is untested.
+- Its model gets worse after year 1. The error on furnace recipes rises from 51 % at day 365 to 76 % at year 5, on the
+  old list (with each pick optimized it is 69 % at day 365; later years are not redone), and the share of truths
+  inside the 90 % interval falls from 84 % to 49 %. The steps line up with the campaign engine's refits, which come on
+  a doubling schedule. Whether a policy that keeps spending runs on the map holds the error down is untested.
 - The furnace runs from day 0; the cell is ready between day 60 and day 100. In the twin both labs wait for the
   facility (a median of 83 days).
 - In the twin's first year the cell waits for a person after a fault for 887 h (10 % of the year), more than its
@@ -280,8 +347,9 @@ stays higher.
   lab's hours are optimistic. An on-call person who resets faults remotely recovers about a third of that wait in a
   what-if (above); the rest needs a person in the lab.
 - On its own recipes the furnace's model can be better. Run by the optimizer, it misses furnace recipes by 35 % at day
-  365, against 51 % for the cell. In the twin's first year, run by the cell's policy, the hand-run lab misses held-out
-  recipes over all inputs by 70 %, against 64 % in the cell (with the caveats above).
+  365, against 51 % for the cell. With each pick optimized: 48 % against 69 %. In the twin's first year, run by the
+  cell's policy, the hand-run lab misses held-out recipes over all inputs by 70 %, against 64 % in the cell (with the
+  caveats above).
 
 ## Sentences for the proposal
 

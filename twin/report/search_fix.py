@@ -644,8 +644,16 @@ def tables(s) -> str:
             L.append(f"| {lab} | {a['seeds']} | {e[1]:.0f} % ({e[0]:.0f} to {e[2]:.0f}) | {100 * c[1]:.0f} % | "
                      f"{100 * b[1]:.0f} % ({100 * b[0]:.0f} to {100 * b[2]:.0f}) | {a['within5']} of {a['seeds']} |")
         if ce.get("best_points"):
-            L += ["", f"Paired over {ce['paired_seeds']} seeds (new minus old): best recipe {_eff(ce['best_points'])} "
-                      f"points of the maximum; model error {_eff(ce['err_points'])} points.", ""]
+            if ce["paired_seeds"] >= 4:
+                L += ["", f"Paired over {ce['paired_seeds']} seeds (new minus old): best recipe "
+                          f"{_eff(ce['best_points'])} points of the maximum; model error {_eff(ce['err_points'])} points.",
+                      ""]
+            else:   # too few seeds for an interval: each seed's own numbers
+                L += ["", f"Only {ce['paired_seeds']} seed{'s' if ce['paired_seeds'] > 1 else ''} with both searches, "
+                          "too few for an interval; seed by seed (new against old): "
+                          + "; ".join(f"seed {d['seed']}: best recipe {d['best_new']:.0f} % against {d['best_old']:.0f} %, "
+                                      f"model error {d['err_new']:.0f} % against {d['err_old']:.0f} %"
+                                      for d in ce.get("per_seed") or []) + ".", ""]
     cl = s["claims"]
     if cl:
         L += ["## Head to head (same seeds)", ""]

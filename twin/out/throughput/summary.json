@@ -32,11 +32,11 @@
    "mean": 6629.8125
   },
   "tested_per_operating_year": {
-   "mean": 1389.4725009896326,
+   "mean": 1389.4725009896329,
    "p5": 1345.0080218170453,
    "p95": 1440.9924929302026
   },
-  "grown_per_operating_year": 1389.4725009896326,
+  "grown_per_operating_year": 1389.4725009896329,
   "utilization": {
    "growth": 0.20553125,
    "indenter": 0.03961875,
@@ -50,7 +50,7 @@
    "gas cylinder change": 14.4375,
    "growth run": 1520.0629272536576,
    "growth run (aborted by a fault)": 11.555965966749454,
-   "not allowed to run (policy)": 6087.529693624716,
+   "not allowed to run (policy)": 6087.529693624717,
    "planned maintenance": 217.73624999995437,
    "pump-down, bake and leak test after work": 2.3,
    "repair by a person": 61.78223293417312,
@@ -78,11 +78,11 @@
   "busiest_station": "growth",
   "cell_lost_most_to": "not allowed to run (policy)",
   "ready_day": {
-   "mean": 83.56937500000001,
+   "mean": 83.569375,
    "min": 63.35,
    "max": 97.04
   },
-  "wall_s_mean": 7.54125
+  "wall_s_mean": 14.921875
  },
  "conventional/random_mixed/5y": {
   "case": "conventional",
@@ -146,7 +146,7 @@
    "min": 63.35,
    "max": 97.04
   },
-  "wall_s_mean": 3.096875
+  "wall_s_mean": 6.351875
  },
  "conventional/random_mixed/10y": {
   "case": "conventional",
@@ -219,7 +219,7 @@
    "min": 63.35,
    "max": 97.04
   },
-  "wall_s_mean": 6.4437500000000005
+  "wall_s_mean": 12.97875
  },
  "envelope/random/5y": {
   "case": "envelope",
@@ -262,7 +262,7 @@
   "utilization": {
    "growth": 0.16906875,
    "indenter": 0.029756249999999998,
-   "metrology": 0.00319375,
+   "metrology": 0.0031937500000000004,
    "robot": 0.015218750000000001
   },
   "cell_state_h_per_year": {
@@ -272,7 +272,7 @@
    "gas cylinder change": 9.80625,
    "growth run": 1142.7724518455016,
    "growth run (aborted by a fault)": 8.886716112598288,
-   "planned maintenance": 205.80666666662046,
+   "planned maintenance": 205.8066666666204,
    "pump-down, bake and leak test after work": 2.05,
    "repair by a person": 57.53530115922614,
    "unload": 37.56062894536274,
@@ -287,7 +287,7 @@
    "load": 36.88416666666611,
    "maintain": 239.09708333333373,
    "prep": 54.75,
-   "repair": 31.19793349808009,
+   "repair": 31.197933498080097,
    "review": 159.48333333333125,
    "stock": 32.890989583333095
   },
@@ -300,11 +300,11 @@
   "busiest_station": "growth",
   "cell_lost_most_to": "waiting for a decision window (sign-off)",
   "ready_day": {
-   "mean": 83.56937500000001,
+   "mean": 83.569375,
    "min": 63.35,
    "max": 97.04
   },
-  "wall_s_mean": 6.319999999999999
+  "wall_s_mean": 12.176874999999999
  },
  "evaporator/random/5y": {
   "case": "evaporator",
@@ -339,17 +339,17 @@
    "mean": 26462.0
   },
   "tested_per_operating_year": {
-   "mean": 5545.80877733277,
+   "mean": 5545.808777332769,
    "p5": 5195.073368327228,
    "p95": 5825.108361379064
   },
-  "grown_per_operating_year": 5545.80877733277,
+  "grown_per_operating_year": 5545.808777332769,
   "utilization": {
    "evaporator": 0.10935,
-   "growth": 0.75064375,
+   "growth": 0.7506437499999999,
    "indenter": 0.15816875,
    "metrology": 0.0116,
-   "robot": 0.13371249999999998
+   "robot": 0.1337125
   },
   "cell_state_h_per_year": {
    "automated self-test and leak test": 136.46562499992223,
@@ -357,7 +357,7 @@
    "before the facility is ready": 401.13672578216483,
    "gas cylinder change": 58.003125,
    "growth run": 5932.508692293863,
-   "growth run (aborted by a fault)": 43.75192323980398,
+   "growth run (aborted by a fault)": 43.75192323980404,
    "hotel empty, coupons in stock": 30.151040364395687,
    "planned maintenance": 348.734999999955,
    "pump-down, bake and leak test after work": 6.215625,
@@ -367,7 +367,7 @@
    "waiting for a person (fault)": 1073.7313182982791,
    "waiting for a person (gas cylinder empty)": 1.255866773849141,
    "waiting for coated coupons": 15.59384572321935,
-   "waiting for the robot": 7.10824647876151
+   "waiting for the robot": 7.108246478761504
   },
   "person_h_per_week": 19.358271873733813,
   "person_h_per_year": {
@@ -388,11 +388,11 @@
   "busiest_station": "growth",
   "cell_lost_most_to": "waiting for a person (fault)",
   "ready_day": {
-   "mean": 83.56937500000001,
+   "mean": 83.569375,
    "min": 63.35,
    "max": 97.04
   },
-  "wall_s_mean": 26.324375
+  "wall_s_mean": 49.37375
  },
  "evaporator_sem/random_sem/5y": {
   "case": "evaporator_sem",
@@ -435,7 +435,7 @@
   "utilization": {
    "evaporator": 0.10839375,
    "growth": 0.7446375000000001,
-   "indenter": 0.21940625,
+   "indenter": 0.21940625000000002,
    "metrology": 0.0115,
    "robot": 0.1545375,
    "sem": 0.10447500000000001
@@ -461,9 +461,9 @@
   "person_h_per_week": 19.273713139780675,
   "person_h_per_year": {
    "decide": 47.825,
-   "load": 196.79624999999993,
+   "load": 196.7962499999999,
    "maintain": 352.0395833333307,
-   "prep": 122.58874999999952,
+   "prep": 122.58874999999955,
    "repair": 45.75794275784754,
    "review": 159.48333333333125,
    "stock": 81.18395833333288
@@ -481,7 +481,7 @@
    "min": 63.35,
    "max": 97.04
   },
-  "wall_s_mean": 25.244374999999998
+  "wall_s_mean": 51.865625
  },
  "hotel24/random/5y": {
   "case": "hotel24",
@@ -533,14 +533,14 @@
    "before the facility is ready": 401.13672578216483,
    "gas cylinder change": 43.4375,
    "growth run": 4831.052433460063,
-   "growth run (aborted by a fault)": 36.09795297150598,
+   "growth run (aborted by a fault)": 36.097952971506075,
    "hotel empty, coupons in stock": 1466.5449652293505,
    "planned maintenance": 325.426874999955,
    "pump-down, bake and leak test after work": 5.3625,
    "repair by a person": 82.12017553409626,
    "unload": 158.73459049698457,
    "waiting for a part": 408.18963859153484,
-   "waiting for a person (fault)": 868.4266787107936,
+   "waiting for a person (fault)": 868.4266787107933,
    "waiting for a person (gas cylinder empty)": 0.15493848547051242,
    "waiting for the robot": 0.11399551963696411
   },
@@ -563,11 +563,11 @@
   "busiest_station": "growth",
   "cell_lost_most_to": "hotel empty, coupons in stock",
   "ready_day": {
-   "mean": 83.569375,
+   "mean": 83.56937500000001,
    "min": 63.35,
    "max": 97.04
   },
-  "wall_s_mean": 22.50875
+  "wall_s_mean": 44.55
  },
  "ops_check/ops_recipe/1y": {
   "case": "ops_check",
@@ -592,8 +592,8 @@
   "utilization": {
    "growth": 0.76305,
    "indenter": 0.16462500000000002,
-   "metrology": 0.017612500000000003,
-   "robot": 0.0845125
+   "metrology": 0.0176125,
+   "robot": 0.08451249999999999
   },
   "cell_state_h_per_year": {
    "automated self-test and leak test": 147.50000000002365,
@@ -604,19 +604,19 @@
    "hotel empty, coupons in stock": 57.13764725676578,
    "planned maintenance": 367.18125000000896,
    "pump-down, bake and leak test after work": 7.234375,
-   "repair by a person": 73.38063828514288,
+   "repair by a person": 73.38063828514287,
    "unload": 217.75756114977935,
    "waiting for a part": 245.00025045483707,
    "waiting for a person (fault)": 1066.0513133119825,
    "waiting for the robot": 0.3723508911323625
   },
-  "person_h_per_week": 23.67084941614236,
+  "person_h_per_week": 23.670849416142364,
   "person_h_per_year": {
    "decide": 51.0,
    "load": 204.00833333333293,
-   "maintain": 367.91249999999997,
+   "maintain": 367.9125,
    "prep": 311.09375,
-   "repair": 46.474388285143085,
+   "repair": 46.47438828514309,
    "review": 165.9999999999998,
    "stock": 88.62213541666685
   },
@@ -632,7 +632,7 @@
    "min": 0.0,
    "max": 0.0
   },
-  "wall_s_mean": 5.71125
+  "wall_s_mean": 11.40125
  },
  "proposed/random/5y": {
   "case": "proposed",
@@ -667,11 +667,11 @@
    "mean": 25972.5
   },
   "tested_per_operating_year": {
-   "mean": 5443.264397113699,
+   "mean": 5443.264397113698,
    "p5": 5001.1898893058715,
    "p95": 5712.901552867262
   },
-  "grown_per_operating_year": 5443.264397113699,
+  "grown_per_operating_year": 5443.264397113698,
   "utilization": {
    "growth": 0.7377750000000001,
    "indenter": 0.15523125,
@@ -718,7 +718,7 @@
    "min": 63.35,
    "max": 97.04
   },
-  "wall_s_mean": 29.611874999999998
+  "wall_s_mean": 60.554375
  },
  "proposed/random/10y": {
   "case": "proposed",
@@ -779,14 +779,14 @@
    "before the facility is ready": 200.56836289108242,
    "gas cylinder change": 55.95,
    "growth run": 6120.446398285805,
-   "growth run (aborted by a fault)": 45.967083615702315,
+   "growth run (aborted by a fault)": 45.96708361570222,
    "hotel empty, coupons in stock": 35.14460056515423,
    "planned maintenance": 353.1741666667032,
    "pump-down, bake and leak test after work": 6.3859375,
    "repair by a person": 81.51300068023912,
    "unload": 201.0612804902828,
-   "waiting for a part": 424.4690976574392,
-   "waiting for a person (fault)": 1094.035153389851,
+   "waiting for a part": 424.4690976574393,
+   "waiting for a person (fault)": 1094.0351533898513,
    "waiting for a person (gas cylinder empty)": 1.7755663384786318,
    "waiting for the robot": 0.19813794373100677
   },
@@ -797,8 +797,8 @@
    "maintain": 359.74979166666526,
    "prep": 282.578125,
    "repair": 46.494546384979756,
-   "review": 162.4083333333378,
-   "stock": 83.0502343750009
+   "review": 162.40833333333782,
+   "stock": 83.05023437500091
   },
   "cylinders_per_year": {
    "argon": 38.5375,
@@ -813,7 +813,7 @@
    "min": 63.35,
    "max": 97.04
   },
-  "wall_s_mean": 58.925625
+  "wall_s_mean": 114.36625000000001
  },
  "two_cells/random/5y": {
   "case": "two_cells",
@@ -857,7 +857,7 @@
    "evaporator": 0.20003125,
    "growth": 0.66356875,
    "indenter": 0.28764375,
-   "metrology": 0.0209375,
+   "metrology": 0.020937499999999998,
    "robot": 0.25263125
   },
   "cell_state_h_per_year": {
@@ -866,7 +866,7 @@
    "before the facility is ready": 802.2734515643297,
    "gas cylinder change": 109.934375,
    "growth run": 10787.463940470068,
-   "growth run (aborted by a fault)": 44.391935566054634,
+   "growth run (aborted by a fault)": 44.3919355660545,
    "held by a shared fault or task": 1238.5448447634717,
    "hotel empty, coupons in stock": 1348.5457564317926,
    "hotel empty, no coupons": 0.4608218558540102,
@@ -878,7 +878,7 @@
    "waiting for a person (fault)": 1203.5722148469354,
    "waiting for a person (gas cylinder empty)": 33.07165463032805,
    "waiting for coated coupons": 74.91220256314621,
-   "waiting for the robot": 119.22970369882098
+   "waiting for the robot": 119.22970369882096
   },
   "person_h_per_week": 26.170618854163507,
   "person_h_per_year": {
@@ -886,7 +886,7 @@
    "load": 364.64833333333485,
    "maintain": 396.3031249999966,
    "prep": 223.10479166666428,
-   "repair": 54.42925521189555,
+   "repair": 54.429255211895544,
    "review": 159.48333333333125,
    "stock": 119.75166666666635
   },
@@ -899,11 +899,11 @@
   "busiest_station": "growth",
   "cell_lost_most_to": "hotel empty, coupons in stock",
   "ready_day": {
-   "mean": 83.569375,
+   "mean": 83.56937500000001,
    "min": 63.35,
    "max": 97.04
   },
-  "wall_s_mean": 43.91125
+  "wall_s_mean": 91.00312500000001
  },
  "two_cells_hotel144/random/5y": {
   "case": "two_cells_hotel144",
@@ -945,9 +945,9 @@
   "grown_per_operating_year": 11038.877251422873,
   "utilization": {
    "evaporator": 0.2177,
-   "growth": 0.72478125,
+   "growth": 0.7247812499999999,
    "indenter": 0.3148125,
-   "metrology": 0.02295,
+   "metrology": 0.022949999999999998,
    "robot": 0.2766375
   },
   "cell_state_h_per_year": {
@@ -956,19 +956,19 @@
    "before the facility is ready": 802.2734515643297,
    "gas cylinder change": 121.39375,
    "growth run": 11824.885239736075,
-   "growth run (aborted by a fault)": 47.78236977338219,
+   "growth run (aborted by a fault)": 47.78236977338226,
    "held by a shared fault or task": 1258.8806723445255,
    "hotel empty, coupons in stock": 42.325217608108005,
    "hotel empty, no coupons": 2.394436557205381,
    "planned maintenance": 347.89249999995536,
    "pump-down, bake and leak test after work": 12.378125,
    "repair by a person": 100.24871792491403,
-   "unload": 482.4616023238294,
-   "waiting for a part": 834.882622013509,
-   "waiting for a person (fault)": 1239.4286727414758,
+   "unload": 482.46160232382954,
+   "waiting for a part": 834.8826220135091,
+   "waiting for a person (fault)": 1239.4286727414756,
    "waiting for a person (gas cylinder empty)": 40.576498644009106,
-   "waiting for coated coupons": 64.55468614709248,
-   "waiting for the robot": 130.54159954005695
+   "waiting for coated coupons": 64.55468614709238,
+   "waiting for the robot": 130.54159954005704
   },
   "person_h_per_week": 27.648085531333408,
   "person_h_per_year": {
@@ -978,7 +978,7 @@
    "prep": 244.0412499999984,
    "repair": 56.58208492660615,
    "review": 159.48333333333125,
-   "stock": 127.26343749999975
+   "stock": 127.26343749999978
   },
   "cylinders_per_year": {
    "argon": 78.325,
@@ -993,7 +993,7 @@
    "min": 63.35,
    "max": 97.04
   },
-  "wall_s_mean": 49.074375
+  "wall_s_mean": 98.07874999999999
  },
  "weeknights/random/5y": {
   "case": "weeknights",
@@ -1059,7 +1059,7 @@
   "person_h_per_week": 17.588825340768807,
   "person_h_per_year": {
    "decide": 47.825,
-   "load": 119.81041666666654,
+   "load": 119.81041666666651,
    "maintain": 306.8374999999983,
    "prep": 179.09375,
    "repair": 39.03071688797682,
@@ -1079,6 +1079,6 @@
    "min": 63.35,
    "max": 97.04
   },
-  "wall_s_mean": 18.480625
+  "wall_s_mean": 36.59125
  }
 }
