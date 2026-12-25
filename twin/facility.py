@@ -291,6 +291,7 @@ class Facility:
         self.hold = []                            # requests waiting for a sign-off window
         self.history = []
         self.inflight = 0
+        self.open_req = {}                        # req_id -> None: requests accepted and not yet reported back
         self.run_id = 0
         self.kick = env.event()
         self.last_ask_h = -1e9
@@ -470,7 +471,8 @@ class Facility:
             lots = [dict(lot=k, Fe=self.lots[k]["Fe"], AlOx=self.lots[k]["AlOx"], n_hotel=v,
                          n_cabinet=self.cabinet.get(k, 0)) for k, v in sorted(cnt.items())]
         return dict(n=int(n), t_now_h=t, horizon_h=self.horizon_h, runs_done=len(self.history),
-                    runs_inflight=self.inflight, fidelities=self.fidelities(), approved_box=self.cfg.approved_box,
+                    runs_inflight=self.inflight, open_requests=list(self.open_req),
+                    fidelities=self.fidelities(), approved_box=self.cfg.approved_box,
                     coupon_route=self.cfg.coupon_route, catalyst_lots=lots, ready_h=self.ready_h,
                     staffed_now=self.cal.is_staffed(t), interfaces=INTERFACES_VERSION)
 
@@ -506,6 +508,8 @@ class Facility:
                 if r["fidelity"] not in self.fidelities():
                     r["fidelity"] = "indent"
             r["t_proposed_h"] = t
+            if r.get("req_id") is not None:            # the policy hears back on it (a result, or its absence here)
+                self.open_req[r["req_id"]] = None
             if self.dec and not self.in_box(r["recipe"]):
                 self.hold.append(r)
                 self.n["signoff_requests"] += 1
@@ -988,6 +992,7 @@ class Facility:
         rec = dict(run_id=rid, request=job["req"], recipe_nominal=job["x_nom"], recipe_actual=job["x_act"],
                    obs=dict(ok=False), t_start_h=t0, t_result_h=self.env.now, fidelity=job["req"]["fidelity"],
                    fault=m["id"], gas_sL={})
+        self.open_req.pop(job["req"].get("req_id"), None)
         self.history.append(rec)
         self.n["results"] += 1
 
@@ -1051,6 +1056,7 @@ class Facility:
     def _land(self, rec, t):
         rec["t_result_h"] = t
         self.inflight -= 1
+        self.open_req.pop(rec["request"].get("req_id"), None)
         self.history.append(rec)
         self.n["results"] += 1
         self.ledger.tick("forests_grown", t)

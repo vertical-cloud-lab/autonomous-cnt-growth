@@ -260,7 +260,8 @@ def run(policy, seed, n_runs, batch=7, lab="virtual", fast=False, recommend_ever
         X = np.array([S.from_unit(p["u"][None])[0] for p in props])
         recs = L.run(X, indent=np.array([p["indent"] for p in props]))
         for p, r in zip(props, recs):
-            hist.append(dict(u=p["u"], rec=r, decision=p["decision"], policy=p["policy"]))
+            hist.append(dict(u=p["u"], rec=r, decision=p["decision"], policy=p["policy"],
+                             **({"req_id": p["req_id"]} if "req_id" in p else {})))
         ev.sync(hist)
         decisions.append(dict(k=k, n=len(props), fidelity=[p["fidelity"] for p in props],
                               why=props[0]["why"][:120]))

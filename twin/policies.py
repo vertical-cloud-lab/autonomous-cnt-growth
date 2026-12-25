@@ -94,6 +94,15 @@ warnings.filterwarnings("ignore", message=".*balance properties of Sobol.*")
 D, NAMES, I_TG, I_FE = S.D, S.NAMES, S.I_TG, S.I_FE
 PURPOSE = dict(fit=1, acq=2, sampler=3, cand=4, kin=5, nn=6, ref=7, init=8, fit_E=9)
 INTERFACES = "0.2"           # twin/INTERFACES.md version this module implements
+# What counts as "in flight" (issue 72, 2026-12-25). "id": each request carries a ``req_id``; a run leaves the pending
+# set when a result with its id lands (a fault included), when the facility's ``budget["open_requests"]`` no longer
+# lists it (dropped before it started), or, where the facility gives no such list, after PENDING_TTL_H hours (or
+# PENDING_TTL_DECISIONS decisions with no clock) with no word. "recipe": the old matching of proposals to the
+# history's recipes, which never cleared a run whose measured film differed from the proposal (96 % of runs); kept
+# only so the old rows can be rerun and compared (make(..., pending_match="recipe")).
+PENDING_MATCH = ("id", "recipe")
+PENDING_TTL_H = 14 * 24.0
+PENDING_TTL_DECISIONS = 200
 
 
 def _check_interfaces():
@@ -223,6 +232,13 @@ class Policy:
         self.fidelities = ("insitu", "indent")
         self.interfaces_pkg = _check_interfaces()
         self.proposed = []          # unit designs of every run this policy asked for, in order
+        self.pending_match = kw.get("pending_match", "id")
+        if self.pending_match not in PENDING_MATCH:
+            raise ValueError(f"pending_match must be one of {PENDING_MATCH}, not {self.pending_match!r}")
+        self._req_n = 0             # requests issued (the counter in each req_id)
+        self._req_open = {}         # req_id -> dict(u, t, k) of requests issued and not yet heard back
+        self._hist_seen = 0         # history entries already scanned for request ids
+        self.pending_log = dict(issued=0, landed=0, faulted=0, dropped=0, expired=0, by_recipe=0)
         # an optional decision window (child 5's sizing, issue 72): plan about a day's runs at once and serve the
         # facility's asks from that plan until the window closes, instead of deciding at every ask
         self.window_h = kw.get("window_h")
@@ -267,6 +283,7 @@ class Policy:
         if rng is not None and not self._rng_adopted:
             self.rng, self._rng_adopted = rng, True
         self.data.sync(history)
+        self._note_history(history, budget)
         if n <= 0:
             return []
         t_now = budget.get("t_now_h") if isinstance(budget, dict) else None
@@ -277,8 +294,7 @@ class Policy:
             if (self._plan and len(self._plan) >= n and ctx == self._plan_ctx
                     and float(t_now) < self._plan_t + float(self.window_h)):
                 out, self._plan = self._plan[:n], self._plan[n:]
-                self.proposed += [r["u"].copy() for r in out]
-                return [dict(r, why=r["why"] + f" (planned at {self._plan_t:.1f} h)") for r in out]
+                return self._issue([dict(r, why=r["why"] + f" (planned at {self._plan_t:.1f} h)") for r in out], t_now)
             n_ask, n = n, max(n, self.plan_runs)
         U, info = [], []
         while self.seed_queue and len(U) < n:
@@ -307,12 +323,81 @@ class Policy:
         if windowed:
             out, self._plan = out[:n_ask], out[n_ask:]
             self._plan_t, self._plan_ctx = float(t_now), ctx
+        return self._issue(out, t_now)
+
+    # what is in flight
+    def _issue(self, out, t_now=None):
+        """Hand requests to the facility: each gets a ``req_id`` and joins the pending set (``pending_match="id"``);
+        the old path only records the unit designs."""
         self.proposed += [r["u"].copy() for r in out]
-        return out
+        if self.pending_match != "id":
+            return out
+        res = []
+        for r in out:
+            self._req_n += 1
+            rid = f"{self.name}:{self.seed}:{self._req_n}"
+            self._req_open[rid] = dict(u=r["u"].copy(), t=None if t_now is None else float(t_now), k=self.k)
+            res.append(dict(r, req_id=rid))
+        self.pending_log["issued"] += len(res)
+        return res
+
+    def _note_history(self, history, budget=None):
+        """Clear the pending set (``pending_match="id"``): a landed result with a request's id (a fault included)
+        clears it; an entry with no id (a loop that does not carry them) clears the first open request with the same
+        unit design to 1e-6, as before; a request the facility no longer lists in ``budget["open_requests"]`` was
+        dropped before it started; with no such list, a request with no word for ``PENDING_TTL_H`` hours (or
+        ``PENDING_TTL_DECISIONS`` decisions with no clock) is dropped as lost."""
+        if self.pending_match != "id":
+            return
+        for e in history[self._hist_seen:]:
+            rid = None
+            if isinstance(e, dict):
+                rid = e.get("req_id")
+                if rid is None and isinstance(e.get("request"), dict):
+                    rid = e["request"].get("req_id")
+            if rid is not None:
+                if self._req_open.pop(rid, None) is not None:
+                    obs = e.get("obs") if "obs" in e else e.get("rec", True)
+                    ok = obs is not None and (not isinstance(obs, dict) or bool(obs.get("ok", True)))
+                    self.pending_log["landed" if ok else "faulted"] += 1
+                continue
+            u, _ = S.entry(e)
+            if u is None:
+                continue
+            key = tuple(np.round(u, 6))
+            for r_, p_ in self._req_open.items():
+                if tuple(np.round(S.to_unit(S.from_unit(p_["u"][None]))[0], 6)) == key:
+                    del self._req_open[r_]
+                    self.pending_log["by_recipe"] += 1
+                    break
+        self._hist_seen = len(history)
+        if not self._req_open:
+            return
+        b = budget if isinstance(budget, dict) else {}
+        open_ = b.get("open_requests")
+        if open_ is not None:
+            open_ = set(open_)
+            for r_ in [r_ for r_ in self._req_open if r_ not in open_]:
+                del self._req_open[r_]
+                self.pending_log["dropped"] += 1
+            return
+        t_now = b.get("t_now_h")
+        for r_, p_ in list(self._req_open.items()):
+            old = (t_now is not None and p_["t"] is not None and float(t_now) - p_["t"] > PENDING_TTL_H) or \
+                  (self.k - p_["k"] > PENDING_TTL_DECISIONS)
+            if old:
+                del self._req_open[r_]
+                self.pending_log["expired"] += 1
 
     def inflight(self):
-        """Unit designs this policy proposed whose results have not landed (matched to the history's recipes to
-        1e-6 of the range). Asynchronous BO treats them as pending points (byu-vcl round 3's kriging believer)."""
+        """Unit designs of the runs this policy asked for whose results have not landed: the pending points of
+        asynchronous BO (byu-vcl round 3's kriging believer). ``pending_match="id"`` (default): the open requests,
+        cleared by request id (``_note_history``). ``"recipe"``: the old matching to the history's recipes to 1e-6
+        of the range, which kept every run whose measured film differed from the proposal."""
+        if self.pending_match == "id":
+            if not self._req_open:
+                return np.empty((0, D))
+            return np.array([p_["u"] for p_ in self._req_open.values()]).reshape(-1, D)
         landed = {}
         for u in self.data.get("Uall"):
             key = tuple(np.round(u, 6))
