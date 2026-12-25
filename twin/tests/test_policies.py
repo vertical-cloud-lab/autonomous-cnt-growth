@@ -64,10 +64,17 @@ def test_every_arm_runs_20_decisions_within_its_cpu_budget(arm):
     # CPU seconds, not wall time, so a busy machine does not fail it. Budget 180 CPU-s: since every BO arm optimizes
     # its acquisition (twin/acqopt.py, issue 72) the slowest arm, pigp_qlognei (finite-difference gradients through
     # the kinetic mean), takes 112 CPU-s here on an AMD EPYC 7763 (34 with the old candidate list); the others 17 to
-    # 103. The old test allowed 60 s of wall time, which a busy runner exceeded even before the fix.
-    t0 = time.process_time()
-    pol, hist, props = _campaign(arm)
-    dt = time.process_time() - t0
+    # 103. The old test allowed 60 s of wall time, which a busy runner exceeded even before the fix. The campaign runs
+    # on one thread (BLAS too): idle BLAS threads spinning on a busy machine would count as CPU time (hybrid_ucb
+    # measured 468 CPU-s that way, against 57 on one thread).
+    try:
+        from threadpoolctl import threadpool_limits
+    except ImportError:                                   # scikit-learn brings it; without it, numpy keeps its pools
+        from contextlib import nullcontext as threadpool_limits
+    with threadpool_limits(1):
+        t0 = time.process_time()
+        pol, hist, props = _campaign(arm)
+        dt = time.process_time() - t0
     assert dt < 180.0, f"{arm} took {dt:.1f} CPU-s"
     assert len(props) >= 10 and len(hist) >= 20
     for batch in props:
