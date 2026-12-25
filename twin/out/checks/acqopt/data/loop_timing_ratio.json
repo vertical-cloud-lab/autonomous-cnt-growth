@@ -1,0 +1,90 @@
+{
+ "source": "twin/out/checks/acqopt/grid_truth2",
+ "note": "New over old time a policy-loop campaign takes, per BO arm, from a grid run here (issue 72, 2026-12-25): the ratio\ntwin/orc/fix_plan.py scales the committed rows' times by to size the loop rows it hands to ORC.",
+ "arms": {
+  "nipv_then_lognei": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "total_ratio_median": 1.042,
+   "policy_ratio_median": 1.05,
+   "total_s_new_median": 658.8,
+   "total_s_old_median": 611.3
+  },
+  "qlognei": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "total_ratio_median": 1.153,
+   "policy_ratio_median": 1.184,
+   "total_s_new_median": 592.7,
+   "total_s_old_median": 525.2
+  },
+  "qnipv": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "total_ratio_median": 1.319,
+   "policy_ratio_median": 1.482,
+   "total_s_new_median": 261.5,
+   "total_s_old_median": 197.3
+  },
+  "ucb": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "total_ratio_median": 1.277,
+   "policy_ratio_median": 1.336,
+   "total_s_new_median": 560.0,
+   "total_s_old_median": 429.0
+  }
+ },
+ "nipv_then_lognei": 1.042,
+ "qlognei": 1.153,
+ "qnipv": 1.319,
+ "ucb": 1.277
+}
