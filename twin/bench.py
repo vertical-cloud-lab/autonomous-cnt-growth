@@ -152,7 +152,7 @@ def _years_tag(y: float, engine: str = "campaign70") -> str:
 
 
 def run_id(c: dict) -> str:
-    short = {"campaign70": "c70", "twin": "twin"}[c["engine"]]
+    short = {"campaign70": "c70", "twin": "twin", "loop": "loop"}[c["engine"]]
     return f"{short}_{c['arm']}_s{c['seed']}_{_years_tag(c['years'], c['engine'])}"
 
 
@@ -160,7 +160,7 @@ def parse_id(rid: str) -> dict:
     eng, rest = rid.split("_", 1)
     arm, s, tag = rest.rsplit("_", 2)
     years = {"y": 1.0, "d": 1 / 365.25, "r": 1 / YEAR_RUNS}[tag[-1]] * float(tag[:-1])
-    return cfg({"c70": "campaign70", "twin": "twin"}[eng], arm, int(s[1:]), years)
+    return cfg({"c70": "campaign70", "twin": "twin", "loop": "loop"}[eng], arm, int(s[1:]), years)
 
 
 # ------------------------------------------------------------------------------------------------------ the engines
@@ -591,7 +591,23 @@ def _seed_log(pol):
                 if txt.startswith("[") else None)
 
 
-ENGINES = {"campaign70": _sim_campaign70, "twin": _sim_twin}
+def _sim_loop(c: dict) -> dict:
+    """A campaign of twin/policy_loop.py, the clockless loop of child 4's policy grid (issue 72, 2026-12-25), as a
+    bench row, so the grid's arms can go into an ORC plan with the twin's rows. The arm is "<lab>.<policy>" (a mode
+    tag allowed: "virtual.qnipv~old"); the horizon is runs (years x YEAR_RUNS, the tag "140r"); batches of 7. The
+    campaign's own record (curve, decisions, seeds, versions) is kept whole under "loop"; twin/out/checks/acqopt/
+    fold_loop.py writes it back as policy_loop.py's file for twin/figures/policies_regret.py and effect.py."""
+    from twin import policy_loop as PL
+    lab, pol = c["arm"].split(".", 1)
+    n = int(round(c["years"] * YEAR_RUNS))
+    t0, c0 = time.time(), time.process_time()
+    r = PL.run(pol, int(c["seed"]), n, batch=7, lab=lab)
+    r.pop("code", None)                                  # the row's own "code" (R.code()) describes it
+    return dict(loop=r, timing=dict(total_s=round(time.time() - t0, 2), cpu_s=round(time.process_time() - c0, 2),
+                                    policy_s=round(r["timing"]["policy_s"], 2)))
+
+
+ENGINES = {"campaign70": _sim_campaign70, "twin": _sim_twin, "loop": _sim_loop}
 
 
 def simulate(c: dict) -> dict:
