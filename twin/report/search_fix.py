@@ -194,9 +194,21 @@ def search_log_stats(root=Path("/tmp/declogs")) -> dict | None:
             continue
         arm = d.name.split("_y")[0].replace("standin_", "")
         o = out.setdefault(arm, dict(decisions=0, picks=0, above=0, equal=0, below=0, raw=0, status_nonzero=0,
-                                     cpu=[], ratio_qnipv=[], diff_ei=[], cpu_decision=[]))
+                                     cpu=[], ratio_qnipv=[], diff_ei=[], cpu_decision=[],
+                                     bound=dict(qnipv=[0, 0, 0], ei=[0, 0, 0])))
         for line in f.read_text().splitlines():
             r = json.loads(line)
+            # where the picks sit: inputs on a bound of the recipe box (0 or 1 in unit terms), optimized picks
+            # against the list's best run at the same pick (Sobol points are never on a bound; local ones can be)
+            npz = d / f"d{r['k']:06d}.npz"
+            if npz.exists():
+                z = np.load(npz, allow_pickle=True)
+                Up, Ur = z["U_picks"], z["U_raw"][[p["raw_best_row"] for p in r["picks"]]]
+                on = lambda U: (U < 1e-6) | (U > 1 - 1e-6)
+                b = o["bound"]["qnipv" if r["kind"].startswith("qnipv") else "ei"]
+                b[0] += int(on(Up).sum())
+                b[1] += int(on(Ur).sum())
+                b[2] += int(Up.size)
             o["decisions"] += 1
             o["cpu_decision"].append(sum(p["cpu_s"] for p in r["picks"]))
             for p in r["picks"]:
@@ -216,16 +228,20 @@ def search_log_stats(root=Path("/tmp/declogs")) -> dict | None:
         q = lambda x: [float(np.quantile(x, p)) for p in (0.25, 0.5, 0.75)] if len(x) else None
         o["cpu_pick_q"], o["cpu_decision_q"] = q(o.pop("cpu")), q(o.pop("cpu_decision"))
         o["qnipv_ratio_q"], o["ei_logdiff_q"] = q(o.pop("ratio_qnipv")), q(o.pop("diff_ei"))
+        o["inputs_on_bound"] = {k: dict(optimized=v[0] / v[2], list_best=v[1] / v[2], inputs=v[2])
+                                for k, v in o.pop("bound").items() if v[2]}
     return out
 
 
 def same_model(path=Path(__file__).resolve().parents[1] / "out" / "checks" / "engine_search" / "data") -> dict:
-    """The whole-batch comparison of twin/out/checks/engine_search/same_model.py, by arm and criterion."""
+    """The whole-batch comparison of twin/out/checks/engine_search/same_model.py, by arm and criterion. The probe
+    made before the objective scaling (``*_unscaled.jsonl``) is reported apart, under "before scaling"."""
     out = {}
     for f in sorted(path.glob("same_model_*.jsonl")) if path.exists() else []:
+        tag = " (before scaling)" if "unscaled" in f.name else ""
         for line in f.read_text().splitlines():
             r = json.loads(line)
-            o = out.setdefault(f"{r['arm']}:{r['kind']}", dict(decisions=0, batch_above=0, first_above=0,
+            o = out.setdefault(f"{r['arm']}:{r['kind']}{tag}", dict(decisions=0, batch_above=0, first_above=0,
                                                               ratio=[], diff=[], cpu_old=[], cpu_new=[], B=[]))
             o["decisions"] += 1
             o["batch_above"] += r["sum_new"] > r["sum_old"]
@@ -242,6 +258,40 @@ def same_model(path=Path(__file__).resolve().parents[1] / "out" / "checks" / "en
             v = o.pop(k)
             o[k + "_median"] = float(np.median(v)) if v else None
     return out
+
+
+def c70_log_ei(bench_runs=Path(__file__).resolve().parents[1] / "out" / "bench" / "runs") -> dict | None:
+    """Child 5's campaign-engine grid, log EI from day 0, a year (the narrated videos' "96 % in a year, then off by
+    157 %"): the old list's 12 rows (``initial.jsonl``, arm ``ei``) against the new search's (``ei~opt``, made here as
+    ``engine_opt_1y.slice-runner-ei-s*.jsonl``), with child5_initial.py's quantities (its ``summarize``: medians and
+    quartiles of the year-1 report) and paired differences over the seeds both have."""
+    import child5_initial as C5
+    old = [json.loads(x) for x in (bench_runs / "initial.jsonl").read_text().splitlines() if x.strip()]
+    old = {r["cfg"]["seed"]: r for r in old if r["cfg"]["arm"] == "ei"}
+    new = {}
+    for f in sorted(bench_runs.glob("engine_opt_1y.slice-runner-ei-s*.jsonl")):
+        for x in f.read_text().splitlines():
+            if x.strip():
+                r = json.loads(x)
+                if r["cfg"]["arm"] == "ei~opt":
+                    new[r["cfg"]["seed"]] = r
+    if not new:
+        return None
+
+    def one(rows):
+        rep = [r["reports"]["1y"] for r in rows.values() if "1y" in r.get("reports", {})]
+        q = lambda k: [float(v) for v in np.percentile([x[k] for x in rep if x.get(k) is not None], [25, 50, 75])]
+        hit5 = sum(1 for r in rows.values() if (r.get("within_years") or {}).get("5pct") is not None)
+        return dict(seeds=len(rows), err_pct=[C5._rel(v) for v in q("rmse_logH")], best_frac=q("rec_frac"),
+                    cover90=q("cover90"), within5=hit5)
+    both = sorted(set(old) & set(new))
+    A = {"new": {sd: new[sd] for sd in both}, "old": {sd: old[sd] for sd in both}}
+    best = lambda r: 100 * r["reports"]["1y"]["rec_frac"]
+    err = lambda r: C5._rel(r["reports"]["1y"]["rmse_logH"])
+    return dict(old=one(old), new=one(new), paired_seeds=len(both),
+                best_points=paired(A, "new", "old", best) if len(both) >= 2 else None,
+                err_points=paired(A, "new", "old", err, higher_better=False) if len(both) >= 2 else None,
+                new_timing_s=[float(r["timing"]["total_s"]) for r in new.values()])
 
 
 # ------------------------------------------------------------------ the summary
@@ -377,6 +427,7 @@ def summarize() -> dict:
     s["H_max_um"] = next(iter(next(iter(A.values())).values()))["H_max_um"]
     s["econ"] = C.costs({})["_econ"]
     s["animation"] = animation_year1()
+    s["c70_log_ei"] = c70_log_ei()
     return s
 
 
@@ -423,7 +474,8 @@ def tables(s) -> str:
         L += [f"## Year {y}, every arm that reaches it", "",
               "| Arm | Seeds | Best recipe's true height | Within 5 % | Model error, held-out furnace recipes | "
               "the same, all ten inputs | Truths inside the 90 % interval (furnace recipes) | Tested forests | "
-              "Cost per tested forest, with capital (without) |", "|---|---|---|---|---|---|---|---|---|"]
+              "Cost per tested forest, with capital | the same, without capital |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
         for k in keys:
             o = per[k][f"y{y}"]
             n = s["arms"][k]["seeds"]
@@ -431,7 +483,7 @@ def tables(s) -> str:
             L.append(f"| {LABEL[k]} | {n} | {_mi(o['best'], 0, True, scale=100)} | {o['within5']} of {n} | "
                      f"{_mi(o['err_furnace'], 0, True)} | {_mi(o['err_all'], 0, True)} | "
                      f"{_mi(o['cover_furnace'], 0, True, scale=100)} | {_mi(o['tested'])} | "
-                     f"{_mi(c, 0, money=True)} ({'–' if not c0 else '$' + format(c0['median'], ',.0f')}) |")
+                     f"{_mi(c, 0, money=True)} | {'–' if not c0 else '$' + format(c0['median'], ',.0f')} |")
         L.append("")
     L += ["## Effect of the fix (new search minus old list, same seeds)", "",
           "| Arm, horizon | Best recipe (points of the maximum) | Seeds within 5 % (share) | Model error, furnace "
@@ -469,6 +521,12 @@ def tables(s) -> str:
             q = lambda v, nd=2: "–" if not v else " / ".join(f"{x:.{nd}f}" for x in v)
             L.append(f"| {arm} | {o['decisions']} | {o['picks']} | {o['above']} | {o['equal']} | {o['below']} | "
                      f"{o['raw']} | {q(o['qnipv_ratio_q'])} | {q(o['ei_logdiff_q'])} | {q(o['cpu_pick_q'])} s |")
+        L += ["", "Where the picks sit: the share of a pick's ten inputs on a bound of the recipe box (unit 0 or 1), "
+                  "the optimized pick against the list's best run at the same pick.", ""]
+        for arm, o in sl.items():
+            for kind, b in (o.get("inputs_on_bound") or {}).items():
+                L.append(f"- {arm}, {kind}: optimized {100 * b['optimized']:.0f} %, the list's best "
+                         f"{100 * b['list_best']:.0f} % ({b['inputs']:,} inputs)")
         L.append("")
     sm = s.get("same_model")
     if sm:
@@ -480,6 +538,20 @@ def tables(s) -> str:
             L.append(f"| {k} | {o['decisions']} | {o['batch_above']} | {o['first_above']} | {g} | "
                      f"{o['cpu_old_median']:.2f} → {o['cpu_new_median']:.2f} s ({o['B_median']:.0f} picks) |")
         L.append("")
+    ce = s.get("c70_log_ei")
+    if ce:
+        o, n = ce["old"], ce["new"]
+        L += ["## The campaign engine's own grid: log EI from day 0, a year (child 5's grid; the videos' 96 % and "
+              "157 %)", "",
+              "| Search | Seeds | Model error, all inputs | Truths inside 90 % interval | Best recipe, share of the "
+              "maximum | Seeds within 5 % |", "|---|---|---|---|---|---|"]
+        for lab, a in (("old candidate list (`ei`, child 5's rows)", o), ("each pick optimized (`ei~opt`, this run)", n)):
+            e, c, b = a["err_pct"], a["cover90"], a["best_frac"]
+            L.append(f"| {lab} | {a['seeds']} | {e[1]:.0f} % ({e[0]:.0f} to {e[2]:.0f}) | {100 * c[1]:.0f} % | "
+                     f"{100 * b[1]:.0f} % ({100 * b[0]:.0f} to {100 * b[2]:.0f}) | {a['within5']} of {a['seeds']} |")
+        if ce.get("best_points"):
+            L += ["", f"Paired over {ce['paired_seeds']} seeds (new minus old): best recipe {_eff(ce['best_points'])} "
+                      f"points of the maximum; model error {_eff(ce['err_points'])} points.", ""]
     cl = s["claims"]
     if cl:
         L += ["## Head to head (same seeds)", ""]
