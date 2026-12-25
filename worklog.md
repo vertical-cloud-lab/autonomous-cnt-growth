@@ -38,7 +38,8 @@ release notes).
     twin/out/checks/acqopt/grid.py truth2 qnipv, seed 0, 140 runs, rerun at d890d14 matches the committed row in every
     field but timing, code identity and versions).
   - Decision logs (out of git): pre-release `engine-search-decision-logs-2026-12-25` (1,324.6 MB, sha256
-    `c4063012...`).
+    `c4063012...`), and a later bundle with the `c70` logs of seed 3, and seed 2's first 183 of 204 decisions (132.7
+    MB, sha256 `25508301...`).
 - **Found:**
   - No conclusion flips. After a year the cell's best recipe is 83 % of the maximum with each pick optimized against
     86 % on the old list (-3.5 points [-6.2 to -0.9], 16 seeds); it trails the bubbler furnace by 10.1 points seed by
@@ -52,10 +53,12 @@ release notes).
   - The furnace's optimizer with the new search (16 seeds, 2 years): its model misses its own held-out recipes by a
     median 48 % against 35 % on the old list (a quarter of seeds above 117 %), and its best recipe is 13 % against
     15 %.
-  - The engine's log-EI year with the new search (`c70_ei~opt`), 2 of 12 seeds, about 80 min a row on the runner: seed
-    0 best recipe 89 % against 85 % on the old list, model error 182 % against 133 %; seed 1 82 % against 88 %, 303 %
-    against 148 %. Too few to compare; the other 10 seeds are in the ORC plan.
-  - Tests: none failed: the new `twin/tests/test_engine_search.py` 4 passed; `test_acqopt` and `test_slices` 10;
+  - The engine's log-EI year with the new search (`c70_ei~opt`), 3 of 12 seeds, 41 to 82 min a row on the runner (two
+    at a time): seed 0 best recipe 89 % against 85 % on the old list, model error 182 % against 133 %; seed 1 82 %
+    against 88 %, 303 % against 148 %; seed 3 84 % against 95 %, 14,714 % against 145 %. Seed 2 was stopped at its
+    183rd of 204 decisions when the run ran out of time; its partial log is in the later log bundle, and the seed
+    stays in the ORC plan. Too few to compare; the other 9 seeds are in the ORC plan.
+  - Tests: none failed. The new `twin/tests/test_engine_search.py` 4 passed; `test_acqopt` and `test_slices` 10;
     `test_smoke` and `test_pending` 19; every quick `test_policies` test (56, over three runs, the 6 sparse-arm ones
     included); `test_repro`'s 12 quick tests and its slow `c70` row bit-for-bit test; the report's tests 14.
     `check_all.py`: 97 pass, 8 skipped (no CadQuery environment for the CAD and interface checks; the control tests'
@@ -65,8 +68,8 @@ release notes).
   ORC plan, random search, what the report says about the cell's picking, where outputs and manifests go, where the
   logs are kept); all agent-proposed.
 - **Unsure / blocked:** the cell's years 2 to 10 with the new search (so the decade's "within 5 %" counts, the year-5
-  best recipe and the animation past year one), the engine's log-EI year with the new search past its first 2 seeds,
-  the rest of the `c70` grid and child 6's twin year are not redone; every page keeps its provisional note.
+  best recipe and the animation past year one), the engine's log-EI year with the new search beyond the 3 seeds made
+  here, the rest of the `c70` grid and child 6's twin year are not redone; every page keeps its provisional note.
 - **Next:** Sterling reviews the PR and decides whether to submit `twin/orc/ENGINE_PLAN.md`; a later run re-renders
   the videos once the decade is redone.
 - **Time:** agent about 6 h (13:50 to about 19:40 UTC), one background watcher sub-agent; person hands-on 0 h.
