@@ -402,7 +402,19 @@ def search_batch(gp, Ucand, B, kind, Uref=None, best=None, beta_sqrt=BETA_SQRT, 
     for _ in range(min(B, len(Uc))):
         with torch.no_grad():
             v_raw = fun(Uc_t).numpy()
-        u, val, rec = A.optimize_pick(fun, Uc, v_raw, box=box, lot_units=None, cfg=cfg, grad="autograd", taken=taken)
+        # The search runs on the values divided by the list's largest |value|, so they are of order one. qNIPV's
+        # variance removed falls to 1e-6 and below once the model holds thousands of readings, under L-BFGS-B's
+        # gradient tolerance (1e-5): unscaled, the optimizer stopped at its starts and every pick came from the list
+        # (the same-model check of 2026-12-25 found it). The scale does not change which run is best.
+        fin = np.isfinite(v_raw)
+        scale = float(np.max(np.abs(v_raw[fin]))) if fin.any() else 1.0
+        scale = scale if scale > 0 else 1.0
+        u, val, rec = A.optimize_pick(lambda U: fun(U) / scale, Uc, v_raw / scale, box=box, lot_units=None, cfg=cfg,
+                                      grad="autograd", taken=taken)
+        val *= scale
+        rec.update(value=rec["value"] * scale, raw_best=rec["raw_best"] * scale, scale=scale,
+                   start_values=[None if x is None else x * scale for x in rec["start_values"]],
+                   end_values=[x * scale for x in rec["end_values"]])
         if rec["src"] == "raw":
             taken.add(rec["raw_best_row"])
         if post is not None:
