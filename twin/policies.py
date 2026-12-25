@@ -83,16 +83,18 @@ import torch
 from scipy.stats import norm, qmc
 
 try:
+    from twin import acqopt as A
     from twin import surrogates as S
 except ImportError:   # run from inside twin/
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from twin import acqopt as A
     from twin import surrogates as S
 
 warnings.filterwarnings("ignore", message=".*balance properties of Sobol.*")
 D, NAMES, I_TG, I_FE = S.D, S.NAMES, S.I_TG, S.I_FE
-PURPOSE = dict(fit=1, acq=2, sampler=3, cand=4, kin=5, nn=6, ref=7, init=8, fit_E=9)
+PURPOSE = dict(fit=1, acq=2, sampler=3, cand=4, kin=5, nn=6, ref=7, init=8, fit_E=9, ga=10)
 INTERFACES = "0.2"           # twin/INTERFACES.md version this module implements
 # What counts as "in flight" (issue 72, 2026-12-25). "id": each request carries a ``req_id``; a run leaves the pending
 # set when a result with its id lands (a fault included), when the facility's ``budget["open_requests"]`` no longer
@@ -101,6 +103,12 @@ INTERFACES = "0.2"           # twin/INTERFACES.md version this module implements
 # history's recipes, which never cleared a run whose measured film differed from the proposal (96 % of runs); kept
 # only so the old rows can be rerun and compared (make(..., pending_match="recipe")).
 PENDING_MATCH = ("id", "recipe")
+# How a BO arm searches its acquisition function (issue 72, 2026-12-25). "optimize": every pick of a greedy batch is
+# optimized over the continuous recipe space, multi-start L-BFGS-B from the best of the old candidate list
+# (twin/acqopt.py); "list": the old way, the best of the fixed candidate list (512 Sobol + 256 local, 192 for
+# mf_qnipv, 512 or 1,024 for the sparse arms), kept only to rerun and compare the old rows
+# (make(..., acq_search="list")).
+ACQ_SEARCH = ("optimize", "list")
 PENDING_TTL_H = 14 * 24.0
 PENDING_TTL_DECISIONS = 200
 
@@ -239,6 +247,12 @@ class Policy:
         self._req_open = {}         # req_id -> dict(u, t, k) of requests issued and not yet heard back
         self._hist_seen = 0         # history entries already scanned for request ids
         self.pending_log = dict(issued=0, landed=0, faulted=0, dropped=0, expired=0, by_recipe=0)
+        self.acq_search = kw.get("acq_search", "optimize")
+        if self.acq_search not in ACQ_SEARCH:
+            raise ValueError(f"acq_search must be one of {ACQ_SEARCH}, not {self.acq_search!r}")
+        self.search_cfg = dict(A.SEARCH_DEFAULTS, **(kw.get("search_cfg") or {}))
+        self.search_stats = []      # per pick: (decision, kind, value, raw best, optimized?, iterations, status, CPU s)
+        self.dlog = None            # twin.acqopt.DecisionLog, opened at the first search when TWIN_DECISION_LOG is set
         # an optional decision window (child 5's sizing, issue 72): plan about a day's runs at once and serve the
         # facility's asks from that plan until the window closes, instead of deciding at every ask
         self.window_h = kw.get("window_h")
@@ -261,7 +275,8 @@ class Policy:
                     interfaces=INTERFACES, interfaces_pkg=self.interfaces_pkg,
                     streams="SeedRecord policy/design/torch" if self.sr is not None else
                     f"default_rng([seed, 5 | 8, crc32(name)={self.sid}]); torch derive_seed(seed, crc32(name), "
-                    "decision, purpose) under fork_rng")
+                    "decision, purpose) under fork_rng",
+                    pending_match=self.pending_match, acq_search=self.acq_search)
 
     # the call
     def propose(self, history, budget, rng=None):
@@ -462,6 +477,29 @@ class Policy:
     def _propose(self, n):
         raise NotImplementedError
 
+    # the acquisition search's record (twin/acqopt.py)
+    def _record_search(self, kind, Uc, v_raws, recs, U_picks, model=None, extra=None):
+        """Keep a compact line per pick (``search_stats``) and, when ``TWIN_DECISION_LOG`` is set, the decision's raw
+        data: the raw candidates and their values at each pick, every start and where it ended, the optimizer's
+        evaluations, the picks, this decision's seeds and, every so often, the fitted model."""
+        for r in recs:
+            self.search_stats.append((self.k, kind, r["value"], r["raw_best"], r["src"] == "optimized", r["nit"],
+                                      r["status"], r["cpu_s"]))
+        if self.dlog is None:
+            self.dlog = A.DecisionLog(f"{self.name}_s{self.seed}")
+        if not self.dlog.on():
+            return
+        seeds = [x for x in self.seed_log if x[0] == self.k]
+        meta = dict(policy=self.name, kind=kind, seed=self.seed, n_data=int(len(self.data.get("yend"))),
+                    n_runs=int(self.data.n_runs), n_pending=int(len(self.inflight())), seeds=seeds,
+                    picks=[dict({k: v for k, v in r.items() if k not in ("trace", "U_end")},
+                                trace_len=len(r["trace"])) for r in recs], **(extra or {}))
+        arrays = dict(U_raw=np.asarray(Uc), v_raw=np.array([np.asarray(v, float) for v in v_raws]),
+                      U_picks=np.asarray(U_picks), U_end=np.array([r["U_end"] for r in recs], dtype=object)
+                      if len({np.shape(r["U_end"]) for r in recs}) > 1 else np.array([r["U_end"] for r in recs]),
+                      traces=np.array([np.array(r["trace"], float).reshape(-1, 3) for r in recs], dtype=object))
+        self.dlog.write(self.k, meta, arrays, model=model)
+
 
 def _info(n, why, acq=None, indent=None):
     return [dict(why=why, acq=None if acq is None else float(acq[i]) if np.ndim(acq) else float(acq),
@@ -587,6 +625,12 @@ def _sampler(n, seed):
     return SobolQMCNormalSampler(sample_shape=torch.Size([n]), seed=seed)
 
 
+def A_sampler(n, seed):
+    """The MC sampler of the searched acquisitions: the same Sobol base samples (same seed) for the table that
+scores the raw list and for the cached posterior the search evaluates, so both give one function."""
+    return _sampler(n, seed)
+
+
 def data_key(*arrays):
     """A cheap fingerprint of append-only data (length and last rows of each array): equal keys mean nothing new
     has landed, so a policy can keep its fitted model instead of refitting (child 1's facility often asks again
@@ -688,6 +732,8 @@ class GPArm(Policy):
             return None
         mu, sd = mu.reshape(-1, S.N_STRIPES), sd.reshape(-1, S.N_STRIPES)
         score = sd.max(1) if self.acq.startswith("qnipv") else (mu + 2.0 * sd).max(1)
+        if self.acq_search == "optimize":
+            return self._lots_ga(Uc, score, k)
         have = self._lot_units() if self.lots else np.empty((0, 2))
         out, taken = [], []
         for i in np.argsort(-score):
@@ -701,6 +747,41 @@ class GPArm(Policy):
             out.append((float(x[I_FE]), float(x[S.I_AL])))
             if len(out) == k:
                 break
+        return out
+
+    def _lots_ga(self, Uc, score_raw, k):
+        """The k films most worth a new lot, searched over the full design (any film, every other setting free):
+        differential evolution (twin/acqopt.py ``ga_films``), because a film within 0.05 of a lot in stock or of a
+        film already chosen is excluded, a non-convex constraint gradients can't handle. Seeded with the best
+        feasible raw designs; the best feasible raw design stands in if the search finds nothing feasible."""
+        dataset = self.acq.startswith("qnipv")
+
+        def score_np(U):
+            mu, sd = self.predict(S.stripes_unit(np.atleast_2d(U)).reshape(-1, D))
+            mu, sd = mu.reshape(-1, S.N_STRIPES), sd.reshape(-1, S.N_STRIPES)
+            return sd.max(1) if dataset else (mu + 2.0 * sd).max(1)
+        excl = [tuple(h) for h in (self._lot_units() if self.lots else np.empty((0, 2)))]
+        out, recs = [], []
+        cfg = self.search_cfg
+        for _ in range(k):
+            ex = np.array(excl, float).reshape(-1, 2)
+            fu = Uc[:, [I_FE, S.I_AL]]
+            ok = np.ones(len(Uc), bool) if not len(ex) else np.abs(fu[:, None] - ex[None]).max(2).min(1) >= 0.05
+            order = [j for j in np.argsort(-score_raw, kind="stable") if ok[j]]
+            if not order:
+                break
+            res = A.ga_films(score_np, Uc[order[:24]], ex, sep=0.05, box=self.box, seed=self.tseed("ga"),
+                             popsize=cfg["ga_popsize"], maxiter=cfg["ga_maxiter"])
+            if res is not None and res[1] >= score_raw[order[0]]:
+                u, val, src = res[0], res[1], "ga"
+            else:
+                u, val, src = Uc[order[0]], float(score_raw[order[0]]), "raw"
+            recs.append(dict(src=src, value=float(val), raw_best=float(score_raw[order[0]]),
+                             ga=None if res is None else res[2]))
+            excl.append((u[I_FE], u[S.I_AL]))
+            x = S.from_unit(u[None])[0]
+            out.append((float(x[I_FE]), float(x[S.I_AL])))
+        self.lot_search_log = getattr(self, "lot_search_log", []) + [(self.k, recs)]
         return out
 
     def _first(self, n):
@@ -775,6 +856,9 @@ class GPArm(Policy):
         Xp = torch.as_tensor(S.stripes_unit(Up).reshape(-1, D)) if len(Up) else None
         with torch.random.fork_rng():
             torch.manual_seed(self.tseed("acq"))
+            if self.acq_search == "optimize":
+                U_new, vals = self._search(kind, Uc, n, Up)
+                return U_new, _info(len(U_new), self._why(kind) + " (optimized)", np.array(vals))
             if kind in ("qnipv", "qnipv_cost"):
                 idx, vals = self._ipv_cost(Uc, Xs, n, unit=kind == "qnipv", Xp=Xp)
             elif kind in ("qlognei", "ucb") and len(self.data.get("Uend")) > self.TABULATE_ABOVE:
@@ -782,12 +866,108 @@ class GPArm(Policy):
             else:
                 acqf = self._acqf(kind, self.sur.model)
                 idx, vals = greedy_runs(acqf, Xs, n, pending=Xp)
+        return Uc[idx], _info(len(idx), self._why(kind), np.array(vals))
+
+    def _why(self, kind):
         why = {"qnipv": "qNIPV: most integrated variance removed", "qnipv_cost": "qNIPV per cell minute",
                "qnipv_botorch": "qNIPV (BoTorch qNegIntegratedPosteriorVariance)",
                "qlognei": "qLogNEI: highest log expected improvement", "ucb": "UCB, 2 sd"}[kind]
         if self.surrogate == "pigp":
             why += " (physics-informed GP)"
-        return Uc[idx], _info(len(idx), why, np.array(vals))
+        return why
+
+    def _search(self, kind, Uc, n, Up):
+        """Greedy picks, each optimized over the continuous recipe space (twin/acqopt.py): qNIPV (and qNIPV per cell
+        minute) on the exact GP's posterior variance, differentiable; qLogNEI and UCB as BoTorch computes them, on the
+        exact posterior with cached solves (the raw list scored on a table that grows with each pick, the search on
+        the same posterior at any point). The film is pinned to the start's lot; the box bounds the rest. The PI-GP's
+        kinetic mean is numpy, so its gradients are finite differences. Returns the picks (n, D) and their values."""
+        from botorch.acquisition.logei import qLogNoisyExpectedImprovement
+        from botorch.acquisition.monte_carlo import qUpperConfidenceBound
+        cfg = self.search_cfg
+        lotu = self._lot_units() if self.lots else None
+        model = self.sur.model
+        Xs_raw = A.stripes_t(torch.as_tensor(Uc))
+        Xp = A.stripes_t(torch.as_tensor(Up)).reshape(-1, D) if len(Up) else torch.empty((0, D))
+        picks, vals, recs, v_raws = [], [], [], []
+        taken = set()
+        if kind in ("qnipv", "qnipv_cost", "qnipv_botorch"):
+            unit = kind != "qnipv_cost"
+            ipv = A.ExactIPV(model, self.ref)
+            ipv.add(Xp)
+            blk = ipv.block(Xs_raw)
+            cost_raw = None if unit else A.cycle_min_t(torch.as_tensor(Uc))
+
+            def fun(U):
+                v = ipv.score(A.stripes_t(U))
+                return v if unit else v / A.cycle_min_t(U)
+            for _ in range(n):
+                with torch.no_grad():
+                    v_raw = ipv.score(None, blk)
+                    v_raw = (v_raw if unit else v_raw / cost_raw).numpy()
+                u, val, rec = A.optimize_pick(fun, Uc, v_raw, self.box, lotu, cfg, "autograd", taken)
+                if rec["src"] == "raw":
+                    taken.add(rec["raw_best_row"])
+                ipv.add(A.stripes_t(torch.as_tensor(u)[None]).reshape(-1, D))
+                picks.append(u), vals.append(val), recs.append(rec), v_raws.append(v_raw)
+        else:
+            post = A.ExactPost(model)
+            Xb = None
+            if kind == "qlognei":
+                Ue = self.data.get("Uend")
+                if len(Ue) > self.TABULATE_ABOVE:              # the old table path's cap on the noisy baseline
+                    mu, _ = self.predict(Ue, mean_only=True)
+                    Ue = Ue[np.sort(np.argsort(-mu, kind="stable")[:self.BASELINE_MAX])]
+                Xb = torch.as_tensor(Ue)
+            C3, npd = Xs_raw.shape[0] * Xs_raw.shape[1], len(Xp)
+            tab = A.Table(post, torch.cat([Xs_raw.reshape(-1, D), Xp] + ([Xb] if Xb is not None else [])))
+            raw_rows = torch.arange(C3, dtype=torch.float64).reshape(-1, Xs_raw.shape[1], 1)
+            pend_rows = torch.arange(C3, C3 + npd, dtype=torch.float64).unsqueeze(-1)
+            seed_s = self.tseed("sampler")
+            pigp = self.surrogate == "pigp"
+            obj_d = self.sur.objective() if pigp else None
+            cgp = A.cached_gp(post)
+            Xb_d = None
+            if kind == "qlognei":
+                base_rows = torch.arange(C3 + npd, C3 + npd + len(Xb), dtype=torch.float64).unsqueeze(-1)
+                obj_t = S.tabulated_objective(obj_d, tab.X) if pigp else None
+                a0 = qLogNoisyExpectedImprovement(tab.model(), X_baseline=base_rows,
+                                                  sampler=A_sampler(self.n_mc, seed_s), objective=obj_t,
+                                                  prune_baseline=True, cache_root=False)
+                base_rows = a0.X_baseline.detach().clone()                # pruned once, then kept for every pick
+                Xb_d = tab.X[base_rows[:, 0].round().long()].clone()
+
+            def make(model_, Xbase, obj):
+                if kind == "ucb":
+                    return qUpperConfidenceBound(model_, beta=4.0, sampler=A_sampler(self.n_mc, seed_s), objective=obj)
+                return qLogNoisyExpectedImprovement(model_, X_baseline=Xbase, sampler=A_sampler(self.n_mc, seed_s),
+                                                    objective=obj, prune_baseline=False, cache_root=False)
+            acq_d = make(cgp, Xb_d, obj_d)
+            pick_rows, Xpk = [], torch.empty((0, D))
+
+            def fun(U):
+                return acq_d(A.stripes_t(U))
+            for _ in range(n):
+                obj_t = S.tabulated_objective(obj_d, tab.X) if pigp else None
+                acq_t = make(tab.model(), base_rows if kind == "qlognei" else None, obj_t)
+                pr = torch.cat([pend_rows] + pick_rows) if (npd or pick_rows) else None
+                acq_t.set_X_pending(pr)
+                with torch.no_grad():
+                    v_raw = torch.cat([acq_t(raw_rows[i:i + 128]) for i in range(0, len(raw_rows), 128)]).numpy()
+                pend_d = torch.cat([Xp, Xpk]) if (npd or len(Xpk)) else None
+                cgp.fix(torch.cat(([Xb_d] if Xb_d is not None else []) + ([pend_d] if pend_d is not None else [])
+                                  or [torch.empty((0, D))]))
+                acq_d.set_X_pending(pend_d)
+                u, val, rec = A.optimize_pick(fun, Uc, v_raw, self.box, lotu, cfg, "fd" if pigp else "autograd", taken)
+                if rec["src"] == "raw":
+                    taken.add(rec["raw_best_row"])
+                Xu = A.stripes_t(torch.as_tensor(u)[None]).reshape(-1, D)
+                pick_rows.append(tab.extend(Xu))
+                Xpk = torch.cat([Xpk, Xu])
+                picks.append(u), vals.append(val), recs.append(rec), v_raws.append(v_raw)
+            acq_d.set_X_pending(None)
+        self._record_search(kind, Uc, v_raws, recs, picks, model=model)
+        return np.array(picks), vals
 
     def _ipv_cost(self, Uc, Xs, n, unit=False, Xp=None):
         """qNIPV as the exact greedy reduction of the mean posterior variance over the reference set (what BoTorch's
@@ -863,6 +1043,8 @@ class CostAware(GPArm):
             return first
         self.fit()
         Uc = self.candidates(local=True)
+        if self.acq_search == "optimize":
+            return self._search_cost_aware(Uc, n)
         Xs = S.stripes_unit(Uc)
         mu, sd = self.predict(Xs.reshape(-1, D))
         mu, sd = mu.reshape(-1, S.N_STRIPES), sd.reshape(-1, S.N_STRIPES)
@@ -872,6 +1054,42 @@ class CostAware(GPArm):
         score = ei / run_cost(Uc, S.N_STRIPES)
         idx, vals = _spread_greedy(Uc, score, n)
         return Uc[idx], _info(len(idx), "EI per instrument minute (placeholder cost)", np.array(vals))
+
+    def _search_cost_aware(self, Uc, n, ls=0.15):
+        """EI per instrument minute with the distance penalty of ``_spread_greedy``, as a differentiable function of
+        the run (the exact posterior, twin/acqopt.py), each pick optimized from the best raw runs."""
+        post = A.ExactPost(self.sur.model)
+        my, sy = self.sur.mu, self.sur.sd
+        best = float(np.max(self.predict(self.data.get("Uend"), mean_only=True)[0]))
+        lotu = self._lot_units() if self.lots else None
+        P_ = []
+
+        def fun(U):
+            U = torch.as_tensor(U, dtype=torch.float64)
+            Xs = A.stripes_t(U).reshape(-1, D)
+            Ax = post.A(Xs)
+            mu = (post.mu0 + Ax.T @ post.beta) * sy + my
+            var = (post.kern(Xs, Xs, diag=True) - (Ax * Ax).sum(0)).clamp(min=1e-18) * sy ** 2
+            sd = var.sqrt()
+            z = (mu - best) / sd.clamp(min=1e-9)
+            ei = ((mu - best) * torch.special.ndtr(z) + sd * torch.exp(-0.5 * z ** 2) / math.sqrt(2 * math.pi))
+            ei = ei.clamp(min=1e-12).reshape(-1, S.N_STRIPES).max(1).values
+            sc = ei / (A.cycle_min_t(U) + INDENT_MIN_PER_STRIPE * S.N_STRIPES)
+            if P_:
+                dmin = torch.cdist(U, torch.as_tensor(np.array(P_))).min(1).values
+                sc = sc * (1 - torch.exp(-(dmin / ls) ** 2))
+            return sc
+        picks, vals, recs, v_raws, taken = [], [], [], [], set()
+        for _ in range(min(n, len(Uc))):
+            with torch.no_grad():
+                v_raw = fun(Uc).numpy()
+            u, val, rec = A.optimize_pick(fun, Uc, v_raw, self.box, lotu, self.search_cfg, "autograd", taken)
+            if rec["src"] == "raw":
+                taken.add(rec["raw_best_row"])
+            P_.append(u)
+            picks.append(u), vals.append(val), recs.append(rec), v_raws.append(v_raw)
+        self._record_search("cost_aware", Uc, v_raws, recs, picks, model=self.sur.model)
+        return np.array(picks), _info(len(picks), "EI per instrument minute (placeholder cost, optimized)", np.array(vals))
 
 
 def _spread_greedy(Uc, score, n, ls=0.15):
@@ -918,8 +1136,36 @@ class HybridArm(GPArm):
         Xs = S.stripes_unit(Uc)
         mu, sd = self.predict(Xs.reshape(-1, D))
         ucb = (mu + 2.0 * sd).reshape(-1, S.N_STRIPES).max(1)
+        if self.acq_search == "optimize":
+            return self._search_hybrid(Uc, n, float(ucb.min()))
         idx, vals = _spread_greedy(Uc, ucb - ucb.min() + 1e-9, n)
         return Uc[idx], _info(len(idx), "UCB on kinetic model + residual MLP ensemble", np.array(vals))
+
+    def _search_hybrid(self, Uc, n, floor, ls=0.15):
+        """The hybrid's UCB with the distance penalty, each pick optimized from the best raw runs; the kinetic model
+        and the MLP ensemble are numpy, so the gradients are batched finite differences."""
+        lotu = self._lot_units() if self.lots else None
+        P_ = []
+
+        def fun(U):
+            Un = np.asarray(torch.as_tensor(U).detach(), float)
+            mu, sd = self.predict(S.stripes_unit(Un).reshape(-1, D))
+            sc = (mu + 2.0 * sd).reshape(-1, S.N_STRIPES).max(1) - floor + 1e-9
+            if P_:
+                dmin = np.min(np.linalg.norm(Un[:, None, :] - np.array(P_)[None], axis=2), axis=1)
+                sc = sc * (1 - np.exp(-(dmin / ls) ** 2))
+            return torch.as_tensor(sc, dtype=torch.float64)
+        picks, vals, recs, v_raws, taken = [], [], [], [], set()
+        for _ in range(min(n, len(Uc))):
+            v_raw = fun(Uc).numpy()
+            u, val, rec = A.optimize_pick(fun, Uc, v_raw, self.box, lotu, self.search_cfg, "fd", taken)
+            if rec["src"] == "raw":
+                taken.add(rec["raw_best_row"])
+            P_.append(u)
+            picks.append(u), vals.append(val), recs.append(rec), v_raws.append(v_raw)
+        self._record_search("hybrid_ucb", Uc, v_raws, recs, picks)
+        return np.array(picks), _info(len(picks), "UCB on kinetic model + residual MLP ensemble (optimized)",
+                                      np.array(vals))
 
 
 class MFQNIPV(GPArm):
@@ -968,6 +1214,10 @@ class MFQNIPV(GPArm):
             return Uc, _info(n, "space-filling until the modulus model has data")
         self.fit()
         Uc = self.sobol(self.n_cand)
+        if self.acq_search == "optimize":
+            with torch.random.fork_rng():
+                torch.manual_seed(self.tseed("acq"))
+                return self._search_mf(Uc, n)
         C, k = len(Uc), S.N_STRIPES
         Xs = S.stripes_unit(Uc).reshape(-1, D)
         nr = len(self.ref) // 2
@@ -1001,6 +1251,66 @@ class MFQNIPV(GPArm):
         info = [dict(why="multi-fidelity qNIPV per minute: " + ("grow and indent" if indent[i][0] else "grow only"),
                      acq=g / cost[i], indent=indent[i]) for i, g in zip(idx, gains)]
         return Uc[runs], info
+
+    SEARCH_MF = dict(n_starts=4, maxiter=40)
+
+    def _search_mf(self, Uc, n):
+        """Each pick optimized (twin/acqopt.py): for each option (grow only; grow and indent), the run that removes
+        the most integrated variance of both outputs per minute, given the picks so far, by multi-start L-BFGS-B
+        from the best raw runs. The two-output GP's joint covariance comes from GPyTorch per batch, so the gradients
+        are batched finite differences."""
+        k = S.N_STRIPES
+        nr = len(self.ref) // 2
+        ref = self.ref[:nr]
+        REF = np.vstack([np.column_stack([ref, np.zeros(nr)]), np.column_stack([ref, np.ones(nr)])])
+        w = torch.as_tensor(np.concatenate([np.full(nr, 1.0), np.full(nr, self.w_mod)]))
+        w = w / w.sum()
+        lotu = self._lot_units() if self.lots else None
+        cfg = dict(self.search_cfg, **self.SEARCH_MF)
+        state = dict(P=np.empty((0, D + 1)))
+
+        def gains(Un, ind):
+            Un = np.atleast_2d(np.asarray(Un, float))
+            b = len(Un)
+            Xs = S.stripes_unit(Un).reshape(-1, D)
+            new = [np.column_stack([Xs, np.zeros(len(Xs))])] + ([np.column_stack([Xs, np.ones(len(Xs))])] if ind else [])
+            pts = np.vstack([REF, state["P"]] + new)
+            Sig, nv = self.two.joint_cov(pts)
+            n_ref, p_ = len(REF), len(state["P"])
+            if p_:
+                g = torch.arange(n_ref, n_ref + p_)
+                Sg = Sig[:, g]
+                Sig = Sig - Sg @ torch.linalg.solve(Sig[g][:, g] + torch.diag(nv[g]), Sg.T)
+            ih = n_ref + p_ + torch.arange(b * k).reshape(b, k)
+            G = torch.cat([ih, ih + b * k], 1) if ind else ih
+            Soo = Sig[G[:, :, None], G[:, None, :]] + torch.diag_embed(nv[G])
+            Sro = Sig[:n_ref][:, G].permute(1, 0, 2)
+            Z = torch.cholesky_solve(Sro.transpose(1, 2), torch.linalg.cholesky(Soo))
+            red = ((Sro * Z.transpose(1, 2)).sum(2) * w[None, :]).sum(1).numpy()
+            base = run_cost(Un, 0, self.cost_unit)
+            return red / (run_cost(Un, k, self.cost_unit) if ind else base)
+        opts = [False] + (["indent" in self.fidelities] if "indent" in self.fidelities else [])
+        picks, vals, recs, v_raws, info, taken = [], [], [], [], [], set()
+        for _ in range(min(n, len(Uc))):
+            best = None
+            for ind in opts:
+                v_raw = gains(Uc, ind)
+                u, val, rec = A.optimize_pick(lambda U, ind=ind: torch.as_tensor(gains(np.asarray(U.detach()), ind)),
+                                              Uc, v_raw, self.box, lotu, cfg, "fd", taken)
+                rec["indent"] = bool(ind)
+                if best is None or val > best[1]:
+                    best = (u, val, rec, ind, v_raw)
+            u, val, rec, ind, v_raw = best
+            if rec["src"] == "raw":
+                taken.add(rec["raw_best_row"])
+            Xs = S.stripes_unit(u[None]).reshape(-1, D)
+            state["P"] = np.vstack([state["P"], np.column_stack([Xs, np.zeros(k)])] +
+                                   ([np.column_stack([Xs, np.ones(k)])] if ind else []))
+            info.append(dict(why="multi-fidelity qNIPV per minute: " + ("grow and indent" if ind else "grow only") +
+                             " (optimized)", acq=val, indent=[bool(ind)] * k))
+            picks.append(u), vals.append(val), recs.append(rec), v_raws.append(v_raw)
+        self._record_search("mf_qnipv", Uc, v_raws, recs, picks, model=self.two.model)
+        return np.array(picks), info
 
 
 # ------------------------------------------------------------------ the conventional manual lab
@@ -1179,8 +1489,28 @@ class SparseArm(Policy):
         cost = S.cycle_min(Uc) if kind == "qnipv_cost" else None
         with torch.random.fork_rng():
             torch.manual_seed(self.tseed("acq"))
+            if self.acq_search == "optimize":
+                return self._search_sparse(kind, self.snap(Uc), n, best)
             idx = S.ENG.greedy_batch(self.model.gp, Uc, n, kind, Uref=self.ref, cost=cost, best=best)
         return Uc[idx], _info(len(idx), f"campaign engine {kind} (sparse GP)")
+
+    def _search_sparse(self, kind, Uc, n, best):
+        """The engine's greedy batch with every pick optimized (twin/acqopt.py, SparseRun): the raw list (snapped to
+        the lots in stock, so every start carries a film that can grow) starts multi-start L-BFGS-B with autograd
+        gradients through the inducing-point features."""
+        sc = A.SparseRun(self.model.gp, kind, Uref=self.ref, best=best)
+        lotu = self._lot_units() if self.lots else None
+        picks, vals, recs, v_raws, taken = [], [], [], [], set()
+        for _ in range(min(n, len(Uc))):
+            with torch.no_grad():
+                v_raw = sc.score(torch.as_tensor(Uc)).numpy()
+            u, val, rec = A.optimize_pick(sc.score, Uc, v_raw, self.box, lotu, self.search_cfg, "autograd", taken)
+            if rec["src"] == "raw":
+                taken.add(rec["raw_best_row"])
+            sc.add(u)
+            picks.append(u), vals.append(val), recs.append(rec), v_raws.append(v_raw)
+        self._record_search(kind, Uc, v_raws, recs, picks)
+        return np.array(picks), _info(len(picks), f"campaign engine {kind} (sparse GP, optimized)", np.array(vals))
 
 
 # ------------------------------------------------------------------ the arms
