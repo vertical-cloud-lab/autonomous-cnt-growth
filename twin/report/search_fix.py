@@ -1,0 +1,567 @@
+"""The campaign engine's acquisition-search fix in child 6's stand-ins (issue 72, 2026-12-25): the old candidate list
+against the optimized search on the same 16 seeds and the same runner, random search for the cell, and the claims the
+report and the narrated videos quote, each with its uncertainty over seeds.
+
+    python twin/report/search_fix.py         # out/search_fix/summary.json, tables.md and fig/*.png
+
+Rows: ``out/standin_fix/rows/`` (made in this run: the BO arms with each pick optimized, untagged; the same arms
+with the old fixed list, tagged ``~list``; random search in the cell, ``auto_random``) and ``out/standin/rows/``
+(child 6's committed rows: the sweeps arms, which choose recipes without the acquisition search and so are
+unchanged, and the BO arms' old rows, which the ``~list`` reruns are checked against).
+
+Every interval is a paired bootstrap over seeds (10,000 resamples, generator seed 0): the same seed of two arms
+shares the lab's noise stream, the calendar draws and the candidate lists. A seed "gets within 5 %" when its
+recommended recipe's true height reaches 95 % of the true maximum (2,532 um) by the day named.
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import compare as C  # noqa: E402
+import stats as S  # noqa: E402
+
+OUT = HERE / "out" / "search_fix"
+NEW = HERE / "out" / "standin_fix" / "rows"
+OLD = HERE / "out" / "standin" / "rows"
+YEAR = 365.25
+N_BOOT = 10_000
+# (key, rows dir, arm in that dir, label)
+ARMS = [
+    ("cell_new", NEW, "auto", "Cell, optimizer (each pick optimized)"),
+    ("cell_old", NEW, "auto~list", "Cell, optimizer (old candidate list)"),
+    ("cell_random", NEW, "auto_random", "Cell, random search"),
+    ("cell_sweeps", OLD, "auto_ofat", "Cell, one factor at a time"),
+    ("furn", OLD, "conv", "Furnace, water not set, one factor at a time"),
+    ("furn_w", OLD, "conv_w", "Furnace, water set (bubbler), one factor at a time"),
+    ("furn_bo_new", NEW, "conv_bo", "Furnace, optimizer (each pick optimized)"),
+    ("furn_bo_old", NEW, "conv_bo~list", "Furnace, optimizer (old candidate list)"),
+]
+LABEL = {k: lab for k, _, _, lab in ARMS}
+
+
+def load() -> tuple[dict, dict, dict]:
+    """({key: {seed: row}}, child 6's committed rows by arm, this run's rows by arm)."""
+    new, old = C.load_rows(NEW), C.load_rows(OLD)
+    A = {}
+    for key, d, arm, _ in ARMS:
+        src = new if d == NEW else old
+        if arm in src:
+            A[key] = src[arm]
+    return A, old, new
+
+
+# ------------------------------------------------------------------ per-row quantities
+def best(r, day):
+    """The recommended recipe's true height on ``day``, as a share of the true maximum (None past the horizon)."""
+    return None if day > r["horizon_days"] + 1e-6 else C.best_at(r, day)
+
+
+def within(r, frac, day):
+    if day > r["horizon_days"] + 1e-6:
+        return None
+    t, ok = C.time_to(r, frac)
+    return bool(ok and t <= day + 1e-9)
+
+
+def err_pct(r, day, key="rmse_logH_furnace"):
+    v = C.quality_at(r, day, key) if day <= r["horizon_days"] + 1e-6 else None
+    return None if v is None else 100.0 * (math.exp(v) - 1.0)
+
+
+def cover(r, day, key="cover90_furnace"):
+    return C.quality_at(r, day, key) if day <= r["horizon_days"] + 1e-6 else None
+
+
+def tested(r, y):
+    return C.count_in_year(r, "tested", y)
+
+
+_COST = {}
+
+
+def cost(arm_rows, key, seed, y, capital=True):
+    """Cost per tested forest in year ``y`` for one seed (child 3's econ.annual through compare.costs), mid price."""
+    k = (key, seed, y)
+    if k not in _COST:
+        c = C.costs({key: {seed: arm_rows[seed]}})[key].get(f"y{y}")
+        _COST[k] = None if c is None else (c["per_tested_with_capital"][1], c["per_tested"][1],
+                                           c["total_with_capital"][1], c["activity"]["tested"])
+    v = _COST[k]
+    if v is None:
+        return None
+    return v[0] if capital else v[1]
+
+
+# ------------------------------------------------------------------ statistics
+def med_iqr(vals):
+    v = np.array([x for x in vals if x is not None], float)
+    if not len(v):
+        return None
+    return dict(median=float(np.median(v)), q25=float(np.quantile(v, 0.25)), q75=float(np.quantile(v, 0.75)),
+                n=int(len(v)))
+
+
+def paired(A, a, b, f, higher_better=True):
+    """Mean of f(a) - f(b) over the seeds both have, its paired-bootstrap 95 % interval, and seeds where a is better."""
+    seeds = sorted(set(A.get(a, {})) & set(A.get(b, {})))
+    d = []
+    for s in seeds:
+        x, y = f(A[a][s]), f(A[b][s])
+        if x is None or y is None:
+            continue
+        d.append(float(x) - float(y))
+    if not d:
+        return None
+    d = np.array(d)
+    rng = np.random.default_rng(0)
+    bs = d[rng.integers(0, len(d), (N_BOOT, len(d)))].mean(1)
+    better = int(np.sum(d > 0) if higher_better else np.sum(d < 0))
+    return dict(mean=float(d.mean()), lo=float(np.quantile(bs, 0.025)), hi=float(np.quantile(bs, 0.975)),
+                better=better, ties=int(np.sum(d == 0)), n=int(len(d)))
+
+
+def leader_share(A, keys, f, higher_better=True):
+    """Share of seed resamples in which each arm has the best mean of f (seeds every arm has)."""
+    seeds = sorted(set.intersection(*[set(A[k]) for k in keys]))
+    M = np.array([[f(A[k][s]) for s in seeds] for k in keys], float)
+    rng = np.random.default_rng(0)
+    idx = rng.integers(0, len(seeds), (N_BOOT, len(seeds)))
+    means = M[:, idx].mean(2)                                  # (arms, resamples)
+    lead = means.argmax(0) if higher_better else means.argmin(0)
+    full = M.mean(1)
+    order = list(np.argsort(-full if higher_better else full))
+    return dict(seeds=len(seeds), order=[keys[i] for i in order], means={k: float(m) for k, m in zip(keys, full)},
+                lead_share={k: float(np.mean(lead == i)) for i, k in enumerate(keys)})
+
+
+def kendall_tau(order_a, order_b):
+    pos = {k: i for i, k in enumerate(order_b)}
+    x = [pos[k] for k in order_a]
+    n, s = len(x), 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            s += 1 if x[j] > x[i] else -1
+    return s / (n * (n - 1) / 2)
+
+
+# ------------------------------------------------------------------ checks
+def reproduction(old: dict, new: dict) -> dict:
+    """The ``~list`` reruns made here against child 6's committed rows (Python 3.12 then, 3.14 here): every
+    recommendation, quality checkpoint and yearly count up to the rerun's horizon, compared exactly."""
+    out = {}
+    for tag, base in (("auto~list", "auto"), ("conv_bo~list", "conv_bo")):
+        if tag not in new or base not in old:
+            continue
+        res = []
+        for s, r in sorted(new[tag].items()):
+            o = old[base].get(s)
+            if o is None:
+                continue
+            hz = min(r["horizon_days"], o["horizon_days"])
+            bc_r = [p for p in r["best_curve"] if p[0] <= hz]
+            bc_o = [p for p in o["best_curve"] if p[0] <= hz]
+            q_r = [q for q in r["quality"] if q["day"] <= hz]
+            q_o = [q for q in o["quality"] if q["day"] <= hz]
+            yrs = [y for y in ("1", "2", "5", "10") if float(y) * YEAR <= hz + 1]
+            same = (bc_r == bc_o and q_r == q_o and all(r["by_year"].get(y) == o["by_year"].get(y) for y in yrs)
+                    and {k: v for k, v in r["hits"].items() if v <= hz} == {k: v for k, v in o["hits"].items()
+                                                                           if v <= hz})
+            res.append(dict(seed=s, horizon_days=round(hz, 2), identical=bool(same), n_recs=len(bc_r),
+                            n_quality=len(q_r)))
+        out[tag] = dict(seeds=len(res), identical=sum(x["identical"] for x in res), rows=res)
+    return out
+
+
+def search_log_stats(root=Path("/tmp/declogs")) -> dict | None:
+    """Per pick, from the decision logs (CAMPAIGN_DECISION_LOG): the optimized value against the list's best on the
+    same model with the same earlier picks, the source of the pick, the optimizer's iterations and CPU seconds."""
+    if not root.exists():
+        return None
+    out = {}
+    for d in sorted(root.glob("standin_*")):
+        f = d / "decisions.jsonl"
+        if not f.exists():
+            continue
+        arm = d.name.split("_y")[0].replace("standin_", "")
+        o = out.setdefault(arm, dict(decisions=0, picks=0, above=0, equal=0, below=0, raw=0, status_nonzero=0,
+                                     cpu=[], ratio_qnipv=[], diff_ei=[], cpu_decision=[]))
+        for line in f.read_text().splitlines():
+            r = json.loads(line)
+            o["decisions"] += 1
+            o["cpu_decision"].append(sum(p["cpu_s"] for p in r["picks"]))
+            for p in r["picks"]:
+                o["picks"] += 1
+                v, rb = p["value"], p["raw_best"]
+                o["above"] += v > rb
+                o["equal"] += v == rb
+                o["below"] += v < rb
+                o["raw"] += p["src"] == "raw"
+                o["status_nonzero"] += p["status"] != 0
+                o["cpu"].append(p["cpu_s"])
+                if r["kind"].startswith("qnipv") and rb > 0:
+                    o["ratio_qnipv"].append(v / rb)
+                elif r["kind"] == "ei":
+                    o["diff_ei"].append(v - rb)
+    for arm, o in out.items():
+        q = lambda x: [float(np.quantile(x, p)) for p in (0.25, 0.5, 0.75)] if len(x) else None
+        o["cpu_pick_q"], o["cpu_decision_q"] = q(o.pop("cpu")), q(o.pop("cpu_decision"))
+        o["qnipv_ratio_q"], o["ei_logdiff_q"] = q(o.pop("ratio_qnipv")), q(o.pop("diff_ei"))
+    return out
+
+
+def same_model(path=Path(__file__).resolve().parents[1] / "out" / "checks" / "engine_search" / "data") -> dict:
+    """The whole-batch comparison of twin/out/checks/engine_search/same_model.py, by arm and criterion."""
+    out = {}
+    for f in sorted(path.glob("same_model_*.jsonl")) if path.exists() else []:
+        for line in f.read_text().splitlines():
+            r = json.loads(line)
+            o = out.setdefault(f"{r['arm']}:{r['kind']}", dict(decisions=0, batch_above=0, first_above=0,
+                                                              ratio=[], diff=[], cpu_old=[], cpu_new=[], B=[]))
+            o["decisions"] += 1
+            o["batch_above"] += r["sum_new"] > r["sum_old"]
+            o["first_above"] += r["first_new"] > r["first_old"]
+            if r["kind"].startswith("qnipv"):
+                o["ratio"].append(r["sum_new"] / r["sum_old"])
+            else:
+                o["diff"].append((r["sum_new"] - r["sum_old"]) / r["B"])
+            o["cpu_old"].append(r["cpu_old_s"])
+            o["cpu_new"].append(r["cpu_new_s"])
+            o["B"].append(r["B"])
+    for o in out.values():
+        for k in ("ratio", "diff", "cpu_old", "cpu_new", "B"):
+            v = o.pop(k)
+            o[k + "_median"] = float(np.median(v)) if v else None
+    return out
+
+
+# ------------------------------------------------------------------ the summary
+def summarize() -> dict:
+    A, old, new = load()
+    days = {1: 365, 2: 730, 5: 1826, 10: 3652}
+    s = dict(arms={k: dict(label=LABEL[k], seeds=len(v), horizon_days=round(min(r["horizon_days"] for r in v.values()), 2))
+                   for k, v in A.items()},
+             reproduction=reproduction(old, new), search_log=search_log_stats(), same_model=same_model())
+    # per arm, at each horizon it reaches
+    per = {}
+    for k, rows in A.items():
+        o = {}
+        for y, d in days.items():
+            if min(r["horizon_days"] for r in rows.values()) < d - 1:
+                continue
+            o[f"y{y}"] = dict(
+                best=med_iqr([best(r, d) for r in rows.values()]),
+                within5=sum(bool(within(r, 0.95, d)) for r in rows.values()),
+                within2=sum(bool(within(r, 0.98, d)) for r in rows.values()),
+                within1=sum(bool(within(r, 0.99, d)) for r in rows.values()),
+                err_furnace=med_iqr([err_pct(r, d) for r in rows.values()]),
+                err_all=med_iqr([err_pct(r, d, "rmse_logH") for r in rows.values()]),
+                cover_furnace=med_iqr([cover(r, d) for r in rows.values()]),
+                tested=med_iqr([tested(r, y) for r in rows.values()]),
+                runs=med_iqr([C.count_in_year(r, "runs", y) for r in rows.values()]),
+            )
+            if y in (1, 2):
+                o[f"y{y}"]["cost_per_tested"] = med_iqr([cost(rows, k, sd, y) for sd in rows])
+                o[f"y{y}"]["cost_per_tested_wo_capital"] = med_iqr([cost(rows, k, sd, y, False) for sd in rows])
+        # time to within 5 % (Kaplan-Meier median, censored at the horizon)
+        tt = [C.time_to(r, 0.95) for r in rows.values()]
+        o["km_median_5pct_days"] = S.km_median([a for a, _ in tt], [b for _, b in tt])
+        per[k] = o
+    s["per_arm"] = per
+    # the fix's paired effects (new - old) on the same seeds
+    eff = {}
+    for pre, (a, b) in (("cell", ("cell_new", "cell_old")), ("furn_bo", ("furn_bo_new", "furn_bo_old"))):
+        if a not in A or b not in A:
+            continue
+        hz = min(min(r["horizon_days"] for r in A[a].values()), min(r["horizon_days"] for r in A[b].values()))
+        for y, d in days.items():
+            if hz < d - 1:
+                continue
+            eff[f"{pre}_y{y}"] = dict(
+                best_points=paired(A, a, b, lambda r: None if best(r, d) is None else 100 * best(r, d)),
+                within5=paired(A, a, b, lambda r: within(r, 0.95, d)),
+                err_furnace_points=paired(A, a, b, lambda r: err_pct(r, d), higher_better=False),
+                err_all_points=paired(A, a, b, lambda r: err_pct(r, d, "rmse_logH"), higher_better=False),
+                cover_furnace=paired(A, a, b, lambda r: cover(r, d)),
+                tested=paired(A, a, b, lambda r: tested(r, y)),
+            )
+            if y in (1, 2):
+                ca = {sd: cost(A[a], a, sd, y) for sd in A[a]}
+                cb = {sd: cost(A[b], b, sd, y) for sd in A[b]}
+                AA = {a: {sd: ca[sd] for sd in ca}, b: {sd: cb[sd] for sd in cb}}
+                eff[f"{pre}_y{y}"]["cost_per_tested"] = paired(AA, a, b, lambda v: v, higher_better=False)
+    s["effects"] = eff
+    # rankings at year 1: which arm recommends the tallest forest, and which has the best model, old and new
+    rank = {}
+    for name, (ck, fk) in (("old", ("cell_old", "furn_bo_old")), ("new", ("cell_new", "furn_bo_new"))):
+        keys = [k for k in (ck, "cell_random", "cell_sweeps", "furn", "furn_w", fk) if k in A]
+        if len(keys) < 3:
+            continue
+        rank[name] = dict(
+            best_y1=leader_share(A, keys, lambda r: 100 * best(r, 365)),
+            err_furnace_y1=leader_share(A, keys, lambda r: err_pct(r, 365), higher_better=False))
+    if "old" in rank and "new" in rank:
+        norm = lambda o: [x.replace("_new", "").replace("_old", "") for x in o]
+        for m in ("best_y1", "err_furnace_y1"):
+            rank[f"tau_{m}"] = kendall_tau(norm(rank["old"][m]["order"]), norm(rank["new"][m]["order"]))
+    s["rankings"] = rank
+    # the claims, head to head on the same seeds
+    cl = {}
+    if "cell_new" in A and "furn_w" in A:
+        cl["cell_vs_bubbler_best_y1_points"] = paired(A, "cell_new", "furn_w", lambda r: 100 * best(r, 365))
+        cl["cell_old_vs_bubbler_best_y1_points"] = paired(A, "cell_old", "furn_w", lambda r: 100 * best(r, 365))
+    if "cell_new" in A and "furn" in A:
+        cl["cell_vs_furnace_err_y1_points"] = paired(A, "cell_new", "furn", lambda r: err_pct(r, 365),
+                                                     higher_better=False)
+    if "cell_new" in A and "cell_random" in A:
+        cl["cell_vs_random_best_y1_points"] = paired(A, "cell_new", "cell_random", lambda r: 100 * best(r, 365))
+        cl["cell_vs_random_err_y1_points"] = paired(A, "cell_new", "cell_random", lambda r: err_pct(r, 365),
+                                                    higher_better=False)
+    s["claims"] = cl
+    s["H_max_um"] = next(iter(next(iter(A.values())).values()))["H_max_um"]
+    s["econ"] = C.costs({})["_econ"]
+    return s
+
+
+# ------------------------------------------------------------------ tables
+def _p(x, nd=0, pct=False):
+    if x is None:
+        return "–"
+    return f"{x:,.{nd}f}" + (" %" if pct else "")
+
+
+def _mi(m, nd=0, pct=False, money=False, scale=1.0):
+    if not m:
+        return "–"
+    f = (lambda v: f"${v * scale:,.{nd}f}") if money else (lambda v: f"{v * scale:,.{nd}f}" + (" %" if pct else ""))
+    return f"{f(m['median'])} ({f(m['q25'])} to {f(m['q75'])})"
+
+
+def _eff(e, nd=1, unit=""):
+    if not e:
+        return "–"
+    return (f"{e['mean']:+.{nd}f}{unit} [{e['lo']:+.{nd}f}, {e['hi']:+.{nd}f}]; {e['better']} of {e['n']} better"
+            + (f", {e['ties']} tied" if e.get("ties") else ""))
+
+
+def tables(s) -> str:
+    L = ["# The campaign engine's search fix in the stand-ins (issue 72, 2026-12-25)", "",
+         "Made by `twin/report/search_fix.py` from `out/standin_fix/rows/` (this run) and `out/standin/rows/` "
+         "(child 6's committed rows). Stand-in labs on the campaign run's virtual lab; simulated and preliminary. "
+         "Medians over seeds with the interquartile range; effects are means of paired differences (new minus old) "
+         "with paired-bootstrap 95 % intervals.", ""]
+    rp = s["reproduction"]
+    if rp:
+        L += ["## The old search reproduces child 6's rows on this runner", ""]
+        for tag, o in rp.items():
+            L.append(f"- `{tag}`: {o['identical']} of {o['seeds']} seeds identical to the committed rows up to "
+                     f"{max(x['horizon_days'] for x in o['rows']) / YEAR:.0f} years (every recommendation, quality "
+                     "checkpoint and yearly count).")
+        L.append("")
+    per = s["per_arm"]
+    for y in (1, 2):
+        keys = [k for k in LABEL if k in per and f"y{y}" in per[k]]
+        if not keys:
+            continue
+        L += [f"## Year {y}, every arm that reaches it", "",
+              "| Arm | Seeds | Best recipe's true height | Within 5 % | Model error, held-out furnace recipes | "
+              "the same, all ten inputs | Truths inside the 90 % interval (furnace recipes) | Tested forests | "
+              "Cost per tested forest, with capital (without) |", "|---|---|---|---|---|---|---|---|---|"]
+        for k in keys:
+            o = per[k][f"y{y}"]
+            n = s["arms"][k]["seeds"]
+            c, c0 = o.get("cost_per_tested"), o.get("cost_per_tested_wo_capital")
+            L.append(f"| {LABEL[k]} | {n} | {_mi(o['best'], 0, True, scale=100)} | {o['within5']} of {n} | "
+                     f"{_mi(o['err_furnace'], 0, True)} | {_mi(o['err_all'], 0, True)} | "
+                     f"{_mi(o['cover_furnace'], 0, True, scale=100)} | {_mi(o['tested'])} | "
+                     f"{_mi(c, 0, money=True)} ({'–' if not c0 else '$' + format(c0['median'], ',.0f')}) |")
+        L.append("")
+    L += ["## Effect of the fix (new search minus old list, same seeds)", "",
+          "| Arm, horizon | Best recipe (points of the maximum) | Seeds within 5 % (share) | Model error, furnace "
+          "recipes (points) | Model error, all inputs (points) | Coverage (share) | Tested forests | Cost per tested "
+          "forest, with capital |", "|---|---|---|---|---|---|---|---|"]
+    for k, e in s["effects"].items():
+        arm, y = k.rsplit("_y", 1)
+        name = {"cell": "Cell", "furn_bo": "Furnace, optimizer"}[arm]
+        L.append(f"| {name}, year {y} | {_eff(e['best_points'])} | {_eff(e['within5'], 2)} | "
+                 f"{_eff(e['err_furnace_points'])} | {_eff(e['err_all_points'])} | {_eff(e['cover_furnace'], 3)} | "
+                 f"{_eff(e['tested'], 0)} | {_eff(e.get('cost_per_tested'), 2, '') if e.get('cost_per_tested') else '–'} |")
+    L.append("")
+    rk = s["rankings"]
+    if "new" in rk:
+        L += ["## Rankings at year 1", ""]
+        for m, what, hb in (("best_y1", "best recipe's true height", True),
+                            ("err_furnace_y1", "model error on held-out furnace recipes (lowest first)", False)):
+            for name in ("old", "new"):
+                if name not in rk:
+                    continue
+                o = rk[name][m]
+                fmt = (lambda v: f"{v:.0f} %")
+                L.append(f"- {what}, {'before' if name == 'old' else 'after'} the fix ({o['seeds']} seeds): " +
+                         "; ".join(f"{LABEL[k]} {fmt(o['means'][k])} (leads in {100 * o['lead_share'][k]:.0f} % "
+                                   "of resamples)" for k in o["order"]))
+            if f"tau_{m}" in rk:
+                L.append(f"- Kendall's tau between the orders before and after: {rk[f'tau_{m}']:.2f}")
+            L.append("")
+    sl = s.get("search_log")
+    if sl:
+        L += ["## Every optimized pick against the list's best on the same model", "",
+              "| Arm | Decisions | Picks | Above the list's best | Equal | Below | Picks from the list | qNIPV gain "
+              "(ratio, quartiles) | log EI gain (quartiles) | CPU a pick (quartiles) |", "|---|---|---|---|---|---|---|---|---|---|"]
+        for arm, o in sl.items():
+            q = lambda v, nd=2: "–" if not v else " / ".join(f"{x:.{nd}f}" for x in v)
+            L.append(f"| {arm} | {o['decisions']} | {o['picks']} | {o['above']} | {o['equal']} | {o['below']} | "
+                     f"{o['raw']} | {q(o['qnipv_ratio_q'])} | {q(o['ei_logdiff_q'])} | {q(o['cpu_pick_q'])} s |")
+        L.append("")
+    sm = s.get("same_model")
+    if sm:
+        L += ["## Whole batches on the same fitted models (twin/out/checks/engine_search)", "",
+              "| Arm and criterion | Decisions | New batch above old | New first pick above old | Batch gain "
+              "(qNIPV ratio, or log EI per pick) | CPU a decision, old → new (median) |", "|---|---|---|---|---|---|"]
+        for k, o in sm.items():
+            g = (f"x{o['ratio_median']:.2f}" if o.get("ratio_median") else f"{o['diff_median']:+.2f}")
+            L.append(f"| {k} | {o['decisions']} | {o['batch_above']} | {o['first_above']} | {g} | "
+                     f"{o['cpu_old_median']:.2f} → {o['cpu_new_median']:.2f} s ({o['B_median']:.0f} picks) |")
+        L.append("")
+    cl = s["claims"]
+    if cl:
+        L += ["## Head to head (same seeds)", ""]
+        for k, what, unit in (("cell_vs_bubbler_best_y1_points", "cell (new) minus furnace with bubbler, best recipe "
+                               "at year 1", " points"),
+                              ("cell_old_vs_bubbler_best_y1_points", "cell (old) minus furnace with bubbler, best "
+                               "recipe at year 1", " points"),
+                              ("cell_vs_furnace_err_y1_points", "cell (new) minus furnace (water not set), model "
+                               "error on furnace recipes at year 1", " points"),
+                              ("cell_vs_random_best_y1_points", "cell (new) minus cell random search, best recipe at "
+                               "year 1", " points"),
+                              ("cell_vs_random_err_y1_points", "cell (new) minus cell random search, model error at "
+                               "year 1", " points")):
+            if cl.get(k):
+                L.append(f"- {what}: {_eff(cl[k], 1, unit)}")
+        L.append("")
+    return "\n".join(L) + "\n"
+
+
+# ------------------------------------------------------------------ figures
+def figures(s):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import figures as F
+    A, _, _ = load()
+    fig_dir = OUT / "fig"
+    fig_dir.mkdir(parents=True, exist_ok=True)
+    layout = {}
+    grid = np.arange(0, 366, 1.0)
+    style = {"cell_new": (F.BLUE, "-", 2.6), "cell_old": (F.BLUE, (0, (5, 3)), 1.8),
+             "cell_random": ("#8fb8ea", (0, (1, 2)), 2.2), "furn_w": (F.GRAY, (0, (5, 3)), 1.8),
+             "furn": (F.GRAY, "-", 1.8)}
+    end = {"cell_new": "Cell, each pick\noptimized", "cell_old": "Cell, old\ncandidate list",
+           "cell_random": "Cell, random\nsearch", "furn_w": "Furnace,\nwater set", "furn": "Furnace, no\nwater control"}
+    per = s["per_arm"]
+
+    def finish(fig, ax, title, sub, name, ends, ylab, ylim=None, logy=False):
+        top = F._header(fig, title, sub)
+        bot = F._footer(fig, "stand-in labs on the campaign run's virtual lab, 16 seeds per arm, medians; the ORC "
+                             "grid has not run")
+        ax.set_xlabel("Days from the start (the cell is ready on day 60 to 100)")
+        ax.set_ylabel(ylab)
+        ax.set_xlim(0, 365)
+        if ylim:
+            ax.set_ylim(*ylim)
+        if logy:
+            ax.set_yscale("log")
+        items = sorted(ends.items(), key=lambda kv: kv[1][0])
+        # direct labels at the right end, nudged apart
+        ys = [v[0] for _, v in items]
+        span = (ax.get_ylim()[1] - ax.get_ylim()[0]) if not logy else None
+        placed = []
+        for (k, (y, col)), _ in zip(items, ys):
+            yy = y
+            for p in placed:
+                gap = (0.09 * span) if span else None
+                if span and abs(yy - p) < gap:
+                    yy = p + gap
+                elif logy and abs(math.log10(yy) - math.log10(p)) < 0.12:
+                    yy = p * 10 ** 0.12
+            placed.append(yy)
+            ax.annotate(end[k], (365, y), xytext=(370, yy), textcoords="data", color=col, fontsize=F.SMALL_PT,
+                        va="center", ha="left", annotation_clip=False)
+        fig.subplots_adjust(left=0.11, right=0.80, top=top, bottom=bot + 0.13)
+        layout[name] = F.check_layout(fig)
+        fig.savefig(fig_dir / name, dpi=F.DPI, facecolor="white")
+        plt.close(fig)
+
+    # 1. best recipe over the first year
+    fig, ax = plt.subplots(figsize=(F.W, F.H))
+    ends = {}
+    for k in ("furn", "furn_w", "cell_random", "cell_old", "cell_new"):
+        if k not in A:
+            continue
+        col, ls, lw = style[k]
+        M = np.array([[100 * C.best_at(r, d) for d in grid] for r in A[k].values()])
+        med = np.median(M, 0)
+        if k == "cell_new":
+            ax.fill_between(grid, np.quantile(M, 0.25, 0), np.quantile(M, 0.75, 0), color=col, alpha=0.15, lw=0)
+        ax.plot(grid, med, color=col, ls=ls, lw=lw)
+        ends[k] = (float(med[-1]), col)
+    ax.axhline(95, color=F.LIGHT, lw=1, zorder=0)
+    ax.text(5, 96, "within 5 % of the tallest forest", color=F.INK2, fontsize=F.SMALL_PT, va="bottom")
+    bn, bo = per["cell_new"]["y1"]["best"]["median"], per["cell_old"]["y1"]["best"]["median"]
+    title = (f"With each pick optimized, the cell's best recipe reaches {100 * bn:.0f} % of the tallest forest in a year,"
+             f" against {100 * bo:.0f} % before")
+    if len(title.split()) > 19:
+        title = f"Optimized picks: the cell's best recipe reaches {100 * bn:.0f} % of the maximum in a year, {100 * bo:.0f} % before"
+    sub = (f"True height of each lab's recommended recipe, share of the tallest forest possible ({s['H_max_um']:,.0f} µm);"
+           " band: the middle half of the new search's seeds")
+    finish(fig, ax, title, sub, "best_recipe_year1.png", ends, "Best recipe, % of the tallest forest", (0, 105))
+
+    # 2. model error on held-out furnace recipes over the first year
+    fig, ax = plt.subplots(figsize=(F.W, F.H))
+    ends = {}
+    for k in ("furn", "furn_w", "cell_random", "cell_old", "cell_new"):
+        if k not in A:
+            continue
+        col, ls, lw = style[k]
+        xs, curves = None, []
+        for r in A[k].values():
+            x, y = C.quality_curve(r, "rmse_logH_furnace")
+            m = x <= 366
+            xs = x[m]
+            curves.append(100 * (np.exp(y[m]) - 1))
+        L = min(len(c) for c in curves)
+        Mq = np.array([c[:L] for c in curves])
+        med = np.median(Mq, 0)
+        ax.plot(xs[:L], med, color=col, ls=ls, lw=lw, marker="o" if k == "cell_new" else None, ms=4)
+        ends[k] = (float(med[-1]), col)
+    en, eo = per["cell_new"]["y1"]["err_furnace"]["median"], per["cell_old"]["y1"]["err_furnace"]["median"]
+    ef = per["furn"]["y1"]["err_furnace"]["median"]
+    title = (f"After a year the cell's model misses held-out furnace recipes by {en:.0f} % with optimized picks, "
+             f"{eo:.0f} % before")
+    if len(title.split()) > 19:
+        title = f"After a year the cell's model misses held-out recipes by {en:.0f} %, {eo:.0f} % before the fix"
+    sub = (f"Model error on 2,048 held-out recipes a furnace can run (100 × (e^RMSE − 1) of ln height), medians of 16 "
+           f"seeds; the furnace without water control: {ef:.0f} %")
+    finish(fig, ax, title, sub, "model_error_year1.png", ends, "Model error, % (log scale)", None, logy=True)
+    return layout
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    s = summarize()
+    (OUT / "summary.json").write_text(json.dumps(s, indent=1, default=float) + "\n")
+    (OUT / "tables.md").write_text(tables(s))
+    lay = figures(s)
+    bad = {k: v for k, v in lay.items() if v}
+    print(json.dumps(dict(layout_problems=bad), indent=1))
+    return s
+
+
+if __name__ == "__main__":
+    main()
