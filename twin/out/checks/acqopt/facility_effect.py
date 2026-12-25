@@ -49,11 +49,20 @@ def is_ref(base: str) -> bool:
     return base.split("+")[-1] in REFS
 
 
+EXCLUDED = []          # rows with no measured stripe (nothing grew in the window): no model, nothing to compare
+
+
 def load(d: Path) -> dict:
     rows = {}
     for line in (d / "summary.jsonl").read_text().splitlines():
         if line.strip():
             r = json.loads(line)
+            if not (r.get("quality") or {}).get("n_stripes"):
+                EXCLUDED.append(dict(run_id=r["run_id"], mode=r["mode"], seed=int(r["seed"]),
+                                     why=", ".join(f"{k} {v}" for k, v in (r.get("counts") or {}).items()
+                                                   if k in ("gas_out_argon", "gas_out_hydrogen", "gas_out_ethylene",
+                                                            "runs_aborted", "results"))))
+                continue
             base = r["arm"].split("~")[0].split("-w")[0]
             rows.setdefault(base, {}).setdefault(r["mode"], {})[int(r["seed"])] = r
     return rows
@@ -82,7 +91,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     rows = load(Path(a.rows))
     rng = np.random.default_rng(72)
-    out = dict(arms={}, refs={}, boot=a.boot)
+    out = dict(arms={}, refs={}, boot=a.boot, excluded=EXCLUDED)
     for base, by_mode in rows.items():
         if is_ref(base):
             g = by_mode.get("both", {})
@@ -139,6 +148,9 @@ def markdown(o, rows):
         L += [f"### Each fix alone in the facility: `{base}`, daily plan, the seed's ready day + {win:g} operating days",
               "", "Rows per mode (seeds): " + "; ".join(f"{NAME[m]} {len(a['seeds'][m])} ({_seeds(a['seeds'][m])})"
                                                        for m in MODES) + ".", "",
+              *([("Left out, no stripe measured in the window (nothing to model): " + "; ".join(
+                  f"`{e['run_id']}` ({e['why']})" for e in o.get("excluded", [])) + "."), ""]
+                if o.get("excluded") else []),
               "| Mode | " + " | ".join(k[3] for k in METRICS) + " |", "|---|" + "---|" * len(METRICS)]
         for m in MODES:
             bm = a["by_mode"][m]

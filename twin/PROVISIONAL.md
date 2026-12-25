@@ -24,7 +24,7 @@ but tables that rank them against BO arms are not.
 
 | Page | Rests on | Status |
 |---|---|---|
-| [`twin/POLICIES.md`](POLICIES.md) (results tables) and its figures in `twin/out/policies/` | child 4's 140-run grid in `policy_loop.py`: fault 2 | provisional |
+| [`twin/POLICIES.md`](POLICIES.md) (results tables) and its figures in `twin/out/policies/` | child 4's 140-run grid in `policy_loop.py`: fault 2 | **child 2's truth: redone** with both fixes (7 of 8 arms, 12 seeds, 2026-12-25; the physics-mean GP arm is in the ORC plan); the virtual lab's table and figures: provisional |
 | [`twin/report/README.md`](report/README.md) and `twin/report/out/` (tables, headline, `child5_initial.md`, the sweep diagnostic) | child 6's twin year (sparse-GP qNIPV then EI in the facility) and the stand-ins (campaign engine's sparse arms): fault 2; the twin year's GP arms also fault 1 | provisional |
 | [`twin/out/bench/sizing.md`](out/bench/sizing.md), `sizing.json` | exact-GP row costs measured with fault 1 | provisional |
 | [`twin/orc/BRIEF.md`](orc/BRIEF.md) and its template | the same sizes | provisional |
@@ -35,8 +35,10 @@ but tables that rank them against BO arms are not.
 
 ## Figures
 
-- `twin/out/policies/prelim_truth2_140_{curves,dots,tradeoff}.png` and `prelim_virtual_140_*.png` (with their
-  `.csv`, `.json` and `_summary.json`): child 4's grid.
+- `twin/out/policies/prelim_truth2_140_{curves,dots,tradeoff}.png` (with their `.csv`, `.json` and `_summary.json`):
+  **redone** with both fixes on 2026-12-25 (7 arms; the physics-mean GP arm dropped until ORC reruns it).
+- `twin/out/policies/prelim_virtual_140_*.png` (with their `.csv`, `.json` and `_summary.json`): child 4's grid,
+  still the old code.
 - `twin/report/out/twin/fig/year1_arms.png`, `hours.png`, `labor.png`, `cost_by_category.png`, and
   `twin/report/out/twin/diag_sweeps/fig/year1_arms.png`: child 6's twin year (the cell runs a sparse BO arm).
 - `twin/report/out/fig/throughput.png`, `quality.png`, `quality_all_inputs.png`, `time_to_optimum.png`,
