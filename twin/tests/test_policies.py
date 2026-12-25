@@ -60,11 +60,15 @@ def _campaign(arm, seed=0, decisions=20, batch=2, lab="stub", **kw):
 
 
 @pytest.mark.parametrize("arm", ALL_ARMS)
-def test_every_arm_runs_20_decisions_under_a_minute(arm):
-    t0 = time.time()
+def test_every_arm_runs_20_decisions_within_its_cpu_budget(arm):
+    # CPU seconds, not wall time, so a busy machine does not fail it. Budget 180 CPU-s: since every BO arm optimizes
+    # its acquisition (twin/acqopt.py, issue 72) the slowest arm, pigp_qlognei (finite-difference gradients through
+    # the kinetic mean), takes 112 CPU-s here on an AMD EPYC 7763 (34 with the old candidate list); the others 17 to
+    # 103. The old test allowed 60 s of wall time, which a busy runner exceeded even before the fix.
+    t0 = time.process_time()
     pol, hist, props = _campaign(arm)
-    dt = time.time() - t0
-    assert dt < 60.0, f"{arm} took {dt:.1f} s"
+    dt = time.process_time() - t0
+    assert dt < 180.0, f"{arm} took {dt:.1f} CPU-s"
     assert len(props) >= 10 and len(hist) >= 20
     for batch in props:
         for p in batch:
