@@ -1,6 +1,6 @@
 # The campaign engine's search fix in the stand-ins (issue 72, 2026-12-25)
 
-Made by `twin/report/search_fix.py` from `out/standin_fix/rows/` (this run) and `out/standin/rows/` (child 6's committed rows). Stand-in labs on the campaign run's virtual lab; simulated and preliminary. Medians over seeds with the interquartile range; effects are means of paired differences (new minus old) with paired-bootstrap 95 % intervals.
+Made by `twin/report/search_fix.py` from `out_engine_fix/rows/` (this run) and `out/standin/rows/` (child 6's committed rows). Stand-in labs on the campaign run's virtual lab; simulated and preliminary. Medians over seeds with the interquartile range; effects are means of paired differences (new minus old) with paired-bootstrap 95 % intervals.
 
 ## The old search reproduces child 6's rows on this runner
 
@@ -52,7 +52,7 @@ Made by `twin/report/search_fix.py` from `out/standin_fix/rows/` (this run) and 
 | Furnace, water set (bubbler), one factor at a time | 16 | 96 % (94 % to 97 %) | 14 of 16 | 390 % (311 % to 476 %) | 1,039 % (575 % to 1,247 %) | 53 % (36 % to 75 %) | 242 (238 to 252) | – | – |
 | Cell, optimizer (old list, child 6's ten-year rows) | 16 | 88 % (88 % to 89 %) | 6 of 16 | 72 % (68 % to 82 %) | 63 % (59 % to 73 %) | 46 % (39 % to 51 %) | 3,612 (3,484 to 3,792) | – | – |
 
-Costs are child 3's `econ` (`twin/econ.py`, this tree at d890d14) on each seed's own counts at mid prices, then the median over seeds. Capital is this tree's BOM (`bom/bom.csv`), $67.9k a year amortized ($52.3k to $83.4k); the report's comparison table used $56.6k, from the BOM when it was made, so compare the costs with capital within this page only.
+Costs are child 3's `econ` (`twin/econ.py`, this tree at ebaa5fd) on each seed's own counts at mid prices, then the median over seeds. Capital is this tree's BOM (`bom/bom.csv`), $67.9k a year amortized ($52.3k to $83.4k); the report's comparison table used $56.6k, from the BOM when it was made, so compare the costs with capital within this page only.
 
 ## The cell's best recipe along year one (same seeds)
 
@@ -69,10 +69,14 @@ Costs are child 3's `econ` (`twin/econ.py`, this tree at d890d14) on each seed's
 | Arm, horizon | Best recipe (points of the maximum) | Seeds within 5 % (share) | Model error, furnace recipes (points) | Model error, all inputs (points) | Coverage (share) | Tested forests | Cost per tested forest, with capital |
 |---|---|---|---|---|---|---|---|
 | Cell, year 1 | -3.5 [-6.2, -0.9]; 5 of 16 better | +0.00 [+0.00, +0.00]; 0 of 16 better, 16 tied | +15.9 [+8.9, +23.6]; 2 of 16 better | +15.0 [+12.7, +17.6]; 0 of 16 better | -0.048 [-0.087, -0.008]; 4 of 16 better | -184 [-200, -169]; 0 of 16 better | +5.06 [+4.65, +5.50]; 0 of 16 better |
-| Furnace, optimizer, year 1 | -1.6 [-3.1, -0.4]; 5 of 16 better | +0.00 [+0.00, +0.00]; 0 of 16 better, 16 tied | +83.6 [+23.3, +163.5]; 0 of 16 better | -1981400244537.2 [-5943806828716.3, -734.1]; 8 of 16 better | +0.000 [-0.066, +0.063]; 7 of 16 better | -10 [-14, -7]; 1 of 16 better | +15.38 [+10.02, +21.03]; 1 of 16 better |
-| Furnace, optimizer, year 2 | -1.1 [-2.6, +0.0]; 7 of 16 better | +0.00 [+0.00, +0.00]; 0 of 16 better, 16 tied | +87.3 [+26.6, +163.8]; 0 of 16 better | -977114057.8 [-2931065593.0, -337.2]; 9 of 16 better | -0.029 [-0.097, +0.036]; 6 of 16 better | -0 [-1, +0]; 0 of 16 better, 14 tied | +0.37 [-0.01, +0.97]; 2 of 16 better, 12 tied |
+| Furnace, optimizer, year 1 | -1.6 [-3.1, -0.4]; 5 of 16 better | +0.00 [+0.00, +0.00]; 0 of 16 better, 16 tied | +83.6 [+23.3, +163.5]; 0 of 16 better | – (see below) | +0.000 [-0.066, +0.063]; 7 of 16 better | -10 [-14, -7]; 1 of 16 better | +15.38 [+10.02, +21.03]; 1 of 16 better |
+| Furnace, optimizer, year 2 | -1.1 [-2.6, +0.0]; 7 of 16 better | +0.00 [+0.00, +0.00]; 0 of 16 better, 16 tied | +87.3 [+26.6, +163.8]; 0 of 16 better | – (see below) | -0.029 [-0.097, +0.036]; 6 of 16 better | -0 [-1, +0]; 0 of 16 better, 14 tied | +0.37 [-0.01, +0.97]; 2 of 16 better, 12 tied |
+
+Paired effects are means, so a few seeds with large errors can dominate them; compare them with the medians in the tables above. The furnace's error over all ten inputs is left out: it never varies helium or a separate preheat, so its model extrapolates over those inputs by orders of magnitude on either search (medians of 750 % to 1,957 % at years 1 and 2, and a few seeds far beyond).
 
 ## Rankings at year 1
+
+Means over seeds, so a few seeds with large errors move them away from the medians above; "leads in" is the share of bootstrap resamples of the seeds in which the arm comes first.
 
 - best recipe's true height, before the fix (16 seeds): Furnace, water set (bubbler), one factor at a time 92 % (leads in 100 % of resamples); Cell, one factor at a time 86 % (leads in 0 % of resamples); Cell, optimizer (old candidate list) 85 % (leads in 0 % of resamples); Cell, random search 51 % (leads in 0 % of resamples); Furnace, water not set, one factor at a time 15 % (leads in 0 % of resamples); Furnace, optimizer (old candidate list) 14 % (leads in 0 % of resamples)
 - best recipe's true height, after the fix (16 seeds): Furnace, water set (bubbler), one factor at a time 92 % (leads in 100 % of resamples); Cell, one factor at a time 86 % (leads in 0 % of resamples); Cell, optimizer (each pick optimized) 82 % (leads in 0 % of resamples); Cell, random search 51 % (leads in 0 % of resamples); Furnace, water not set, one factor at a time 15 % (leads in 0 % of resamples); Furnace, optimizer (each pick optimized) 12 % (leads in 0 % of resamples)

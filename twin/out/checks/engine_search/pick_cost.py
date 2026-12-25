@@ -21,7 +21,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-ROWS = ROOT / "twin" / "report" / "out" / "standin_fix" / "rows"
+ROWS = ROOT / "twin" / "report" / "out_engine_fix" / "rows"
 
 
 def one_log(d: Path) -> dict:

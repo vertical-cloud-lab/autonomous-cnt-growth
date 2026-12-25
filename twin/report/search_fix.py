@@ -2,9 +2,9 @@
 against the optimized search on the same 16 seeds and the same runner, random search for the cell, and the claims the
 report and the narrated videos quote, each with its uncertainty over seeds.
 
-    python twin/report/search_fix.py         # out/search_fix/summary.json, tables.md and fig/*.png
+    python twin/report/search_fix.py         # out_engine_fix/summary.json, tables.md and fig/*.png
 
-Rows: ``out/standin_fix/rows/`` (made in this run: the BO arms with each pick optimized, untagged; the same arms
+Rows: ``out_engine_fix/rows/`` (made in this run: the BO arms with each pick optimized, untagged; the same arms
 with the old fixed list, tagged ``~list``; random search in the cell, ``auto_random``) and ``out/standin/rows/``
 (child 6's committed rows: the sweeps arms, which choose recipes without the acquisition search and so are
 unchanged, and the BO arms' old rows, which the ``~list`` reruns are checked against).
@@ -27,8 +27,8 @@ sys.path.insert(0, str(HERE))
 import compare as C  # noqa: E402
 import stats as S  # noqa: E402
 
-OUT = HERE / "out" / "search_fix"
-NEW = HERE / "out" / "standin_fix" / "rows"
+OUT = HERE / "out_engine_fix"
+NEW = OUT / "rows"
 OLD = HERE / "out" / "standin" / "rows"
 YEAR = 365.25
 N_BOOT = 10_000
@@ -311,6 +311,8 @@ def c70_log_ei(bench_runs=Path(__file__).resolve().parents[1] / "out" / "bench" 
     return dict(old=one(old), old_same_seeds=one(A["old"]), new=one(new), paired_seeds=len(both),
                 best_points=paired(A, "new", "old", best) if len(both) >= 2 else None,
                 err_points=paired(A, "new", "old", err, higher_better=False) if len(both) >= 2 else None,
+                per_seed=[dict(seed=sd, best_new=round(best(new[sd]), 1), best_old=round(best(old[sd]), 1),
+                               err_new=round(err(new[sd]), 1), err_old=round(err(old[sd]), 1)) for sd in both],
                 new_timing_s=[float((r.get("timing") or {}).get("total_s", r.get("wall_s", 0.0)) or 0.0)
                               for r in new.values()])
 
@@ -503,7 +505,7 @@ def _eff(e, nd=1, unit=""):
 
 def tables(s) -> str:
     L = ["# The campaign engine's search fix in the stand-ins (issue 72, 2026-12-25)", "",
-         "Made by `twin/report/search_fix.py` from `out/standin_fix/rows/` (this run) and `out/standin/rows/` "
+         "Made by `twin/report/search_fix.py` from `out_engine_fix/rows/` (this run) and `out/standin/rows/` "
          "(child 6's committed rows). Stand-in labs on the campaign run's virtual lab; simulated and preliminary. "
          "Medians over seeds with the interquartile range; effects are means of paired differences (new minus old) "
          "with paired-bootstrap 95 % intervals.", ""]
@@ -571,7 +573,9 @@ def tables(s) -> str:
     L.append("")
     rk = s["rankings"]
     if "new" in rk:
-        L += ["## Rankings at year 1", ""]
+        L += ["## Rankings at year 1", "",
+              "Means over seeds, so a few seeds with large errors move them away from the medians above; \"leads in\" "
+              "is the share of bootstrap resamples of the seeds in which the arm comes first.", ""]
         for m, what, hb in (("best_y1", "best recipe's true height", True),
                             ("err_furnace_y1", "model error on held-out furnace recipes (lowest first)", False)):
             for name in ("old", "new"):
@@ -699,7 +703,8 @@ def figures(s):
     def finish(fig, ax, title, sub, name, ends, ylab, ylim):
         assert len(title.split()) <= 19, title
         top = F._header(fig, title, sub)
-        bot = F._footer(fig, f"stand-in labs on the campaign run's virtual lab, {n_new} to 16 seeds per arm, medians; "
+        seeds = "16 seeds" if n_new == 16 else f"{n_new} to 16 seeds"
+        bot = F._footer(fig, f"stand-in labs on the campaign run's virtual lab, {seeds} per arm, medians; "
                              "the ORC grid has not run")
         ax.set_xlabel("Days from the start (the cell is ready on day 60 to 100)")
         ax.set_ylabel(ylab)
