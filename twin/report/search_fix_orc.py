@@ -336,6 +336,41 @@ def figures_decade(s) -> dict:
     return layout
 
 
+def comparison() -> str:
+    """The report's comparison table (compare.py's headline_md, the same measures and formats) on the ORC rows, with
+    the cell's optimizer on the old list and with each pick optimized, random search in the cell and the two
+    furnaces. compare.py makes one column for its autonomous arm, so each cell arm gets its own call. The capital
+    rows use this tree's BOM (compare.costs), not the $56.6k the README's table was made with, so they are left
+    out here."""
+    A, _, _ = SF.load()
+    any_row = next(iter(A["furn"].values()))
+    Hmax, Hfurn = any_row["H_max_um"], any_row["furnace_max_um"]
+    cols = {}
+    for key, head in (("cell_old", "Autonomous lab, old candidate list"), ("cell_new", "Autonomous lab, each pick optimized"),
+                      ("cell_random", "Autonomous lab, random search")):
+        if key not in A:
+            continue
+        B = {"auto": A[key], "conv": A["furn"], "conv_w": A["furn_w"]}
+        s = dict(basis="stand-in campaigns on ORC", H_max_um=Hmax, furnace_max_um=Hfurn,
+                 horizons={a: sorted({r["horizon_days"] for r in v.values()}) for a, v in B.items()},
+                 throughput=C.throughput(B), quality=C.quality(B), targets=C.targets(B, Hmax, Hfurn), costs=C.costs(B))
+        lines = C.headline_md(s).splitlines()
+        for ln in lines[2:]:
+            cells = [c.strip() for c in ln.strip("|").split("|")]
+            cols.setdefault(cells[0], {})[head] = cells[1]
+            cols[cells[0]]["Furnace, water not set"] = cells[2]
+            cols[cells[0]]["Furnace, water set (bubbler)"] = cells[3]
+    heads = ["Autonomous lab, old candidate list", "Autonomous lab, each pick optimized", "Autonomous lab, random search",
+             "Furnace, water not set", "Furnace, water set (bubbler)"]
+    skip = ("capital, amortized", "Per tested forest, with capital")
+    L = ["| Measure | " + " | ".join(heads) + " |", "|---" * (len(heads) + 1) + "|"]
+    for name, row in cols.items():
+        if name.startswith(skip):
+            continue
+        L.append(f"| {name} | " + " | ".join(row.get(h, "–") for h in heads) + " |")
+    return "\n".join(L) + "\n"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--declogs", type=Path, default=Path("/tmp/orc-declogs/engine-search-standin/declogs"),
@@ -351,6 +386,7 @@ def main(argv=None):
     s["rows"] = {k: f"{d.relative_to(HERE) if d.is_relative_to(HERE) else d}/{arm}" for k, d, arm, _ in ARMS}
     (OUT / "summary.json").write_text(json.dumps(s, indent=1, default=float) + "\n")
     (OUT / "tables.md").write_text(tables(s))
+    (OUT / "comparison.md").write_text(comparison())
     lay = SF.figures(s)
     lay.update(figures_decade(s))
     bad = {k: v for k, v in lay.items() if v}
