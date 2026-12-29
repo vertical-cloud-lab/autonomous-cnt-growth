@@ -15,9 +15,15 @@ transfer, separate modules are totally fine, "maybe better even."
   `design/substrate/`: **$136,724 to $181,374** in parts. The loop chooses each coupon's Al2O3 and Fe thickness,
   and records how long each coupon sat in air. BYU's coupons go through air today, so this matches the reference
   process.
+- **Why through air is fine to start:** BYU's recipe already carries the catalyst through air and reduces the
+  oxide in hydrogen during the ramp. No study isolates an air-break penalty on forests, and the measured causes of
+  run-to-run spread are water, oxygen and the reactor's history, which act the same in every arrangement (section 3).
+  Choosing the catalyst per coupon is worth having as a new variable for the loop, not as a repeatability fix, and
+  each coupon's own thickness error has to be measured.
 - **Later, only if the instrument's own data call for it:** joining the evaporator to the tube's load lock through
-  a pumped transfer chamber (arrangement 3, $40,680 to $56,380 more). A sealed or nitrogen carrier (arrangement 2,
-  $7,900 to $21,400 more) is not worth it: a trace of oxygen oxidizes 1 nm of Fe within seconds anyway (section 3).
+  a pumped transfer chamber (arrangement 3, $40,680 to $56,380 more), which is how every published no-air-break
+  system does it. A sealed or nitrogen carrier (arrangement 2, $7,900 to $21,400 more for purged hoods) is not worth
+  it: the trace of oxygen in any nitrogen path still oxidizes the Fe, only more slowly (section 3).
 - **Ruled out:** an e-beam gun in the growth chamber (arrangement 4). The gun needs high vacuum; the growth gas is
   near 1 atm of hydrogen and ethylene with water, and leaves carbon on everything hot. Pumping down after every run
   would take far longer than the run, and carbon on the gun's 10 kV insulators would bring back Rob's arcing.
@@ -33,7 +39,7 @@ transfer, separate modules are totally fine, "maybe better even."
 |---|---|---|---|---|
 | What moves the coupon | the mobile robot, in a growth carrier, as for every other station | the robot, in a lidded box closed and opened under nitrogen | a magnetic transfer arm through a pumped chamber between the two load locks | nothing: it stays put |
 | Parts ([`out/arrangements.md`](out/arrangements.md)) | $136,724 to $181,374 | +$7,900 to +$21,400 | +$40,680 to +$56,380 | not costed |
-| Cycle | 71 min a batch of 7 coupons and a witness; 3 to 8 coupons a batch | as 1, plus 2 to 5 min of purging at each end (estimate) | as 1, plus pumping the tube's load lock to high vacuum before each transfer (10 to 20 min, estimate) | a pump-down from 1 atm of growth gas to high vacuum after every run: hours (section 2) |
+| Cycle | 71 min a batch of 7 coupons and a witness; 46 to 51 min for batches of 3 or 4 carriers | as 1, plus 2 to 5 min of purging at each end (estimate) | as 1, plus pumping the tube's load lock to high vacuum before each transfer (10 to 20 min, estimate) | a pump-down from 1 atm of growth gas to high vacuum after every run: hours (section 2) |
 | Time in air | minutes to a few hours, set by batch size and logged | none in room air; nitrogen with a trace of oxygen | none | none |
 | Contamination | Fe oxidizes (reduced again in H2 at growth, as in BYU's process); water and airborne hydrocarbons adsorb, more the longer it waits | Fe still oxidizes; less water and hydrocarbon | growth gas, water and tar can reach the evaporator unless the load lock is pumped first | carbon on the source, the crystal and the gun's insulators; carbon in the films |
 | What the loop can change | Al2O3 and Fe thickness per coupon, stripes and wedges, rate, and minutes in air | as 1, with minutes in air near zero | as 1, with no air; a dosed oxygen or water exposure could become a variable | thickness per run, between growth steps in principle |
@@ -41,38 +47,72 @@ transfer, separate modules are totally fine, "maybe better even."
 | Verdict | **propose now** | not worth it | later phase, if minutes in air matter | ruled out |
 
 The batch numbers are [`../out/throughput.md`](../out/throughput.md)'s (pump-down 12 min, deposition rates
-assumed, measured at the first build). Each batch has 30 min of fixed steps and about 5 min per carrier, so a batch of
-3 (two coupons and a witness) takes 46 min. Option C runs 27 to 44 coupons a day
-([`../../growth/options/cycle-time.md`](../../growth/options/cycle-time.md)); batches of 3 still make up to 63 a
-day, so the loop can keep every coupon's wait under about one growth run.
+assumed; the first build measures them). Each batch has 30 min of fixed steps and about 5 min per carrier. A full
+batch of 8 makes the last coupon wait six growth runs, 3.2 to 5.3 h at option C's 32 to 53 min a run
+([`../../growth/options/cycle-time.md`](../../growth/options/cycle-time.md)). Batches of 3 or 4 carriers (2 or 3
+coupons and a witness) keep every wait under 120 min (REQ-204) and still make 63 to 85 coupons a day, against C's
+27 to 44.
 
 ## 2. Why e-beam in the growth chamber is ruled out
 
-Plainly, each of the four does it:
+Yes, hydrocarbons, hydrogen, water and carbon deposits rule it out, each on its own ([literature, Q4](../../../research/edison/2026-12-29-rob-call/README.md)):
 
-- **Hydrogen and ethylene at 1 atm.** An e-beam gun runs only in high vacuum (the evaporator's interlock allows
-  high voltage below 1e-4 Torr; the CNT catalyst evaporator in In 2011 reached 4e-6 Torr). The growth chamber
-  holds about 1 atm, seven to eight orders of magnitude more. Every cycle would pump that out first.
-- **Water.** The recipe doses water (DEC-303) and the oxide reduction makes more. Water on the chamber walls is the
-  slowest gas to pump, so the base pressure after each run would be set by how long one waits.
-- **Hydrocarbons and tar.** They coat the hot tungsten filament (a tungsten filament at about 2,450 C in 1 % methane
-  forms W2C within a minute in diamond CVD) and the crucible, and get into the next nanometer of Fe.
-- **Carbon deposits.** Carbon on the gun's 10 kV insulators and feedthroughs is the arcing Rob described; flakes in
-  the crucible spit. A shutter does not protect the filament, the insulators or the crystal monitor.
+- **Hydrogen and ethylene near 1 atm.** E-beam guns run only in high vacuum: Thermionics' rod-fed gun below
+  5e-4 Torr, Oxford's mini evaporator typically below 1e-7 mbar, and this evaporator's interlock allows high voltage
+  below 1e-4 Torr. Telemark's manual for its 241 source lists arcing with the cause "Pressure is too high". The
+  growth chamber holds about 1 atm, seven or more orders of magnitude above those limits, so every cycle would first
+  pump the growth gas out.
+- **Water.** The recipe doses water (DEC-303) and the oxide reduction makes more. Water on the walls is the slowest
+  gas to pump, so the base pressure after each run would depend on how long one waits.
+- **Hydrocarbons and tar.** Thermionics: "Filament life is greatly affected by the vacuum level and the types of
+  gas present". Hot tungsten in hydrocarbons carburizes and turns brittle, and the tar would coat the crucible and
+  end up in the next nanometer of Fe.
+- **Carbon deposits.** Thermionics asks for coating build-up to be cleaned "to prevent shorting and/or
+  contamination of the e-gun source". Carbon on the gun's 10 kV insulators is the arcing Rob described. A shutter
+  protects neither the filament, the insulators nor the crystal monitor.
 
 There is also no room for a gun: the 4-pocket gun needs a 10 in. CF cross (design/substrate README section 5), and
-it coats face down while the growth heater or sled holds the coupon face up. Published shared-chamber examples ran
-both steps at low pressure (about 1 Pa of growth gas), not near 1 atm *(literature: being verified this run)*.
+it coats face down while the growth heater or sled holds the coupon face up. Every published system that deposits
+and grows without an air break either keeps the evaporator behind a gate valve with vacuum transfer (IBM's four
+chambers, Oida et al. 2011; Brookhaven's evaporator in the load lock, Carpena-Núñez et al. 2019) or grows at about
+1 Pa (Bertoni et al. 2004). None grows near 1 atm.
 
 ## 3. What air exposure does
 
-*Being filled in this run from the literature search ([`research/edison/2026-12-29-rob-call/`](../../../research/edison/2026-12-29-rob-call/)).*
+From the literature search of 2026-12-29 ([Q3](../../../research/edison/2026-12-29-rob-call/README.md); tags and page numbers there).
+
+- **BYU's process is the reference, and it goes through air.** "Hydrogen gas (H2) flows at a rate of 232 sccm in
+  order to reduce the iron oxide that forms between photolithography and growth steps" (Tanner and Jensen 2013).
+- **Air oxidizes a 1 nm Fe film, quickly and through** (Dee et al. 2019; Oida et al. 2011), and leaves adventitious
+  carbon that can change the Fe phase and growth mode from run to run (Wirth et al. 2012).
+- **With a hydrogen step, air-exposed catalyst grows forests.** Without one, at low pressure, oxidized Fe grows only
+  amorphous carbon (Bertoni et al. 2004). The closest in-situ against air-transferred comparison (Carpena-Núñez et
+  al. 2019, 1 nm Fe on 10 nm Al2O3): the Fe deposited in place grew a dense forest about 27 um tall in 10 min;
+  air-transferred samples grew sparse tubes or, with carbon on them, up to about 100 um. One sample per condition
+  and different water and carbon histories, so it is not an air-break-only test. Fe/Al2O3 kept in air for over a
+  year still grew 0.9 mm carpets (Morgan 2007).
+- **No study isolates an air-break penalty** on forest height, density or scatter, and none measures shelf life of
+  e-beam Fe on Al2O3.
+- **What does drive the spread:** water, oxygen and the reactor's history. With moisture transients kept from the
+  sample, forest-height spread was 4 to 6 % (coefficient of variation) on air-exposed catalyst, against 20 % with
+  them (Li et al. 2016); a 200 C vacuum bake before growth cut it from about 60 % to 10 % (Lee et al. 2019); a gas
+  purifier and a new coupon support cut it 17-fold (Tomaraei et al. 2021).
+- **Per-coupon deposition adds an error of its own.** Today one evaporation coats a wafer that becomes many coupons.
+  Per coupon, each coupon gets its own 1 nm film, and a nominal 1 nm e-beam Fe film can be 1.0 to 1.4 nm (Vincent
+  2014). So each coupon's thickness has to be measured: at-line (REQ-251) or on the batch's witness (REQ-201).
 
 **Why a nitrogen carrier would not keep the Fe metallic.** At 1 ppm of oxygen, nitrogen at 1 atm carries
-7.6e-4 Torr of O2, a dose of 760 langmuirs (1 L = 1e-6 Torr s) every second. Oida et al. 2011 fully oxidized
-0.3 nm of Fe with 2e-5 Torr of O2 for 250 s, 5,000 L. So a coupon in a good glove box oxidizes within seconds, and
-even the evaporator's own residual gas (mostly water at 1e-6 Torr, 1 L a second) reaches it within minutes. In
-every arrangement the growth recipe's hydrogen step, not the transfer, sets the catalyst's starting state.
+7.6e-4 Torr of O2, a dose of 760 langmuirs (1 L = 1e-6 Torr s) a second. Oida et al. 2011 fully oxidized 0.3 nm
+of Fe with 5,000 L (2e-5 Torr of O2 for 250 s), a dose such a box delivers in 7 s. A 1 nm film needs more, and in
+air it takes about 15 min (de los Arcos et al. 2009, as Edison reads it). So nitrogen slows the oxidation but does
+not stop it (our estimate). A glove-box-grade path would also cost far more than the purged hoods costed here:
+glove boxes list at about $36,000 to $72,000 each and a UHV suitcase at CHF 54,500 (literature, Q4). In every
+arrangement the growth recipe's hydrogen step, not the transfer, sets the catalyst's starting state.
+
+**What the instrument can do about it.** Log every coupon's minutes in air (REQ-204), keep them short with small
+batches, and run the cheap test the literature proposes: split one batch into coupons kept in vacuum or nitrogen and
+coupons left in air for minutes, days and months, and grow them in random order in one stabilized tube. If the wait
+matters, arrangement 3 is the fix.
 
 ## 4. What the loop gains from choosing thickness per coupon
 

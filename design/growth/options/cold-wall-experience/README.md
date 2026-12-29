@@ -16,12 +16,16 @@ much more than hot-wall ones.
   and the coating lands on the tube and its window flats, which an air burn-out clears (DEC-343). Both options
   share the low-voltage sensors on the cold exhaust.
 - **Plasma arcing does not carry over to any option.** We grow near 1 atm with no plasma. The only voltage in the
-  gas is the cell heater's supply, which cannot exceed 20 V, well below what any gas needs to break down at any
-  pressure (section 2). A carbon bridge can still short a lead and spark briefly as it burns open.
-- **No published number separates hot-wall from cold-wall uptime** (section 3), so Rob's observation stays as
-  experience. The operations model shows what it would cost: one unplanned cleaning of the cell's wiring every
-  125 hot hours (about every two weeks) costs 8.9 % of the tested forests (5,160 a year against 5,661) and adds 1.5
-  to 4.1 USD per forest; one a week costs 16.8 %.
+  gas is the cell heater's supply, at most 20 V, and no gas breaks down below 137 V at any pressure (section 2).
+  What does carry over to A and B is an arc where a carbon-coated lead opens under current: carbon holds an arc at
+  20 V. Capping the heater supply at 12 V (the button takes 8 to 10 V at the supply's full 10 A) would keep such an
+  arc from holding.
+- **No published study compares hot-wall and cold-wall uptime** (section 3). The closest numbers lean Rob's way
+  but mix in other differences: in a 1989 survey of 20 fabs, cold-wall epitaxy reactors were available 67 % of the
+  time against 87 % for hot-wall diffusion furnaces. So Rob's observation stays as experience. The operations
+  model shows what it would cost: one unplanned cleaning of the cell's wiring every 125 hot hours (about every two
+  weeks) costs 8.9 % of the tested forests (5,160 a year against 5,661) and adds 1.5 to 4.1 USD per forest; one a
+  week costs 16.8 %.
 - **Records:** Rob's experience is now evidence on DEC-301 and DEC-340; RISK-354 (carbon on the cell's wiring) and
   RISK-355 (more downtime than modeled) are new. The questions he has answered are cut from
   [`outreach/rob-cold-wall-reply.md`](../../../../outreach/rob-cold-wall-reply.md).
@@ -50,9 +54,13 @@ RISK-381). Those cost cycle time and a spare tube, not a vented cell.
 
 **Controls added for A and B (RISK-354):** POC-302's soak in the growth gas logs the lead, bead and connector
 temperatures and the heater's insulation resistance; a start-of-day check of the heater's resistance and its
-insulation (lead to lead, lead to ground, thermocouple to heater) before the first run; a spare lead set on the
-shelf. HeatWave rates the button for 1200 C in oxygen, so an air burn-out of the heater itself may clear its face
-and the hottest part of the leads; whether the copper runs and BeCu connectors survive one is a POC-302 question.
+insulation (lead to lead, lead to ground, thermocouple to heater) before the first run; the heater supply's voltage
+limit at 12 V (section 2); a spare lead set on the shelf. HeatWave builds most heaters "shielded from but not
+sealed from the chamber atmosphere" and offers sealed, purged versions (its TB-212 note), which is worth asking in
+the G11 quote. HeatWave rates the button for 1200 C in oxygen, so an air burn-out of the heater itself may clear its
+face and the hottest part of the leads; whether the copper runs and BeCu connectors survive one is a POC-302
+question. A heater maker's patent shows the cost of hot terminals in hydrogen: a terminal at 480 C corroded open
+after 75 h, while one kept at 150 to 200 C ran 200 h unchanged (Shin-Etsu EP 1 753 014).
 
 ## 2. Which of Rob's problems carry over
 
@@ -63,21 +71,44 @@ and the hottest part of the leads; whether the copper runs and BeCu connectors s
 | Plasma arcing | no: no plasma, near 1 atm, at most 20 V in the gas | no: no heater voltage in the gas |
 | Cold-wall tools idle more | plausible: every cleaning means venting and opening the cell (RISK-355, section 3) | C's own downtime is the bakes, a spare tube and the transfer arms (RISK-344, RISK-352) |
 
-**Why arcing does not carry over.** A gas breaks down (a glow, plasma or arc through the gas) only above a minimum
-voltage that depends on the gas and on pressure times gap (Paschen's law). Low-pressure tools sit near that
-minimum, a few hundred volts, so a heater on mains voltage or a plasma electrode can strike a discharge, and carbon
-whiskers or flakes start arcs. At 1 atm and millimeter gaps breakdown takes kilovolts. The cell heater's supply
-(TDK-Lambda Z20-10-U, G84) cannot exceed 20 V, and its full 10 A takes 8 to 10 V across the button's 0.8 to 1 ohm; the thermocouples
-carry millivolts; the furnaces' 120 V elements sit in air outside the tube. What remains possible at 20 V is an
-ordinary spark where a carbon bridge or a loose crimp breaks under current. The one part of this project that
-would bring Rob's arcing back is an electron-beam gun (4 to 10 kV) in the growth chamber, which is why the catalyst
-study rules that arrangement out
+**Why plasma arcing does not carry over.** A gas breaks down (a glow, plasma or arc through the gas) only above a
+minimum voltage that depends on the gas and on pressure times gap (Paschen's law). The minima are 137 V for argon,
+156 V for helium, about 280 V for nitrogen, 273 to 290 V for hydrogen and 327 V for air; no data were found for
+ethylene ([literature, Q2](../../../../research/edison/2026-12-29-rob-call/README.md)). Low-pressure tools sit near that minimum, where a mains-voltage heater (120 V AC
+peaks at 170 V) or a plasma supply can strike a discharge. Near 1 atm a 1 mm gap needs kilovolts. The cell heater's
+supply (TDK-Lambda Z20-10-U, G84) cannot exceed 20 V, and its full 10 A takes 8 to 10 V across the button's 0.8 to
+1 ohm; the thermocouples carry millivolts; the furnaces' 120 V elements sit in air outside the tube.
+
+**What does carry over: shorts, and an arc at an opened lead.** Carbon conducts at any voltage, so a coated bead or
+insulator leaks current and then shorts, whatever the pressure. And once current flows, a low voltage can hold an
+arc where a lead or crimp parts: the minimum arc at 1 atm is 13 V and 0.45 A between copper contacts and 20 V and
+0.01 A between carbon ones (Martel 2018, citing the Ignition Handbook). A supply in constant-current mode raises its
+voltage toward its limit when the circuit opens. Setting the Z20-10's voltage limit at 12 V, above the 8 to 10 V
+the button needs and below both minima, would keep such an arc from holding (agent-proposed, added to RISK-354's
+controls). The one part of this project that would bring Rob's plasma arcing back is the evaporator's 10 kV e-beam
+gun inside the growth chamber, which is why the catalyst study rules that arrangement out
 ([`design/substrate/catalyst-module/README.md`](../../../substrate/catalyst-module/README.md)).
 
 ## 3. Uptime and idle time, and how much it matters
 
-**Published data.** *(literature search of 2026-12-29, being filled in this run:
-[`research/edison/2026-12-29-rob-call/`](../../../../research/edison/2026-12-29-rob-call/))*
+**Published data** ([literature, Q1](../../../../research/edison/2026-12-29-rob-call/README.md)). No study compares hot-wall and cold-wall CVD tools on uptime,
+availability or idle time. What exists are proxies, each mixed with other differences:
+
+- **A 1989 survey of 20 fabs** (Dataquest): cold-wall epitaxy reactors were available 67 % of the time (mean time
+  between failures 64 h), hot-wall diffusion furnaces 87 % (566 h), all CVD tools 78 %. But physical vapor
+  deposition tools, which have no hot walls either, were almost as low (69 %), and epitaxy differs in chemistry and
+  temperature too.
+- **Furnace makers** report 94 % uptime for hot-wall LPCVD furnaces and blame single-wafer tools' shorter time
+  between failures on their automation, not their cold walls (Helms et al. 1999); a fab model gave both types about
+  the same availability (Claasen et al. 1998).
+- **The one cold-wall carbon tool with records**, Stanford's Aixtron Black Magic (graphene), ran over 100 growths
+  without a major clean, then logged a heater short to ground with arcing after its top heater warped. Its clean
+  means taking the heater stack apart over at least 3 days, once or twice a year. In a cold wall the deposits that
+  need cleaning sit on the heater stack.
+- **Hot walls have their own cleaning:** forest papers bake the tube in air before every run, and hot-wall LPCVD
+  tubes are cleaned every 10 to 20 deposition hours.
+
+So Rob's observation stays as experience, and the sweep below asks what it would cost if it holds here.
 
 **Sensitivity.** The operations model ([`operations/`](../../../../operations/README.md): a one-year simulation of
 the cell on BYU's staffed calendar, with the proposed 72-pocket hotel running unattended at night) already counts

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-29",
+  "client": "edison-client 0.19.0",
+  "endpoint": "https://api.platform.edisonscientific.com",
+  "jobs": {
+    "q1-uptime-hot-vs-cold": "job-futurehouse-paperqa3",
+    "q2-heater-failure-modes": "job-futurehouse-paperqa3",
+    "q3-catalyst-air-exposure": "job-futurehouse-paperqa3",
+    "q4-ebeam-in-situ": "job-futurehouse-paperqa3"
+  },
+  "tasks": {
+    "q1-uptime-hot-vs-cold": "dea3704e-a590-400d-9b04-e53cbbb03791",
+    "q2-heater-failure-modes": "ca267120-16c7-4d81-af00-665afcdd7552",
+    "q3-catalyst-air-exposure": "fde138e2-63b8-4e49-9641-275cf8a4d507",
+    "q4-ebeam-in-situ": "6b71fc7b-027b-43c0-93c7-0e9e772c3274"
+  },
+  "submitted_at": {
+    "q1-uptime-hot-vs-cold": "2026-12-29T01:20:46Z",
+    "q2-heater-failure-modes": "2026-12-29T01:20:47Z",
+    "q3-catalyst-air-exposure": "2026-12-29T01:20:47Z",
+    "q4-ebeam-in-situ": "2026-12-29T01:20:48Z"
+  },
+  "errors": {}
+}

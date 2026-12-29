@@ -1,0 +1,1108 @@
+[
+ {
+  "i": 0,
+  "role": "user",
+  "text": "Use the tools to answer the question: Context: we are designing an autonomous instrument that grows vertically aligned carbon nanotube (CNT) forests on silicon coupons (Fe about 1 nm on Al2O3 about 10 nm, both by electron-beam evaporation; ethylene and hydrogen near atmospheric pressure, about 1 kPa above; 700 to 800 C; no plasma). The team is choosing between a hot-wall quartz tube furnace and a cold-wall cell (a 1 in. resistive button heater inside a water-cooled stainless steel vacuum cross, with a tube furnace preheating the gas). The PI's group reports that cold-wall low-pressure CVD systems gave them trouble (carbon deposited on heater wires and insulators causing shorts, plasma arcing), that cold-wall tools sat idle more than hot-wall furnaces in facilities he has seen, and he would like the catalyst (Al2O3 then Fe) deposited in place so the closed loop can change it. Question: can an electron-beam evaporator share a chamber with CNT or graphene CVD (ethylene, hydrogen, water vapor, carbon deposits, near atmospheric pressure during growth), or must it sit in a separate high-vacuum chamber joined by a gate valve and a transfer arm? Cover filament carburization or oxidation, source and crucible contamination, the base pressure an electron-beam gun needs, outgassing and pump-down time after growth, and deposits on shutters and crystal monitors. Give precedents where catalyst deposition (electron-beam, sputtering, pulsed laser deposition, thermal evaporation) and CVD growth, or thin-film deposition and characterization, were linked without an air break: cluster tools, in-situ XPS/CVD systems, combinatorial catalyst libraries, autonomous thin-film laboratories with vacuum robot transfer (for example Shimizu, Hitosugi et al. 2020 APL Materials), vacuum suitcases and inert-gas sample carriers. Give numbers and DOIs.\n\nStart by making a plan, and update the plan as you go. Your answer will be returned to the user when all plan objectives are completed. Be thorough and ensure your evidence matches the user's question."
+ },
+ {
+  "i": 1,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_TC92YygjjdpYAhW8wqvYqoXp",
+    "name": "create_plan",
+    "arguments": "{\"plan_json\": \"{\\\"objectives\\\":[{\\\"id\\\":1,\\\"objective\\\":\\\"Find quantitative e-beam gun vacuum requirements and contamination mechanisms in hydrocarbon/hydrogen/water CNT CVD environments.\\\",\\\"rationale\\\":\\\"Decide chamber compatibility from hardware constraints rather than analogy.\\\",\\\"status\\\":\\\"in-progress\\\"},{\\\"id\\\":2,\\\"objective\\\":\\\"Find directly documented integrated CNT/graphene catalyst deposition\\u2013CVD and XPS/CVD examples with pressures, transfer architecture and DOI.\\\",\\\"rationale\\\":\\\"Establish credible precedents and distinguish same-vessel from vacuum-connected chambers.\\\",\\\"status\\\":\\\"pending\\\"},{\\\"id\\\":3,\\\"objective\\\":\\\"Find autonomous and air-free transfer examples including Shimizu Hitosugi 2020, vacuum suitcases and inert carriers; evaluate hot-wall versus cold-wall design and turnaround.\\\",\\\"rationale\\\":\\\"Make recommendation applicable to closed-loop autonomous workflow.\\\",\\\"status\\\":\\\"pending\\\"},{\\\"id\\\":4,\\\"objective\\\":\\\"Verify citations and numbers, inspect relevant schematic if available, construct evidence-based comparison artifact, and submit cited technical answer.\\\",\\\"rationale\\\":\\\"Ensure quantitative, appropriately qualified answer and include visual evidence when useful.\\\",\\\"status\\\":\\\"pending\\\"}]}\"}"
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "role": "tool",
+  "tool_call_id": "call_TC92YygjjdpYAhW8wqvYqoXp",
+  "chars": 1602,
+  "sha256": "2c7ec7bb209fe50df6cdf1fdf5ab1cf4992b4e99c423ab5843003cecd4f10bc5",
+  "cites": [],
+  "text": "Plan registered and formatted correctly, with some modifications:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find quantitative e-beam gun vacuum requirements and contamination mechanisms in hydrocarbon/hydrogen/water CNT CVD environments.\",\n      \"rationale\": \"Decide chamber compatibility from hardware constraints rather than analogy.\",\n      \"status\": \"in-progress\",\n      \"result\": null,\n      \"evaluation\": null\n    },\n    {\n      \"id\": 2,\n      \"objective\": \"Find directly documented integrated CNT/graphene catalyst deposition–CVD and XPS/CVD examples with pressures, transfe"
+ },
+ {
+  "i": 3,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_nsLDayOwsQ7DdJVRWSjJcRgs",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"electron beam evaporation gun operating pressure 10-5 Torr filament contamination hydrocarbons water vapor crucible source pressure CVD integrated\"}"
+   },
+   {
+    "id": "call_QWxY1iPR84hlxy8yI0Ei1zV1",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"Shimizu Hitosugi 2020 APL Materials autonomous thin film laboratory vacuum robot transfer DOI\"}"
+   },
+   {
+    "id": "call_vCbybS4SYTOgrPiBPtVFsfBu",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"carbon nanotube forest electron beam evaporation Fe Al2O3 catalyst in situ CVD same chamber vacuum transfer cluster tool\"}"
+   },
+   {
+    "id": "call_CRISmSAulA5vZP558QPhat73",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"graphene CVD electron beam evaporated catalyst same chamber vacuum integrated XPS CVD transfer gas pressure\"}"
+   },
+   {
+    "id": "call_8bBm47S8DFQs4uQ8wpPWDJty",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"electron beam evaporation filament oxidation carburization hydrocarbon water vapor electron beam gun deposits quartz crystal monitor shutter CVD\"}"
+   },
+   {
+    "id": "call_JHieaBSfOZUqSMGI0h7NU0BP",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"vacuum suitcase inert gas transfer sample carriers in situ XPS CVD catalyst combinatorial library nanotube DOI\"}"
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "role": "tool",
+  "tool_call_id": "call_nsLDayOwsQ7DdJVRWSjJcRgs",
+  "chars": 13565,
+  "sha256": "f79a72510fd6b73906b20a4d7afe9a4d471dda3da3dbbb997103582f75cc42c9",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Vacuum coating technologies\nValid Text Names:\n'mattox2002vacuumcoatingtechnologies pages 1-4', 'mattox2002vacuumcoatingtechnologies pages 4-5', 'mattox2002vacuumcoatingtechnologies pages 5-7', 'mattox2002vacuumcoatingtechnologies pages 7-8', 'mattox2002vacuumcoatingtechnologies pages 8-10', 'mattox2002vacuumcoatingtechnologies pages 10-11', 'mattox2002vacuumcoatingtechnologies pages 11-13', 'mattox2002vacuumcoatingtechnologies pages 13-14', 'mattox2002vacuumcoatingtechnologies pages 14-16', 'mattox2002vacuumcoatingtechnologies pages 16-18', 'mattox2002vacuumcoatingtechn"
+ },
+ {
+  "i": 5,
+  "role": "tool",
+  "tool_call_id": "call_QWxY1iPR84hlxy8yI0Ei1zV1",
+  "chars": 43902,
+  "sha256": "387a315ed166c35f73abe734b5879269181fd395cb4d2485c6f6acc5e3039e28",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Autonomous materials synthesis by machine learning and robotics\nValid Text Names:\n'shimizu2020autonomousmaterialssynthesis pages 1-3', 'shimizu2020autonomousmaterialssynthesis pages 3-4', 'shimizu2020autonomousmaterialssynthesis pages 4-5', 'shimizu2020autonomousmaterialssynthesis pages 5-7', 'shimizu2020autonomousmaterialssynthesis pages 7-7'\n\nBibTex:\n@article{shimizu2020autonomousmaterialssynthesis,\n    author = \"Shimizu, Ryota and Kobayashi, Shigeru and Watanabe, Yuki and Ando, Yasunobu and Hitosugi, Taro\",\n    title = \"Autonomous materials synthesis by machine learn"
+ },
+ {
+  "i": 6,
+  "role": "tool",
+  "tool_call_id": "call_vCbybS4SYTOgrPiBPtVFsfBu",
+  "chars": 32000,
+  "sha256": "47266a0cb275a20954cd750f3446babc411ba93e2857ef7bb2f8269748249a37",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Controlled Synthesis of Low Dimensional Carbon Nanomaterials via Chemical Vapor Deposition\nValid Text Names:\n'ning2017controlledsynthesisof pages 1-7', 'ning2017controlledsynthesisof pages 7-11', 'ning2017controlledsynthesisof pages 11-16', 'ning2017controlledsynthesisof pages 16-21', 'ning2017controlledsynthesisof pages 21-27', 'ning2017controlledsynthesisof pages 27-31', 'ning2017controlledsynthesisof pages 31-35', 'ning2017controlledsynthesisof pages 35-38', 'ning2017controlledsynthesisof pages 38-42', 'ning2017controlledsynthesisof pages 42-46', 'ning2017controlleds"
+ },
+ {
+  "i": 7,
+  "role": "tool",
+  "tool_call_id": "call_CRISmSAulA5vZP558QPhat73",
+  "chars": 42989,
+  "sha256": "e9ed169d47abedfb1202fd1c224acf04d903daef534841213af513fe5b63a8f4",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Reproducible graphene synthesis by oxygen-free chemical vapour deposition.\nValid Text Names:\n'amontree2024reproduciblegraphenesynthesis pages 1-2', 'amontree2024reproduciblegraphenesynthesis pages 2-3', 'amontree2024reproduciblegraphenesynthesis pages 3-4', 'amontree2024reproduciblegraphenesynthesis pages 4-5', 'amontree2024reproduciblegraphenesynthesis pages 5-6', 'amontree2024reproduciblegraphenesynthesis pages 6-6', 'amontree2024reproduciblegraphenesynthesis pages 6-7', 'amontree2024reproduciblegraphenesynthesis pages 7-8', 'amontree2024reproduciblegraphenesynthesis "
+ },
+ {
+  "i": 8,
+  "role": "tool",
+  "tool_call_id": "call_8bBm47S8DFQs4uQ8wpPWDJty",
+  "chars": 18110,
+  "sha256": "5d3859b06c04e18a26fb654877faf7a2ffb8b8d677d271da51b22a9e7907d0c9",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Reliable Growth of Vertically Aligned Carbon Nanotube Arrays by Chemical Vapor Deposition and In-situ Measurement of Fundamental Growth Kinetics in Oxygen …\nValid Text Names:\n'in2011reliablegrowthofb pages 1-6', 'in2011reliablegrowthofb pages 6-9', 'in2011reliablegrowthofb pages 9-11', 'in2011reliablegrowthofb pages 11-16', 'in2011reliablegrowthofb pages 16-19', 'in2011reliablegrowthofb pages 19-21', 'in2011reliablegrowthofb pages 21-24', 'in2011reliablegrowthofb pages 24-26', 'in2011reliablegrowthofb pages 26-28', 'in2011reliablegrowthofb pages 28-31', 'in2011reliableg"
+ },
+ {
+  "i": 9,
+  "role": "tool",
+  "tool_call_id": "call_JHieaBSfOZUqSMGI0h7NU0BP",
+  "chars": 28259,
+  "sha256": "01025e522f6dd5de9d4538b89e40d09306b907c2984e27f10f443a2c17ebff72",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Carbon Nanotubes grown by chemical vapour deposition: a catalyst activation study\nValid Text Names:\n'cecilia2008carbonnanotubesgrown pages 1-8', 'cecilia2008carbonnanotubesgrown pages 8-15', 'cecilia2008carbonnanotubesgrown pages 15-18', 'cecilia2008carbonnanotubesgrown pages 18-23', 'cecilia2008carbonnanotubesgrown pages 23-27', 'cecilia2008carbonnanotubesgrown pages 27-31', 'cecilia2008carbonnanotubesgrown pages 31-35', 'cecilia2008carbonnanotubesgrown pages 35-39', 'cecilia2008carbonnanotubesgrown pages 39-45', 'cecilia2008carbonnanotubesgrown pages 45-51', 'cecilia2"
+ },
+ {
+  "i": 10,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_SlAqkDa52o8dmL9J7tATRUrb",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Extract exact evidence and numerical pressures for electron-beam evaporator Fe/Al2O3 catalyst deposition before CNT CVD (including whether separate chamber or sample moved); e-beam filament/gun operating base pressure, hydrocarbons/water contamination, shutter QCM deposits; and exact Shimizu 2020 vacuum robotic system workflow, its pressure and rate. Provide DOI where known.\", \"text_name_focus_list\": [\"in2011reliablegrowthofa pages 26-28\", \"shimizu2020autonomousmaterialssynthesis pages 1-3\", \"shimizu2020autonomousmaterialssynthesis pages 3-4\", \"hart2006growthofconformal pages 2-5\", \"harris2024autonomoussynthesisof pages 5-10\", \"weatherup2012onthemechanisms pages 2-3\"]}"
+   }
+  ]
+ },
+ {
+  "i": 11,
+  "role": "tool",
+  "tool_call_id": "call_SlAqkDa52o8dmL9J7tATRUrb",
+  "chars": 12684,
+  "sha256": "64e62adaf528317d3a1ca538613a2a2df4d2cd91b9a2cd8f78ad2d4c9ec23d81",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000000\n\nFrom text 'cecilia2008carbonnanotubesgrown pages 161-165'.\n\nM Cecilia. Carbon nanotubes grown by chemical vapour deposition: a catalyst activation study. Unknown journal, 2008.\n\nThe excerpt documents Fe catalyst deposition on Al2O3/SiO2/Si in an ultrahigh-vacuum experimental chamber. The Al2O3 layer was 10 nm thick and sputtered onto 200 nm SiO2/Si. Fe was deposited in situ at room temperature by electron-bombardment sublimation from heated 99.9% Aldrich filaments, at approximately 0.1 nm/h, with an evaporation pressure of about 5 × 10^-9 m"
+ },
+ {
+  "i": 12,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_faMtdUa0alVcQObvNzsaB060",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"carbon nanotubes\\\" \\\"sputtering\\\" \\\"CVD\\\" \\\"cluster\\\" vacuum transfer catalyst deposition\"}"
+   },
+   {
+    "id": "call_Rp12EgcabUy6AZs1hvnvCEos",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"nanotubes\\\" \\\"pulsed laser deposition\\\" \\\"in situ\\\" \\\"CVD\\\" catalyst no air\"}"
+   },
+   {
+    "id": "call_j4scWgnUypGFAimgvZWxT0BX",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"carbon nanotube\\\" \\\"combinatorial\\\" catalyst \\\"sputtering\\\" CVD library screening\"}"
+   },
+   {
+    "id": "call_HNjmThCRIRowOAGNcZdEiNIy",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"in situ XPS chemical vapor deposition CNT catalyst furnace separate chamber differential pumping Weatherup Hofmann\"}"
+   },
+   {
+    "id": "call_hO8p7uJ3FiYYqNJWhAf4k61a",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"vacuum suitcase transfer samples XPS CVD graphene DOI portable vacuum suitcase inert atmosphere glovebox\"}"
+   },
+   {
+    "id": "call_oW7Y29mauGWAElMl4ia6e5UF",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"electron beam evaporator hydrocarbon background pressure 10^-5 Torr electron gun arc vacuum cathode contamination tungsten filament water\"}"
+   },
+   {
+    "id": "call_tzN6UfONujJEvGVptuDKBFKt",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"CVD graphene CNT e-beam deposition coupled reactor vacuum chamber isolated gate valve transfer arm\"}"
+   },
+   {
+    "id": "call_SqtnszK3DkkW9zGS93HfmmH9",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"carbon nanotubes growth deposited catalyst without exposure to air vacuum interconnected sputtering thermal CVD\"}"
+   }
+  ]
+ },
+ {
+  "i": 13,
+  "role": "tool",
+  "tool_call_id": "call_faMtdUa0alVcQObvNzsaB060",
+  "chars": 26768,
+  "sha256": "68b853a172092079d1d41d3be1093fe7abcc08294cfe3cf243307dc527fb4e41",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Growth, Characterization, and Application of Vertically Aligned Carbon Nanotubes Using the RF-Magnetron Sputtering Method\nValid Text Names:\n'aleksanyan2023growthcharacterizationand pages 1-2', 'aleksanyan2023growthcharacterizationand pages 2-3', 'aleksanyan2023growthcharacterizationand pages 3-5', 'aleksanyan2023growthcharacterizationand pages 5-7', 'aleksanyan2023growthcharacterizationand pages 7-8', 'aleksanyan2023growthcharacterizationand pages 8-9', 'aleksanyan2023growthcharacterizationand pages 9-10', 'aleksanyan2023growthcharacterizationand pages 10-10'\n\nBibTex:\n@"
+ },
+ {
+  "i": 14,
+  "role": "tool",
+  "tool_call_id": "call_Rp12EgcabUy6AZs1hvnvCEos",
+  "chars": 22458,
+  "sha256": "693ef81c3cbd44b9a94db5d07d967188ca0a2b86a397cae45e988d6d11dfb104",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Catalytic chemical vapor deposition of single-wall carbon nanotubes at low temperatures.\nValid Text Names:\n'cantoro2006catalyticchemicalvapor pages 1-2', 'cantoro2006catalyticchemicalvapor pages 2-4', 'cantoro2006catalyticchemicalvapor pages 4-5', 'cantoro2006catalyticchemicalvapor pages 5-6'\n\nBibTex:\n@article{cantoro2006catalyticchemicalvapor,\n    author = \"Cantoro, Mirco and Hofmann, Stephan and Pisana, Simone and Scardaci, Vittorio and Parvez, Atlus and Ducati, Caterina and Ferrari, Andrea C. and Blackburn, Arthur M. and Wang, Kai-You and Robertson, John\",\n    title "
+ },
+ {
+  "i": 15,
+  "role": "tool",
+  "tool_call_id": "call_j4scWgnUypGFAimgvZWxT0BX",
+  "chars": 25412,
+  "sha256": "114ada92b6cf4660baab6122aa481ad0415c02cd3e1e3a4fb698ab81920565eb",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. A simple combinatorial method to discover Co–Mo binary catalysts that grow vertically aligned single-walled carbon nanotubes\nValid Text Names:\n'noda2006asimplecombinatorial pages 1-3', 'noda2006asimplecombinatorial pages 3-6', 'noda2006asimplecombinatorial pages 6-6'\n\nBibTex:\n@article{noda2006asimplecombinatorial,\n    author = \"Noda, Suguru and Sugime, Hisashi and Osawa, Toshio and Tsuji, Yoshiko and Chiashi, Shohei and Murakami, Yoichi and Maruyama, Shigeo\",\n    title = \"A simple combinatorial method to discover Co–Mo binary catalysts that grow vertically aligned singl"
+ },
+ {
+  "i": 16,
+  "role": "tool",
+  "tool_call_id": "call_HNjmThCRIRowOAGNcZdEiNIy",
+  "chars": 33816,
+  "sha256": "06ff397186155903ba5cbe82f3ea1566b4ad805e7fa4894a6acff6933378a8e8",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Co-catalytic absorption layers for controlled laser-induced chemical vapor deposition of carbon nanotubes.\nValid Text Names:\n'michaelis2014cocatalyticabsorptionlayers pages 1-4', 'michaelis2014cocatalyticabsorptionlayers pages 4-7', 'michaelis2014cocatalyticabsorptionlayers pages 7-10', 'michaelis2014cocatalyticabsorptionlayers pages 10-13', 'michaelis2014cocatalyticabsorptionlayers pages 13-21', 'michaelis2014cocatalyticabsorptionlayers pages 21-25', 'michaelis2014cocatalyticabsorptionlayers pages 25-27', 'michaelis2014cocatalyticabsorptionlayers pages 27-28'\n\nBibTex:\n"
+ },
+ {
+  "i": 17,
+  "role": "tool",
+  "tool_call_id": "call_hO8p7uJ3FiYYqNJWhAf4k61a",
+  "chars": 32329,
+  "sha256": "67c5408dd89daa5525ffa971d15d05fcba53884642580c6e076ebeec4949f931",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Versatile, Low-Cost, and Portable 2D Material Transfer Setup with a Facile and Highly Efficient DIY Inert-Atmosphere Glove Compartment Option\nValid Text Names:\n'buapan2021versatilelowcostand pages 1-2', 'buapan2021versatilelowcostand pages 2-3', 'buapan2021versatilelowcostand pages 3-4', 'buapan2021versatilelowcostand pages 4-5', 'buapan2021versatilelowcostand pages 5-7', 'buapan2021versatilelowcostand pages 7-8', 'buapan2021versatilelowcostand pages 8-9', 'buapan2021versatilelowcostand pages 9-11', 'buapan2021versatilelowcostand pages 11-12', 'buapan2021versatilelowcos"
+ },
+ {
+  "i": 18,
+  "role": "tool",
+  "tool_call_id": "call_oW7Y29mauGWAElMl4ia6e5UF",
+  "chars": 22082,
+  "sha256": "63d708a61774bdc34980427d63afa551beaa78a5add473512d91fe61b2d1d4de",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Equipment for the production and assessment of thin-film display devices\nValid Text Names:\n'martin1970equipmentforthe pages 1-10', 'martin1970equipmentforthe pages 10-17', 'martin1970equipmentforthe pages 17-26', 'martin1970equipmentforthe pages 26-35', 'martin1970equipmentforthe pages 35-42', 'martin1970equipmentforthe pages 42-50', 'martin1970equipmentforthe pages 50-57', 'martin1970equipmentforthe pages 57-65', 'martin1970equipmentforthe pages 65-72', 'martin1970equipmentforthe pages 72-78', 'martin1970equipmentforthe pages 78-84', 'martin1970equipmentforthe pages 84"
+ },
+ {
+  "i": 19,
+  "role": "tool",
+  "tool_call_id": "call_tzN6UfONujJEvGVptuDKBFKt",
+  "chars": 20163,
+  "sha256": "218a8b819ff2bb09f2cc2358d843706b0bbde9c97817f71371bb4fe1faf194aa",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Methods of growth and transfer of carbon nanotubes onto substrates for advanced electrical and electronic applications\nValid Text Names:\n'ng2022methodsofgrowth pages 1-7', 'ng2022methodsofgrowth pages 7-11', 'ng2022methodsofgrowth pages 11-15', 'ng2022methodsofgrowth pages 15-19', 'ng2022methodsofgrowth pages 19-24', 'ng2022methodsofgrowth pages 24-29', 'ng2022methodsofgrowth pages 29-35', 'ng2022methodsofgrowth pages 35-41', 'ng2022methodsofgrowth pages 41-46', 'ng2022methodsofgrowth pages 46-52', 'ng2022methodsofgrowth pages 52-57', 'ng2022methodsofgrowth pages 57-64'"
+ },
+ {
+  "i": 20,
+  "role": "tool",
+  "tool_call_id": "call_SqtnszK3DkkW9zGS93HfmmH9",
+  "chars": 25312,
+  "sha256": "6cee4afd8e0e8d479975416c50746d4cc32586f9d93a3b550a4e0c181e9e3972",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Protected catalyst growth of graphene and carbon nanotubes\nValid Text Names:\n'ahmad2019protectedcatalystgrowth pages 1-7', 'ahmad2019protectedcatalystgrowth pages 7-11', 'ahmad2019protectedcatalystgrowth pages 11-14', 'ahmad2019protectedcatalystgrowth pages 14-21', 'ahmad2019protectedcatalystgrowth pages 21-26', 'ahmad2019protectedcatalystgrowth pages 26-30', 'ahmad2019protectedcatalystgrowth pages 30-33', 'ahmad2019protectedcatalystgrowth pages 33-33'\n\nBibTex:\n@article{ahmad2019protectedcatalystgrowth,\n    author = \"Ahmad, Muhammad and Anguita, José V. and Ducati, C. a"
+ },
+ {
+  "i": 21,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_AT4EkTzTHVIMMtPrOA76YXlh",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find precise experimentally demonstrated architectures and conditions for *no air break* catalyst film evaporation or sputter or thermal evaporation then thermal CVD CNT growth, distinguishing same vacuum vessel, gate-isolated transfer, and sequential sputter films only. Focus Bertoni Cepek 2004, H\\u00f6vel 2002, Cantoro 2006, Noda 2006, Weatherup 2012, Bayer 2011, and Shimizu 2020. Extract DOI, pressure and catalyst thickness.\"}"
+   }
+  ]
+ },
+ {
+  "i": 22,
+  "role": "tool",
+  "tool_call_id": "call_AT4EkTzTHVIMMtPrOA76YXlh",
+  "chars": 5296,
+  "sha256": "df8a4b2b70cd9d6463d9ef58d5d74752b037869efef069a22478e3921ff3e06a",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000008\n\nFrom text 'in2011reliablegrowthofb pages 24-26'.\n\nJB In. Reliable growth of vertically aligned carbon nanotube arrays by chemical vapor deposition and in-situ measurement of fundamental growth kinetics in oxygen …. Unknown journal, 2011.\n\nThe excerpt provides partial process details for Bayer (2011), but it does not establish the requested no-air-break architectures, DOI values, or thermal-CVD growth conditions, and it does not compare Bertoni Cepek (2004), Hövel (2002), Cantoro (2006), Noda (2006), Weatherup (2012), Bayer (2011), and Shimi"
+ },
+ {
+  "i": 23,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_3InmYJ6NeKGGu6BNEKLfcLxe",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"bertoni2004growthofmultiwall pages 1-3\", \"bertoni2004growthofmultiwall pages 3-4\", \"hovel2002growthmechanismsof pages 1-3\", \"shimizu2020autonomousmaterialssynthesis pages 1-3\", \"weatherup2012onthemechanisms pages 2-3\", \"noda2006asimplecombinatorial pages 1-3\", \"cantoro2006catalyticchemicalvapor pages 2-4\", \"harris2024autonomoussynthesisof pages 5-10\"]}"
+   }
+  ]
+ },
+ {
+  "i": 24,
+  "role": "tool",
+  "tool_call_id": "call_3InmYJ6NeKGGu6BNEKLfcLxe",
+  "chars": 70949,
+  "sha256": "5d77ccd919453710aa09aa3970bef8390c73a0a6b3a9f15ec5451ae14130cfd5",
+  "cites": [
+   {
+    "doc": "harris2024autonomoussynthesisof",
+    "pages": "5-10",
+    "context_id": "pqac-00000011"
+   },
+   {
+    "doc": "shimizu2020autonomousmaterialssynthesis",
+    "pages": "1-3",
+    "context_id": "pqac-00000012"
+   },
+   {
+    "doc": "weatherup2012onthemechanisms",
+    "pages": "2-3",
+    "context_id": "pqac-00000013"
+   },
+   {
+    "doc": "bertoni2004growthofmultiwall",
+    "pages": "1-3",
+    "context_id": "pqac-00000014"
+   },
+   {
+    "doc": "bertoni2004growthofmultiwall",
+    "pages": "3-4",
+    "context_id": "pqac-00000015"
+   },
+   {
+    "doc": "noda2006asimplecombinatorial",
+    "pages": "1-3",
+    "context_id": "pqac-00000016"
+   },
+   {
+    "doc": "hovel2002growthmechanismsof",
+    "pages": "1-3",
+    "context_id": "pqac-00000017"
+   },
+   {
+    "doc": "cantoro2006catalyticchemicalvapor",
+    "pages": "2-4",
+    "context_id": "pqac-00000018"
+   }
+  ]
+ },
+ {
+  "i": 25,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_luQS1Uet6CYRJVw5Mr3cEQ7t",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 1, \"updated_plan_objective_json\": \"{\\\"id\\\":1,\\\"objective\\\":\\\"Find quantitative e-beam gun vacuum requirements and contamination mechanisms in hydrocarbon/hydrogen/water CNT CVD environments.\\\",\\\"rationale\\\":\\\"Decide chamber compatibility from hardware constraints rather than analogy.\\\",\\\"status\\\":\\\"in-progress\\\",\\\"result\\\":\\\"Located e-beam CNT Fe base pressure 4e-6 Torr; direct-heated filament Fe CNT same-vessel 1e-8 mbar base and 1e-2 mbar CVD; seeking direct materials degradation and turnaround evidence.\\\",\\\"evaluation\\\":null}\"}"
+   }
+  ]
+ },
+ {
+  "i": 26,
+  "role": "tool",
+  "tool_call_id": "call_luQS1Uet6CYRJVw5Mr3cEQ7t",
+  "chars": 1732,
+  "sha256": "2598e466cfe9dd08610c567ec2cbaf202ac7441060c7fc24674e5e81514d14a6",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find quantitative e-beam gun vacuum requirements and contamination mechanisms in hydrocarbon/hydrogen/water CNT CVD environments.\",\n      \"rationale\": \"Decide chamber compatibility from hardware constraints rather than analogy.\",\n      \"status\": \"in-progress\",\n      \"result\": \"Located e-beam CNT Fe base pressure 4e-6 Torr; direct-heated filament Fe CNT same-vessel 1e-8 mbar base and 1e-2 mbar CVD; seeking direct materials degradation and turnaround evidence.\",\n      \"evaluation\": null\n    },\n    {\n      \"id\": 2,\n      \""
+ },
+ {
+  "i": 27,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_5Qi0sXZpgZFXIi4LY0DxTXr1",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"vacuum water vapor desorption pump down time chamber after high pressure processing CVD 10-6 Torr outgassing pump speed\"}"
+   },
+   {
+    "id": "call_y8WHL42rRwk9fFmILV47K0g5",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"carbon nanotube CVD quartz furnace hydrocarbon pyrolysis wall soot maintenance cold wall graphite heater carbon deposition hot wall comparison\"}"
+   },
+   {
+    "id": "call_VptedwvGAvxDooDjcsNoc2w1",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"tungsten filament methane carbide formation carburization chemical vapor deposition hot filament tungsten carbide oxidation water vapor\"}"
+   },
+   {
+    "id": "call_ULmuiuQe3Bj7lYWIlOipQFJ4",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"quartz crystal microbalance hydrocarbon contamination deposition monitor shutter carbon CVD drift film thickness vacuum evaporation\"}"
+   },
+   {
+    "id": "call_gpGggFZl0KZNSPWtM8VOwk6W",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"vacuum suitcase transfer ultrahigh vacuum XPS sample DOI 10^-8 mbar carrier\"}"
+   },
+   {
+    "id": "call_Xvx8hbDghqbnFGqhtiY8l3UW",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"integrated CVD XPS differentially pumped growth chamber preparation analysis transfer carbon nanotube graphene acetylene 10 mbar DOI\"}"
+   },
+   {
+    "id": "call_yjO3ctlk0KoGLuI23BiJZfdO",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"in situ\\\" \\\"electron beam evaporation\\\" \\\"CVD\\\" \\\"carbon nanotube\\\" same chamber\"}"
+   },
+   {
+    "id": "call_pw3u1SfV49lHEW0d0FKrTP6V",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"pulsed laser deposition\\\" \\\"catalyst\\\" \\\"CVD\\\" \\\"combinatorial\\\" nanotube Christen\"}"
+   }
+  ]
+ },
+ {
+  "i": 28,
+  "role": "tool",
+  "tool_call_id": "call_5Qi0sXZpgZFXIi4LY0DxTXr1",
+  "chars": 12613,
+  "sha256": "f811c798e586137ba057fbae824f145fcc2fc411dd1b7ee9ae4d1c2b09333215",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Monday Morning, October 29, 2012\nValid Text Names:\n'bruckerUnknownyearmondaymorningoctobera pages 1-2', 'bruckerUnknownyearmondaymorningoctobera pages 1-1', 'bruckerUnknownyearmondaymorningoctobera pages 2-3', 'bruckerUnknownyearmondaymorningoctobera pages 3-4', 'bruckerUnknownyearmondaymorningoctobera pages 4-5', 'bruckerUnknownyearmondaymorningoctobera pages 5-6', 'bruckerUnknownyearmondaymorningoctobera pages 5-5', 'bruckerUnknownyearmondaymorningoctobera pages 6-7', 'bruckerUnknownyearmondaymorningoctobera pages 7-8', 'bruckerUnknownyearmondaymorningoctobera pages 8"
+ },
+ {
+  "i": 29,
+  "role": "tool",
+  "tool_call_id": "call_y8WHL42rRwk9fFmILV47K0g5",
+  "chars": 20476,
+  "sha256": "bf2a6cf0fd5f155da9ed2475c35b5f3bc7f41b373cdd5477d8630859e742ef40",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Experimental and Simulation Research on the Preparation of Carbon Nano-Materials by Chemical Vapor Deposition\nValid Text Names:\n'yang2021experimentalandsimulation pages 1-4', 'yang2021experimentalandsimulation pages 4-5', 'yang2021experimentalandsimulation pages 5-8', 'yang2021experimentalandsimulation pages 8-9', 'yang2021experimentalandsimulation pages 9-10'\n\nBibTex:\n@article{yang2021experimentalandsimulation,\n    author = \"Yang, Bo and Gao, Lanxing and Xue, Miaoxuan and Wang, Haihe and Hou, Yanqing and Luo, Yingchun and Xiao, Han and Hu, Hailiang and Cui, Can and Wan"
+ },
+ {
+  "i": 30,
+  "role": "tool",
+  "tool_call_id": "call_VptedwvGAvxDooDjcsNoc2w1",
+  "chars": 7236,
+  "sha256": "3c4879c1f95355c233d82a5fa14984212d2f2f491f96c78a9a1cbcf672bf8993",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Technology for Preparing Nanocrystalline Diamond Coatings by Hot-Filament CVD Method\nValid Text Names:\n'xue2026technologyforpreparing pages 1-3', 'xue2026technologyforpreparing pages 3-5', 'xue2026technologyforpreparing pages 5-8', 'xue2026technologyforpreparing pages 8-10', 'xue2026technologyforpreparing pages 10-12', 'xue2026technologyforpreparing pages 12-14', 'xue2026technologyforpreparing pages 14-15'\n\nBibTex:\n@article{xue2026technologyforpreparing,\n    author = \"Xue, Zhi-Hang and Wang, Jian-Feng and Hu, Xin\",\n    title = \"Technology for Preparing Nanocrystalline D"
+ },
+ {
+  "i": 31,
+  "role": "tool",
+  "tool_call_id": "call_ULmuiuQe3Bj7lYWIlOipQFJ4",
+  "chars": 13959,
+  "sha256": "8418962bd35d5cf128f30e2e707efba67beab6530d6db96b151240da85029fe7",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Fabrication of resonant optical waveguide biosensors using electron gun depositions\nValid Text Names:\n'cornell2020fabricationofresonant pages 1-7', 'cornell2020fabricationofresonant pages 7-11', 'cornell2020fabricationofresonant pages 11-16', 'cornell2020fabricationofresonant pages 16-19', 'cornell2020fabricationofresonant pages 19-23', 'cornell2020fabricationofresonant pages 23-27', 'cornell2020fabricationofresonant pages 27-30', 'cornell2020fabricationofresonant pages 30-34', 'cornell2020fabricationofresonant pages 34-38', 'cornell2020fabricationofresonant pages 38-43"
+ },
+ {
+  "i": 32,
+  "role": "tool",
+  "tool_call_id": "call_gpGggFZl0KZNSPWtM8VOwk6W",
+  "chars": 29419,
+  "sha256": "90367407ddef2eae4eac1ae46d74e1fc34d3fb2f75fac627c386de5795651590",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Epitaxial Growth of Large‐Area Monolayers and van der Waals Heterostructures of Transition‐Metal Chalcogenides via Assisted Nucleation\nValid Text Names:\n'rajan2024epitaxialgrowthof pages 1-2', 'rajan2024epitaxialgrowthof pages 2-3', 'rajan2024epitaxialgrowthof pages 2-2', 'rajan2024epitaxialgrowthof pages 3-3', 'rajan2024epitaxialgrowthof pages 3-4', 'rajan2024epitaxialgrowthof pages 4-5', 'rajan2024epitaxialgrowthof pages 4-4', 'rajan2024epitaxialgrowthof pages 5-5', 'rajan2024epitaxialgrowthof pages 5-6', 'rajan2024epitaxialgrowthof pages 6-7', 'rajan2024epitaxialgrow"
+ },
+ {
+  "i": 33,
+  "role": "tool",
+  "tool_call_id": "call_Xvx8hbDghqbnFGqhtiY8l3UW",
+  "chars": 37415,
+  "sha256": "62425831df3cf03588d6c3e82af76ab5ea45c521c10a689afff0b6d82b30a56b",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Nanoscale zirconia as a nonmetallic catalyst for graphitization of carbon and growth of single- and multiwall carbon nanotubes.\nValid Text Names:\n'iii2009nanoscalezirconiaas pages 1-2', 'iii2009nanoscalezirconiaas pages 2-3', 'iii2009nanoscalezirconiaas pages 3-3', 'iii2009nanoscalezirconiaas pages 3-4', 'iii2009nanoscalezirconiaas pages 4-5', 'iii2009nanoscalezirconiaas pages 5-6', 'iii2009nanoscalezirconiaas pages 6-8', 'iii2009nanoscalezirconiaas pages 8-8', 'iii2009nanoscalezirconiaas pages 8-9', 'iii2009nanoscalezirconiaas pages 9-10', 'iii2009nanoscalezirconiaas p"
+ },
+ {
+  "i": 34,
+  "role": "tool",
+  "tool_call_id": "call_yjO3ctlk0KoGLuI23BiJZfdO",
+  "chars": 18554,
+  "sha256": "3cb38fa709a2b1fbcea463700471e445e1a3998e1e8fae0c2c88cc889e2a2805",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. In situ scanning electron microscopy of single‐walled carbon nanotube growth\nValid Text Names:\n'takagi2006insituscanning pages 1-2', 'takagi2006insituscanning pages 2-4'\n\nBibTex:\n@article{takagi2006insituscanning,\n    author = \"Takagi, Daisuke and Homma, Yoshikazu and Suzuki, Satoru and Kobayashi, Yoshihiro\",\n    title = \"In situ scanning electron microscopy of single‐walled carbon nanotube growth\",\n    year = \"2006\",\n    journal = \"Surface and Interface Analysis\",\n    volume = \"38\",\n    month = \"Dec\",\n    doi = \"10.1002/sia.2448\",\n    url = \"https://doi.org/10.1002/sia"
+ },
+ {
+  "i": 35,
+  "role": "tool",
+  "tool_call_id": "call_pw3u1SfV49lHEW0d0FKrTP6V",
+  "chars": 19211,
+  "sha256": "a4fb7b53cdaba5906c5000e323369b32f00feaf8cf0b26529f0d37c0aaad7b6b",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Materials discovery in combinatorial and high-throughput synthesis and processing: A new Frontier for SPM\nValid Text Names:\n'slautin2025materialsdiscoveryin pages 1-5', 'slautin2025materialsdiscoveryin pages 5-8', 'slautin2025materialsdiscoveryin pages 8-12', 'slautin2025materialsdiscoveryin pages 12-14', 'slautin2025materialsdiscoveryin pages 14-17', 'slautin2025materialsdiscoveryin pages 17-21', 'slautin2025materialsdiscoveryin pages 21-24', 'slautin2025materialsdiscoveryin pages 24-27', 'slautin2025materialsdiscoveryin pages 27-30', 'slautin2025materialsdiscoveryin p"
+ },
+ {
+  "i": 36,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_ZZ4ZJ5LO8bpOBK68shbuZmci",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"zeiler2002structuralchangesof pages 1-4\", \"mattox1998preparationandcleaning pages 8-11\", \"mattox1998preparationandcleaning pages 11-14\", \"maan2020asimplevacuum pages 2-3\", \"pelissier2008xpsanalysiswith pages 2-4\", \"schneider2020designofa pages 2-3\", \"bayer2013tantalumoxidecatalysedchemical pages 2-3\", \"shimizu2020autonomousmaterialssynthesis pages 3-4\", \"shimizu2020autonomousmaterialssynthesis pages 4-5\", \"hart2007desktopgrowthof pages 2-3\"]}"
+   }
+  ]
+ },
+ {
+  "i": 37,
+  "role": "tool",
+  "tool_call_id": "call_ZZ4ZJ5LO8bpOBK68shbuZmci",
+  "chars": 91473,
+  "sha256": "ea0d7d833e3f61a087dfe7fb0f4e1aae9208387acf2e2461393e47fe8d1ac6dc",
+  "cites": [
+   {
+    "doc": "shimizu2020autonomousmaterialssynthesis",
+    "pages": "3-4",
+    "context_id": "pqac-00000019"
+   },
+   {
+    "doc": "shimizu2020autonomousmaterialssynthesis",
+    "pages": "4-5",
+    "context_id": "pqac-00000020"
+   },
+   {
+    "doc": "hart2007desktopgrowthof",
+    "pages": "2-3",
+    "context_id": "pqac-00000021"
+   },
+   {
+    "doc": "mattox1998preparationandcleaning",
+    "pages": "8-11",
+    "context_id": "pqac-00000022"
+   },
+   {
+    "doc": "mattox1998preparationandcleaning",
+    "pages": "11-14",
+    "context_id": "pqac-00000023"
+   },
+   {
+    "doc": "pelissier2008xpsanalysiswith",
+    "pages": "2-4",
+    "context_id": "pqac-00000024"
+   },
+   {
+    "doc": "zeiler2002structuralchangesof",
+    "pages": "1-4",
+    "context_id": "pqac-00000025"
+   },
+   {
+    "doc": "schneider2020designofa",
+    "pages": "2-3",
+    "context_id": "pqac-00000026"
+   },
+   {
+    "doc": "maan2020asimplevacuum",
+    "pages": "2-3",
+    "context_id": "pqac-00000027"
+   },
+   {
+    "doc": "bayer2013tantalumoxidecatalysedchemical",
+    "pages": "2-3",
+    "context_id": "pqac-00000028"
+   }
+  ]
+ },
+ {
+  "i": 38,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_ysjaFGoM0sFs6NhhANbqyqfQ",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find in the original texts specific evidence on atmospheric-pressure cold wall vs hot wall CNT CVD: gas-preheater + button heater benefits or drawbacks; deposition of parasitic carbon on quartz wall, heaters, insulating parts; recommendations for vacuum pumpdown and QCM/shutters; oxidation/carburization electron gun tungsten filament with correct qualifications. Extract numerical chamber pressures and papers' DOIs if available.\", \"text_name_focus_list\": [\"zeiler2002structuralchangesof pages 1-4\", \"bayer2013tantalumoxidecatalysedchemical pages 2-3\", \"hart2007desktopgrowthof pages 1-2\", \"mattox1998preparationandcleaning pages 8-11\", \"in2011reliablegrowthofa pages 24-26\", \"michaelis2014cocatalyticabsorptionlayers pages 4-7\"]}"
+   }
+  ]
+ },
+ {
+  "i": 39,
+  "role": "tool",
+  "tool_call_id": "call_ysjaFGoM0sFs6NhhANbqyqfQ",
+  "chars": 14599,
+  "sha256": "f5a14096c89b7795a0d4cf3dc39fdcca566532d4abfe1c29dd2af61532a60db3",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000029\n\nFrom text 'in2011reliablegrowthofb pages 26-28'.\n\nJB In. Reliable growth of vertically aligned carbon nanotube arrays by chemical vapor deposition and in-situ measurement of fundamental growth kinetics in oxygen …. Unknown journal, 2011.\n\nThe excerpt provides evidence for an atmospheric-pressure, hot-wall thermal APCVD configuration rather than a cold-wall reactor. The system uses a quartz tube furnace, with growth conducted at atmospheric pressure (1 atm) and without a vacuum pump; the gas flow was kept below 1000 SCCM. A major drawback ex"
+ },
+ {
+  "i": 40,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_kSagtxNf7T8LXh7YNBMAvDbe",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"bayer2011supportcatalystgasinteractionsduring pages 2-3\", \"bayer2011supportcatalystgasinteractionsduring pages 3-4\", \"weatherup2012onthemechanisms pages 1-2\", \"zhong2014singlestepcvdgrowth pages 1-5\", \"hart2006growthofconformal pages 2-5\", \"hart2007desktopgrowthof pages 1-2\", \"in2011reliablegrowthofa pages 24-26\", \"in2011reliablegrowthofa pages 26-28\"]}"
+   }
+  ]
+ },
+ {
+  "i": 41,
+  "role": "tool",
+  "tool_call_id": "call_kSagtxNf7T8LXh7YNBMAvDbe",
+  "chars": 73566,
+  "sha256": "78566ca42a0e1cca3e915ed9458d6f4b96c91010bfc5da06a0417d7097359d65",
+  "cites": [
+   {
+    "doc": "hart2006growthofconformal",
+    "pages": "2-5",
+    "context_id": "pqac-00000037"
+   },
+   {
+    "doc": "weatherup2012onthemechanisms",
+    "pages": "1-2",
+    "context_id": "pqac-00000038"
+   },
+   {
+    "doc": "in2011reliablegrowthofa",
+    "pages": "24-26",
+    "context_id": "pqac-00000039"
+   },
+   {
+    "doc": "in2011reliablegrowthofa",
+    "pages": "26-28",
+    "context_id": "pqac-00000040"
+   },
+   {
+    "doc": "zhong2014singlestepcvdgrowth",
+    "pages": "1-5",
+    "context_id": "pqac-00000041"
+   },
+   {
+    "doc": "bayer2011supportcatalystgasinteractionsduring",
+    "pages": "2-3",
+    "context_id": "pqac-00000042"
+   },
+   {
+    "doc": "bayer2011supportcatalystgasinteractionsduring",
+    "pages": "3-4",
+    "context_id": "pqac-00000043"
+   },
+   {
+    "doc": "hart2007desktopgrowthof",
+    "pages": "1-2",
+    "context_id": "pqac-00000044"
+   }
+  ]
+ },
+ {
+  "i": 42,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_UW0Yw3hkdGEYl09lWYVz4ap4",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 1, \"updated_plan_objective_json\": \"{\\\"id\\\":1,\\\"objective\\\":\\\"Find quantitative e-beam gun vacuum requirements and contamination mechanisms in hydrocarbon/hydrogen/water CNT CVD environments.\\\",\\\"rationale\\\":\\\"Decide chamber compatibility from hardware constraints rather than analogy.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Documented 4\\u00d710^-6 Torr Fe e-beam CNT precursor process, 5\\u00d710^-9 mbar in-situ UHV filament deposition at low gas pressure (different device), tungsten hot filament W2C formation at 3 kPa CH4/H2 2450 \\u00b0C (analogy not gun demonstration), Al graphite crucible degradation, QCM thermal drift, removable CVD shields and water outgassing.\\\",\\\"evaluation\\\":\\\"Numerical examples and qualified failure modes are sourced; actual recovery time remains process-specific and should not be asserted as measured.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 43,
+  "role": "tool",
+  "tool_call_id": "call_UW0Yw3hkdGEYl09lWYVz4ap4",
+  "chars": 2020,
+  "sha256": "ecd578350f40b93ddd4d5e4ec8fc657ba931543a9484debd54599e0f59582917",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find quantitative e-beam gun vacuum requirements and contamination mechanisms in hydrocarbon/hydrogen/water CNT CVD environments.\",\n      \"rationale\": \"Decide chamber compatibility from hardware constraints rather than analogy.\",\n      \"status\": \"completed\",\n      \"result\": \"Documented 4×10^-6 Torr Fe e-beam CNT precursor process, 5×10^-9 mbar in-situ UHV filament deposition at low gas pressure (different device), tungsten hot filament W2C formation at 3 kPa CH4/H2 2450 °C (analogy not gun demonstration), Al graphite cr"
+ },
+ {
+  "i": 44,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_bYikgBtDhwDQnMYRU8C8hGX1",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 2, \"updated_plan_objective_json\": \"{\\\"id\\\":2,\\\"objective\\\":\\\"Find directly documented integrated CNT/graphene catalyst deposition\\u2013CVD and XPS/CVD examples with pressures, transfer architecture and DOI.\\\",\\\"rationale\\\":\\\"Establish credible precedents and distinguish same-vessel from vacuum-connected chambers.\\\",\\\"status\\\":\\\"in-progress\\\",\\\"result\\\":null,\\\"evaluation\\\":null}\"}"
+   }
+  ]
+ },
+ {
+  "i": 45,
+  "role": "tool",
+  "tool_call_id": "call_bYikgBtDhwDQnMYRU8C8hGX1",
+  "chars": 2024,
+  "sha256": "696d2aacbbca6ffb53854e01378d61e47b73ba27e4e2afc6238b6ba79c32ea17",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find quantitative e-beam gun vacuum requirements and contamination mechanisms in hydrocarbon/hydrogen/water CNT CVD environments.\",\n      \"rationale\": \"Decide chamber compatibility from hardware constraints rather than analogy.\",\n      \"status\": \"completed\",\n      \"result\": \"Documented 4×10^-6 Torr Fe e-beam CNT precursor process, 5×10^-9 mbar in-situ UHV filament deposition at low gas pressure (different device), tungsten hot filament W2C formation at 3 kPa CH4/H2 2450 °C (analogy not gun demonstration), Al graphite cr"
+ },
+ {
+  "i": 46,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_l9Nfoij3OSyHUuDXvSedJe9D",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"in situ\\\" \\\"thermal evaporation\\\" \\\"carbon nanotubes\\\" \\\"CVD\\\" XPS\"}"
+   },
+   {
+    "id": "call_su1bNYsMai4vckvLSSLGeSS9",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"carbon nanotubes\\\" \\\"in situ\\\" \\\"evaporation\\\" \\\"CVD\\\" UHV Fe Ni Cepek Bertoni\"}"
+   },
+   {
+    "id": "call_jF1titEp9W805idDBu1mrxnu",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"cluster tool\\\" \\\"carbon nanotubes\\\" \\\"evaporation\\\" \\\"CVD\\\" gate valve\"}"
+   },
+   {
+    "id": "call_Ahx77zkSiXJzrXo9VpdwAz0f",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"cluster tool\\\" \\\"graphene\\\" \\\"CVD\\\" \\\"sputter\\\" vacuum transfer\"}"
+   },
+   {
+    "id": "call_rnuEV8kk8eNvxrDggWlpzsid",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"pulsed laser deposition\\\" \\\"CNT\\\" \\\"CVD\\\" catalyst gradient Fe Mo Al Christen Puretzky\"}"
+   },
+   {
+    "id": "call_oaGVVxqokAKjKGN9cqTproJe",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"metal evaporation\\\" \\\"CVD\\\" \\\"XPS\\\" \\\"carbon nanotube\\\" attached\"}"
+   },
+   {
+    "id": "call_edqAM0HQvwD2Ewz8cfIqScvb",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"CVD\\\" \\\"XPS\\\" \\\"evaporation\\\" \\\"without breaking vacuum\\\" graphene\"}"
+   },
+   {
+    "id": "call_ThmTj20d2RBy9LQsbDMdzadG",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"ambient pressure\\\" \\\"CVD\\\" \\\"XPS\\\" interconnected isolated gate valve sample transfer carbon nanotubes\"}"
+   }
+  ]
+ },
+ {
+  "i": 47,
+  "role": "tool",
+  "tool_call_id": "call_l9Nfoij3OSyHUuDXvSedJe9D",
+  "chars": 22843,
+  "sha256": "600ef8597dc155641ac06f3be2335e0be802fa23f83253a745deca632cb94d00",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. In-situ study of growth of carbon nanotube forests on conductive CoSi2 support\nValid Text Names:\n'bayer2011insitustudyof pages 1-2', 'bayer2011insitustudyof pages 2-3', 'bayer2011insitustudyof pages 3-5', 'bayer2011insitustudyof pages 5-6', 'bayer2011insitustudyof pages 6-7', 'bayer2011insitustudyof pages 7-8', 'bayer2011insitustudyof pages 8-8'\n\nBibTex:\n@article{bayer2011insitustudyof,\n    author = \"Bayer, B. C. and Zhang, C. and Blume, R. and Yan, F. and Fouquet, M. and Wirth, C. T. and Weatherup, R. S. and Lin, L. and Baehtz, C. and Oliver, R. A. and Knop-Gericke, A."
+ },
+ {
+  "i": 48,
+  "role": "tool",
+  "tool_call_id": "call_su1bNYsMai4vckvLSSLGeSS9",
+  "chars": 1088,
+  "sha256": "6db1c28f7744b1c2c82b2b49948232fdc4887da54a61cd10190b4a7cb6b3082a",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023,"
+ },
+ {
+  "i": 49,
+  "role": "tool",
+  "tool_call_id": "call_jF1titEp9W805idDBu1mrxnu",
+  "chars": 23121,
+  "sha256": "1e3d9c94cc26559ecd89b6fbe1fd5420247a995b0261c455d44282b92deb9aa9",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Preview: 2002 MRS Spring Meeting\nValid Text Names:\n'bao2002preview2002mrs pages 1-2', 'bao2002preview2002mrs pages 2-5', 'bao2002preview2002mrs pages 5-6', 'bao2002preview2002mrs pages 6-7', 'bao2002preview2002mrs pages 6-6', 'bao2002preview2002mrs pages 7-8', 'bao2002preview2002mrs pages 8-8', 'bao2002preview2002mrs pages 8-9', 'bao2002preview2002mrs pages 9-10', 'bao2002preview2002mrs pages 9-9', 'bao2002preview2002mrs pages 10-11', 'bao2002preview2002mrs pages 10-10', 'bao2002preview2002mrs pages 11-12', 'bao2002preview2002mrs pages 12-12', 'bao2002preview2002mrs pag"
+ },
+ {
+  "i": 50,
+  "role": "tool",
+  "tool_call_id": "call_Ahx77zkSiXJzrXo9VpdwAz0f",
+  "chars": 27561,
+  "sha256": "cb74a029bbe3d4aca2f02d330828bd5940f6a46e6f68cc0122b623db311f5452",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Transfer-free graphene passivation of sub 100 nm thin Pt and Pt–Cu electrodes for memristive devices\nValid Text Names:\n'tappertzhofen2023transferfreegraphenepassivation pages 1-2', 'tappertzhofen2023transferfreegraphenepassivation pages 2-4', 'tappertzhofen2023transferfreegraphenepassivation pages 4-6', 'tappertzhofen2023transferfreegraphenepassivation pages 6-8', 'tappertzhofen2023transferfreegraphenepassivation pages 8-9', 'tappertzhofen2023transferfreegraphenepassivation pages 9-10', 'tappertzhofen2023transferfreegraphenepassivation pages 10-10'\n\nBibTex:\n@article{tap"
+ },
+ {
+  "i": 51,
+  "role": "tool",
+  "tool_call_id": "call_rnuEV8kk8eNvxrDggWlpzsid",
+  "chars": 12747,
+  "sha256": "a111afecf4a468f5f486adfdb3e04e2b77e3ffe581360b1266e14eac04f7b6ef",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Removal of Antibiotics from Wastewaters by Carbon Nanotube Filtration Membrane: A Review\nValid Text Names:\n'adewuyi2023removalofantibiotics pages 1-3', 'adewuyi2023removalofantibiotics pages 3-6', 'adewuyi2023removalofantibiotics pages 6-8', 'adewuyi2023removalofantibiotics pages 8-10', 'adewuyi2023removalofantibiotics pages 10-13', 'adewuyi2023removalofantibiotics pages 13-16', 'adewuyi2023removalofantibiotics pages 16-18', 'adewuyi2023removalofantibiotics pages 18-20', 'adewuyi2023removalofantibiotics pages 20-22', 'adewuyi2023removalofantibiotics pages 22-24', 'adewu"
+ },
+ {
+  "i": 52,
+  "role": "tool",
+  "tool_call_id": "call_oaGVVxqokAKjKGN9cqTproJe",
+  "chars": 19432,
+  "sha256": "d3f40e1b5b36587f954c9a7492aa6f438d6f0291b582fee41ca864038b44eb8e",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Probing the interaction between gold nanoparticles and oxygen functionalized carbon nanotubes\nValid Text Names:\n'suarezmartinez2009probingtheinteraction pages 1-2', 'suarezmartinez2009probingtheinteraction pages 2-4', 'suarezmartinez2009probingtheinteraction pages 4-5', 'suarezmartinez2009probingtheinteraction pages 5-6', 'suarezmartinez2009probingtheinteraction pages 6-6'\n\nBibTex:\n@article{suarezmartinez2009probingtheinteraction,\n    author = \"Suarez-Martinez, I. and Bittencourt, C. and Ke, X. and Felten, A. and Pireaux, J.J. and Ghijsen, J. and Drube, W. and Tendeloo,"
+ },
+ {
+  "i": 53,
+  "role": "tool",
+  "tool_call_id": "call_edqAM0HQvwD2Ewz8cfIqScvb",
+  "chars": 21786,
+  "sha256": "f3fe694f47bd91c84e31500f6d9ac8fd3f274b1ed7b9a7740749e944cca900ec",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Ion and Hydrodynamic Translucency in 1D van der Waals Heterostructured Boron-Nitride Single-Walled Carbon Nanotubes.\nValid Text Names:\n'cetindag2023ionandhydrodynamic pages 1-7', 'cetindag2023ionandhydrodynamic pages 7-10', 'cetindag2023ionandhydrodynamic pages 10-14', 'cetindag2023ionandhydrodynamic pages 14-17', 'cetindag2023ionandhydrodynamic pages 17-21', 'cetindag2023ionandhydrodynamic pages 21-24', 'cetindag2023ionandhydrodynamic pages 24-27', 'cetindag2023ionandhydrodynamic pages 27-27'\n\nBibTex:\n@article{cetindag2023ionandhydrodynamic,\n    author = \"Cetindag, Sem"
+ },
+ {
+  "i": 54,
+  "role": "tool",
+  "tool_call_id": "call_ThmTj20d2RBy9LQsbDMdzadG",
+  "chars": 15202,
+  "sha256": "00ef30e3ae31eb97891b8e3ad9e6052324ec1a9fa9ac6af9d9fdc97fbe3aba4e",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Pivotal Role of Ni/ZrO2 Phase Boundaries for Coke-Resistant Methane Dry Reforming Catalysts\nValid Text Names:\n'haug2023pivotalroleof pages 1-2', 'haug2023pivotalroleof pages 2-3', 'haug2023pivotalroleof pages 3-6', 'haug2023pivotalroleof pages 6-8', 'haug2023pivotalroleof pages 8-10', 'haug2023pivotalroleof pages 10-12', 'haug2023pivotalroleof pages 12-14', 'haug2023pivotalroleof pages 14-15', 'haug2023pivotalroleof pages 15-17', 'haug2023pivotalroleof pages 17-18', 'haug2023pivotalroleof pages 18-20', 'haug2023pivotalroleof pages 20-21', 'haug2023pivotalroleof pages 21"
+ },
+ {
+  "i": 55,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_x7Hj65hPQQgkmX7MTYmB5Tep",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"arcos2009theimportanceof pages 1-2\", \"arcos2009theimportanceof pages 2-4\", \"bayer2011insitustudyof pages 1-2\", \"bayer2011insitustudyof pages 2-3\", \"cetindag2023ionandhydrodynamic pages 14-17\", \"tappertzhofen2023transferfreegraphenepassivation pages 2-4\", \"kidambi2015multifunctionaloxidesfor pages 2-4\", \"shimizu2020autonomousmaterialssynthesis pages 5-7\"]}"
+   }
+  ]
+ },
+ {
+  "i": 56,
+  "role": "tool",
+  "tool_call_id": "call_x7Hj65hPQQgkmX7MTYmB5Tep",
+  "chars": 73664,
+  "sha256": "abc1389fe697ea0f390f74b061f492e104cdf0bb0f1af430412ac8c67f7ef5b8",
+  "cites": [
+   {
+    "doc": "shimizu2020autonomousmaterialssynthesis",
+    "pages": "5-7",
+    "context_id": "pqac-00000045"
+   },
+   {
+    "doc": "bayer2011insitustudyof",
+    "pages": "1-2",
+    "context_id": "pqac-00000046"
+   },
+   {
+    "doc": "bayer2011insitustudyof",
+    "pages": "2-3",
+    "context_id": "pqac-00000047"
+   },
+   {
+    "doc": "arcos2009theimportanceof",
+    "pages": "1-2",
+    "context_id": "pqac-00000048"
+   },
+   {
+    "doc": "arcos2009theimportanceof",
+    "pages": "2-4",
+    "context_id": "pqac-00000049"
+   },
+   {
+    "doc": "cetindag2023ionandhydrodynamic",
+    "pages": "14-17",
+    "context_id": "pqac-00000050"
+   },
+   {
+    "doc": "tappertzhofen2023transferfreegraphenepassivation",
+    "pages": "2-4",
+    "context_id": "pqac-00000051"
+   },
+   {
+    "doc": "kidambi2015multifunctionaloxidesfor",
+    "pages": "2-4",
+    "context_id": "pqac-00000052"
+   }
+  ]
+ },
+ {
+  "i": 57,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_Hq1Q51qq3HYFH02lZ0BxpNnK",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Read full methods of original arcos2009theimportanceof and bertoni2004growthofmultiwall and Shimizu2020 to confirm exactly whether Fe thermal evaporation occurs in same chamber as gas growth at 0.7 Pa and 1e-2 mbar, or vacuum-connected analysis chamber, and whether deposition can happen with gun in near-atm chamber (NO). Also find specific PLD combinatorial catalyst study and Noda air transfer caveat.\", \"text_name_focus_list\": [\"arcos2009theimportanceof pages 1-2\", \"arcos2009theimportanceof pages 2-4\", \"bertoni2004growthofmultiwall pages 1-3\", \"noda2006asimplecombinatorial pages 1-3\", \"shimizu2020autonomousmaterialssynthesis pages 3-4\"]}"
+   }
+  ]
+ },
+ {
+  "i": 58,
+  "role": "tool",
+  "tool_call_id": "call_Hq1Q51qq3HYFH02lZ0BxpNnK",
+  "chars": 12475,
+  "sha256": "83695f5ed3975f69c170f41ea3dcb162b24a85d173a5f6caebd2b881175438f9",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000053\n\nFrom text 'noda2006asimplecombinatorial pages 1-3'.\n\nSuguru Noda, Hisashi Sugime, Toshio Osawa, Yoshiko Tsuji, Shohei Chiashi, Yoichi Murakami, and Shigeo Maruyama. A simple combinatorial method to discover co–mo binary catalysts that grow vertically aligned single-walled carbon nanotubes. Carbon, 44:1414-1419, Jul 2006. URL: https://doi.org/10.1016/j.carbon.2005.11.026, doi:10.1016/j.carbon.2005.11.026. This article has 153 citations and is from a domain leading peer-reviewed journal.\n\nThis excerpt documents Noda et al.’s combinatorial mas"
+ },
+ {
+  "i": 59,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_vZrR1PIJEGGJSGdVfvuaQb9z",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 2, \"updated_plan_objective_json\": \"{\\\"id\\\":2,\\\"objective\\\":\\\"Find directly documented integrated CNT/graphene catalyst deposition\\u2013CVD and XPS/CVD examples with pressures, transfer architecture and DOI.\\\",\\\"rationale\\\":\\\"Establish credible precedents and distinguish same-vessel from vacuum-connected chambers.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Bertoni 2004 sequential in-situ filament Fe deposition 1e-8 mbar/CVD 1e-2 mbar; de los Arcos 2009 electron-bombardment heated Fe in growth chamber and separate vacuum-connected XPS chamber 1e-6 Pa/1e-7 Pa, gas 0.7 Pa; Bayer 2011 attached LP-CVD/XPS vs atmospheric hot-wall; Noda 2006 explicit transfer in air; Hart 2006 e-beam stack before atmospheric tube; PLD Christen 2004 DOI located in search but not accessible full text.\\\",\\\"evaluation\\\":\\\"Paper methods directly discriminate air-break, same-growth-vessel and distinct interconnected chambers; no evidence of gun operating at near atmosphere.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 60,
+  "role": "tool",
+  "tool_call_id": "call_vZrR1PIJEGGJSGdVfvuaQb9z",
+  "chars": 2597,
+  "sha256": "c57a8bf1b66e1d6485fd6816a55beae913c9aa439776a4261b21b64b14326d5c",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find quantitative e-beam gun vacuum requirements and contamination mechanisms in hydrocarbon/hydrogen/water CNT CVD environments.\",\n      \"rationale\": \"Decide chamber compatibility from hardware constraints rather than analogy.\",\n      \"status\": \"completed\",\n      \"result\": \"Documented 4×10^-6 Torr Fe e-beam CNT precursor process, 5×10^-9 mbar in-situ UHV filament deposition at low gas pressure (different device), tungsten hot filament W2C formation at 3 kPa CH4/H2 2450 °C (analogy not gun demonstration), Al graphite cr"
+ },
+ {
+  "i": 61,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_QMPdH0FGQmZTVAXEpV4JObXS",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 3, \"updated_plan_objective_json\": \"{\\\"id\\\":3,\\\"objective\\\":\\\"Find autonomous and air-free transfer examples including Shimizu Hitosugi 2020, vacuum suitcases and inert carriers; evaluate hot-wall versus cold-wall design and turnaround.\\\",\\\"rationale\\\":\\\"Make recommendation applicable to closed-loop autonomous workflow.\\\",\\\"status\\\":\\\"in-progress\\\",\\\"result\\\":null,\\\"evaluation\\\":null}\"}"
+   }
+  ]
+ },
+ {
+  "i": 62,
+  "role": "tool",
+  "tool_call_id": "call_QMPdH0FGQmZTVAXEpV4JObXS",
+  "chars": 2601,
+  "sha256": "7c85cf2967fec705a52f11eaae17120b4f63f52cbf8fceb999f9240030695875",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find quantitative e-beam gun vacuum requirements and contamination mechanisms in hydrocarbon/hydrogen/water CNT CVD environments.\",\n      \"rationale\": \"Decide chamber compatibility from hardware constraints rather than analogy.\",\n      \"status\": \"completed\",\n      \"result\": \"Documented 4×10^-6 Torr Fe e-beam CNT precursor process, 5×10^-9 mbar in-situ UHV filament deposition at low gas pressure (different device), tungsten hot filament W2C formation at 3 kPa CH4/H2 2450 °C (analogy not gun demonstration), Al graphite cr"
+ },
+ {
+  "i": 63,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_mVoc6V6vcGoIoeQPFrMif1EU",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find evidence with citations for vacuum robotics/Shimizu Hitosugi 2020 base and operating pressures and throughput, vacuum suitcase active pumping gauge values, inert sample transport and protective carriers, atmospheric hot-wall vs cold-wall localized heated platform and gas pretreatment. Additionally see source papers addressing quantitative outgassing/pump-down following 1 atm CVD water and QCM carbon film risk.\", \"text_name_focus_list\": [\"shimizu2020autonomousmaterialssynthesis pages 3-4\", \"shimizu2020autonomousmaterialssynthesis pages 4-5\", \"maan2020asimplevacuum pages 2-3\", \"pelissier2008xpsanalysiswith pages 2-4\", \"schneider2020designofa pages 2-3\", \"hart2007desktopgrowthof pages 1-2\", \"in2011reliablegrowthofa pages 26-28\"]}"
+   }
+  ]
+ },
+ {
+  "i": 64,
+  "role": "tool",
+  "tool_call_id": "call_mVoc6V6vcGoIoeQPFrMif1EU",
+  "chars": 10145,
+  "sha256": "c523bcafd4bca4894aa60b06446db97ffe17d5613e2b1c6eea5dad63f8a7cecb",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000060\n\nFrom text 'shimizu2020autonomousmaterialssynthesis pages 3-4'.\n\nRyota Shimizu, Shigeru Kobayashi, Yuki Watanabe, Yasunobu Ando, and Taro Hitosugi. Autonomous materials synthesis by machine learning and robotics. APL Materials, 8:111110, Nov 2020. URL: https://doi.org/10.1063/5.0020370, doi:10.1063/5.0020370. This article has 259 citations and is from a domain leading peer-reviewed journal.\n\nShimizu et al. (APL Materials 8, 111110, 2020; DOI: 10.1063/5.0020370) provides evidence for an integrated vacuum-robotics platform for autonomous thin-"
+ },
+ {
+  "i": 65,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_ScqG9Qm4IxGjXDmTcAMGVEZG",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 3, \"updated_plan_objective_json\": \"{\\\"id\\\":3,\\\"objective\\\":\\\"Find autonomous and air-free transfer examples including Shimizu Hitosugi 2020, vacuum suitcases and inert carriers; evaluate hot-wall versus cold-wall design and turnaround.\\\",\\\"rationale\\\":\\\"Make recommendation applicable to closed-loop autonomous workflow.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Shimizu vacuum hub six satellite chambers, robotic shuttle, 0.5 Pa sputter, 1e-5 Pa anneal, 2h/sample; Maan actively pumped vacuum suitcase 1.6e-9 Torr; Pelissier 200mm vacuum pod 1e-7 mbar transfer chamber; Schneider glovebox N2 sealed holder; Hart 2007 <30min local heater cycle vs ~60min furnace and gas pretreatment; In 2011 850\\u00b0C 10min oxidative furnace cleaning and Bayer carbon deposition.\\\",\\\"evaluation\\\":\\\"Sources support no-air-break architectures and comparative cycle benchmarks but there are no measured facility-specific uptime or near-atm e-beam recovery times.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 66,
+  "role": "tool",
+  "tool_call_id": "call_ScqG9Qm4IxGjXDmTcAMGVEZG",
+  "chars": 3152,
+  "sha256": "a06d8071b9003ac625c905d371f296e75cf5b2f7330956dafff389e7323a3dac",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find quantitative e-beam gun vacuum requirements and contamination mechanisms in hydrocarbon/hydrogen/water CNT CVD environments.\",\n      \"rationale\": \"Decide chamber compatibility from hardware constraints rather than analogy.\",\n      \"status\": \"completed\",\n      \"result\": \"Documented 4×10^-6 Torr Fe e-beam CNT precursor process, 5×10^-9 mbar in-situ UHV filament deposition at low gas pressure (different device), tungsten hot filament W2C formation at 3 kPa CH4/H2 2450 °C (analogy not gun demonstration), Al graphite cr"
+ },
+ {
+  "i": 67,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_0zTV8SPWYA2Ct8QX5rHYZwtv",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 4, \"updated_plan_objective_json\": \"{\\\"id\\\":4,\\\"objective\\\":\\\"Verify citations and numbers, inspect relevant schematic if available, construct evidence-based comparison artifact, and submit cited technical answer.\\\",\\\"rationale\\\":\\\"Ensure quantitative, appropriately qualified answer and include visual evidence when useful.\\\",\\\"status\\\":\\\"in-progress\\\",\\\"result\\\":null,\\\"evaluation\\\":null}\"}"
+   }
+  ]
+ },
+ {
+  "i": 68,
+  "role": "tool",
+  "tool_call_id": "call_0zTV8SPWYA2Ct8QX5rHYZwtv",
+  "chars": 3156,
+  "sha256": "abf934d69f650ed9ae1db84938596c1aeaafdae7c0763a76ef589cd114935533",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find quantitative e-beam gun vacuum requirements and contamination mechanisms in hydrocarbon/hydrogen/water CNT CVD environments.\",\n      \"rationale\": \"Decide chamber compatibility from hardware constraints rather than analogy.\",\n      \"status\": \"completed\",\n      \"result\": \"Documented 4×10^-6 Torr Fe e-beam CNT precursor process, 5×10^-9 mbar in-situ UHV filament deposition at low gas pressure (different device), tungsten hot filament W2C formation at 3 kPa CH4/H2 2450 °C (analogy not gun demonstration), Al graphite cr"
+ },
+ {
+  "i": 69,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_5RDKGahxHjf4azzdDEJlvjD0",
+    "name": "view_images",
+    "arguments": "{\"text_name\": \"shimizu2020autonomousmaterialssynthesis pages 1-3\", \"query\": \"Crop ONLY Figure 2(b) schematic of the central hexagonal vacuum robotic transfer chamber and its six satellite chambers, with chamber labels if present; don't return whole page.\"}"
+   }
+  ]
+ },
+ {
+  "i": 70,
+  "role": "tool",
+  "tool_call_id": "call_5RDKGahxHjf4azzdDEJlvjD0",
+  "chars": 1517,
+  "sha256": "48d025ae1719d255f40bef7b0f2fa9a5c1b8140d2308bf7b2dfe0233a7612974",
+  "cites": [],
+  "text": "Retrieved 1 image(s) from shimizu2020autonomousmaterialssynthesis.\n## Context ID: pqac-00000065\n\nHere is the schematic diagram from Figure 2(b), showing the central hexagonal vacuum robotic transfer chamber with its six satellite chambers and their respective labels.\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-"
+ },
+ {
+  "i": 71,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_TqvlqcLVhwZ3lRgf8YX3181d",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"cecilia2008carbonnanotubesgrown pages 161-165\", \"michaelis2014cocatalyticabsorptionlayers pages 4-7\", \"harris2024autonomoussynthesisof pages 1-5\", \"mattox1998preparationandcleaning pages 1-4\", \"maan2020asimplevacuum pages 1-2\", \"schneider2020designofa pages 1-2\"]}"
+   }
+  ]
+ },
+ {
+  "i": 72,
+  "role": "tool",
+  "tool_call_id": "call_TqvlqcLVhwZ3lRgf8YX3181d",
+  "chars": 55807,
+  "sha256": "86db7e33ff4d116ed664a3a7f222dbbd6f5414092e02de57dc3bb1a62bdc9208",
+  "cites": [
+   {
+    "doc": "harris2024autonomoussynthesisof",
+    "pages": "1-5",
+    "context_id": "pqac-00000066"
+   },
+   {
+    "doc": "cecilia2008carbonnanotubesgrown",
+    "pages": "161-165",
+    "context_id": "pqac-00000067"
+   },
+   {
+    "doc": "michaelis2014cocatalyticabsorptionlayers",
+    "pages": "4-7",
+    "context_id": "pqac-00000068"
+   },
+   {
+    "doc": "mattox1998preparationandcleaning",
+    "pages": "1-4",
+    "context_id": "pqac-00000069"
+   },
+   {
+    "doc": "schneider2020designofa",
+    "pages": "1-2",
+    "context_id": "pqac-00000070"
+   },
+   {
+    "doc": "maan2020asimplevacuum",
+    "pages": "1-2",
+    "context_id": "pqac-00000071"
+   }
+  ]
+ },
+ {
+  "i": 73,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_ogoOtLOmLU2plQlXGOODYpn1",
+    "name": "create_artifact",
+    "arguments": "{\"artifact_type\": \"table\", \"description\": \"Make a compact technical comparative table of independently source-verified precedents with columns: study and DOI, deposition/growth architecture (explicit same-vessel vs air transfer vs vacuum-connected), pressure and conditions, direct applicability caveat. Include Bertoni 2004 10^-8 mbar vacuum Fe/Ni thermal filament then 10^-2 mbar acetylene; de los Arcos 2009 10^-6 Pa growth-chamber background, Fe electron-bombardment thermal evaporation and acetylene 0.7 Pa, separate XPS 10^-7 Pa; Hart 2006 e-beam 20nm Al2O3/1.5nm Fe/3nm Mo then separate atmospheric tube furnace (no documented air-free transfer); Noda 2006 Co/Mo sputtering library 0.80 Pa then air transfer to 2.7 kPa alcohol furnace; Shimizu 2020 robot six satellites 0.5Pa sputter 1e-5Pa anneal (not carbon CVD); Bayer 2011 vacuum-connected XPS low-pressure CNT vs separate atmospheric process 1000mbar. Put explicit DOI source labels and attributions without implying unsupported no-air-break for Hart or Noda. Cite sources using their source IDs in cells where possible.\"}"
+   }
+  ]
+ },
+ {
+  "i": 74,
+  "role": "tool",
+  "tool_call_id": "call_ogoOtLOmLU2plQlXGOODYpn1",
+  "chars": 6571,
+  "sha256": "923d99686c7c7d1939fdfc19feb0a238aa22d6a88f2278c2d63d62389fdd3c7a",
+  "cites": [],
+  "text": "### Artifact (ID artifact-00)\n\n| Study and DOI | Deposition/growth architecture | Pressure and conditions | Direct-applicability caveat |\n|---|---|---|---|\n| **Bertoni et al., Carbon 42 (2004)** — [10.1016/j.carbon.2003.11.005](https://doi.org/10.1016/j.carbon.2003.11.005) | **Integrated in-situ sequence; exact single-vessel vs vacuum-connected geometry not explicitly resolved.** Fe or Ni was sublimed from directly heated filaments immediately before annealing and CVD; catalyst was examined by in-situ XPS. No air break is reported. (pqac-00000014, pqac-00000015) | Base pressure **10⁻⁸ mbar**; "
+ },
+ {
+  "i": 75,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_t3vT6jktXwuWX3tp7fIqK35o",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 4, \"updated_plan_objective_json\": \"{\\\"id\\\":4,\\\"objective\\\":\\\"Verify citations and numbers, inspect relevant schematic if available, construct evidence-based comparison artifact, and submit cited technical answer.\\\",\\\"rationale\\\":\\\"Ensure quantitative, appropriately qualified answer and include visual evidence when useful.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Checked original Fe e-beam source at 4e-6 Torr, Arcos 0.7 Pa, Bertoni 1e-2 mbar, Shimizu 0.5 Pa and 2h throughput; inspected cropped Shimizu figure 2b (pqac-00000065); constructed comparative artifact-00 with source citations. Will submit source-qualified design advice with no invented pumpdown hours or uptake rates.\\\",\\\"evaluation\\\":\\\"Every numerical operating condition traces to available primary text; distinguish filament-heated source from conventional e-beam and bench-level vs near-atmospheric systems.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 76,
+  "role": "tool",
+  "tool_call_id": "call_t3vT6jktXwuWX3tp7fIqK35o",
+  "chars": 3990,
+  "sha256": "a18de5e972d29d293ec119518cf3225d34471f195b0a4c651c8cdab80915e18b",
+  "cites": [],
+  "text": "Plan is complete, but no answer has been generated yet. Adding an additional objective.\nUpdated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find quantitative e-beam gun vacuum requirements and contamination mechanisms in hydrocarbon/hydrogen/water CNT CVD environments.\",\n      \"rationale\": \"Decide chamber compatibility from hardware constraints rather than analogy.\",\n      \"status\": \"completed\",\n      \"result\": \"Documented 4×10^-6 Torr Fe e-beam CNT precursor process, 5×10^-9 mbar in-situ UHV filament deposition at low gas pressure (different device), tungsten hot filame"
+ },
+ {
+  "i": 77,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_suDursPAfMQwBAlAd2OkYtqD",
+    "name": "answer",
+    "arguments": "{\"answer\": \"# Chamber architecture for autonomous CNT-forest growth\\n\\n**Recommendation.** Deposit the approximately 10 nm Al\\u2082O\\u2083 and 1 nm Fe catalyst in a **dedicated high-vacuum evaporator**, and grow the forest in a **separately isolated CVD reactor**. Connect them through a pumped load lock or transfer volume, gate valves, and a vacuum-compatible transfer arm if the closed loop must change catalyst thickness without exposing coupons to air. This is *one integrated instrument*, but not one shared process chamber. A common chamber is physically possible for **sequential, low-pressure** evaporation and CNT growth; it is a poor default for repeated **near-atmospheric**, ethylene/H\\u2082/water-assisted growth. Published same-apparatus examples use approximately 0.7\\u20131 Pa of growth gas\\u2014not approximately 10\\u2075 Pa\\u2014and do not demonstrate an operating e-beam gun in that gas. (pqac-00000014, pqac-00000048, pqac-00000049, pqac-00000055)\\n\\n## Why isolation matters\\n\\n**Vacuum and electrical hardware.** An e-beam gun must be switched on only after its specified *operating* vacuum is reached; it cannot evaporate through near-atmospheric ethylene/H\\u2082. As a relevant measured benchmark, an Edwards e-beam system used to deposit CNT catalysts had a **4 \\u00d7 10\\u207b\\u2076 Torr** base pressure (approximately **5 \\u00d7 10\\u207b\\u2074 Pa**). That is an example, **not a universal manufacturer limit**: gun voltage, geometry, permitted operating pressure, and interlocks require the chosen gun\\u2019s specification. A growth cell near 1 atm is roughly **eight orders of magnitude higher in pressure** than that benchmark. Gas collisions and high-voltage discharge preclude simply leaving the gun energized; a closed shutter does not isolate its filament, feedthroughs, or high-voltage insulation from the process gas. The PI\\u2019s reported shorts and plasma arcs are credible engineering warnings, but those facility observations are not quantified reliability comparisons in the cited literature; the proposed CNT process itself has **no intentional plasma**, so plasma-arcing experience should not be represented as evidence that this thermal process generates a plasma. (pqac-00000039, pqac-00000040, pqac-00000042)\\n\\n**Filament, hearth, and source cleanliness.** With the gun *off*, exposure of an unisolated hot or subsequently reheated cathode/filament to hydrocarbons creates a carburization and carbon-fouling concern; water or oxygen creates an oxidation concern. A direct materials precedent\\u2014not a measurement on an e-beam gun\\u2014is tungsten hot-filament diamond CVD: in **99% H\\u2082/1% CH\\u2084 at 3 kPa and approximately 2450 \\u00b0C**, W\\u2082C was detected within **1 minute** and WC after **20 minutes**. This demonstrates the chemical vulnerability of *hot tungsten in hydrocarbon gas*, not that a cold, powered-off gun will carburize at the same rate. Water/oxygen also threatens reproducibility of freshly deposited Fe; the documented Fe/Mo/Al e-beam workflow maintained high vacuum expressly to limit oxygen/water contamination. Carbonaceous residue on a source or crucible can be incorporated into the next nominally nanometre-thick film or disrupt melting and beam steering. Crucibles are already material-sensitive without CVD exposure: one reported Al/graphite crucible wetted, cracked, and ultimately failed during repeated evaporation. Shield and clean sources, hearths, insulators, and feedthroughs rather than assuming the substrate shutter protects them. (pqac-00000025, pqac-00000039)\\n\\n**Pump-down, outgassing, and metrology.** After each shared-chamber growth cycle, switching off flow does not remove adsorbed H\\u2082O, hydrocarbon residues, or soot. Roughing and high-vacuum pumping, cooling or controlled baking, and a verified low residual-gas load must precede the next Fe deposition. Porous or rough surfaces retain contaminants and water; deposition/CVD buildup requires removable shields or cleaning. Neither the cited studies nor the proposed cell volume and pumping speed establish a defensible **number of minutes or hours** to recover an evaporator after *this* near-atmospheric wet process: measure pump-down and residual-gas-analysis traces over repeated representative runs, including the time to a stable deposition pressure, rather than treating ideal-volume pump-down as the complete turnaround. A 2011 atmospheric CNT-furnace account reports carbon on quartz and an **850 \\u00b0C, 10-minute air clean** before each run\\u2014illustrating that hot-wall operation also requires maintenance. (pqac-00000069, pqac-00000022, pqac-00000040)\\n\\nAn exposed shutter will collect either evaporant during source conditioning or parasitic carbon during CVD; coatings can flake, stick, change thermal behavior, and contaminate later deposits. An exposed **quartz-crystal microbalance (QCM)** records deposited *mass*, not chemical identity: unwanted carbon or water uptake biases a nominal 1 nm Fe reading, while excessive coating reduces usable crystal life. Separate, closable QCM and gun shields should remain protected during CVD, with a fresh or verified crystal and calibrated tooling factor for each material. Even in a clean CNT-catalyst e-beam run, target radiation\\u2014especially from Mo\\u2014produced QCM frequency/thickness transients on shutter opening and closing; those transients were explicitly disregarded. Carbon coating of this specific QCM was **not** measured in that study; it is a design risk inferred from exposed surfaces and known CVD wall deposits, not a reported failure rate. (pqac-00000040, pqac-00000034, pqac-00000036)\\n\\n## What the published integrations actually establish\\n\\nThe comparison below separates *deposition within one pump-down*, *growth without an air break*, and *operation in one gas-exposed vessel*. Those are different claims. (pqac-00000014, pqac-00000016, pqac-00000019, pqac-00000037, pqac-00000048)\\n\\n<artifact id=\\\"artifact-00\\\"/>\\n\\nThe closest **thermal-evaporation/CVD without-air-break** example is Bertoni *et al.* (*Carbon*, 2004, DOI **10.1016/j.carbon.2003.11.005**): Fe or Ni was sublimed from directly heated filaments at a **10\\u207b\\u2078 mbar** base pressure, characterized by in-situ XPS, and followed by acetylene CNT growth at **10\\u207b\\u00b2 mbar** and **650\\u2013700 \\u00b0C**. A **1.2 nm Fe** catalyst gave isolated SWCNTs. The paper does not resolve every compartment boundary; importantly, these are **directly heated evaporation filaments, not a conventional e-beam hearth/gun**, and the process pressure is about **1 Pa**. De los Arcos *et al.* (*Carbon*, 2009, DOI **10.1016/j.carbon.2009.03.049**) deposited Fe from an **electron-bombardment-heated rod** in a growth/preparation system with a **10\\u207b\\u2076 Pa** background, used **0.7 Pa acetylene at 770 \\u00b0C**, and transferred samples to an attached **10\\u207b\\u2077 Pa XPS chamber without breaking vacuum**. Again, this does not validate a near-atmospheric shared e-beam/CVD vessel. (pqac-00000014, pqac-00000015, pqac-00000048, pqac-00000049)\\n\\nFor a catalyst much closer to this proposal, Hart, Slocum and Royer (*Carbon*, 2006, DOI **10.1016/j.carbon.2005.07.008**) evaporated **20 nm Al\\u2082O\\u2083/1.5 nm Fe/3 nm Mo** in **one e-beam pump-down**, then used a **separate atmospheric-pressure quartz tube furnace**; Fe/Al\\u2082O\\u2083 with ethylene also gave high-yield vertically aligned MWNTs. This establishes feasibility of evaporating the oxide and catalyst together, **not** air-free transfer between evaporation and furnace. By contrast, Bayer *et al.* (*J. Phys. Chem. C*, 2011, DOI **10.1021/jp102986f**) describe a **low-pressure CVD reactor directly attached to XPS** as distinct from their **1000 mbar hot-wall tube** and other in-situ reactors. These are precedents for isolation when process pressures diverge. (pqac-00000037, pqac-00000042)\\n\\nCombinatorial screening is likewise compatible with *separate* reactors. Noda *et al.* (*Carbon*, 2006, DOI **10.1016/j.carbon.2005.11.026**) sputtered orthogonal **Co 0.2\\u20138 nm/Mo 0.2\\u20134 nm** gradients at **0.80 Pa** and grew vertically aligned SWCNTs with ethanol at **2.7 kPa, 1073 K**; they explicitly **rotated/transferred the library in air**. Their introduction also identifies Christen *et al.*\\u2019s pulsed-laser-deposited **Mo/Fe/Al catalyst gradients** for aligned MWNT optimization (*Nano Letters*, 2004, DOI **10.1021/nl048856f**); the retrieved full-text evidence does **not** establish air-free transfer for that PLD work. Sputtering or PLD broadens catalyst-library options, but neither example licenses a claim that the deposition source occupied an atmospheric carbon-growth chamber. (pqac-00000016, pqac-00000053)\\n\\nFor autonomous **air-free thin-film deposition and characterization**, Shimizu, Kobayashi, Watanabe, Ando and Hitosugi (*APL Materials*, 2020, DOI **10.1063/5.0020370**) use a robotic arm in a **central hexagonal vacuum-transfer chamber serving six satellite chambers**; a load lock, sputter deposition, separate property evaluation, and Bayesian optimization form the closed loop. Their TiO\\u2082 sputtering operated at **0.50 Pa**, followed by approximately **10\\u207b\\u2075 Pa** vacuum annealing; the paper reports roughly **2 hours/sample** and an approximately **tenfold throughput gain** over its manual comparison. **Figure 2(b)** shows the transfer architecture. It is a convincing robotics precedent, **not** evidence that their instrument included CNT CVD or operated a sputter/evaporation gun at atmospheric pressure. A smaller vacuum-compatible shuttle could implement the same architectural principle here. (pqac-00000012, pqac-00000019, pqac-00000020, pqac-00000065)\\n\\n**Alternatives if a permanent vacuum transfer is too expensive:** Maan *et al.* (*Review of Scientific Instruments*, 2020, DOI **10.1063/1.5119166**) transferred samples to XPS in an actively pumped vacuum suitcase, reporting **1.6 \\u00d7 10\\u207b\\u2079 Torr** suitcase base pressure. Pelissier *et al.* (*Microelectronic Engineering*, 2008, DOI **10.1016/j.mee.2007.04.149**) interfaced a vacuum wafer carrier to XPS through a transfer chamber in the **10\\u207b\\u2077 mbar range**. An N\\u2082-glovebox-to-XPS sealed sample holder was demonstrated by Schneider *et al.* (*Chemistry of Materials*, 2020, DOI **10.1021/acs.chemmater.0c01895**). These protect the *coupon*, not the growth reactor or gun; an inert carrier is not the same as uninterrupted high vacuum, and catalyst oxidation during handling should be tested against the desired growth recipe. (pqac-00000027, pqac-00000024, pqac-00000070)\\n\\n## Choice of CNT growth module\\n\\nThe PI\\u2019s **hot-wall quartz furnace** is the conservative first growth module for the stated atmospheric ethylene/H\\u2082, 700\\u2013800 \\u00b0C, no-plasma recipe: it keeps high-voltage and heater wiring out of the carbon-rich zone and permits replaceable quartz/liners, though the tube will still accumulate carbon and require cleaning. The **cold-wall button heater plus gas preheater** is a defensible *separate* CVD module if rapid temperature cycling and optical access justify its extra exposed heater, insulation, feedthrough, and cleaning burden. Hart *et al.* (*Small*, 2007, DOI **10.1002/smll.200600716**) demonstrated a locally resistively heated CNT platform reaching **810 \\u00b0C within 5 seconds**, with an optional heated gas inlet, and shortened their experimental cycle from approximately **60 to <30 minutes**; that result does **not** establish higher facility uptime or validate this specific one-inch heater. Conversely, published thermal CVD showed hydrogen-deficient conditions depositing visible amorphous carbon throughout a quartz tube: **neither wall choice eliminates carbon maintenance**. Keep the gas preheater and growth-zone replaceables out of the evaporator\\u2019s vacuum envelope, measure coupon\\u2014not merely heater-block\\u2014temperature, and instrument the loop for pressure recovery, leak/short detection, film thickness, growth rate, and scheduled shield/liner exchange. (pqac-00000044, pqac-00000034, pqac-00000067)\\n\\n**Decision:** in-place *automated catalyst deposition* is achievable by **vacuum transfer to an isolated evaporator**, not by insisting that the evaporator be physically in the hot, wet, near-atmospheric CNT chamber. Choose the furnace versus an isolated cold-wall CVD cell on measured growth performance, cleaning interval, and full-cycle availability; do not sacrifice evaporator cleanliness to save a transfer step. (pqac-00000037, pqac-00000040, pqac-00000019, pqac-00000022)\"}"
+   }
+  ]
+ }
+]
