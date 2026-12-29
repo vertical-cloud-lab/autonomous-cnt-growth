@@ -83,7 +83,8 @@ def main() -> int:
             continue
         for poly in pl:
             ax.add_patch(MPoly([P(x, y) for x, y in poly], closed=True, fc=MID if g in station else LIGHT,
-                               ec=DARK if g in station else GRAY, lw=1.6 if g in station else 1.0, zorder=2))
+                               ec=DARK if g in station else GRAY, lw=1.6 if g in station else 1.0,
+                               zorder=3 if g in station else 2))
     ax.add_patch(MPoly([P(0, 0), P(L, 0), P(L, W), P(0, W)], closed=True, fill=False, ec=DARK, lw=4, zorder=4))
     d0, d1 = plan["door"]
     ax.plot([P(d0, 0)[0], P(d1, 0)[0]], [P(0, 0)[1]] * 2, color="white", lw=6, zorder=5)

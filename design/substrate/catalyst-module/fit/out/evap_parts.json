@@ -1,0 +1,549 @@
+{
+ "model": "design/substrate/cad/model.py",
+ "model_sha256": "39882e761ac26bda6d8961136566ee9bbd4fb0fd86730b3ec410065427279ea2",
+ "config": "loading: tray at its load position in the load lock, lid open, gate valve shut",
+ "frame": "x along the tray's travel (+x toward the load lock), z up, origin at the process cross's center",
+ "z_center_above_floor": 1000.0,
+ "tray_load_x": 572.34,
+ "pocket_x": [
+  404.34,
+  452.34,
+  500.34,
+  548.34,
+  596.34,
+  644.34,
+  692.34,
+  740.34
+ ],
+ "carrier_bottom_z": 9.2,
+ "carrier": [
+  44.0,
+  32.0,
+  3.0
+ ],
+ "pitch": 48.0,
+ "n_pockets": 8,
+ "arm_stroke": 914.4,
+ "arm_body_len": 1118.6,
+ "parts": {
+  "cross": [
+   -190.5,
+   190.5,
+   -190.5,
+   190.5,
+   -190.5,
+   190.5
+  ],
+  "ext_nipple": [
+   -393.7,
+   -190.5,
+   -127.0,
+   127.0,
+   -127.0,
+   127.0
+  ],
+  "ext_blank": [
+   -418.34,
+   -393.7,
+   -127.0,
+   127.0,
+   -127.0,
+   127.0
+  ],
+  "source_cross": [
+   -190.5,
+   190.5,
+   -190.5,
+   190.5,
+   -571.5,
+   -190.5
+  ],
+  "source_flange": [
+   -127.0,
+   127.0,
+   -127.0,
+   127.0,
+   -626.14,
+   -571.5
+  ],
+  "src_feedthroughs": [
+   -74.0,
+   -36.0,
+   -64.0,
+   64.0,
+   -736.14,
+   -626.14
+  ],
+  "indexer_drive": [
+   -28.0,
+   28.0,
+   -28.0,
+   28.0,
+   -776.14,
+   -626.14
+  ],
+  "gun_pedestal": [
+   -60.0,
+   60.0,
+   -50.0,
+   50.0,
+   -571.5,
+   -441.0
+  ],
+  "ebeam_gun": [
+   -81.72,
+   151.97,
+   -50.24,
+   50.24,
+   -441.0,
+   -348.04
+  ],
+  "fe_charge": [
+   -10.7,
+   10.7,
+   -10.7,
+   10.7,
+   -363.47,
+   -361.47
+  ],
+  "src_port_py": [
+   -127.0,
+   127.0,
+   190.5,
+   215.14,
+   -508.0,
+   -254.0
+  ],
+  "src_port_ny": [
+   -127.0,
+   127.0,
+   -215.14,
+   -190.5,
+   -508.0,
+   -254.0
+  ],
+  "src_blank_px": [
+   190.5,
+   215.14,
+   -127.0,
+   127.0,
+   -508.0,
+   -254.0
+  ],
+  "src_blank_nx": [
+   -215.14,
+   -190.5,
+   -127.0,
+   127.0,
+   -508.0,
+   -254.0
+  ],
+  "src_viewport": [
+   -34.92,
+   34.92,
+   215.14,
+   235.14,
+   -415.93,
+   -346.07
+  ],
+  "source_shutter": [
+   -60.0,
+   33.2,
+   61.37,
+   120.0,
+   -571.5,
+   -332.97
+  ],
+  "shutter_drive": [
+   5.0,
+   55.0,
+   40.0,
+   90.0,
+   -766.14,
+   -626.14
+  ],
+  "aperture_plate": [
+   -96.55,
+   96.55,
+   -96.55,
+   96.55,
+   -5.5,
+   -4.0
+  ],
+  "rail_n": [
+   -373.7,
+   185.5,
+   33.5,
+   43.5,
+   -4.0,
+   1.0
+  ],
+  "rail_s": [
+   -373.7,
+   185.5,
+   -43.5,
+   -33.5,
+   -4.0,
+   1.0
+  ],
+  "qcm_head": [
+   -20.0,
+   20.0,
+   52.0,
+   92.0,
+   -36.5,
+   190.5
+  ],
+  "top_flange": [
+   -127.0,
+   127.0,
+   -127.0,
+   127.0,
+   190.5,
+   215.14
+  ],
+  "view_flange": [
+   -127.0,
+   127.0,
+   190.5,
+   215.14,
+   -127.0,
+   127.0
+  ],
+  "turbo_reducer": [
+   -127.0,
+   127.0,
+   -215.14,
+   -190.5,
+   -127.0,
+   127.0
+  ],
+  "turbo": [
+   -72.0,
+   72.0,
+   -422.14,
+   -215.14,
+   -72.0,
+   72.0
+  ],
+  "gv_reducer": [
+   190.5,
+   215.14,
+   -127.0,
+   127.0,
+   -127.0,
+   127.0
+  ],
+  "gv_spool": [
+   215.14,
+   265.94,
+   -76.2,
+   76.2,
+   -76.2,
+   76.2
+  ],
+  "gate_valve": [
+   265.94,
+   341.34,
+   -71.75,
+   71.75,
+   -76.2,
+   382.8
+  ],
+  "rail_ll_n": [
+   357.34,
+   787.34,
+   33.5,
+   43.5,
+   -20.0,
+   1.0
+  ],
+  "rail_ll_s": [
+   357.34,
+   787.34,
+   -43.5,
+   -33.5,
+   -20.0,
+   1.0
+  ],
+  "load_lock": [
+   341.34,
+   803.34,
+   -71.0,
+   71.0,
+   -36.0,
+   20.0
+  ],
+  "ll_lid": [
+   341.34,
+   803.34,
+   71.0,
+   114.42,
+   16.69,
+   159.84
+  ],
+  "transfer_arm": [
+   803.34,
+   1934.64,
+   -44.05,
+   44.05,
+   -38.05,
+   50.05
+  ],
+  "tray": [
+   372.34,
+   772.34,
+   -32.0,
+   32.0,
+   2.0,
+   10.0
+  ],
+  "push_rod": [
+   772.34,
+   803.34,
+   -6.0,
+   6.0,
+   0.0,
+   12.0
+  ],
+  "dc1": [
+   382.34,
+   426.34,
+   -16.0,
+   16.0,
+   9.2,
+   12.2
+  ],
+  "coupon1": [
+   396.84,
+   411.84,
+   -7.5,
+   7.5,
+   11.2,
+   11.7
+  ],
+  "dc2": [
+   430.34,
+   474.34,
+   -16.0,
+   16.0,
+   9.2,
+   12.2
+  ],
+  "coupon2": [
+   444.84,
+   459.84,
+   -7.5,
+   7.5,
+   11.2,
+   11.7
+  ],
+  "dc3": [
+   478.34,
+   522.34,
+   -16.0,
+   16.0,
+   9.2,
+   12.2
+  ],
+  "coupon3": [
+   492.84,
+   507.84,
+   -7.5,
+   7.5,
+   11.2,
+   11.7
+  ],
+  "dc4": [
+   526.34,
+   570.34,
+   -16.0,
+   16.0,
+   9.2,
+   12.2
+  ],
+  "coupon4": [
+   540.84,
+   555.84,
+   -7.5,
+   7.5,
+   11.2,
+   11.7
+  ],
+  "dc5": [
+   574.34,
+   618.34,
+   -16.0,
+   16.0,
+   9.2,
+   12.2
+  ],
+  "coupon5": [
+   588.84,
+   603.84,
+   -7.5,
+   7.5,
+   11.2,
+   11.7
+  ],
+  "dc6": [
+   622.34,
+   666.34,
+   -16.0,
+   16.0,
+   9.2,
+   12.2
+  ],
+  "coupon6": [
+   636.84,
+   651.84,
+   -7.5,
+   7.5,
+   11.2,
+   11.7
+  ],
+  "dc7": [
+   670.34,
+   714.34,
+   -16.0,
+   16.0,
+   9.2,
+   12.2
+  ],
+  "coupon7": [
+   684.84,
+   699.84,
+   -7.5,
+   7.5,
+   11.2,
+   11.7
+  ],
+  "dc8": [
+   718.34,
+   762.34,
+   -16.0,
+   16.0,
+   9.2,
+   12.2
+  ],
+  "coupon8": [
+   732.84,
+   747.84,
+   -7.5,
+   7.5,
+   11.2,
+   11.7
+  ]
+ },
+ "volume_mm3": {
+  "cross": 3852036.3,
+  "ext_nipple": 1288638.4,
+  "ext_blank": 1248527.2,
+  "source_cross": 3852036.3,
+  "source_flange": 1708364.3,
+  "src_feedthroughs": 249505.3,
+  "indexer_drive": 369451.3,
+  "gun_pedestal": 172128.8,
+  "ebeam_gun": 1510334.1,
+  "fe_charge": 719.4,
+  "src_port_py": 1220582.6,
+  "src_port_ny": 1220582.6,
+  "src_blank_px": 1248527.2,
+  "src_blank_nx": 1248527.2,
+  "src_viewport": 76639.5,
+  "source_shutter": 11155.0,
+  "shutter_drive": 274889.4,
+  "aperture_plate": 42833.5,
+  "rail_n": 27960.0,
+  "rail_s": 27960.0,
+  "qcm_head": 54621.2,
+  "top_flange": 1248527.2,
+  "view_flange": 1248527.2,
+  "turbo_reducer": 1048762.9,
+  "turbo": 3371205.4,
+  "gv_reducer": 1048762.9,
+  "gv_spool": 434659.3,
+  "gate_valve": 4468391.7,
+  "rail_ll_n": 90300.0,
+  "rail_ll_s": 90300.0,
+  "load_lock": 1750265.8,
+  "ll_lid": 1249756.2,
+  "transfer_arm": 6867600.5,
+  "tray": 117990.4,
+  "push_rod": 3506.0,
+  "dc1": 3547.6,
+  "coupon1": 112.5,
+  "dc2": 3547.6,
+  "coupon2": 112.5,
+  "dc3": 3547.6,
+  "coupon3": 112.5,
+  "dc4": 3547.6,
+  "coupon4": 112.5,
+  "dc5": 3547.6,
+  "coupon5": 112.5,
+  "dc6": 3547.6,
+  "coupon6": 112.5,
+  "dc7": 3547.6,
+  "coupon7": 112.5,
+  "dc8": 3547.6,
+  "coupon8": 112.5
+ },
+ "material": {
+  "cross": "stainless",
+  "ext_nipple": "stainless",
+  "ext_blank": "stainless",
+  "source_cross": "stainless",
+  "source_flange": "stainless",
+  "src_feedthroughs": "stainless",
+  "indexer_drive": "stainless",
+  "gun_pedestal": "stainless",
+  "ebeam_gun": "stainless",
+  "fe_charge": null,
+  "src_port_py": "stainless",
+  "src_port_ny": "stainless",
+  "src_blank_px": "stainless",
+  "src_blank_nx": "stainless",
+  "src_viewport": "glass",
+  "source_shutter": "stainless",
+  "shutter_drive": "stainless",
+  "aperture_plate": "stainless",
+  "rail_n": "stainless",
+  "rail_s": "stainless",
+  "qcm_head": "stainless",
+  "top_flange": "stainless",
+  "view_flange": "stainless",
+  "turbo_reducer": "stainless",
+  "turbo": "pump",
+  "gv_reducer": "stainless",
+  "gv_spool": "stainless",
+  "gate_valve": "stainless",
+  "rail_ll_n": "aluminum",
+  "rail_ll_s": "aluminum",
+  "load_lock": "aluminum",
+  "ll_lid": "aluminum",
+  "transfer_arm": "stainless",
+  "tray": "aluminum",
+  "push_rod": "stainless",
+  "dc1": "aluminum",
+  "coupon1": "silicon",
+  "dc2": "aluminum",
+  "coupon2": "silicon",
+  "dc3": "aluminum",
+  "coupon3": "silicon",
+  "dc4": "aluminum",
+  "coupon4": "silicon",
+  "dc5": "aluminum",
+  "coupon5": "silicon",
+  "dc6": "aluminum",
+  "coupon6": "silicon",
+  "dc7": "aluminum",
+  "coupon7": "silicon",
+  "dc8": "aluminum",
+  "coupon8": "silicon"
+ },
+ "density_g_cm3": {
+  "stainless": 8.0,
+  "aluminum": 2.7,
+  "silicon": 2.33
+ }
+}

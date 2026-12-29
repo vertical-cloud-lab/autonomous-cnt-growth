@@ -16,7 +16,7 @@ transfer, separate modules are totally fine, "maybe better even."
   and records how long each coupon sat in air. BYU's coupons go through air today, so this matches the reference
   process.
 - **Why through air is fine to start:** BYU's recipe already carries the catalyst through air and reduces the
-  oxide in hydrogen during the ramp. No study isolates an air-break penalty on forests, and the measured causes of
+  oxide in hydrogen during the ramp, and the cleanroom coupons in today's plan wait in air for days, not hours. No study isolates an air-break penalty on forests, and the measured causes of
   run-to-run spread are water, oxygen and the reactor's history, which act the same in every arrangement (section 3).
   Choosing the catalyst per coupon is worth having as a new variable for the loop, not as a repeatability fix, and
   each coupon's own thickness error has to be measured.
@@ -83,6 +83,9 @@ From the literature search of 2026-12-29 ([Q3](../../../research/edison/2026-12-
 
 - **BYU's process is the reference, and it goes through air.** "Hydrogen gas (H2) flows at a rate of 232 sccm in
   order to reduce the iron oxide that forms between photolithography and growth steps" (Tanner and Jensen 2013).
+  In this instrument's plan of record (DEC-304), people coat wafers in BYU's cleanroom on two days a week and keep
+  a stock of up to 240 coupons ([`operations/`](../../../operations/README.md)), so a coupon waits in air for days.
+  The separate module cuts that to under 2 h.
 - **Air oxidizes a 1 nm Fe film, quickly and through** (Dee et al. 2019; Oida et al. 2011), and leaves adventitious
   carbon that can change the Fe phase and growth mode from run to run (Wirth et al. 2012).
 - **With a hydrogen step, air-exposed catalyst grows forests.** Without one, at low pressure, oxidized Fe grows only
@@ -109,10 +112,11 @@ not stop it (our estimate). A glove-box-grade path would also cost far more than
 glove boxes list at about $36,000 to $72,000 each and a UHV suitcase at CHF 54,500 (literature, Q4). In every
 arrangement the growth recipe's hydrogen step, not the transfer, sets the catalyst's starting state.
 
-**What the instrument can do about it.** Log every coupon's minutes in air (REQ-204), keep them short with small
-batches, and run the cheap test the literature proposes: split one batch into coupons kept in vacuum or nitrogen and
-coupons left in air for minutes, days and months, and grow them in random order in one stabilized tube. If the wait
-matters, arrangement 3 is the fix.
+**What the instrument can do about it.** Log every coupon's minutes in air (REQ-204) and keep them short with small
+batches. Then run the cheap test the literature proposes: split one batch into coupons kept in vacuum or nitrogen
+and coupons left in air for minutes, days and months, and grow them in random order in one stabilized tube. If the
+wait matters, the cheapest step is to park coated coupons in the evaporator's pumped load lock and vent it only to
+hand one over (it costs evaporator time, not parts; agent-proposed). Arrangement 3 removes the air entirely.
 
 ## 4. What the loop gains from choosing thickness per coupon
 
@@ -122,8 +126,37 @@ an arm) with Fe and Al2O3 chosen per coupon, against the twin's pre-made lots (F
 
 ## 5. Does it fit
 
-*Being filled in this run: option C's layout with the evaporator in the lab plan, the robot's reach to the
-evaporator's load lock, and the power, cooling-water, vacuum and safety needs. Files in `fit/`.*
+The fit check ([`fit/`](fit/README.md); plan view, agent-proposed) puts option C's module and the evaporator, as
+modeled in CAD, into the lab plan. It runs the plan's 31 rules and five more for the evaporator (its docking marker's
+zone, a high-voltage keep-out, the rack's service space, the chiller's air space and the HV cable's reach). Then it
+replays the robot placing a carrier in the evaporator's load lock, with the robot's and the evaporator's CAD.
+
+![The robot carries each coupon from the evaporator to the hot-wall tube through room air, in under 2 h](out/layout_flow.png)
+
+- **The room has to grow.** Neither option fits today's 6.0 × 4.65 m plan. Option C alone needs about 6.0 × 5.1 m;
+  C with the evaporator needs about 8.4 × 5.1 m (42.7 m² against 27.9 m², all 43 rules pass). The evaporator
+  stands on the south wall between the hotel bench and the at-line bench, with its rack beside it. The at-line
+  bench and the door move 2.55 m east, and the chiller goes on the west wall. This is the smallest arrangement
+  checked, not proven the smallest possible.
+- **The robot reaches both ends of the evaporator's tray** (684 mm of the arm's 1,125 mm, also with the base 9 mm
+  and 1.5° off its dock), if the hand first rises to a point 300 mm in front of the load lock. The fingers clear the
+  tray's finger reliefs by 1.29 mm, short of the robot model's 1.5 mm rule. Starting the reliefs 5 mm inside the
+  carrier's edge instead of 4 gives 2.29 mm; that change is for the evaporator's next CAD revision and is not made
+  here.
+- **Power:** one 208 V three-phase circuit for the e-beam supply (23 A continuous) and two 120 V 20 A circuits.
+  Today's plan needs no three-phase power (REQ-932), so this is a new question for Facilities
+  ([site requirements, section 11](../../lab-layout/site-requirements.md)).
+- **Vacuum, water and gases:** the evaporator has its own turbo and scroll pump and no process gas, so it needs no
+  hood or gas exhaust. Its 1.4 kW chiller cools the gun at catalyst-film powers (about 1 kW of beam). It needs dry
+  nitrogen to vent and compressed air for its valves.
+- **Safety:** 10 kV and soft X-rays (RISK-201, RISK-205). High voltage is enabled only through the hardware chain
+  (chamber closed, below 1e-4 Torr, water flowing, enclosure shut) plus a robot-clear input, such as a light curtain
+  across the dock (agent-proposed). Only the robot's trips to the evaporator enter its 500 mm keep-out, and only with
+  the high voltage off. The source viewport faces the wall under its leaded cover, and BYU Radiation Safety surveys
+  the dose at first power-up.
+- **Floor:** about 306 kg on the frame's 0.61 m², or 5.0 kPa, about what a lab floor is often designed for (an
+  assumption). Facilities confirms the room's rating (RISK-207).
+- **Not checked yet:** heights, the arm's swept volume between stations, and trip times.
 
 ## 6. Recommendation and cost by category
 
