@@ -1,0 +1,1181 @@
+[
+ {
+  "i": 0,
+  "role": "user",
+  "text": "Use the tools to answer the question: Context: we are designing an autonomous instrument that grows vertically aligned carbon nanotube (CNT) forests on silicon coupons (Fe about 1 nm on Al2O3 about 10 nm, both by electron-beam evaporation; ethylene and hydrogen near atmospheric pressure, about 1 kPa above; 700 to 800 C; no plasma). The team is choosing between a hot-wall quartz tube furnace and a cold-wall cell (a 1 in. resistive button heater inside a water-cooled stainless steel vacuum cross, with a tube furnace preheating the gas). The PI's group reports that cold-wall low-pressure CVD systems gave them trouble (carbon deposited on heater wires and insulators causing shorts, plasma arcing), that cold-wall tools sat idle more than hot-wall furnaces in facilities he has seen, and he would like the catalyst (Al2O3 then Fe) deposited in place so the closed loop can change it. Question: what are the documented failure modes of substrate heaters, heater leads, thermocouples and electrical feedthroughs in cold-wall CVD reactors run with hydrocarbons (ethylene, acetylene, methane) and hydrogen: parasitic or pyrolytic carbon deposited on terminals and ceramic insulators (boron nitride, alumina) that makes them conductive and causes shorts or leakage currents; carburization or embrittlement of tantalum, molybdenum or tungsten heater elements and graphite or pyrolytic boron nitride heaters; arcing, glow discharge or unintended plasma at heater terminals at low pressure (Paschen curve minimum, breakdown voltages in hydrogen, argon, helium and hydrocarbon gases near 1 Torr cm); and how each changes at atmospheric pressure and with heater voltages of tens of volts? Include heater manufacturers' guidance and published mitigations (shields, low-voltage DC drive, purge gas over terminals, insulator geometry, periodic oxidation cleaning). Give numbers and DOIs.\n\nStart by making a plan, and update the plan as you go. Your answer will be returned to the user when all plan objectives are completed. Be thorough and ensure your evidence matches the user's question."
+ },
+ {
+  "i": 1,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_2aNdlTilxzhW7xWhvDzQBukq",
+    "name": "create_plan",
+    "arguments": "{\"plan_json\": \"{\\\"objectives\\\":[{\\\"id\\\":1,\\\"objective\\\":\\\"Find direct literature and manufacturer documentation on cold-wall hydrocarbon CVD heater, leads, thermocouple and feedthrough failure modes, quantitative values and DOIs.\\\",\\\"rationale\\\":\\\"Separate documented failures from plausible engineering hazards and obtain primary evidence.\\\",\\\"status\\\":\\\"in-progress\\\"},{\\\"id\\\":2,\\\"objective\\\":\\\"Verify pressure-dependent breakdown and carbon deposition/material degradation mechanisms, including near-atmospheric operation and low-voltage heaters.\\\",\\\"rationale\\\":\\\"The proposed configuration differs significantly from low-pressure/plasma tools.\\\",\\\"status\\\":\\\"pending\\\"},{\\\"id\\\":3,\\\"objective\\\":\\\"Compile supported mitigations, implications for in situ catalyst deposition, and inspect relevant published visual evidence.\\\",\\\"rationale\\\":\\\"Provide actionable, evidence-calibrated design comparison.\\\",\\\"status\\\":\\\"pending\\\"},{\\\"id\\\":4,\\\"objective\\\":\\\"Create a concise evidence table artifact and submit a cited technical synthesis using answer tool.\\\",\\\"rationale\\\":\\\"Deliver the requested thorough, verifiable response.\\\",\\\"status\\\":\\\"pending\\\"}]}\"}"
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "role": "tool",
+  "tool_call_id": "call_2aNdlTilxzhW7xWhvDzQBukq",
+  "chars": 1513,
+  "sha256": "85cce312fe5d134d4f1fd73cd7b84f208e2b3bc6668d3d631f94b7bb143fc5fb",
+  "cites": [],
+  "text": "Plan registered and formatted correctly, with some modifications:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find direct literature and manufacturer documentation on cold-wall hydrocarbon CVD heater, leads, thermocouple and feedthrough failure modes, quantitative values and DOIs.\",\n      \"rationale\": \"Separate documented failures from plausible engineering hazards and obtain primary evidence.\",\n      \"status\": \"in-progress\",\n      \"result\": null,\n      \"evaluation\": null\n    },\n    {\n      \"id\": 2,\n      \"objective\": \"Verify pressure-dependent breakdown and carbon deposition/"
+ },
+ {
+  "i": 3,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_bfLGcxo2j8S3uAq1BNoFWwhf",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"cold wall carbon nanotube CVD heater electrical short carbon deposition heater leads insulators ethylene hydrogen\"}"
+   },
+   {
+    "id": "call_ZY0KyuJm2f2wEgDdjTGte8dV",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"chemical vapor deposition hydrocarbon resistive heater electrical feedthrough carbon deposition insulation short circuit\"}"
+   },
+   {
+    "id": "call_mGPHHwkuc7vGD8pzzidIKgWE",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"Paschen breakdown hydrogen helium argon methane ethylene pressure distance minimum volts Torr cm DOI\"}"
+   },
+   {
+    "id": "call_5yCIbQrHGkrfSBQfcX8Ostm5",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"pyrolytic boron nitride graphite heater carbon CVD manufacturers heater failure carbon coating terminals purge shielding\"}"
+   },
+   {
+    "id": "call_cdStQIjHuDp8bYjpvDz4bVdb",
+    "name": "patent_search",
+    "arguments": "{\"query\": \"CVD heater terminals hydrocarbon carbon deposition insulator short purge shield\"}"
+   },
+   {
+    "id": "call_Nxf8X4Orf6Kr5qb9RsHBNxcY",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"tantalum molybdenum tungsten heater carburization methane acetylene CVD embrittlement thermocouple\"}"
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "role": "tool",
+  "tool_call_id": "call_bfLGcxo2j8S3uAq1BNoFWwhf",
+  "chars": 25449,
+  "sha256": "6f79322a970d30cc3ecf45a91743780d0c8b989d38440bc4e9bee42c39bab9f2",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Carbon nanotubes\nValid Text Names:\n'meyyappan2000carbonnanotubes pages 1-5', 'meyyappan2000carbonnanotubes pages 5-8', 'meyyappan2000carbonnanotubes pages 8-9', 'meyyappan2000carbonnanotubes pages 9-12', 'meyyappan2000carbonnanotubes pages 12-14', 'meyyappan2000carbonnanotubes pages 14-16', 'meyyappan2000carbonnanotubes pages 16-19', 'meyyappan2000carbonnanotubes pages 19-21', 'meyyappan2000carbonnanotubes pages 21-23', 'meyyappan2000carbonnanotubes pages 23-24', 'meyyappan2000carbonnanotubes pages 24-26', 'meyyappan2000carbonnanotubes pages 26-28', 'meyyappan2000carbon"
+ },
+ {
+  "i": 5,
+  "role": "tool",
+  "tool_call_id": "call_ZY0KyuJm2f2wEgDdjTGte8dV",
+  "chars": 12903,
+  "sha256": "1737be7860d95c83cb3a2cd55b2709c5c7319ceede17c6fb0ae423da85c030f0",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Design of a vacuum system for chemical vapor deposition\nValid Text Names:\n'rebello1990designofa pages 1-9', 'rebello1990designofa pages 9-16', 'rebello1990designofa pages 16-20', 'rebello1990designofa pages 20-28', 'rebello1990designofa pages 28-33', 'rebello1990designofa pages 33-38', 'rebello1990designofa pages 38-47', 'rebello1990designofa pages 47-53', 'rebello1990designofa pages 53-59', 'rebello1990designofa pages 59-71', 'rebello1990designofa pages 71-77', 'rebello1990designofa pages 77-84', 'rebello1990designofa pages 84-90', 'rebello1990designofa pages 90-95'\n\nB"
+ },
+ {
+  "i": 6,
+  "role": "tool",
+  "tool_call_id": "call_mGPHHwkuc7vGD8pzzidIKgWE",
+  "chars": 24229,
+  "sha256": "e33df5e4186ddfe67e03fb04777302777edb55e1a8abff3365fffedac6e7d056",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Paschen's Breakdown Voltage in Air and Pure Gases\nValid Text Names:\n'musaUnknownyearpaschensbreakdownvoltage pages 1-3', 'musaUnknownyearpaschensbreakdownvoltage pages 3-7', 'musaUnknownyearpaschensbreakdownvoltage pages 7-8'\n\nBibTex:\n@article{musaUnknownyearpaschensbreakdownvoltage,\n    author = \"Musa, GP\",\n    title = \"Paschen's Breakdown Voltage in Air and Pure Gases\",\n    year = \"Unknown year\",\n    journal = \"Unknown journal\"\n}\n\n\nRelevant Snippet:\n… , Carbon dioxide, Helium, Hydrogen, Krypton, Neon, Nitrogen, … of breakdown voltage (Vbr) as a function of pressure P "
+ },
+ {
+  "i": 7,
+  "role": "tool",
+  "tool_call_id": "call_5yCIbQrHGkrfSBQfcX8Ostm5",
+  "chars": 22848,
+  "sha256": "c69209224341eb8f92ddb68e101ea999f24dc137664fa1600d6a28c870914105",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Multifaceted boron nitride nanomaterials: a comprehensive review of synthesis, property engineering and multidisciplinary applications\nValid Text Names:\n'kushwah2026multifacetedboronnitride pages 1-2', 'kushwah2026multifacetedboronnitride pages 2-4', 'kushwah2026multifacetedboronnitride pages 2-2', 'kushwah2026multifacetedboronnitride pages 4-6', 'kushwah2026multifacetedboronnitride pages 6-7', 'kushwah2026multifacetedboronnitride pages 7-8', 'kushwah2026multifacetedboronnitride pages 7-7', 'kushwah2026multifacetedboronnitride pages 8-9', 'kushwah2026multifacetedboronni"
+ },
+ {
+  "i": 8,
+  "role": "tool",
+  "tool_call_id": "call_cdStQIjHuDp8bYjpvDz4bVdb",
+  "chars": 9401,
+  "sha256": "d7dce009976bc4ae4571264a6debc71084ace4ad1a2704ab5546b46341aed4d6",
+  "cites": [],
+  "text": "Retrieved Patents:\n## 1. Method and apparatus for deposition of diamond-like carbon coatings on drills\nValid Text Names:\n'US5653812A pages 1-5', 'US5653812A pages 5-6', 'US5653812A pages 6-6', 'US5653812A pages 6-7', 'US5653812A pages 7-8', 'US5653812A pages 8-10', 'US5653812A pages 10-11', 'US5653812A pages 10-10', 'US5653812A pages 11-13'\n\nBibTex:\n@article{US5653812A,\n    author = \"Petrmichl, Rudolph Hugo\",\n    title = \"Method and apparatus for deposition of diamond-like carbon coatings on drills\",\n    year = \"1997\",\n    journal = \"Patent (WO,EP,US)\"\n}\n\n\nRelevant Snippet:\nThe invention is a "
+ },
+ {
+  "i": 9,
+  "role": "tool",
+  "tool_call_id": "call_Nxf8X4Orf6Kr5qb9RsHBNxcY",
+  "chars": 7445,
+  "sha256": "42d8666f71cb105c715d0af2f900f46de8f294088ba0601460d5183dc905b0c8",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. \" A Study of the Factors Influencing the Morphology of Diamond Thin\nValid Text Names:\n'xue1997\"astudy pages 1-7', 'xue1997\"astudy pages 7-14', 'xue1997\"astudy pages 14-20', 'xue1997\"astudy pages 20-26', 'xue1997\"astudy pages 26-31', 'xue1997\"astudy pages 31-36', 'xue1997\"astudy pages 36-41', 'xue1997\"astudy pages 41-47', 'xue1997\"astudy pages 47-52', 'xue1997\"astudy pages 52-58', 'xue1997\"astudy pages 58-65', 'xue1997\"astudy pages 65-71', 'xue1997\"astudy pages 71-76', 'xue1997\"astudy pages 76-81', 'xue1997\"astudy pages 81-89', 'xue1997\"astudy pages 89-100', 'xue1997\"ast"
+ },
+ {
+  "i": 10,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_Gd3sBIA2SXPZSEKrse7OEFMK",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"site:watlow.com ceramic heater carbon deposition reducing atmosphere hydrogen terminals heater safety\"}"
+   },
+   {
+    "id": "call_yQDB7dEncHXymTiWdrGsP3OV",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"site:momentive.com pyrolytic boron nitride heater graphite carbon deposition electrical short heater CVD\"}"
+   },
+   {
+    "id": "call_KcEzx2Ly2t28xUP9F6PZWNq8",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"CVD heater carbon buildup electrical short thermocouple boron nitride insulator ethylene\"}"
+   },
+   {
+    "id": "call_4Ng071KeikOwF2QpsOj3xkwO",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"hot filament diamond CVD tungsten tantalum filament carburization breakage methane hydrogen DOI\"}"
+   },
+   {
+    "id": "call_yqtIK1F9vQxeKixHx3t8q3LD",
+    "name": "patent_search",
+    "arguments": "{\"query\": \"carbon nanotube growth reactor heater electrical contacts carbon coating purge gas short circuit\"}"
+   },
+   {
+    "id": "call_hoWCzHpbGAeuWWamkHTpU29D",
+    "name": "patent_search",
+    "arguments": "{\"query\": \"CVD heater carbon deposition electrical insulator shield thermocouple hydrogen carbonaceous\"}"
+   }
+  ]
+ },
+ {
+  "i": 11,
+  "role": "tool",
+  "tool_call_id": "call_Gd3sBIA2SXPZSEKrse7OEFMK",
+  "chars": 412,
+  "sha256": "a5201a773777df56611625ea96dce34da869006246e2bdd172bf59e1463606f7",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: []\n\nStatus: Paper Count=40 | Relevant Papers=0 | Clinical Trial Count=0 | Relevant Clinical Trials=0 | Current Evidence=0 | Current Cost=$0.0000 | Disease-Target Evidence=0"
+ },
+ {
+  "i": 12,
+  "role": "tool",
+  "tool_call_id": "call_yQDB7dEncHXymTiWdrGsP3OV",
+  "chars": 412,
+  "sha256": "a5201a773777df56611625ea96dce34da869006246e2bdd172bf59e1463606f7",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: []\n\nStatus: Paper Count=40 | Relevant Papers=0 | Clinical Trial Count=0 | Relevant Clinical Trials=0 | Current Evidence=0 | Current Cost=$0.0000 | Disease-Target Evidence=0"
+ },
+ {
+  "i": 13,
+  "role": "tool",
+  "tool_call_id": "call_KcEzx2Ly2t28xUP9F6PZWNq8",
+  "chars": 14240,
+  "sha256": "e64d00f11955d989eb01c9b6e8ce43c4e2a8e41d352593dafabdcd12031ff615",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Anisotropic Thermal Properties of Electrically Insulating Thin Films and Sheets: A Review\nValid Text Names:\n'sripada2026anisotropicthermalproperties pages 1-2', 'sripada2026anisotropicthermalproperties pages 2-3', 'sripada2026anisotropicthermalproperties pages 3-4', 'sripada2026anisotropicthermalproperties pages 4-6', 'sripada2026anisotropicthermalproperties pages 6-7', 'sripada2026anisotropicthermalproperties pages 7-8', 'sripada2026anisotropicthermalproperties pages 7-7', 'sripada2026anisotropicthermalproperties pages 8-9', 'sripada2026anisotropicthermalproperties pag"
+ },
+ {
+  "i": 14,
+  "role": "tool",
+  "tool_call_id": "call_4Ng071KeikOwF2QpsOj3xkwO",
+  "chars": 17589,
+  "sha256": "4128375620e432f58598d053d9748f155eaa3f438150f5772e88321790d8f4fb",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Lower filament temperature limit of diamond growth in a hot-filament CVD system\nValid Text Names:\n'zhang2002lowerfilamenttemperature pages 1-3', 'zhang2002lowerfilamenttemperature pages 3-4', 'zhang2002lowerfilamenttemperature pages 4-6', 'zhang2002lowerfilamenttemperature pages 6-6'\n\nBibTex:\n@article{zhang2002lowerfilamenttemperature,\n    author = \"Zhang, G. F. and Buck, V.\",\n    title = \"Lower filament temperature limit of diamond growth in a hot-filament CVD system\",\n    year = \"2002\",\n    journal = \"Surface \\& Coatings Technology\",\n    volume = \"160\",\n    pages = \"1"
+ },
+ {
+  "i": 15,
+  "role": "tool",
+  "tool_call_id": "call_yqtIK1F9vQxeKixHx3t8q3LD",
+  "chars": 14843,
+  "sha256": "35ad8eb696554532dd788e8a073d58d255588f548ec14232724fe3d10a5f4bb4",
+  "cites": [],
+  "text": "Retrieved Patents:\n## 1. Carbon nanotube assembly and electrically conductive film\nValid Text Names:\n'US9028790B2 pages 1-6', 'US9028790B2 pages 6-17', 'US9028790B2 pages 17-18', 'US9028790B2 pages 18-19', 'US9028790B2 pages 19-21', 'US9028790B2 pages 21-22', 'US9028790B2 pages 22-23', 'US9028790B2 pages 23-24', 'US9028790B2 pages 24-25', 'US9028790B2 pages 25-26', 'US9028790B2 pages 26-27', 'US9028790B2 pages 27-28', 'US9028790B2 pages 28-29', 'US9028790B2 pages 29-30', 'US9028790B2 pages 30-31', 'US9028790B2 pages 31-32', 'US9028790B2 pages 32-33', 'US9028790B2 pages 33-34', 'US9028790B2 pag"
+ },
+ {
+  "i": 16,
+  "role": "tool",
+  "tool_call_id": "call_hoWCzHpbGAeuWWamkHTpU29D",
+  "chars": 19700,
+  "sha256": "64b51199a2dde90c24482913c0953e2fbbadcd35f47655386662a186f7e7d615",
+  "cites": [],
+  "text": "Retrieved Patents:\n## 1. Methods for fuel tank recycling and net hydrogen fuel and carbon goods …\nValid Text Names:\n'US9511663B2 pages 1-2', 'US9511663B2 pages 2-3', 'US9511663B2 pages 3-4', 'US9511663B2 pages 4-8', 'US9511663B2 pages 8-24', 'US9511663B2 pages 24-25', 'US9511663B2 pages 25-26', 'US9511663B2 pages 26-27', 'US9511663B2 pages 27-28', 'US9511663B2 pages 28-29', 'US9511663B2 pages 29-30', 'US9511663B2 pages 30-31', 'US9511663B2 pages 31-32', 'US9511663B2 pages 32-33', 'US9511663B2 pages 33-34', 'US9511663B2 pages 34-35', 'US9511663B2 pages 35-36', 'US9511663B2 pages 36-37', 'US9511"
+ },
+ {
+  "i": 17,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_tc90uD8yo0GmTAexrmVAjK45",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Extract exact, directly observed CVD substrate-heater electrical shorting, hydrocarbon-derived carbon fouling on ceramic insulators/thermocouples/feedthroughs, heater or filament carburization and embrittlement, and precise operating temperature, gas, pressure, heater voltage, manufacturer instructions if present; distinguish observations from hypothetical risks. Include quoted numerical values and DOIs.\", \"text_name_focus_list\": [\"rebello1990designofa pages 59-71\", \"finnie2006optimizationofmethane pages 1-2\", \"finnie2006optimizationofmethane pages 2-3\", \"glerum2024developmentofan pages 75-78\", \"okoli1991carburizationoftungsten pages 1-4\", \"okoli1991carburizationoftungsten pages 4-8\", \"risslegger2020designandconstruction pages 24-28\"]}"
+   }
+  ]
+ },
+ {
+  "i": 18,
+  "role": "tool",
+  "tool_call_id": "call_tc90uD8yo0GmTAexrmVAjK45",
+  "chars": 13081,
+  "sha256": "bd86abff2d2f65c16610de80bab34df186cc66ffad202b4205f7575418f0d644",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000000\n\nFrom text 'glerum2024developmentofan pages 107-111'.\n\nMichael Glerum. Development of an internally heated fc-cvd reactor for cnt synthesis. Dissertation, Jul 2024. URL: https://doi.org/10.17863/cam.109965, doi:10.17863/cam.109965. This article has 1 citations.\n\nThe excerpt directly documents hydrocarbon-derived carbon deposition and fouling on Al2O3 ceramic packed-bed particles, rather than on electrical feedthroughs, thermocouples, or substrate heaters. Experiments used approximately 500 mg of Al2O3 particles at 1320 ± 0.5 °C, with CH4/H2 "
+ },
+ {
+  "i": 19,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_9ILrbiJgYALJom4JzI8VcAXS",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 1, \"updated_plan_objective_json\": \"{\\\"id\\\":1,\\\"objective\\\":\\\"Find direct literature and manufacturer documentation on cold-wall hydrocarbon CVD heater, leads, thermocouple and feedthrough failure modes, quantitative values and DOIs.\\\",\\\"rationale\\\":\\\"Separate documented failures from plausible engineering hazards and obtain primary evidence.\\\",\\\"status\\\":\\\"in-progress\\\",\\\"result\\\":\\\"Identified direct filament carburization and ceramic carbon fouling studies, but direct heater-terminal shorts and manufacturer primary instructions are not yet established; searching targeted patents and manuals.\\\",\\\"evaluation\\\":null}\"}"
+   }
+  ]
+ },
+ {
+  "i": 20,
+  "role": "tool",
+  "tool_call_id": "call_9ILrbiJgYALJom4JzI8VcAXS",
+  "chars": 1672,
+  "sha256": "792e0aee7f15d75e8f6628c1ca6903a33d58c548e1381908100d476c5f76231a",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find direct literature and manufacturer documentation on cold-wall hydrocarbon CVD heater, leads, thermocouple and feedthrough failure modes, quantitative values and DOIs.\",\n      \"rationale\": \"Separate documented failures from plausible engineering hazards and obtain primary evidence.\",\n      \"status\": \"in-progress\",\n      \"result\": \"Identified direct filament carburization and ceramic carbon fouling studies, but direct heater-terminal shorts and manufacturer primary instructions are not yet established; searching targ"
+ },
+ {
+  "i": 21,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_WVClSsTH0kXNGL39hEfVV8Lh",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"CVD heating element manufacturers \\\"carbon\\\" \\\"short\\\" insulator heater\"}"
+   },
+   {
+    "id": "call_45ZFL8q7rwyofqnuDI3jxsGG",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"CVD reactor heater \\\"carbon deposition\\\" \\\"short circuit\\\"\"}"
+   },
+   {
+    "id": "call_dro1bJdDpOElnySBshUWvWd6",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"heater\\\" \\\"carbon\\\" \\\"feedthrough\\\" \\\"short\\\" CVD\"}"
+   },
+   {
+    "id": "call_JGu7angpQXwQ0PVfeE3Zu34R",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"pyrolytic boron nitride\\\" \\\"heater\\\" \\\"carbon\\\" \\\"short\\\"\"}"
+   },
+   {
+    "id": "call_n24hlqjFq9GNEq5xeSojkx3G",
+    "name": "patent_search",
+    "arguments": "{\"query\": \"\\\"heater\\\" \\\"carbon\\\" \\\"insulator\\\" \\\"short circuit\\\" CVD\"}"
+   },
+   {
+    "id": "call_pUdgsAOoMLKIeXyJ9FVIpslB",
+    "name": "patent_search",
+    "arguments": "{\"query\": \"\\\"heater\\\" \\\"deposition\\\" \\\"short circuit\\\" \\\"insulator\\\" chemical vapor deposition\"}"
+   }
+  ]
+ },
+ {
+  "i": 22,
+  "role": "tool",
+  "tool_call_id": "call_WVClSsTH0kXNGL39hEfVV8Lh",
+  "chars": 15166,
+  "sha256": "1a9d981768921f5df324fa46e59f19d31ca8d91e0f0b7e37960bb30ddc142dc1",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Carbon-based Microheaters: A Review of Materials, Fabrication, Modelling, and Application\nValid Text Names:\n'marvianto2026carbonbasedmicroheatersa pages 1-4', 'marvianto2026carbonbasedmicroheatersa pages 4-6', 'marvianto2026carbonbasedmicroheatersa pages 6-8', 'marvianto2026carbonbasedmicroheatersa pages 8-12', 'marvianto2026carbonbasedmicroheatersa pages 12-14', 'marvianto2026carbonbasedmicroheatersa pages 14-16', 'marvianto2026carbonbasedmicroheatersa pages 16-19', 'marvianto2026carbonbasedmicroheatersa pages 19-21', 'marvianto2026carbonbasedmicroheatersa pages 21-24'"
+ },
+ {
+  "i": 23,
+  "role": "tool",
+  "tool_call_id": "call_45ZFL8q7rwyofqnuDI3jxsGG",
+  "chars": 17462,
+  "sha256": "4269e8e1198ccd006e230b093862658206f339f4453ce5da4f29c99f1200e0f3",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Characterization of cascade arc assisted CVD diamond coating technology Part I. Plasma processing parameters\nValid Text Names:\n'gorokhovsky2005characterizationofcascade pages 1-2', 'gorokhovsky2005characterizationofcascade pages 2-4', 'gorokhovsky2005characterizationofcascade pages 4-5', 'gorokhovsky2005characterizationofcascade pages 5-6', 'gorokhovsky2005characterizationofcascade pages 6-8', 'gorokhovsky2005characterizationofcascade pages 8-10', 'gorokhovsky2005characterizationofcascade pages 10-13', 'gorokhovsky2005characterizationofcascade pages 13-15', 'gorokhovsky"
+ },
+ {
+  "i": 24,
+  "role": "tool",
+  "tool_call_id": "call_dro1bJdDpOElnySBshUWvWd6",
+  "chars": 17952,
+  "sha256": "7637c416fdfa32acf1398ce5674391ae21548b4da6b6a0624597c4ef25c1b848",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Optical in-situ Characterisation of Carbon Nanotube Growth**\nValid Text Names:\n'weis2012opticalinsitucharacterisation pages 1-4', 'weis2012opticalinsitucharacterisation pages 4-8', 'weis2012opticalinsitucharacterisation pages 8-11', 'weis2012opticalinsitucharacterisation pages 11-14', 'weis2012opticalinsitucharacterisation pages 14-18'\n\nBibTex:\n@article{weis2012opticalinsitucharacterisation,\n    author = \"Weis, J. Ek and Nerushev, O.A. and Campbell, E.E.B.\",\n    title = \"Optical in-situ Characterisation of Carbon Nanotube Growth**\",\n    year = \"2012\",\n    journal = \"Int"
+ },
+ {
+  "i": 25,
+  "role": "tool",
+  "tool_call_id": "call_JGu7angpQXwQ0PVfeE3Zu34R",
+  "chars": 11164,
+  "sha256": "fe16b8fa9bd869fb960c86c5613baa63e6b27d82f465ec2630adb74bf3575c7b",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. CONSECUTIVE SOLID-PHASE hBN (1)-cBN-hBN (2) TRANSFORMATIONS AT 7 GPa UNDER EXTREMELY HIGH TEMPERATURE GRADIENTS\nValid Text Names:\n'клімчик2023consecutivesolidphasehbn pages 1-3', 'клімчик2023consecutivesolidphasehbn pages 3-5', 'клімчик2023consecutivesolidphasehbn pages 5-8', 'клімчик2023consecutivesolidphasehbn pages 8-10', 'клімчик2023consecutivesolidphasehbn pages 10-11'\n\nBibTex:\n@article{клімчик2023consecutivesolidphasehbn,\n    author = \"Клімчик, П and Петруша, І and Румянцева, Ю\",\n    title = \"CONSECUTIVE SOLID-PHASE hBN (1)-cBN-hBN (2) TRANSFORMATIONS AT 7 GPa UND"
+ },
+ {
+  "i": 26,
+  "role": "tool",
+  "tool_call_id": "call_n24hlqjFq9GNEq5xeSojkx3G",
+  "chars": 13919,
+  "sha256": "b1c900f27b675f2f3567944a2af85059da56ab2661ddab50c0504caf409df54f",
+  "cites": [],
+  "text": "Retrieved Patents:\n## 1. Apparatus for forming a film and an electroluminescence device\nValid Text Names:\n'US8778809B2 pages 1-6', 'US8778809B2 pages 6-19', 'US8778809B2 pages 19-20', 'US8778809B2 pages 20-21', 'US8778809B2 pages 21-22', 'US8778809B2 pages 22-23', 'US8778809B2 pages 23-24', 'US8778809B2 pages 23-23', 'US8778809B2 pages 24-25', 'US8778809B2 pages 25-26', 'US8778809B2 pages 26-27', 'US8778809B2 pages 27-28', 'US8778809B2 pages 28-29', 'US8778809B2 pages 29-30', 'US8778809B2 pages 30-31', 'US8778809B2 pages 31-32', 'US8778809B2 pages 32-33'\n\nBibTex:\n@article{US8778809B2,\n    auth"
+ },
+ {
+  "i": 27,
+  "role": "tool",
+  "tool_call_id": "call_pUdgsAOoMLKIeXyJ9FVIpslB",
+  "chars": 22318,
+  "sha256": "f7cf93dc5b2753ad72895a592dad1e79a1c96018e772df912367c11df8e3d19e",
+  "cites": [],
+  "text": "Retrieved Patents:\n## 1. Temperature sensor element, temperature sensor having the same, and method of …\nValid Text Names:\n'JP2951727B2 pages 1-5', 'JP2951727B2 pages 5-8', 'JP2951727B2 pages 8-12', 'JP2951727B2 pages 12-15', 'JP2951727B2 pages 15-18', 'JP2951727B2 pages 18-21', 'JP2951727B2 pages 21-24', 'JP2951727B2 pages 24-27', 'JP2951727B2 pages 27-31', 'JP2951727B2 pages 31-34', 'JP2951727B2 pages 34-37', 'JP2951727B2 pages 37-40', 'JP2951727B2 pages 40-44', 'JP2951727B2 pages 44-47', 'JP2951727B2 pages 47-50', 'JP2951727B2 pages 50-54', 'JP2951727B2 pages 54-57', 'JP2951727B2 pages 57-6"
+ },
+ {
+  "i": 28,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_uDxarBZwynN8thAN8FI3Jatn",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"bottin1997aversatilesubstrate pages 1-2\", \"bottin1997aversatilesubstrate pages 2-3\", \"bottin1997aversatilesubstrate pages 3-4\", \"bottin1997aversatilesubstrate pages 4-5\", \"bottin1997aversatilesubstrate pages 5-6\", \"bottin1997aversatilesubstrate pages 6-7\"]}"
+   }
+  ]
+ },
+ {
+  "i": 29,
+  "role": "tool",
+  "tool_call_id": "call_uDxarBZwynN8thAN8FI3Jatn",
+  "chars": 48891,
+  "sha256": "73c623e85ef3b1680ba626b19d3ab2058147080d2fa10a837c7c23982a7c99d5",
+  "cites": [
+   {
+    "doc": "bottin1997aversatilesubstrate",
+    "pages": "1-2",
+    "context_id": "pqac-00000008"
+   },
+   {
+    "doc": "bottin1997aversatilesubstrate",
+    "pages": "2-3",
+    "context_id": "pqac-00000009"
+   },
+   {
+    "doc": "bottin1997aversatilesubstrate",
+    "pages": "3-4",
+    "context_id": "pqac-00000010"
+   },
+   {
+    "doc": "bottin1997aversatilesubstrate",
+    "pages": "4-5",
+    "context_id": "pqac-00000011"
+   },
+   {
+    "doc": "bottin1997aversatilesubstrate",
+    "pages": "5-6",
+    "context_id": "pqac-00000012"
+   },
+   {
+    "doc": "bottin1997aversatilesubstrate",
+    "pages": "6-7",
+    "context_id": "pqac-00000013"
+   }
+  ]
+ },
+ {
+  "i": 30,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_EgdWldobBmiYakU7qrhZaRFD",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"For CVD heater manufacturer guidance and observed cold wall failures, extract precise original language and numerical operating values from Bottin McCurdy Fisher 1997 DOI 10.1063/1.1148078, including Kanthal Handbook air oxidation guidance, wire stress, connections, encapsulation, feedthrough materials and 6 V 25 A DC. Identify whether guidance is original handbook or secondhand and whether carbon insulator shorts actually observed.\", \"text_name_focus_list\": [\"bottin1997aversatilesubstrate pages 1-2\", \"bottin1997aversatilesubstrate pages 2-3\", \"bottin1997aversatilesubstrate pages 3-4\", \"bottin1997aversatilesubstrate pages 4-5\", \"bottin1997aversatilesubstrate pages 6-7\"]}"
+   }
+  ]
+ },
+ {
+  "i": 31,
+  "role": "tool",
+  "tool_call_id": "call_EgdWldobBmiYakU7qrhZaRFD",
+  "chars": 7545,
+  "sha256": "eb8488a6679a84398b7042dbaf6d8c6eea50feb8ca9a7d899696e1f7b0209680",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000014\n\nFrom text 'bottin1997aversatilesubstrate pages 2-3'.\n\nJeffrey R. Bottin, Patrick R. McCurdy, and Ellen R. Fisher. A versatile substrate heater for thermal and plasma-enhanced chemical-vapor deposition. Review of Scientific Instruments, 68:2149-2155, May 1997. URL: https://doi.org/10.1063/1.1148078, doi:10.1063/1.1148078. This article has 9 citations and is from a peer-reviewed journal.\n\nThe provided pages describe Bottin, McCurdy, and Fisher’s own CVD-heater construction and operating guidance. They specify high-current copper feedthroughs;"
+ },
+ {
+  "i": 32,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_6wqnnBbxG1Avdd2MuxYmTPCA",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 1, \"updated_plan_objective_json\": \"{\\\"id\\\":1,\\\"objective\\\":\\\"Find direct literature and manufacturer documentation on cold-wall hydrocarbon CVD heater, leads, thermocouple and feedthrough failure modes, quantitative values and DOIs.\\\",\\\"rationale\\\":\\\"Separate documented failures from plausible engineering hazards and obtain primary evidence.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Located direct published heater construction/fatigue and secondary Kanthal manufacturer guidance (Bottin DOI 10.1063/1.1148078), W/Ta carbide tests (Okoli DOI 10.1016/0257-8972(91)90329-U), and carbon deposition on alumina (Glerum DOI 10.17863/cam.109965). No retrieved source directly establishes carbon fouling causing short on this exact type of button heater or vendor specification for proposed unit; explicitly flag this evidence gap.\\\",\\\"evaluation\\\":\\\"Primary articles with exact gas/temperature and process values examined in full; uncertainties and indirectness identified rather than fabricating vendor recommendations.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 33,
+  "role": "tool",
+  "tool_call_id": "call_6wqnnBbxG1Avdd2MuxYmTPCA",
+  "chars": 2065,
+  "sha256": "55f467101f0fa4286d00cbdea69ce14560b0feec16056a3e5917fabf3188bb3b",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find direct literature and manufacturer documentation on cold-wall hydrocarbon CVD heater, leads, thermocouple and feedthrough failure modes, quantitative values and DOIs.\",\n      \"rationale\": \"Separate documented failures from plausible engineering hazards and obtain primary evidence.\",\n      \"status\": \"completed\",\n      \"result\": \"Located direct published heater construction/fatigue and secondary Kanthal manufacturer guidance (Bottin DOI 10.1063/1.1148078), W/Ta carbide tests (Okoli DOI 10.1016/0257-8972(91)90329-U), "
+ },
+ {
+  "i": 34,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_sLE9Ovpb43ssp74so3aVR0WY",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 2, \"updated_plan_objective_json\": \"{\\\"id\\\":2,\\\"objective\\\":\\\"Verify pressure-dependent breakdown and carbon deposition/material degradation mechanisms, including near-atmospheric operation and low-voltage heaters.\\\",\\\"rationale\\\":\\\"The proposed configuration differs significantly from low-pressure/plasma tools.\\\",\\\"status\\\":\\\"in-progress\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 35,
+  "role": "tool",
+  "tool_call_id": "call_sLE9Ovpb43ssp74so3aVR0WY",
+  "chars": 2069,
+  "sha256": "a37681ffa3b217d3bf0250148396ac4d2ae55feea613ba913d3d0a89a8769c5f",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find direct literature and manufacturer documentation on cold-wall hydrocarbon CVD heater, leads, thermocouple and feedthrough failure modes, quantitative values and DOIs.\",\n      \"rationale\": \"Separate documented failures from plausible engineering hazards and obtain primary evidence.\",\n      \"status\": \"completed\",\n      \"result\": \"Located direct published heater construction/fatigue and secondary Kanthal manufacturer guidance (Bottin DOI 10.1063/1.1148078), W/Ta carbide tests (Okoli DOI 10.1016/0257-8972(91)90329-U), "
+ },
+ {
+  "i": 36,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_9tTSFhS4D4TPQdilrhApQqXk",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"massarczyk2017paschenslawstudies pages 2-3\", \"massarczyk2017paschenslawstudies pages 3-5\", \"massarczyk2017paschenslawstudies pages 5-6\", \"musaUnknownyearpaschensbreakdownvoltage pages 3-7\", \"shager2019minimumbreakdownparameters pages 2-4\", \"norman2022dielectricstrengthof pages 6-8\"]}"
+   }
+  ]
+ },
+ {
+  "i": 37,
+  "role": "tool",
+  "tool_call_id": "call_9tTSFhS4D4TPQdilrhApQqXk",
+  "chars": 55107,
+  "sha256": "9378cd80dd5ae2d33f00b142420ad64f91e4c2ad30679f0c2a343c4c25f6d5df",
+  "cites": [
+   {
+    "doc": "massarczyk2017paschenslawstudies",
+    "pages": "2-3",
+    "context_id": "pqac-00000018"
+   },
+   {
+    "doc": "massarczyk2017paschenslawstudies",
+    "pages": "3-5",
+    "context_id": "pqac-00000019"
+   },
+   {
+    "doc": "massarczyk2017paschenslawstudies",
+    "pages": "5-6",
+    "context_id": "pqac-00000020"
+   },
+   {
+    "doc": "musaUnknownyearpaschensbreakdownvoltage",
+    "pages": "3-7",
+    "context_id": "pqac-00000021"
+   },
+   {
+    "doc": "norman2022dielectricstrengthof",
+    "pages": "6-8",
+    "context_id": "pqac-00000022"
+   },
+   {
+    "doc": "shager2019minimumbreakdownparameters",
+    "pages": "2-4",
+    "context_id": "pqac-00000023"
+   }
+  ]
+ },
+ {
+  "i": 38,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_qQt44u55mSfn4fkCjPQf3wCo",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"hydrogen argon helium methane Paschen curve experimentally measured breakdown minimum hydrogen Torr cm 2020\"}"
+   }
+  ]
+ },
+ {
+  "i": 39,
+  "role": "tool",
+  "tool_call_id": "call_qQt44u55mSfn4fkCjPQf3wCo",
+  "chars": 28404,
+  "sha256": "446dbd347f9c920a25fea19adccbd2b0eb8bce935baed8d8eeca65dd9a4397d3",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Methane conversion by pulsed plasma discharges\nValid Text Names:\n'fontaine2026methaneconversionbya pages 1-9', 'fontaine2026methaneconversionbya pages 9-13', 'fontaine2026methaneconversionbya pages 13-15', 'fontaine2026methaneconversionbya pages 15-17', 'fontaine2026methaneconversionbya pages 17-22', 'fontaine2026methaneconversionbya pages 22-23', 'fontaine2026methaneconversionbya pages 23-25', 'fontaine2026methaneconversionbya pages 25-26', 'fontaine2026methaneconversionbya pages 26-32', 'fontaine2026methaneconversionbya pages 32-35', 'fontaine2026methaneconversionbya "
+ },
+ {
+  "i": 40,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_wHLhH5tbRWfEYpuhO4gj9vkv",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find precise gas breakdown voltage minima and corresponding pd (Torr cm) for H2, Ar, He and hydrocarbons if quantified, differentiate models versus measured and caveat electrode geometry, temperature, micron gaps. Give DOI for peer-reviewed measurement and discuss pressure 760 Torr 1 mm 76 Torr cm and low-voltage 10\\u201350 V versus gas discharge and conductive carbon surface shorts.\", \"text_name_focus_list\": [\"musaUnknownyearpaschensbreakdownvoltage pages 3-7\", \"massarczyk2017paschenslawstudies pages 3-5\", \"massarczyk2017paschenslawstudies pages 5-6\", \"norman2022dielectricstrengthof pages 1-3\", \"shager2019minimumbreakdownparameters pages 4-7\"]}"
+   }
+  ]
+ },
+ {
+  "i": 41,
+  "role": "tool",
+  "tool_call_id": "call_wHLhH5tbRWfEYpuhO4gj9vkv",
+  "chars": 13617,
+  "sha256": "b9586bea012cc68d9d8bb5b26e94bca51b60e0ad8dc49e66319ebd35a9df105d",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000024\n\nFrom text 'musaUnknownyearpaschensbreakdownvoltage pages 3-7'.\n\nGP Musa. Paschen's breakdown voltage in air and pure gases. Unknown journal, Unknown year.\n\nThe excerpt reports Paschen-law minima, apparently model-generated, for the gases requested: hydrogen (H2) 130.0 V at pd = 3.8 Torr·cm; argon (Ar) 101.5 V at pd = 0.56 Torr·cm; and helium (He) 225.2 V at pd = 1.6 Torr·cm. No hydrocarbons are quantified; the listed species are air, Ar, CO2, He, H2, Kr, Ne, N2, and Xe. The paper states that the curves were generated from Paschen’s law and "
+ },
+ {
+  "i": 42,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_djVzdSIDvxh7xcdDH3JK080j",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"musaUnknownyearpaschensbreakdownvoltage pages 1-3\", \"massarczyk2017paschenslawstudies pages 1-2\", \"okoli1991carburizationoftungsten pages 1-4\", \"okoli1991carburizationoftungsten pages 4-8\", \"okoli1991carburizationoftungsten pages 8-12\"]}"
+   }
+  ]
+ },
+ {
+  "i": 43,
+  "role": "tool",
+  "tool_call_id": "call_djVzdSIDvxh7xcdDH3JK080j",
+  "chars": 46216,
+  "sha256": "bb3281d29df382781ae2e40d2cf54315f505cc941187bdc8d13b2346244558bd",
+  "cites": [
+   {
+    "doc": "massarczyk2017paschenslawstudies",
+    "pages": "1-2",
+    "context_id": "pqac-00000032"
+   },
+   {
+    "doc": "musaUnknownyearpaschensbreakdownvoltage",
+    "pages": "1-3",
+    "context_id": "pqac-00000033"
+   },
+   {
+    "doc": "okoli1991carburizationoftungsten",
+    "pages": "1-4",
+    "context_id": "pqac-00000034"
+   },
+   {
+    "doc": "okoli1991carburizationoftungsten",
+    "pages": "4-8",
+    "context_id": "pqac-00000035"
+   },
+   {
+    "doc": "okoli1991carburizationoftungsten",
+    "pages": "8-12",
+    "context_id": "pqac-00000036"
+   }
+  ]
+ },
+ {
+  "i": 44,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_gx5uzjjni8lvVq3ftKwQRYzC",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"molybdenum carburization ethylene hydrogen 750 C carbide CVD heater\"}"
+   },
+   {
+    "id": "call_TBhwxGPhtFaQxFW9eLAdGkYV",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"molybdenum carbide synthesis methane hydrogen 700 800 C molybdenum foil carburization\"}"
+   },
+   {
+    "id": "call_eJtlazQUfcnyuGYPAo6tQyBX",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"ethylene hydrogen 750 C pyrolytic carbon deposition alumina substrate thermal CVD gas preheat\"}"
+   },
+   {
+    "id": "call_qnnex5Z4qzIEmkskOPPmzZyM",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"thermal CVD vertically aligned nanotube forest amorphous carbon reactor walls gas-phase pyrolysis ethylene 750 800\"}"
+   },
+   {
+    "id": "call_IK7frHO3jn0JY738gwl50DPf",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"carbon nanotube forest oxygen water vapor oxidative cleaning heater carbon deposits reactor oxygen bake\"}"
+   },
+   {
+    "id": "call_xzHUCqrumNRR5FTYJcIq6u7j",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"cold wall CVD carbon deposition graphite heater contacts argon purge gas feedthrough shielding\"}"
+   }
+  ]
+ },
+ {
+  "i": 45,
+  "role": "tool",
+  "tool_call_id": "call_gx5uzjjni8lvVq3ftKwQRYzC",
+  "chars": 11259,
+  "sha256": "eb6e5318c7a18c395050eff9885883fd45c48cdd7ddc8a2c86f102dd6ca9ee70",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Transition metal carbides as an electrocatalyst for the hydrogen evolution reaction: a review\nValid Text Names:\n'roswadi2024transitionmetalcarbides pages 1-3', 'roswadi2024transitionmetalcarbides pages 3-4', 'roswadi2024transitionmetalcarbides pages 4-6', 'roswadi2024transitionmetalcarbides pages 6-9', 'roswadi2024transitionmetalcarbides pages 9-11', 'roswadi2024transitionmetalcarbides pages 11-13', 'roswadi2024transitionmetalcarbides pages 13-15', 'roswadi2024transitionmetalcarbides pages 15-17', 'roswadi2024transitionmetalcarbides pages 17-18', 'roswadi2024transitionm"
+ },
+ {
+  "i": 46,
+  "role": "tool",
+  "tool_call_id": "call_TBhwxGPhtFaQxFW9eLAdGkYV",
+  "chars": 40301,
+  "sha256": "dd6b238d4538ae1f9b31956ad19885cf43edf18acd5c319481a4752dd1f4ba0d",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. An Overview of Recent Advances in the Synthesis and Applications of the Transition Metal Carbide Nanomaterials\nValid Text Names:\n'ahmad2021anoverviewof pages 1-2', 'ahmad2021anoverviewof pages 2-4', 'ahmad2021anoverviewof pages 4-5', 'ahmad2021anoverviewof pages 5-8', 'ahmad2021anoverviewof pages 8-9', 'ahmad2021anoverviewof pages 9-11', 'ahmad2021anoverviewof pages 11-13', 'ahmad2021anoverviewof pages 13-15', 'ahmad2021anoverviewof pages 15-16', 'ahmad2021anoverviewof pages 16-18', 'ahmad2021anoverviewof pages 18-19', 'ahmad2021anoverviewof pages 19-21', 'ahmad2021anov"
+ },
+ {
+  "i": 47,
+  "role": "tool",
+  "tool_call_id": "call_eJtlazQUfcnyuGYPAo6tQyBX",
+  "chars": 20098,
+  "sha256": "fe12305bdc5b79109f8fb8c937e941030d05b8ab51c729395865d8d5ba255542",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Catalytic Production of Carbon Nanotubes by Fluidized‐Bed CVD\nValid Text Names:\n'philippe2007catalyticproductionof pages 1-2', 'philippe2007catalyticproductionof pages 2-3', 'philippe2007catalyticproductionof pages 3-4', 'philippe2007catalyticproductionof pages 4-6', 'philippe2007catalyticproductionof pages 6-7', 'philippe2007catalyticproductionof pages 7-8', 'philippe2007catalyticproductionof pages 8-10', 'philippe2007catalyticproductionof pages 10-11', 'philippe2007catalyticproductionof pages 11-11'\n\nBibTex:\n@article{philippe2007catalyticproductionof,\n    author = \"Ph"
+ },
+ {
+  "i": 48,
+  "role": "tool",
+  "tool_call_id": "call_qnnex5Z4qzIEmkskOPPmzZyM",
+  "chars": 22819,
+  "sha256": "0e718081f4ddd3b3e162ba30dcb6b442c3cc0daad3f9dec7f0913de926dbfab3",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Reliable Growth of Vertically Aligned Carbon Nanotube Arrays by Chemical Vapor Deposition and In-situ Measurement of Fundamental Growth Kinetics in Oxygen …\nValid Text Names:\n'in2011reliablegrowthof pages 1-6', 'in2011reliablegrowthof pages 6-9', 'in2011reliablegrowthof pages 9-11', 'in2011reliablegrowthof pages 11-16', 'in2011reliablegrowthof pages 16-19', 'in2011reliablegrowthof pages 19-21', 'in2011reliablegrowthof pages 21-24', 'in2011reliablegrowthof pages 24-26', 'in2011reliablegrowthof pages 26-28', 'in2011reliablegrowthof pages 28-31', 'in2011reliablegrowthof pa"
+ },
+ {
+  "i": 49,
+  "role": "tool",
+  "tool_call_id": "call_IK7frHO3jn0JY738gwl50DPf",
+  "chars": 18747,
+  "sha256": "dc58f364fbd3c7a0b51b8ee1d5ccd7bc1be626ab48211047916fe5d4c2e67e68",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Data Analytics Enables Significant Improvement of Robustness in Chemical Vapor Deposition of Carbon Nanotubes Based on Vacuum Baking\nValid Text Names:\n'lee2019dataanalyticsenables pages 1-5', 'lee2019dataanalyticsenables pages 5-8', 'lee2019dataanalyticsenables pages 8-11', 'lee2019dataanalyticsenables pages 11-14', 'lee2019dataanalyticsenables pages 14-17', 'lee2019dataanalyticsenables pages 17-20', 'lee2019dataanalyticsenables pages 20-23', 'lee2019dataanalyticsenables pages 23-26', 'lee2019dataanalyticsenables pages 26-32', 'lee2019dataanalyticsenables pages 32-37', "
+ },
+ {
+  "i": 50,
+  "role": "tool",
+  "tool_call_id": "call_xzHUCqrumNRR5FTYJcIq6u7j",
+  "chars": 5917,
+  "sha256": "1fa54569edb19143cb92fb55517f8003efddc89dec1d154937063cf1b1742557",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Plasma enhanced chemical vapour deposition of thin carbon films\nValid Text Names:\n'carey1989plasmaenhancedchemicala pages 1-6', 'carey1989plasmaenhancedchemicala pages 6-9', 'carey1989plasmaenhancedchemicala pages 9-13', 'carey1989plasmaenhancedchemicala pages 13-15', 'carey1989plasmaenhancedchemicala pages 15-19', 'carey1989plasmaenhancedchemicala pages 19-23', 'carey1989plasmaenhancedchemicala pages 23-26', 'carey1989plasmaenhancedchemicala pages 26-30', 'carey1989plasmaenhancedchemicala pages 30-33', 'carey1989plasmaenhancedchemicala pages 33-37', 'carey1989plasmaenh"
+ },
+ {
+  "i": 51,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_sCyce1Z8fI40RuxOVChYBiRI",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"For temperatures 700\\u2013800 C at approximately 1 atm, identify documented ethylene/hydrogen CNT reactor gas preheating effects on pyrolytic carbon and fouling; compare methane/acetylene, hydrogen suppression and gas residence time, and direct experimental evidence vs extrapolation. Find numbers and DOIs.\", \"text_name_focus_list\": [\"philippe2007catalyticproductionof pages 1-2\", \"philippe2007catalyticproductionof pages 3-4\", \"bogdanova2023roleofhydrogen pages 2-4\", \"in2011reliablegrowthof pages 28-31\", \"lee2019decouplingcatalystdewetting pages 8-11\"]}"
+   }
+  ]
+ },
+ {
+  "i": 52,
+  "role": "tool",
+  "tool_call_id": "call_sCyce1Z8fI40RuxOVChYBiRI",
+  "chars": 13559,
+  "sha256": "cf22e67a8c621bbf4f4aefd429e4fa8361bd0c6115b8479dec4d62bf3595ec82",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000037\n\nFrom text 'zhuo2010synthesisofcarbon pages 4-6'.\n\nChuanwei Zhuo, Brendan Hall, Henning Richter, and Yiannis Levendis. Synthesis of carbon nanotubes by sequential pyrolysis and combustion of polyethylene. Carbon, 48:4024-4034, Nov 2010. URL: https://doi.org/10.1016/j.carbon.2010.07.007, doi:10.1016/j.carbon.2010.07.007. This article has 163 citations and is from a domain leading peer-reviewed journal.\n\nThis excerpt documents a polyethylene pyrolysis/CNT process operated at approximately atmospheric pressure, with 800 °C selected to maximize "
+ },
+ {
+  "i": 53,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_Fgq2ujvsIu2BNx5EqdjfQqbq",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find direct technical paper documenting carbonaceous deposit onto electrical heater terminals, BN/alumina insulators, thermocouples, electrical feedthroughs in CNT or hydrocarbon CVD causing leakage/short, and any nitrogen/argon terminal purge and baffle, use quoted descriptions and operating conditions. Explicitly distinguish carbon contamination of non-electrical alumina from observed electrical short.\", \"text_name_focus_list\": [\"glerum2024developmentofan pages 107-111\", \"rebello1990designofa pages 16-20\", \"straub1991laserexcitedchemicalvapor pages 37-42\", \"in2011reliablegrowthof pages 11-16\", \"bottin1997aversatilesubstrate pages 2-3\"]}"
+   }
+  ]
+ },
+ {
+  "i": 54,
+  "role": "tool",
+  "tool_call_id": "call_Fgq2ujvsIu2BNx5EqdjfQqbq",
+  "chars": 4401,
+  "sha256": "efda31e081e71d59425bdce90cbdd35bac6254270be71b4ccba408d20451b65f",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000044\n\nFrom text 'smovzh2010insitubulkelectrophoretic pages 2-3'.\n\nDmitriy V. Smovzh, Vasiliy A. Maltsev, Staffan Dittmer, Vladimir I. Zaikovsky, Eleanor E.B. Campbell, and Oleg A. Nerushev. In-situ bulk electrophoretic separation of single-walled carbon nanotubes grown by gas-phase catalytic hydrocarbon decomposition. Chemical Vapor Deposition, 16:225-230, Sep 2010. URL: https://doi.org/10.1002/cvde.201006842, doi:10.1002/cvde.201006842. This article has 3 citations and is from a peer-reviewed journal.\n\nThis excerpt provides direct evidence that "
+ },
+ {
+  "i": 55,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_tQNbAY3vrV6ngilXLN2bWPQj",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"smovzh2010insitubulkelectrophoretic pages 1-2\", \"smovzh2010insitubulkelectrophoretic pages 2-3\", \"smovzh2010insitubulkelectrophoretic pages 3-4\", \"smovzh2010insitubulkelectrophoretic pages 4-6\"]}"
+   }
+  ]
+ },
+ {
+  "i": 56,
+  "role": "tool",
+  "tool_call_id": "call_tQNbAY3vrV6ngilXLN2bWPQj",
+  "chars": 37340,
+  "sha256": "8121abb212e74baeb14184ccb1d0ce38a26eb6b2d655167bf9aa7d444d417b44",
+  "cites": [
+   {
+    "doc": "smovzh2010insitubulkelectrophoretic",
+    "pages": "1-2",
+    "context_id": "pqac-00000046"
+   },
+   {
+    "doc": "smovzh2010insitubulkelectrophoretic",
+    "pages": "2-3",
+    "context_id": "pqac-00000047"
+   },
+   {
+    "doc": "smovzh2010insitubulkelectrophoretic",
+    "pages": "3-4",
+    "context_id": "pqac-00000048"
+   },
+   {
+    "doc": "smovzh2010insitubulkelectrophoretic",
+    "pages": "4-6",
+    "context_id": "pqac-00000049"
+   }
+  ]
+ },
+ {
+  "i": 57,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_BxS1OArpVxgcHGb43TBAJuj9",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 2, \"updated_plan_objective_json\": \"{\\\"id\\\":2,\\\"objective\\\":\\\"Verify pressure-dependent breakdown and carbon deposition/material degradation mechanisms, including near-atmospheric operation and low-voltage heaters.\\\",\\\"rationale\\\":\\\"The proposed configuration differs significantly from low-pressure/plasma tools.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Established Paschen near minimum at ~0.5\\u2013few Torr cm and breakdown generally >~100 V (reported model values inconsistent for He/H2, omit unreliable numbers); 760 Torr\\u00d71 mm=76 Torr cm, 1 Torr\\u00d71 cm=1 Torr cm. Direct C2H2/H2/Ar CVD produced carbon bridging at <=30 V and 0.2 A without gas discharge; ~500 V needed to ignite gas discharge at 15 Torr. Refractory filament carburization at 2000\\u20132400 C not directly extrapolatable to 700\\u2013800 C; residence/preheater effects verified.\\\",\\\"evaluation\\\":\\\"Crosschecked full texts and identified discrepancy between Paschen secondary source abstract and main text; quantitative atmospheric comparison grounded in gas pressure-distance and low-voltage carbon-web experiment.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 58,
+  "role": "tool",
+  "tool_call_id": "call_BxS1OArpVxgcHGb43TBAJuj9",
+  "chars": 2754,
+  "sha256": "f514a406ce7ac92aff1e91a7c61fe0b2f395e256d6c0db6d3f11e09ad77cf503",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find direct literature and manufacturer documentation on cold-wall hydrocarbon CVD heater, leads, thermocouple and feedthrough failure modes, quantitative values and DOIs.\",\n      \"rationale\": \"Separate documented failures from plausible engineering hazards and obtain primary evidence.\",\n      \"status\": \"completed\",\n      \"result\": \"Located direct published heater construction/fatigue and secondary Kanthal manufacturer guidance (Bottin DOI 10.1063/1.1148078), W/Ta carbide tests (Okoli DOI 10.1016/0257-8972(91)90329-U), "
+ },
+ {
+  "i": 59,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_KXxnkwURvjx56IABitmjPEvm",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 3, \"updated_plan_objective_json\": \"{\\\"id\\\":3,\\\"objective\\\":\\\"Compile supported mitigations, implications for in situ catalyst deposition, and inspect relevant published visual evidence.\\\",\\\"rationale\\\":\\\"Provide actionable, evidence-calibrated design comparison.\\\",\\\"status\\\":\\\"in-progress\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 60,
+  "role": "tool",
+  "tool_call_id": "call_KXxnkwURvjx56IABitmjPEvm",
+  "chars": 2758,
+  "sha256": "5b19a830c518d61fdae404b296e451438f0b25300891875f38d2e18911f25ace",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find direct literature and manufacturer documentation on cold-wall hydrocarbon CVD heater, leads, thermocouple and feedthrough failure modes, quantitative values and DOIs.\",\n      \"rationale\": \"Separate documented failures from plausible engineering hazards and obtain primary evidence.\",\n      \"status\": \"completed\",\n      \"result\": \"Located direct published heater construction/fatigue and secondary Kanthal manufacturer guidance (Bottin DOI 10.1063/1.1148078), W/Ta carbide tests (Okoli DOI 10.1016/0257-8972(91)90329-U), "
+ },
+ {
+  "i": 61,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_xApfi84uFmUfLkJjpXyhuZ0q",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"CNT CVD silicon Fe alumina in situ e-beam evaporated catalyst closed reactor vacuum deposition thermal growth oxygen cross contamination\"}"
+   },
+   {
+    "id": "call_Mv6ZKH6siMbNIZapJfnPz2Bs",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"carbon nanotube growth in situ electron beam evaporation iron alumina catalyst CVD integrated reactor\"}"
+   },
+   {
+    "id": "call_O4EbIzc5DXTe6K1MXsAIkkuB",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"vertical aligned carbon nanotube Fe Al2O3 electron beam evaporation 1 nm 10 nm ethylene hydrogen 750 growth\"}"
+   },
+   {
+    "id": "call_JoKdFMDinUVtXGtNBWWBlu7a",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"chemical vapor deposition carbon soot oxidation air 500 C heater carbon cleaning reactor 2020\"}"
+   },
+   {
+    "id": "call_XIiW8zvwweCSDlRhqIfcSbrs",
+    "name": "patent_search",
+    "arguments": "{\"query\": \"carbon chemical vapor deposition chamber electrical feedthrough inert gas purge insulator heater\"}"
+   },
+   {
+    "id": "call_dl0YWVKI1XhaSLkLiUdXyMNN",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"carbon CVD pyrolysis terminal gas purge heater feedthrough inert gas sheath carbon deposits\"}"
+   }
+  ]
+ },
+ {
+  "i": 62,
+  "role": "tool",
+  "tool_call_id": "call_xApfi84uFmUfLkJjpXyhuZ0q",
+  "chars": 25445,
+  "sha256": "e4c77d231e0b37734a360205c0fe8ed2547e103af0e14bf292e5541e5e2b4e68",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Reliable Growth of Vertically Aligned Carbon Nanotube Arrays by Chemical Vapor Deposition and In-situ Measurement of Fundamental Growth Kinetics in Oxygen …\nValid Text Names:\n'in2011reliablegrowthofd pages 1-6', 'in2011reliablegrowthofd pages 6-9', 'in2011reliablegrowthofd pages 9-11', 'in2011reliablegrowthofd pages 11-16', 'in2011reliablegrowthofd pages 16-19', 'in2011reliablegrowthofd pages 19-21', 'in2011reliablegrowthofd pages 21-24', 'in2011reliablegrowthofd pages 24-26', 'in2011reliablegrowthofd pages 26-28', 'in2011reliablegrowthofd pages 28-31', 'in2011reliableg"
+ },
+ {
+  "i": 63,
+  "role": "tool",
+  "tool_call_id": "call_Mv6ZKH6siMbNIZapJfnPz2Bs",
+  "chars": 35170,
+  "sha256": "a4dcefc5f583b88d6adcad76bb6be67313eb62832ff0abb278b287db0c183873",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Boosting Catalytic Lifetime in Chemical Vapor Deposition of Carbon Nanotubes by Rapid Thermal Pretreatment of Alumina-Supported Metal Nanocatalysts\nValid Text Names:\n'lee2021boostingcatalyticlifetime pages 1-2', 'lee2021boostingcatalyticlifetime pages 2-3', 'lee2021boostingcatalyticlifetime pages 3-4', 'lee2021boostingcatalyticlifetime pages 4-6', 'lee2021boostingcatalyticlifetime pages 6-8', 'lee2021boostingcatalyticlifetime pages 8-9', 'lee2021boostingcatalyticlifetime pages 9-10', 'lee2021boostingcatalyticlifetime pages 10-11', 'lee2021boostingcatalyticlifetime pages"
+ },
+ {
+  "i": 64,
+  "role": "tool",
+  "tool_call_id": "call_O4EbIzc5DXTe6K1MXsAIkkuB",
+  "chars": 16258,
+  "sha256": "873d11fceb99cc289c02d6df767c05062c53b9ab5d5a865437ae1755064adfe4",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Growth of vertically aligned carbon nanotubes with multilayered catalysts\nValid Text Names:\n'19842008growthofvertically pages 1-6', '19842008growthofvertically pages 6-12', '19842008growthofvertically pages 12-17', '19842008growthofvertically pages 17-22', '19842008growthofvertically pages 22-25', '19842008growthofvertically pages 25-30', '19842008growthofvertically pages 30-35', '19842008growthofvertically pages 35-41', '19842008growthofvertically pages 41-46', '19842008growthofvertically pages 46-52', '19842008growthofvertically pages 52-59', '19842008growthofvertical"
+ },
+ {
+  "i": 65,
+  "role": "tool",
+  "tool_call_id": "call_JoKdFMDinUVtXGtNBWWBlu7a",
+  "chars": 32489,
+  "sha256": "58079a16dc873adf416d9decde04c674ca04fc565283d59faca79b43ce18f728",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Scaling up the Process of Catalytic Decomposition of Chlorinated Hydrocarbons with the Formation of Carbon Nanostructures\nValid Text Names:\n'wang2022scalingupthe pages 1-2', 'wang2022scalingupthe pages 2-4', 'wang2022scalingupthe pages 4-6', 'wang2022scalingupthe pages 6-7', 'wang2022scalingupthe pages 7-9', 'wang2022scalingupthe pages 9-11', 'wang2022scalingupthe pages 11-12', 'wang2022scalingupthe pages 12-13'\n\nBibTex:\n@article{wang2022scalingupthe,\n    author = \"Wang, Chen and Bauman, Yury I. and Mishakov, Ilya V. and Stoyanovskii, Vladimir O. and Shelepova, Ekaterin"
+ },
+ {
+  "i": 66,
+  "role": "tool",
+  "tool_call_id": "call_XIiW8zvwweCSDlRhqIfcSbrs",
+  "chars": 32463,
+  "sha256": "66c6782463f92456c03eb7eb80a9155aa16a8fff28e0f8f2f2f3fe41411c751c",
+  "cites": [],
+  "text": "Retrieved Patents:\n## 1. Vanadium compensated, SI SiC single crystals of NU and PI type and the crystal …\nValid Text Names:\n'USRE48378E1 pages 1-4', 'USRE48378E1 pages 4-7', 'USRE48378E1 pages 7-8', 'USRE48378E1 pages 8-9', 'USRE48378E1 pages 9-10', 'USRE48378E1 pages 10-11', 'USRE48378E1 pages 11-12', 'USRE48378E1 pages 12-13', 'USRE48378E1 pages 13-14', 'USRE48378E1 pages 14-15', 'USRE48378E1 pages 15-16', 'USRE48378E1 pages 16-17', 'USRE48378E1 pages 17-18', 'USRE48378E1 pages 18-19', 'USRE48378E1 pages 19-19'\n\nBibTex:\n@article{USRE48378E1,\n    author = \"Zwieback, Ilya\",\n    title = \"Vanadi"
+ },
+ {
+  "i": 67,
+  "role": "tool",
+  "tool_call_id": "call_dl0YWVKI1XhaSLkLiUdXyMNN",
+  "chars": 25706,
+  "sha256": "7eb18d98e5616e0d4b369fe14669d82b96eb38ffc2a8b9199b9a6aabf31edeba",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Control of carbon nanotube growth directions and morphology by direct current plasma enhanced chemical vapor deposition\nValid Text Names:\n'aubuchon2006controlofcarbon pages 1-9', 'aubuchon2006controlofcarbon pages 9-11', 'aubuchon2006controlofcarbon pages 11-13', 'aubuchon2006controlofcarbon pages 13-18', 'aubuchon2006controlofcarbon pages 18-25', 'aubuchon2006controlofcarbon pages 25-29', 'aubuchon2006controlofcarbon pages 29-36', 'aubuchon2006controlofcarbon pages 36-40', 'aubuchon2006controlofcarbon pages 40-46', 'aubuchon2006controlofcarbon pages 46-51', 'aubuchon20"
+ },
+ {
+  "i": 68,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_xdSjdFCgdvQN9LX25XNDs6h9",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Identify published quantitative mitigation of carbon fouling by periodic air/oxygen oxidation, and distinguish CNT reactor quartz air bake from graphite, BN, Fe, seals and feedthrough compatibility. Find exact air-bake temperature/time from Lee 2019, and low temperature carbon regeneration from Glerum 2024, DOI.\", \"text_name_focus_list\": [\"lee2019decouplingcatalystdewetting pages 4-6\", \"lee2019decouplingcatalystdewetting pages 5-8\", \"glerum2024developmentofan pages 107-111\", \"lee2019dataanalyticsenables pages 1-5\"]}"
+   }
+  ]
+ },
+ {
+  "i": 69,
+  "role": "tool",
+  "tool_call_id": "call_xdSjdFCgdvQN9LX25XNDs6h9",
+  "chars": 7604,
+  "sha256": "96acbe6eeec2afa644db254743b31041bfb3b94327ae5d031c4d0dd3c04c5e67",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000050\n\nFrom text 'lee2019dataanalyticsenables pages 1-5'.\n\nJaegeun Lee, Moataz Abdulhafez, and Mostafa Bedewy. Data analytics enables significant improvement of robustness in chemical vapor deposition of carbon nanotubes based on vacuum baking. Industrial & Engineering Chemistry Research, 58:11999-12009, Jun 2019. URL: https://doi.org/10.1021/acs.iecr.9b01725, doi:10.1021/acs.iecr.9b01725. This article has 16 citations and is from a peer-reviewed journal.\n\nLee, Abdulhafez, and Bedewy (2019), DOI 10.1021/acs.iecr.9b01725, provides a published quant"
+ },
+ {
+  "i": 70,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_smbyVD4dQoapogwxqAVaxHeq",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"For silicon coupon 10 nm Al2O3 1 nm Fe e-beam evaporation vertically aligned CNT C2H4/H2 at ~1 atm, find paper evidence about catalyst support stack and in situ film evaporation vs growth furnace, temperatures, gas flows, DOI; identify design implication that hot-wall outside heater avoids process-exposed wires while separate high-vacuum deposition module may be necessary.\", \"text_name_focus_list\": [\"eres2005molecularbeamcontrollednucleation pages 2-3\", \"eres2005molecularbeamcontrollednucleation pages 3-4\", \"hart2006growthofconformal pages 2-5\", \"lee2019decouplingcatalystdewetting pages 5-8\", \"finnie2006optimizationofmethane pages 1-2\"]}"
+   }
+  ]
+ },
+ {
+  "i": 71,
+  "role": "tool",
+  "tool_call_id": "call_smbyVD4dQoapogwxqAVaxHeq",
+  "chars": 15317,
+  "sha256": "85933c584c812410b52280dae8f8841811c633cac4fda4e22fc3fa945e0d5c61",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000054\n\nFrom text 'lee2019decouplingcatalystdewetting pages 5-8'.\n\nJaegeun Lee, Moataz Abdulhafez, and Mostafa Bedewy. Decoupling catalyst dewetting, gas decomposition, and surface reactions in carbon nanotube forest growth reveals dependence of density on nucleation temperature. The Journal of Physical Chemistry C, 123:28726-28738, Nov 2019. URL: https://doi.org/10.1021/acs.jpcc.9b07894, doi:10.1021/acs.jpcc.9b07894. This article has 39 citations.\n\nThe paper provides direct evidence for a silicon-based catalyst coupon stack: a Si(100) wafer with 3"
+ },
+ {
+  "i": 72,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_ZGKfR20jlP0QTEFqsUzg459H",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"lee2019decouplingcatalystdewetting pages 5-8\", \"glerum2024developmentofan pages 107-111\", \"hart2006growthofconformal pages 2-5\", \"bottin1997aversatilesubstrate pages 1-2\"]}"
+   }
+  ]
+ },
+ {
+  "i": 73,
+  "role": "tool",
+  "tool_call_id": "call_ZGKfR20jlP0QTEFqsUzg459H",
+  "chars": 37558,
+  "sha256": "824e49cb5cd77556efbc56e03421a251e7b1ab227590a146c76aff30d5dbc167",
+  "cites": [
+   {
+    "doc": "glerum2024developmentofan",
+    "pages": "107-111",
+    "context_id": "pqac-00000062"
+   },
+   {
+    "doc": "bottin1997aversatilesubstrate",
+    "pages": "1-2",
+    "context_id": "pqac-00000063"
+   },
+   {
+    "doc": "lee2019decouplingcatalystdewetting",
+    "pages": "5-8",
+    "context_id": "pqac-00000064"
+   },
+   {
+    "doc": "hart2006growthofconformal",
+    "pages": "2-5",
+    "context_id": "pqac-00000065"
+   }
+  ]
+ },
+ {
+  "i": 74,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_a4T8om54RdyULF2xSXj3xVal",
+    "name": "view_images",
+    "arguments": "{\"text_name\": \"smovzh2010insitubulkelectrophoretic pages 2-3\", \"query\": \"Crop only Figure 3 panels a,b,c showing carbon web electrically shorting electrode and current traces at 30 V and glow discharge, include figure caption. Avoid full page.\"}"
+   }
+  ]
+ },
+ {
+  "i": 75,
+  "role": "tool",
+  "tool_call_id": "call_a4T8om54RdyULF2xSXj3xVal",
+  "chars": 1782,
+  "sha256": "9e1161526658895ad435a1ceb2e5d91117102b3431428e0b3163820de4817b53",
+  "cites": [],
+  "text": "Retrieved 1 image(s) from smovzh2010insitubulkelectrophoretic.\n## Context ID: pqac-00000066\n\nI have cropped Figure 3 from page 3, which includes panels a, b, and c as requested. Panel (a) shows the current traces at 30 V bias for both positive and negative polarities. Panel (b) shows the current trace during glow discharge with negative polarity. Panel (c) provides an illustration of the carbon filamentous ponytail (carbon web) collected on the electrode. The figure caption is included at the bottom of the crop.\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cit"
+ },
+ {
+  "i": 76,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_BfjYaOGOdtiedhDlOsBkbgug",
+    "name": "view_images",
+    "arguments": "{\"text_name\": \"glerum2024developmentofan pages 107-111\", \"query\": \"Find Figure 6-1 specifically panels showing actual CH4/H2 carbon-covered alumina particles and oxidation or Raman and deposition-rate comparisons; crop figure to smallest legible relevant region, not page.\"}"
+   }
+  ]
+ },
+ {
+  "i": 77,
+  "role": "tool",
+  "tool_call_id": "call_BfjYaOGOdtiedhDlOsBkbgug",
+  "chars": 81,
+  "sha256": "7467094af7c4f820e304c0f96f516670740147c2ff074d3459db9104e3cca17d",
+  "cites": [],
+  "text": "Failed to retrieve document 'glerum2024developmentofan pages 107-111' for images."
+ },
+ {
+  "i": 78,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_CefNmNgzPTknyKeXvBekzxt2",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Are purge of hydrocarbon-reactive heater terminals with Ar/He/N2, baffles, ceramic creepage and shrouding explicitly demonstrated in CVD paper or patent retrieved? Determine if recommendations supported experimentally vs proposed best practice. Also what manufacturer's primary documentation is accessible for graphite/PBN heaters exposed to hydrocarbons at 700\\u2013800 C; clarify PBN as ceramic insulator or pyrolytic graphite heat element.\", \"text_name_focus_list\": [\"bottin1997aversatilesubstrate pages 1-2\", \"bottin1997aversatilesubstrate pages 2-3\", \"straub1991laserexcitedchemicalvapor pages 37-42\", \"lee2019decouplingcatalystdewetting pages 5-8\"]}"
+   }
+  ]
+ },
+ {
+  "i": 79,
+  "role": "tool",
+  "tool_call_id": "call_CefNmNgzPTknyKeXvBekzxt2",
+  "chars": 13167,
+  "sha256": "2fffba41ea7992f82e92aedd6b845fbc68baebc096bb2682eec68f956277b701",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000067\n\nFrom text 'glerum2024developmentofan pages 111-114'.\n\nMichael Glerum. Development of an internally heated fc-cvd reactor for cnt synthesis. Dissertation, Jul 2024. URL: https://doi.org/10.17863/cam.109965, doi:10.17863/cam.109965. This article has 1 citations.\n\nThe excerpt experimentally evaluates hydrocarbon exposure of an internally heated FC-CVD reactor’s Al2O3 packed-bed thermal media, not heater terminals or terminal-protection hardware. It demonstrates that Al2O3 remained stable and that continuous operation was feasible at the desire"
+ },
+ {
+  "i": 80,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_HjprJCzkXJI3JconhLJ7T1To",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"glerum2024developmentofan pages 89-93\", \"finnie2006optimizationofmethane pages 1-2\", \"philippe2007catalyticproductionof pages 3-4\"]}"
+   }
+  ]
+ },
+ {
+  "i": 81,
+  "role": "tool",
+  "tool_call_id": "call_HjprJCzkXJI3JconhLJ7T1To",
+  "chars": 28647,
+  "sha256": "54285b4a653451283594e33c342681f6e6987996cd2af62a824667b1ad4c887e",
+  "cites": [
+   {
+    "doc": "finnie2006optimizationofmethane",
+    "pages": "1-2",
+    "context_id": "pqac-00000074"
+   },
+   {
+    "doc": "glerum2024developmentofan",
+    "pages": "89-93",
+    "context_id": "pqac-00000075"
+   },
+   {
+    "doc": "philippe2007catalyticproductionof",
+    "pages": "3-4",
+    "context_id": "pqac-00000076"
+   }
+  ]
+ },
+ {
+  "i": 82,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_jTi2tiaQk4sjw3GY76vIZAc1",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 3, \"updated_plan_objective_json\": \"{\\\"id\\\":3,\\\"objective\\\":\\\"Compile supported mitigations, implications for in situ catalyst deposition, and inspect relevant published visual evidence.\\\",\\\"rationale\\\":\\\"Provide actionable, evidence-calibrated design comparison.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Confirmed published encapsulation and heater lead assembly, low-V DC, alumina sleeve for SiC internal heating, tube air clean 1000 C 25 min, separate catalyst high-vacuum evaporation (10 nm Al2O3/1 nm Fe) and multizone growth, image citation Fig 3 for direct carbon-web short. Terminal purges and creepage proposed but not verified published numerical standards; do not overstate. Emphasize preheating carbon precursors creates cold-wall-gas hot-wall hybrid.\\\",\\\"evaluation\\\":\\\"Read relevant primary papers and retrieved cropped visual evidence; qualified incompatible cleaning and deposition-chamber separation as design inference.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 83,
+  "role": "tool",
+  "tool_call_id": "call_jTi2tiaQk4sjw3GY76vIZAc1",
+  "chars": 3364,
+  "sha256": "b19574cbe6f9fb8c0055066ee72bb4e4912026d374b9ac98190a45d00e03a105",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find direct literature and manufacturer documentation on cold-wall hydrocarbon CVD heater, leads, thermocouple and feedthrough failure modes, quantitative values and DOIs.\",\n      \"rationale\": \"Separate documented failures from plausible engineering hazards and obtain primary evidence.\",\n      \"status\": \"completed\",\n      \"result\": \"Located direct published heater construction/fatigue and secondary Kanthal manufacturer guidance (Bottin DOI 10.1063/1.1148078), W/Ta carbide tests (Okoli DOI 10.1016/0257-8972(91)90329-U), "
+ },
+ {
+  "i": 84,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_ST0JVk5dv1lVtZsy1GPsXrQC",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 4, \"updated_plan_objective_json\": \"{\\\"id\\\":4,\\\"objective\\\":\\\"Create a concise evidence table artifact and submit a cited technical synthesis using answer tool.\\\",\\\"rationale\\\":\\\"Deliver the requested thorough, verifiable response.\\\",\\\"status\\\":\\\"in-progress\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 85,
+  "role": "tool",
+  "tool_call_id": "call_ST0JVk5dv1lVtZsy1GPsXrQC",
+  "chars": 3368,
+  "sha256": "45b756c7b5586ed402152117c270f3e2df9d82a5b029106a4de4d449ae144c38",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find direct literature and manufacturer documentation on cold-wall hydrocarbon CVD heater, leads, thermocouple and feedthrough failure modes, quantitative values and DOIs.\",\n      \"rationale\": \"Separate documented failures from plausible engineering hazards and obtain primary evidence.\",\n      \"status\": \"completed\",\n      \"result\": \"Located direct published heater construction/fatigue and secondary Kanthal manufacturer guidance (Bottin DOI 10.1063/1.1148078), W/Ta carbide tests (Okoli DOI 10.1016/0257-8972(91)90329-U), "
+ },
+ {
+  "i": 86,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_Kaf8ebhYyMvoi1j65TL7kmqm",
+    "name": "create_artifact",
+    "arguments": "{\"artifact_type\": \"table\", \"description\": \"Create a compact Markdown table of documented cold-wall hydrocarbon CVD heater-related failure mechanisms, columns: mechanism and component; primary quantitative observation and operating conditions (carefully distinguish analogous CVD experiments); relevance to near-atmospheric 700\\u2013800 C 10\\u201350 V button heater; DOI. Rows: carbon conducting webs bridging electrodes from Smovzh 2010 at 15 Torr 800 C acetylene/H2/Ar, 30 V up to 0.2 A and >=50\\u201370 V explosive bridges; alumina surface carbon fouling Glerum 2024 at 1320 C 10/20% CH4 H2/Ar (NOT heater insulation short); W/Ta carburization Okoli 1991 2000\\u20132400 C 10/40 Torr, 0.5\\u20131% CH4; nonchemical wire fatigue/connection and ceramic penetration Bottin 1997 6 V/25 A to 650 C; breakdown Smovzh 500 V ignite, 200\\u2013280 sustain 15 Torr, Massarczyk 2017 small gap effects; atmospheric counterexample Finnie 2006 5\\u201380 kPa cold wall 700\\u2013950 C no heater electrical failure reported. Place citations in cells using available pqac IDs. Avoid claiming precise vendor qualification or graphite/PBN material failure unreported.\"}"
+   }
+  ]
+ },
+ {
+  "i": 87,
+  "role": "tool",
+  "tool_call_id": "call_Kaf8ebhYyMvoi1j65TL7kmqm",
+  "chars": 7187,
+  "sha256": "3b6ec1067fb220bd4c5810fc5c8a89271b837408ad60a9f7ff20e0f361f3bddc",
+  "cites": [],
+  "text": "### Artifact (ID artifact-00)\n\n| Mechanism and component | Primary quantitative observation and operating conditions | Relevance to near-atmospheric, 700–800 °C, 10–50 V button heater | DOI |\n|---|---|---|---|\n| **Conductive carbon filaments bridging electrodes** | In C₂H₂/Ar/H₂ at **5/80/10 sccm**, **15 Torr**, and **800 °C**, a carbon web grew from a biased central electrode. At **≤30 V**, current rose to **0.2 A**; above **50–70 V**, bridges intermittently exploded and produced short-circuit current peaks. This involved intentionally biased electrodes, not heater terminals or carbon-coated "
+ },
+ {
+  "i": 88,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_TFAcb6hVPv8S2au8jqysXmGc",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 4, \"updated_plan_objective_json\": \"{\\\"id\\\":4,\\\"objective\\\":\\\"Create a concise evidence table artifact and submit a cited technical synthesis using answer tool.\\\",\\\"rationale\\\":\\\"Deliver the requested thorough, verifiable response.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Created evidence-calibrated literature table artifact-00 with quantified failure mechanisms and DOI source citations, and prepared cited synthesis for final submission.\\\",\\\"evaluation\\\":\\\"Artifact separates observed electrode shorts, insulator fouling, high-temperature filament carburization, breakdown and proposed operating regimes; final response will cite specific primary evidence and qualify gaps.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 89,
+  "role": "tool",
+  "tool_call_id": "call_TFAcb6hVPv8S2au8jqysXmGc",
+  "chars": 4094,
+  "sha256": "649559ea3e014de54ed7896bd63672c160f9ac521f3887894293350697a2428d",
+  "cites": [],
+  "text": "Plan is complete, but no answer has been generated yet. Adding an additional objective.\nUpdated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find direct literature and manufacturer documentation on cold-wall hydrocarbon CVD heater, leads, thermocouple and feedthrough failure modes, quantitative values and DOIs.\",\n      \"rationale\": \"Separate documented failures from plausible engineering hazards and obtain primary evidence.\",\n      \"status\": \"completed\",\n      \"result\": \"Located direct published heater construction/fatigue and secondary Kanthal manufacturer guidance (Bott"
+ },
+ {
+  "i": 90,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_kZzmM6U63TkVOeveGDbTZeNT",
+    "name": "answer",
+    "arguments": "{\"answer\": \"# Heater failure risks in thermal CNT CVD\\n\\n**Bottom line.** For the proposed **700\\u2013800 \\u00b0C, ethylene/H\\u2082, approximately atmospheric-pressure, non-plasma** process, the strongest documented electrical hazard is **carbon forming a conductive path between exposed conductors**, not spontaneous ignition of a gas plasma by a heater driven at tens of volts. The PI\\u2019s low-pressure, plasma-tool experience identifies credible hazards, but it does not establish that a near-atmospheric button heater will arc or that cold-wall tools are intrinsically less reliable. Published cold-wall methane/H\\u2082 CNT growth has succeeded at 700\\u2013950 \\u00b0C and 5\\u201380 kPa without reporting heater electrical failures. The evidence does **not** provide a measured failure rate for the proposed one-inch heater or a controlled hot-wall-versus-cold-wall uptime comparison. (pqac-00000044, pqac-00000074)\\n\\nThe table separates observed failures from evidence that is relevant but not directly transferable to this instrument.\\n\\n<artifact id=\\\"artifact-00\\\"/>\\n\\n## Carbon deposits, insulation and electrical connections\\n\\n**A low voltage does not prevent a carbon short.** Smovzh and colleagues grew carbon from C\\u2082H\\u2082/Ar/H\\u2082 at **5/80/10 sccm, 15 Torr and 800 \\u00b0C**. A filamentous carbon web connected their intentionally biased reactor electrodes: at **\\u226430 V**, current rose as high as **0.2 A**; above **50\\u201370 V**, bridges intermittently failed, producing short-circuit current spikes. Their Figure 3 shows the current traces and deposited filamentous structure. This is direct evidence for a conductive-carbon failure mechanism at heater-like voltages, **not** a report of a failed substrate heater or carbon-coated thermocouple feedthrough. DOI: **10.1002/cvde.201006842**. (pqac-00000047, pqac-00000066)\\n\\nHydrocarbon-derived carbon can also deposit on an *insulating substrate*. Glerum exposed Al\\u2082O\\u2083 particles to **10\\u201320 vol.% CH\\u2084** in H\\u2082 or Ar at **1320 \\u00b1 0.5 \\u00b0C** and **2 L min\\u207b\\u00b9**. Carbon accumulated, more rapidly at higher CH\\u2084 concentration and less in H\\u2082 than in Ar at 10% CH\\u2084. These particles were thermal media, **not energized alumina insulation**: the study did not measure surface resistance or demonstrate an electrical short. It establishes why a deposited carbon film on an Al\\u2082O\\u2083 or BN standoff is worth guarding against, but cannot quantify leakage at **700\\u2013800 \\u00b0C** in ethylene/H\\u2082. DOI: **10.17863/cam.109965**. (pqac-00000062)\\n\\nFor a button heater, the potential paths are **lead-to-lead, lead-to-grounded steel, or thermocouple-to-heater/ground** along a carbon-coated ceramic surface or across a grown filament. A thermocouple can additionally acquire a biased or shunted reading if its sensing circuit contacts the heater electrically; this is a design failure mode, **not a documented outcome in the cited CNT experiments**. The retrieved literature does not establish a carbon-induced short specifically on a BN standoff, alumina heater terminal, thermocouple junction or hermetic feedthrough of the proposed design. Nor does it establish that clean BN or Al\\u2082O\\u2083 itself becomes a conductor simply because it is in H\\u2082. Assess the **assembled, contaminated surface and its creepage path**, rather than treating the bulk-ceramic resistivity as the entire insulation specification. (pqac-00000044, pqac-00000062, pqac-00000068)\\n\\nOther electrical failures require no carbon at all. Bottin *et al.* used **4 inches of 18-gauge Ni\\u2013Cr wire** embedded in a ceramic CVD heater, supplied by **6 V, 25 A DC**. They reported premature deterioration when wire ends were mechanically contorted, greater fatigue with aggressive heating, possible unwanted **DC connection-joint heating**, and a **30-gauge** design that maintained approximately **300 \\u00b0C for <30 min**; thicker-wire heaters lasted **>30 h** in vacuum under their test conditions. Their ceramic was not wholly gas-impermeable, motivating a close-fitting protective cover. Their demonstrated maximum of approximately **650 \\u00b0C** does **not** qualify that construction at the proposed 700\\u2013800 \\u00b0C. DOI: **10.1063/1.1148078**. (pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000013)\\n\\n## Heater-element chemistry\\n\\n**Carburization is documented, but chiefly for much hotter filaments.** In CH\\u2084/H\\u2082 containing **0.5\\u20131.0% CH\\u2084 at 10 or 40 Torr**, Okoli *et al.* found that W filaments at **2000 \\u00b0C** converted to **WC/W\\u2082C within 24 h**. Ta formed TaC/Ta\\u2082C at **2000\\u20132400 \\u00b0C**; fully carburized filaments became brittle and readily broke after cooling. Measured expansion reached **22.5% for W** and **18.8% for Ta** in reported cases, and carbon coated Ta under some **2000\\u20132200 \\u00b0C** conditions. These results explain concern about an **exposed, locally very hot** resistive element; they do **not** demonstrate the same conversion rate or embrittlement for a 700\\u2013800 \\u00b0C substrate button, or establish a corresponding rate for Mo. DOI: **10.1016/0257-8972(91)90329-U**. (pqac-00000034, pqac-00000035, pqac-00000036)\\n\\nGraphite and **pyrolytic boron nitride (PBN) should not be grouped as interchangeable heater elements**: graphite is an electrically conductive carbon heater material, whereas PBN is generally a ceramic insulating or encapsulating material; the actual current-carrying element must be identified from the specific button-heater construction. An internally heated CNT-reactor study notes the competing concerns of graphite reaction with H\\u2082, W carburization and carbon growth on Mo, and consequently **sleeves its SiC element in alumina to exclude CH\\u2084/H\\u2082**. Its design discussion is useful but is not a measured lifetime or manufacturer qualification for graphite/PBN at this instrument\\u2019s conditions. DOI: **10.17863/cam.109965**. (pqac-00000069, pqac-00000075)\\n\\n**Manufacturer guidance has limited scope.** Bottin *et al.* cite the *Kanthal Handbook* for a recommendation to **periodically heat a preoxidized Fe\\u2013Al\\u2013Cr wire in air** to maintain its protective oxide; this is *secondhand reporting of guidance for that alloy*, not a recommendation to oxidize an assembled graphite/PBN button heater. Their own construction guidance is to avoid stressing leads, embed reactive wire, consider a protective cover and size copper feedthroughs for high current. No primary manufacturer document retrieved here specifies permissible ethylene/H\\u2082 exposure, terminal temperature, cleaning cycle or guaranteed life for the proposed one-inch heater; these values should not be invented or transferred from Kanthal. (pqac-00000008, pqac-00000009, pqac-00000010)\\n\\n## Breakdown versus a conductive-carbon fault\\n\\nFor an ordinary gas gap, the governing quantity is approximately **pressure \\u00d7 gap**, with temperature, electrode surfaces and geometry also important. A **1-cm** exposed gap at **1 Torr** has *pd* = **1 Torr\\u00b7cm**, potentially near a Paschen minimum; a **1-mm** gap at **760 Torr** has *pd* = **76 Torr\\u00b7cm**, on the higher-*pd* side. Heating gas locally reduces its number density and complicates a room-temperature calculation; sharp edges and microscopic gaps introduce further departures from ideal Paschen behavior. Measurements of Ar and other gases found such departures below approximately **25 \\u00b5m**. DOI: **10.1088/1748-0221/12/06/P06019**. (pqac-00000019, pqac-00000032)\\n\\nThe experimentally relevant distinction is striking: **the 15-Torr carbon-web reactor needed about 500 V to *ignite* a glow discharge and 200\\u2013280 V to sustain it**, yet carbon conducted at **\\u226430 V**. Idealized compilations place gas-specific minima in the **hundreds-of-volts range**, but the retrieved modeled H\\u2082/He source is internally inconsistent about which gas has which minimum; it is not a defensible basis for a precise breakdown-voltage specification for ethylene/H\\u2082. No validated breakdown number for this hot, mixed gas and terminal geometry was identified. At **10\\u201350 V across clean millimetre-scale terminals near 1 atm**, bulk gas arcing is therefore substantially less credible than a solid-carbon short; during evacuation/backfill, or if a separate **high-voltage e-beam, RF or plasma supply** remains energized, reassess the actual gaps and voltages. Operating at **~1 kPa above ambient**, rather than 1 kPa *absolute*, does not put the growth run near a low-pressure Paschen minimum. (pqac-00000024, pqac-00000025, pqac-00000047, pqac-00000027)\\n\\n## Mitigations and architecture decision\\n\\n1. **Keep the heater current path out of the carbon-bearing stream wherever practicable.** An externally heated quartz tube removes heater wires and power feedthroughs from the growth atmosphere, although its hot walls can still acquire deposits. For a cold-wall cell, use an element whose compatibility is established for the *actual* ethylene/H\\u2082 recipe; cover or sheath exposed heating material, and route terminals and the thermocouple into a cooler, shielded compartment. Embedding wire and limiting gas penetration are published heater practices; Glerum\\u2019s alumina-sheathed internal SiC element is an additional design example. A shield must not create a new short path or exceed its material temperature limit\\u2014Bottin notes that an aluminum cover melts at **660 \\u00b0C**. (pqac-00000008, pqac-00000009, pqac-00000068, pqac-00000075)\\n2. **Engineer for deposits, not just clean-gas dielectric strength.** Separate unlike-potential leads, lengthen protected surface-creepage routes, avoid line-of-sight exposure of standoffs to the coupon and hot precursor stream, and place appropriately rated thermocouple and power feedthroughs away from the hot reaction zone. A small **hydrocarbon-free inert-gas purge over terminals** is a reasonable *proposed* barrier, with flow and mixing verified not to change coupon chemistry; the retrieved papers do **not** report a validated purge rate or creepage distance for this use. Monitor heater-to-chamber insulation resistance, lead-to-lead leakage and heater current at fixed commanded voltage between runs. A low-voltage, current-limited DC drive reduces gas-breakdown exposure but cannot eliminate carbon bridging; account for contact heating at high current. (pqac-00000009, pqac-00000010, pqac-00000013, pqac-00000047, pqac-00000068)\\n3. **Treat preheating as a chemistry choice.** Ethylene and acetylene are used for CNT growth at roughly **600\\u2013800 \\u00b0C**, whereas methane commonly requires higher temperatures. Hydrogen can suppress unwanted pyrolytic carbon, but its effect depends on composition and temperature. Preheating the *ethylene-containing mixture* in a tube furnace ahead of a cold-wall coupon deliberately creates a **hot-wall gas-reaction section**: a published multizone CNT reactor estimated **10.4 s** residence in its precursor preheater versus about **1 s** in the immediately heated cold-wall substrate region. Control preheater residence and fouling independently, and characterize what reaches the coupon rather than assuming the cell behaves like a cold-gas cold-wall reactor. DOIs: **10.1002/cvde.200600036; 10.1021/acs.jpcc.9b07894; 10.3390/nano13091504**. (pqac-00000038, pqac-00000039, pqac-00000040)\\n4. **Make cleaning material-specific and segregated from growth.** One CNT study **air-baked its reactor at 1000 \\u00b0C for 25 min before each run** to remove wall carbon; another oxidized carbon-fouled alumina thermal media at **1200 \\u00b0C for 1 h** to regenerate it. These are demonstrations for their respective components, **not cleaning recipes for a water-cooled steel cross, heater connections, graphite, Fe catalyst, seals or an assembled button heater**. Isolate hydrocarbons and H\\u2082, remove the coupon if necessary, and use a removable/cleanable liner or shield; approve any oxygen cleaning against every exposed component and its temperature rating. A separate **200 \\u00b0C vacuum bake** reduced forest-height variability sixfold across **95 samples/11 recipes**, but removed volatile contamination rather than proving removal of conductive coke. DOIs: **10.1021/acs.jpcc.9b07894; 10.17863/cam.109965; 10.1021/acs.iecr.9b01725**. (pqac-00000052, pqac-00000051, pqac-00000050)\\n5. **Do not equate in-place catalyst deposition with needing a process-exposed growth heater.** A published CNT-forest process used **10 nm Al\\u2082O\\u2083 plus 1 nm e-beam-evaporated Fe** on silicon, prepared the catalyst-coated coupon before growth, and operated a separate multizone growth reactor. Hart *et al.* likewise deposited a catalyst stack in a single e-beam pump-down and grew CNTs subsequently in an **atmospheric-pressure quartz tube**. In-place, closed-loop adjustment of *deposited* Al\\u2082O\\u2083/Fe instead requires high-vacuum deposition capability, clean isolation from atmospheric ethylene/H\\u2082 and transfer or pump-down between steps; a cold-wall growth cell alone does not supply those functions. DOIs: **10.1021/acs.jpcc.9b07894; 10.1016/j.carbon.2005.07.008**. (pqac-00000064, pqac-00000065)\\n\\n**Decision implication:** If autonomous uptime and straightforward recovery are dominant, the **externally heated quartz tube plus a separately isolated catalyst-deposition module** is the lower-complexity electrical design. The cold-wall button remains a credible choice when independent coupon-temperature control or optical access is essential, provided its *specific* heater is qualified in ethylene/H\\u2082 and the terminal region is made protected, inspectable and replaceable. At near-atmospheric pressure, prioritize **carbon fouling, surface leakage, hot connections, thermocouple integrity and preheater coke** over an unsubstantiated prediction of spontaneous 10\\u201350 V plasma arcing. (pqac-00000009, pqac-00000047, pqac-00000054, pqac-00000074)\"}"
+   }
+  ]
+ }
+]

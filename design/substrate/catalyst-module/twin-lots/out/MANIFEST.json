@@ -1,0 +1,88 @@
+{
+  "generated_utc": "2026-12-29T03:25:05Z",
+  "git_commit": "474bb38432fbd54b2e1d64c35f17038ba990c213",
+  "git_dirty": false,
+  "sources": [
+    "design/substrate/catalyst-module/twin-lots/run_lots.py",
+    "design/substrate/catalyst-module/twin-lots/ceiling.py",
+    "design/substrate/catalyst-module/twin-lots/analyze.py",
+    "design/substrate/catalyst-module/twin-lots/figure.py",
+    "twin/policy_loop.py",
+    "twin/policies.py",
+    "twin/acqopt.py",
+    "twin/surrogates.py",
+    "twin/facility.py",
+    "twin/repro.py",
+    "twin/truth.py",
+    "twin/truth_growth.py",
+    "twin/truth_mech.py",
+    "twin/noise.py",
+    "twin/physics.py",
+    "twin/data/truth_noise_params.json",
+    "twin/out/truth/oracle.json",
+    "twin/requirements.txt",
+    "simulation/campaign/virtual_lab.py",
+    "simulation/campaign/engine.py",
+    "simulation/campaign/surrogates.py"
+  ],
+  "command": "PYTHONHASHSEED=0 python design/substrate/catalyst-module/twin-lots/run_lots.py --check; PYTHONHASHSEED=0 python design/substrate/catalyst-module/twin-lots/run_lots.py --arms qlognei_percoupon,qlognei_lots,random_percoupon,random_lots --seeds 0-11 --runs 140 --workers 3; PYTHONHASHSEED=0 python design/substrate/catalyst-module/twin-lots/ceiling.py --seeds 0-11 --workers 3; python design/substrate/catalyst-module/twin-lots/analyze.py; python design/substrate/catalyst-module/twin-lots/figure.py --title \"Choosing each coupon's film did not beat ten cleanroom lots: both reach about 70 % of the tallest forest\"; out/env-freeze.txt by pip freeze --all; out/SOURCES.md by hand. Python 3.14.4 venv (twin/requirements.txt, torch 2.15.0+cpu), the twin's portable pin, 3 single-thread workers on a 4-vCPU Intel Xeon Platinum 8573C runner, 2026-12-29 01:21 to 03:19 UTC (issue 84)",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "botorch": "0.18.1",
+    "gpytorch": "1.15.2",
+    "linear_operator": "0.6.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.1"
+  },
+  "files": [
+    {
+      "path": "SOURCES.md",
+      "bytes": 1870,
+      "sha256": "b9bcfb96522aaac3a3777e3551438db811c40e52504260728a767bd6714c4a58"
+    },
+    {
+      "path": "ceiling.json",
+      "bytes": 113600,
+      "sha256": "914462ec7565f9904336eb887a2ca130bb17e88986daa2daabdb2513d7a82175"
+    },
+    {
+      "path": "check_films.json",
+      "bytes": 1452,
+      "sha256": "f26ed0e9e758632dd40fc356b40dd962f67112f074be221601fb058319a85ca3"
+    },
+    {
+      "path": "env-freeze.txt",
+      "bytes": 1012,
+      "sha256": "aa57ef8e0640d99d781c6fc3ffd6de2de439792375fb3440a0f1c2a038c72ae9"
+    },
+    {
+      "path": "lots_vs_percoupon.csv",
+      "bytes": 3533,
+      "sha256": "a3b9dd5dfe15de550cd6971f017ae29d6b415364fd84d86a4766b8fa706d6d70"
+    },
+    {
+      "path": "lots_vs_percoupon.png",
+      "bytes": 407301,
+      "sha256": "30c783a7629c148b4edbe69e05b7dab5de80d014ffec1737ece25cad12b8a0d5"
+    },
+    {
+      "path": "rows.jsonl",
+      "bytes": 1052194,
+      "sha256": "a3965c521ddd935a4883f3b7b5dd75aa1cd3de93fb06d63b5f845ded18bba971"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 40384,
+      "sha256": "f7d7519540c7428f4084460c34d388c6842b3ab4e76940466b2fda8e96d7fa5e"
+    },
+    {
+      "path": "tables.md",
+      "bytes": 6132,
+      "sha256": "82d6408bfd98711bf2a2ea6bd7fba2dbadb2e384e727727fc37f9a3f53afdb5c"
+    }
+  ]
+}

@@ -2084,6 +2084,26 @@
   evidence: null
   pass_fail: true
 
+- id: REQ-204
+  statement: >-
+    Record for every coupon its minutes in air, from the evaporator load lock's vent to the start of the
+    growth load lock's pump-down, in the run's record; keep it under 120 min unless the run plan sets a longer
+    exposure on purpose.
+  traces_to: [SQ-08, SQ-02]
+  enabling: null
+  subsystem: substrate
+  source: >-
+    agent-proposed (issue 84, 2026-12-29), after the call with Rob Davis of 2026-12-28 (catalyst by e-beam in
+    place, relayed by Sterling); no controlled study of an air break between Fe/Al2O3 deposition and growth was
+    found (design/substrate/catalyst-module/README.md section 3), so the instrument measures it
+  standard: null
+  verification: test
+  verified_by: "supervisor log check in the first build's dry run (time stamps of the two load-lock events)"
+  result: null
+  result_note: null
+  evidence: null
+  pass_fail: true
+
 - id: REQ-371
   statement: >-
     Keep the growth tube between -1.0 and 2.5 kPa gauge at the exhaust cross in operation, read by a pressure transmitter (PT-1) that the supervisor checks: F10 above 2.5, F23 below -1.0 or under 0.5 kPa for 10 s while gas flows (a crack or an open joint). A pressure switch (PS-1) in the safety chain at 4.5 kPa closes flammable gas, heat and the purge stop. Every level sits below the quartz tube's 3 psig (20.7 kPa).

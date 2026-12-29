@@ -1,0 +1,110 @@
+{
+ "note": "Pre-grid check (14 runs, seed 0): lots arms grow only lot films; per-coupon arms none.",
+ "all_ok": true,
+ "arms": {
+  "random_percoupon_s0": {
+   "runs": 14,
+   "on_a_lot": 0,
+   "distinct_films": 14,
+   "Fe_range": [
+    0.40041347379525655,
+    5.378794322636771
+   ],
+   "AlOx_range": [
+    3.0186959442201484,
+    35.7194775035073
+   ],
+   "ok": true
+  },
+  "qlognei_percoupon_s0": {
+   "runs": 14,
+   "on_a_lot": 0,
+   "distinct_films": 14,
+   "Fe_range": [
+    0.572142835907755,
+    5.458532487094625
+   ],
+   "AlOx_range": [
+    3.6689810758031487,
+    40.000000000000014
+   ],
+   "ok": true
+  },
+  "random_lots_s0": {
+   "runs": 14,
+   "on_a_lot": 14,
+   "distinct_films": 8,
+   "Fe_range": [
+    0.5,
+    4.500000000000002
+   ],
+   "AlOx_range": [
+    10.000000000000002,
+    30.000000000000014
+   ],
+   "ok": true
+  },
+  "qlognei_lots_s0": {
+   "runs": 14,
+   "on_a_lot": 14,
+   "distinct_films": 8,
+   "Fe_range": [
+    0.5,
+    4.500000000000002
+   ],
+   "AlOx_range": [
+    10.000000000000002,
+    30.000000000000014
+   ],
+   "ok": true
+  }
+ },
+ "lots": [
+  [
+   0.5,
+   10.0
+  ],
+  [
+   1.0,
+   10.0
+  ],
+  [
+   2.0,
+   10.0
+  ],
+  [
+   3.0,
+   10.0
+  ],
+  [
+   4.5,
+   10.0
+  ],
+  [
+   0.5,
+   30.0
+  ],
+  [
+   1.0,
+   30.0
+  ],
+  [
+   2.0,
+   30.0
+  ],
+  [
+   3.0,
+   30.0
+  ],
+  [
+   4.5,
+   30.0
+  ]
+ ],
+ "wall_s": {
+  "random_percoupon": 2.0,
+  "qlognei_percoupon": 6.4,
+  "random_lots": 2.0,
+  "qlognei_lots": 8.2
+ }
+}

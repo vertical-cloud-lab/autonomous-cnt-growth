@@ -1,0 +1,101 @@
+{
+  "fetched_at": "2026-12-29T01:36:23Z",
+  "tasks": [
+    {
+      "label": "q1-uptime-hot-vs-cold",
+      "task_id": "dea3704e-a590-400d-9b04-e53cbbb03791",
+      "dir": "q1-uptime-hot-vs-cold-dea3704e-a590-400d-9b04-e53cbbb03791",
+      "files": [
+        "answer.md",
+        "task.json",
+        "response.json",
+        "response.agent_state.json",
+        "agent_state_history.json",
+        "files.json",
+        "files/tmpa1vzs3ks.pkl",
+        "files/CVD_Reliability_Evidence_Matrix",
+        "references.json",
+        "redactions.json"
+      ],
+      "status": "success",
+      "has_successful_answer": true,
+      "history_states": 74,
+      "data_entries": 2,
+      "docs_found": 169,
+      "docs_cited": 18,
+      "redactions": 331
+    },
+    {
+      "label": "q2-heater-failure-modes",
+      "task_id": "ca267120-16c7-4d81-af00-665afcdd7552",
+      "dir": "q2-heater-failure-modes-ca267120-16c7-4d81-af00-665afcdd7552",
+      "files": [
+        "answer.md",
+        "task.json",
+        "response.json",
+        "response.agent_state.json",
+        "agent_state_history.json",
+        "files.json",
+        "files/tmp_u1hwaoq.pkl",
+        "files/Cold-Wall_CVD_Failure_Evidence",
+        "references.json",
+        "redactions.json"
+      ],
+      "status": "success",
+      "has_successful_answer": true,
+      "history_states": 68,
+      "data_entries": 2,
+      "docs_found": 199,
+      "docs_cited": 12,
+      "redactions": 175
+    },
+    {
+      "label": "q3-catalyst-air-exposure",
+      "task_id": "fde138e2-63b8-4e49-9641-275cf8a4d507",
+      "dir": "q3-catalyst-air-exposure-fde138e2-63b8-4e49-9641-275cf8a4d507",
+      "files": [
+        "answer.md",
+        "task.json",
+        "response.json",
+        "response.agent_state.json",
+        "agent_state_history.json",
+        "files.json",
+        "files/tmp2depi_dj.pkl",
+        "files/Air-Break_Evidence_Matrix",
+        "references.json",
+        "redactions.json"
+      ],
+      "status": "success",
+      "has_successful_answer": true,
+      "history_states": 72,
+      "data_entries": 2,
+      "docs_found": 152,
+      "docs_cited": 13,
+      "redactions": 563
+    },
+    {
+      "label": "q4-ebeam-in-situ",
+      "task_id": "6b71fc7b-027b-43c0-93c7-0e9e772c3274",
+      "dir": "q4-ebeam-in-situ-6b71fc7b-027b-43c0-93c7-0e9e772c3274",
+      "files": [
+        "answer.md",
+        "task.json",
+        "response.json",
+        "response.agent_state.json",
+        "agent_state_history.json",
+        "files.json",
+        "files/tmpdk0bva9l.pkl",
+        "files/Verified_Integrated-Process_Precedents",
+        "references.json",
+        "redactions.json"
+      ],
+      "status": "success",
+      "has_successful_answer": true,
+      "history_states": 54,
+      "data_entries": 2,
+      "docs_found": 256,
+      "docs_cited": 22,
+      "redactions": 290
+    }
+  ]
+}
