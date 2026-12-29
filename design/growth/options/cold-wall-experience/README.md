@@ -12,8 +12,9 @@ much more than hot-wall ones.
 
 - **Deposits on wires carry over to the cold-wall cell (A, and twice over in B).** Its heater element, the leads,
   the bare copper runs in their ceramic beads and the heater's thermocouple all sit in the growth gas, under or
-  inside a 950 C button. Option C has no powered part in the gas: its furnaces heat the quartz tube from outside,
-  and the coating lands on the tube and its window flats, which an air burn-out clears (DEC-343).
+  inside a 950 C button. Option C has no heater wiring in the gas: its furnaces heat the quartz tube from outside,
+  and the coating lands on the tube and its window flats, which an air burn-out clears (DEC-343). Both options
+  share the low-voltage sensors on the cold exhaust.
 - **Plasma arcing does not carry over to any option.** We grow near 1 atm with no plasma. The only voltage in the
   gas is the cell heater's supply, which cannot exceed 20 V, well below what any gas needs to break down at any
   pressure (section 2). A carbon bridge can still short a lead and spark briefly as it burns open.
@@ -58,8 +59,8 @@ and the hottest part of the leads; whether the copper runs and BeCu connectors s
 | Rob's problem | A and B (cold wall, near 1 atm) | C (hot wall, near 1 atm) |
 |---|---|---|
 | Material deposits where it shouldn't | yes: on the heater, its leads, beads and thermocouple, and on the viewport | yes, but on the quartz tube and window flats, which bake clean |
-| Deposits on wires cause shorts | yes (RISK-354) | no: nothing powered in the gas |
-| Plasma arcing | no: no plasma, near 1 atm, at most 20 V in the gas | no: no voltage in the gas |
+| Deposits on wires cause shorts | yes (RISK-354) | no: no heater wiring in the gas |
+| Plasma arcing | no: no plasma, near 1 atm, at most 20 V in the gas | no: no heater voltage in the gas |
 | Cold-wall tools idle more | plausible: every cleaning means venting and opening the cell (RISK-355, section 3) | C's own downtime is the bakes, a spare tube and the transfer arms (RISK-344, RISK-352) |
 
 **Why arcing does not carry over.** A gas breaks down (a glow, plasma or arc through the gas) only above a minimum
