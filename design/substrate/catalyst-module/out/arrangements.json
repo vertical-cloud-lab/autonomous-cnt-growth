@@ -1,0 +1,304 @@
+{
+ "meta": {
+  "script": "design/substrate/catalyst-module/arrangements.py",
+  "science_case_parts": [
+   370976.2599999996,
+   615664.3499999997
+  ],
+  "non_parts": [
+   476625.0,
+   661987.5
+  ],
+  "option_c_delta": [
+   11875.0,
+   43272.0
+  ],
+  "impact_line": 1400000,
+  "note": "request = parts + personnel + other direct + indirect on personnel less tuition and other direct (bom/budget.yaml; placeholder rates, not BYU's); parts exempt from indirect"
+ },
+ "options": {
+  "1": {
+   "total": [
+    136724.39,
+    181374.39
+   ],
+   "by_category": {
+    "Chamber": [
+     21250.13,
+     27000.13
+    ],
+    "Source": [
+     47572.0,
+     68572.0
+    ],
+    "Thickness monitor": [
+     2752.0,
+     2752.0
+    ],
+    "Motion": [
+     9000.0,
+     16000.0
+    ],
+    "Vacuum": [
+     44459.32,
+     44859.32
+    ],
+    "Made here": [
+     10500.0,
+     21000.0
+    ],
+    "Coupons": [
+     1190.94,
+     1190.94
+    ]
+   },
+   "added": [],
+   "request": [
+    984325.6499999997,
+    1459026.2399999998
+   ],
+   "request_with_option_c": [
+    996200.6499999997,
+    1502298.2399999998
+   ],
+   "over_line_high": 59026.23999999976,
+   "over_line_high_with_option_c": 102298.23999999976
+  },
+  "2": {
+   "total": [
+    144624.39,
+    202774.39
+   ],
+   "by_category": {
+    "Chamber": [
+     21250.13,
+     27000.13
+    ],
+    "Source": [
+     47572.0,
+     68572.0
+    ],
+    "Thickness monitor": [
+     2752.0,
+     2752.0
+    ],
+    "Motion": [
+     9000.0,
+     16000.0
+    ],
+    "Vacuum": [
+     44459.32,
+     44859.32
+    ],
+    "Made here": [
+     10500.0,
+     21000.0
+    ],
+    "Coupons": [
+     1190.94,
+     1190.94
+    ],
+    "Inert handling": [
+     7900.0,
+     21400.0
+    ]
+   },
+   "added": [
+    {
+     "category": "Inert handling",
+     "item": "Sealed carrier box, 6061 with an O-ring lid the gripper lifts, holds one growth carrier (BYU shop)",
+     "qty": 3,
+     "low": 900.0,
+     "high": 2400.0,
+     "basis": "estimate: shop time for a small machined box with a cord O-ring"
+    },
+    {
+     "category": "Inert handling",
+     "item": "Nitrogen-purged enclosure over the evaporator's load-lock lid and the flipper, with an O2 sensor and a flow meter",
+     "qty": 1,
+     "low": 3000.0,
+     "high": 8000.0,
+     "basis": "estimate: an acrylic or aluminum glove-box-style hood with a robot door; O2 sensor about $1,000"
+    },
+    {
+     "category": "Inert handling",
+     "item": "Nitrogen-purged enclosure over the growth module's hand-off shelf and load-lock door",
+     "qty": 1,
+     "low": 3000.0,
+     "high": 8000.0,
+     "basis": "estimate: as above"
+    },
+    {
+     "category": "Inert handling",
+     "item": "Nitrogen-purged storage cabinet for coated coupons waiting for their run",
+     "qty": 1,
+     "low": 1000.0,
+     "high": 3000.0,
+     "basis": "estimate: a desiccator cabinet with a purge port"
+    }
+   ],
+   "request": [
+    992225.6499999997,
+    1480426.2399999998
+   ],
+   "request_with_option_c": [
+    1004100.6499999997,
+    1523698.2399999998
+   ],
+   "over_line_high": 80426.23999999976,
+   "over_line_high_with_option_c": 123698.23999999976
+  },
+  "3": {
+   "total": [
+    177404.06,
+    237754.06
+   ],
+   "by_category": {
+    "Chamber": [
+     24869.38,
+     30619.38
+    ],
+    "Source": [
+     47572.0,
+     68572.0
+    ],
+    "Thickness monitor": [
+     2752.0,
+     2752.0
+    ],
+    "Motion": [
+     20000.0,
+     41000.0
+    ],
+    "Vacuum": [
+     68819.73999999999,
+     69219.73999999999
+    ],
+    "Made here": [
+     12200.0,
+     24400.0
+    ],
+    "Coupons": [
+     1190.94,
+     1190.94
+    ]
+   },
+   "added": [
+    {
+     "category": "Chamber",
+     "item": "Transfer chamber: 6-way cross, 6 in. CF (as GC10)",
+     "qty": 1,
+     "low": 2521.45,
+     "high": 2521.45,
+     "basis": "GC10, Lesker C6-0600, fetched"
+    },
+    {
+     "category": "Chamber",
+     "item": "Blank flanges, 6 in. CF (as GC11)",
+     "qty": 2,
+     "low": 339.0,
+     "high": 339.0,
+     "basis": "GC11, fetched"
+    },
+    {
+     "category": "Chamber",
+     "item": "Adapter, 6 in. CF to KF40, pump port (as GC19)",
+     "qty": 1,
+     "low": 465.0,
+     "high": 465.0,
+     "basis": "GC19, fetched"
+    },
+    {
+     "category": "Chamber",
+     "item": "Copper gaskets and bolt sets, 6 in. CF (as GC20, GC21)",
+     "qty": 2,
+     "low": 293.79999999999995,
+     "high": 293.79999999999995,
+     "basis": "GC20 and GC21, fetched"
+    },
+    {
+     "category": "Vacuum",
+     "item": "Gate valve, 4 in. port, 6 in. CF, pneumatic, to the evaporator's process cross (as SB33)",
+     "qty": 1,
+     "low": 2985.0,
+     "high": 2985.0,
+     "basis": "SB33, fetched"
+    },
+    {
+     "category": "Vacuum",
+     "item": "Gate valve, 4 in., pneumatic, to the tube's load lock (as GC08)",
+     "qty": 1,
+     "low": 2015.0,
+     "high": 2015.0,
+     "basis": "GC08, fetched"
+    },
+    {
+     "category": "Vacuum",
+     "item": "Turbo pump with controller and cables for the transfer chamber (as SB34 to SB37)",
+     "qty": 1,
+     "low": 17210.42,
+     "high": 17210.42,
+     "basis": "SB34 to SB37, fetched; conservative, a smaller turbo would do: the tube's load lock has only a scroll pump, so the chamber between it and the evaporator needs its own high vacuum"
+    },
+    {
+     "category": "Vacuum",
+     "item": "Full-range gauge for the transfer chamber (as one of SB40)",
+     "qty": 1,
+     "low": 2150.0,
+     "high": 2150.0,
+     "basis": "SB40 is a set of 2 at $4,300; one gauge"
+    },
+    {
+     "category": "Motion",
+     "item": "Transfer arm, magnetically coupled, 36 in. stroke, with motor drive (as GC12 and GC13)",
+     "qty": 1,
+     "low": 8000.0,
+     "high": 17000.0,
+     "basis": "GC12 and GC13, quote placeholders"
+    },
+    {
+     "category": "Motion",
+     "item": "Flip in vacuum: wobble stick or rotary pick-and-flip (the evaporator coats face down, the sled carries the coupon face up)",
+     "qty": 1,
+     "low": 3000.0,
+     "high": 8000.0,
+     "basis": "estimate"
+    },
+    {
+     "category": "Made here",
+     "item": "Frame extension, bellows and supports joining the two modules",
+     "qty": 1,
+     "low": 1500.0,
+     "high": 3000.0,
+     "basis": "estimate"
+    },
+    {
+     "category": "Made here",
+     "item": "Interlocks and I/O for two more gates, the turbo and the arm",
+     "qty": 1,
+     "low": 1000.0,
+     "high": 2000.0,
+     "basis": "estimate"
+    },
+    {
+     "category": "Made here",
+     "item": "No flipper in air (SB52 removed)",
+     "qty": 1,
+     "low": -800.0,
+     "high": -1600.0,
+     "basis": "SB52"
+    }
+   ],
+   "request": [
+    1025005.3199999996,
+    1515405.9099999997
+   ],
+   "request_with_option_c": [
+    1036880.3199999996,
+    1558677.9099999997
+   ],
+   "over_line_high": 115405.90999999968,
+   "over_line_high_with_option_c": 158677.90999999968
+  }
+ }
+}
