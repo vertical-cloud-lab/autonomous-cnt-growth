@@ -48,9 +48,10 @@ above the coupon; C is the hot-wall tube. Part numbers are the BOM lines in
 | Sensors on the exhaust (G43 convection gauge, GE17 pressure transmitter, GE18 pressure switch, G44 hygrometer) | cold exhaust, a few volts | 4 | 4 | 4 | tar shifts the reading (MT-08, MT-09, RISK-381) | no |
 
 What this means: A has four kinds of wired parts in the gas next to its heater (element, leads, heater thermocouple,
-connector), B doubles all four and puts the second set where the gas is hottest, and C has none. C's coating moves to the quartz: the tube wall, the two window flats (cleared by
-air burn-outs at 4.6 to 36.5 min a run on average, RISK-352) and tar at the outlet end and exhaust (RISK-380,
-RISK-381). Those cost cycle time and a spare tube, not a vented cell.
+connector), B doubles all four and puts the second set where the gas is hottest, and C has none. C's coating moves
+to the quartz: the tube wall, the two window flats (cleared by air burn-outs at 4.6 to 36.5 min a run on average,
+RISK-352) and tar at the outlet end and exhaust (RISK-380, RISK-381). Clearing them costs cycle time and, now and
+then, a spare tube; nobody has to open the tube to clean wiring.
 
 **Controls added for A and B (RISK-354):** POC-302's soak in the growth gas logs the lead, bead and connector
 temperatures and the heater's insulation resistance; a start-of-day check of the heater's resistance and its
@@ -91,8 +92,11 @@ gun inside the growth chamber, which is why the catalyst study rules that arrang
 
 ## 3. Uptime and idle time, and how much it matters
 
-**Published data** ([literature, Q1](../../../../research/edison/2026-12-29-rob-call/README.md)). No study compares hot-wall and cold-wall CVD tools on uptime,
-availability or idle time. What exists are proxies, each mixed with other differences:
+### Published data
+
+No study compares hot-wall and cold-wall CVD tools on uptime, availability or idle time
+([literature, Q1](../../../../research/edison/2026-12-29-rob-call/README.md)). What exists are proxies, each mixed
+with other differences:
 
 - **A 1989 survey of 20 fabs** (Dataquest): cold-wall epitaxy reactors were available 67 % of the time (mean time
   between failures 64 h), hot-wall diffusion furnaces 87 % (566 h), all CVD tools 78 %. But physical vapor
@@ -110,7 +114,9 @@ availability or idle time. What exists are proxies, each mixed with other differ
 
 So Rob's observation stays as experience, and the sweep below asks what it would cost if it holds here.
 
-**Sensitivity.** The operations model ([`operations/`](../../../../operations/README.md): a one-year simulation of
+### Sensitivity
+
+The operations model ([`operations/`](../../../../operations/README.md): a one-year simulation of
 the cell on BYU's staffed calendar, with the proposed 72-pocket hotel running unattended at night) already counts
 the cell's planned cleaning (preheat tube every 50 runs, viewport every 250, heater service twice a year) and its
 heater and thermocouple failures. [`availability.py`](availability.py) adds one unplanned fault, F20: carbon on the

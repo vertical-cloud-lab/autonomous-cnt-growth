@@ -36,6 +36,7 @@ accepts it and Rob confirms the science (DEC-201 to DEC-203 in [`decisions/decis
 | [`bom.csv`](bom.csv) | the evaporator's parts, as options (qty 0) in the repo's BOM format |
 | [`../../outreach/substrate/`](../../outreach/substrate/) | quote-request draft and the questions for Rob (drafts, not sent) |
 | [`V4-HANDOFF.md`](V4-HANDOFF.md) | clips, numbers and narration lines for the v4 video |
+| [`catalyst-module/`](catalyst-module/README.md) | after Rob's call of 2026-12-28: four ways to join this evaporator to the closed loop, what air exposure does, per-coupon films against pre-made lots in the twin, and the fit beside option C (issue 84) |
 
 ## 1. Which questions need it
 
@@ -287,9 +288,12 @@ the scenario "Science case + catalyst evaporator" in `bom/budget.yaml` adds ever
   stock, the frame and the foreline hardware go to McMaster-Carr first.
 - **Long lead:** the ST-6 supply, 8 to 10 weeks after order (NASA notice, July 2026), and the QCM sensor and
   STM-2 monitor, 6 to 7 weeks. The supply needs 208 V three-phase at 23 A.
-- **Against the budget** ([`bom/cost.md`](../../bom/cost.md)): the science case alone requests $778,384 to
-  $1,159,043; with the evaporator, $915,109 to $1,340,418, still under NSF 27-500's $1.4M line by $59,582
-  at the high end. Personnel rates there are placeholders, not BYU's.
+- **Against the budget** ([`bom/cost.md`](../../bom/cost.md), as rolled up since the integration of
+  2026-12-18): the science case alone requests $847,601 to $1,277,652; with the evaporator, $984,326 to
+  $1,459,026, **$59,026 over** NSF 27-500's $1.4M line at the high end, and $102,298 over with option C's tube
+  as well ([`catalyst-module/out/arrangements.md`](catalyst-module/out/arrangements.md)). Personnel rates there
+  are placeholders, not BYU's. (This bullet said $915,109 to $1,340,418, under the line, before the roll-up
+  grew.)
 
 ## 9. Questions
 
