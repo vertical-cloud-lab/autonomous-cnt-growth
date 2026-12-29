@@ -70,8 +70,8 @@ release notes).
 - **Next:** Sterling: accept, change or drop DEC-204; send the evaporator quote drafts; ask Facilities section 11's
   questions. Rob (January meeting): the four questions. The tray's finger-relief change and a rerun of the evaporator
   CAD checks; a split-batch air-exposure test in the first build.
-- **Time:** about 5 h 30 min of wall clock (01:14 to about 06:45 UTC), with four background agents (literature, twin,
-  fit, watcher); the twin used 4.96 CPU-hours.
+- **Time:** about 3 h 20 min of wall clock (01:14 to about 04:35 UTC), inside the 6 h box, with four background agents
+  (literature, twin, fit, watcher); the twin used 4.96 CPU-hours and the schedule simulation 2 s.
 
 ## 2026-12-25: agent run, issue 72, the campaign engine's acquisition search fixed and the stand-ins' first year redone ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/51794937612))
 

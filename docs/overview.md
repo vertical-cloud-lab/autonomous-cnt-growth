@@ -823,12 +823,13 @@ in place so the loop can change it.
 - **E-beam catalyst as a module the robot serves**
   ([`design/substrate/catalyst-module/`](../design/substrate/catalyst-module/README.md); DEC-204 proposed): the
   evaporator of `design/substrate/` as its own module, the robot carrying coupons through room air in under 2 h
-  (REQ-204), $136,724 to $181,374 in parts. A vacuum link to the tube's load lock (+$40,680 to +$56,380) waits for the
-  instrument's own test of time in air; a nitrogen carrier is not worth it; a gun in the growth chamber is ruled out.
-  In the twin, choosing each coupon's film finds no taller forest than ten cleanroom lots (72 % against 69 % of the
-  tallest after 140 runs, the same within the noise), so the case for the module is the catalyst questions it opens
-  (SQ-02, SQ-04, SQ-72) and the cleanroom work it removes, not a faster search. With option C, the request is $996,201
-  to $1,502,298, $102,298 over the $1.4M line at the high end (RISK-957), and the room grows to about 8.4 × 5.1 m with
-  a 208 V three-phase circuit (RISK-207; C alone needs about 6.0 × 5.1 m, RISK-343). If quotes or the room say no, the
-  evaporator is the first module to move to a later phase. **Sterling:** accept, change or drop DEC-204. **Rob:** the
-  four questions in [`outreach/rob-cold-wall-reply.md`](../outreach/rob-cold-wall-reply.md).
+  (REQ-204; batches of 2 coupons and a witness, 92 min at worst in a schedule simulation), $136,724 to $181,374 in
+  parts. A vacuum link to the tube's load lock (+$40,680 to +$56,380) waits for the instrument's own test of time in
+  air; a nitrogen carrier is not worth it; a gun in the growth chamber is ruled out. In the twin, choosing each
+  coupon's film finds no taller forest than ten cleanroom lots (72 % against 69 % of the tallest after 140 runs, the
+  same within the noise), so the case for the module is the catalyst questions it opens (SQ-02, SQ-04, SQ-72) and the
+  cleanroom work it removes, not a faster search. With option C, the request is $996,201 to $1,502,298, $102,298 over
+  the $1.4M line at the high end (RISK-957), and the room grows to about 8.4 × 5.1 m with a 208 V three-phase circuit
+  (RISK-207; C alone needs about 6.0 × 5.1 m, RISK-343). If quotes or the room say no, the evaporator is the first
+  module to move to a later phase. **Sterling:** accept, change or drop DEC-204. **Rob:** the four questions in
+  [`outreach/rob-cold-wall-reply.md`](../outreach/rob-cold-wall-reply.md).
