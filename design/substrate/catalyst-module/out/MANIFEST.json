@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-29T03:25:23Z",
-  "git_commit": "474bb38432fbd54b2e1d64c35f17038ba990c213",
+  "generated_utc": "2026-12-29T04:11:01Z",
+  "git_commit": "d9ebf5bf2dc84acbdfa7cbdf51e27709e420bd0f",
   "git_dirty": false,
   "sources": [
     "design/substrate/catalyst-module/arrangements.py",
@@ -31,8 +31,8 @@
     },
     {
       "path": "layout_flow.png",
-      "bytes": 157112,
-      "sha256": "4e10a10c96fc34299e056a3c9bfc33cf2a97727857539b9a10680f631c4c8616"
+      "bytes": 162452,
+      "sha256": "ca9a886def3951b3bd18c330637ef4c388392c5de65c6d75e90023dfffb0b0c1"
     }
   ]
 }
