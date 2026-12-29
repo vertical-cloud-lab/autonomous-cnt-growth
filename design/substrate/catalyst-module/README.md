@@ -14,10 +14,11 @@ transfer, separate modules are totally fine, "maybe better even."
   the mobile robot serves, carrying coupons through room air to the hot-wall tube (arrangement 1, Sterling's lean):
   **$136,724 to $181,374** in parts. The loop chooses each coupon's Al2O3 and Fe, and each coupon's minutes in air
   are logged.
-- **Air is the reference.** BYU's recipe carries the catalyst through air and reduces the oxide
-  in hydrogen during the ramp. Today's plan keeps cleanroom coupons in air for days; the module cuts that to under
-  2 h. No study isolates an air-break penalty on forests, and the measured causes of run-to-run spread (water,
-  oxygen, the reactor's history) act the same in every arrangement (section 3).
+- **Air is the reference.** BYU's recipe carries the catalyst through air and reduces the oxide in hydrogen during the
+  ramp. Today's plan keeps cleanroom coupons in air for days; the module, coating 2 coupons at a time, cuts that to
+  under 2 h (92 min at worst in a simulation of the robot serving both modules). No study isolates an air-break
+  penalty on forests, and the measured causes of run-to-run spread (water, oxygen, the reactor's history) act the same
+  in every arrangement (section 3).
 - **What the loop gains, in the twin:** no taller forest than from ten pre-made lots within 140 runs (72 % against
   69 % of the tallest possible, the same within the noise), because the best lot already grows 97 % of it. The case
   for the module is the catalyst questions it opens (SQ-02, SQ-04, SQ-72) and the cleanroom work and air time it
@@ -40,7 +41,7 @@ transfer, separate modules are totally fine, "maybe better even."
 |---|---|---|---|---|
 | What moves the coupon | the mobile robot, in a growth carrier, as for every other station | the robot, in a lidded box closed and opened under nitrogen | a magnetic transfer arm through a pumped chamber between the two load locks | nothing: it stays put |
 | Parts ([`out/arrangements.md`](out/arrangements.md)) | $136,724 to $181,374 | +$7,900 to +$21,400 | +$40,680 to +$56,380 | not costed |
-| Cycle | 71 min a batch of 7 coupons and a witness; 46 to 51 min for batches of 3 or 4 carriers | as 1, plus 2 to 5 min of purging at each end (estimate) | as 1, plus pumping the tube's load lock to high vacuum before each transfer (10 to 20 min, estimate) | a pump-down from 1 atm of growth gas to high vacuum after every run: hours (section 2) |
+| Cycle | 71 min a batch of 7 coupons and a witness; about 46 min for a batch of 2 coupons and a witness | as 1, plus 2 to 5 min of purging at each end (estimate) | as 1, plus pumping the tube's load lock to high vacuum before each transfer (10 to 20 min, estimate) | a pump-down from 1 atm of growth gas to high vacuum after every run: hours (section 2) |
 | Time in air | minutes to a few hours, set by batch size and logged | none in room air; nitrogen with a trace of oxygen | none | none |
 | Contamination | Fe oxidizes (reduced again in H2 at growth, as in BYU's process); water and airborne hydrocarbons adsorb, more the longer it waits | Fe still oxidizes; less water and hydrocarbon | growth gas, water and tar can reach the evaporator unless the load lock is pumped first | carbon on the source, the crystal and the gun's insulators; carbon in the films |
 | What the loop can change | Al2O3 and Fe thickness per coupon, stripes and wedges, rate, and minutes in air | as 1, with minutes in air near zero | as 1, with no air; a dosed oxygen or water exposure could become a variable | thickness per run, between growth steps in principle |
@@ -50,12 +51,12 @@ transfer, separate modules are totally fine, "maybe better even."
 The batch numbers are [`../out/throughput.md`](../out/throughput.md)'s (pump-down 12 min, deposition rates assumed;
 the first build measures them). Each batch has 30 min of fixed steps and about 5 min per carrier. A full batch of 8
 makes the last coupon wait six growth runs, 3.2 to 5.3 h at option C's 32 to 53 min a run
-([`../../growth/options/cycle-time.md`](../../growth/options/cycle-time.md)). Batches of 3 or 4 carriers (2 or 3
-coupons and a witness) keep every wait under 120 min (REQ-204) and still make 63 to 85 coupons a day, against C's 27
-to 44. The margin is thin for 3 coupons: the last one waits two runs, 65 to 105 min, so at C's slow end the batch can
-finish at most about 15 min before the first coupon's run starts. With 2 coupons a batch the margin is about an hour.
-The robot is busy a fifth to a third of the time (section 5), so its other work can shift a batch by a few minutes; a
-schedule simulation would check whether 15 min is enough.
+([`../../growth/options/cycle-time.md`](../../growth/options/cycle-time.md)). Batches of 2 coupons and a witness, each
+started about 15 min before the tube needs it, keep every coupon under 120 min in air (REQ-204) at both ends of C's
+cycle: at worst 68 and 92 min in a simulation of one robot serving both modules ([`schedule/`](schedule/README.md)),
+with the tube waiting no longer than with cleanroom coupons. They make about 63 coupons a day, against C's 27 to 44
+runs. Batches of 3 coupons work only near C's fast end: at the slow end the third coupon of each batch waits two runs
+after about 10 min of handling, and a third of the coupons go over 120 min.
 
 ## 2. Why e-beam in the growth chamber is ruled out
 
@@ -191,20 +192,18 @@ replays the robot placing a carrier in the evaporator's load lock, with the robo
   the dose at first power-up.
 - **Floor:** about 306 kg on the frame's 0.61 m², or 5.0 kPa, about what a lab floor is often designed for (an
   assumption). Facilities confirms the room's rating (RISK-207).
-- **Not checked yet:** heights, the arm's swept volume between stations, the drives to and from the evaporator, and a
-  schedule. A rough sum (agent's estimate) says the robot has the time. Its work at the evaporator is about 3.3 min a
-  carrier ([`../out/throughput.md`](../out/throughput.md): 9.7 h a week for 22 batches of 8), so 4.4 to 5.0 min a
-  coupon in batches of 3 or 4 carriers: 2.0 to 3.6 h a day at option C's 27 to 44 runs. Its growth-side transfers take
-  6.6 min a run ([`design/robotics/cell/out/checks.md`](../../robotics/cell/out/checks.md), S1 to S4), 3.0 to 4.8 h a
-  day. Together that is 5.0 to 8.5 h a day, about a fifth to a third of the robot's time, before the balance visits
-  and those drives. Whether an evaporator trip ever delays a growth run needs a schedule simulation.
+- **Robot time** (SIMULATED, [`schedule/`](schedule/README.md)): with the evaporator the robot is busy 41 % of the
+  time at C's fast end and 25 % at the slow end, against 23 % and 14 % without it, and the tube makes as many runs a
+  day as with cleanroom coupons (42.7 against 42.8, 26.6 against 26.7).
+- **Not checked yet:** heights, the arm's swept volume between stations, the drives' real lengths (1.2 min each
+  assumed), charging and faults.
 
 ## 6. Recommendation and cost by category
 
 **Put in the proposal now: arrangement 1**, the evaporator of [`design/substrate/`](../README.md) as its own module
-that the robot serves through room air, in batches of 3 or 4 carriers, with every coupon's minutes in air logged
-(REQ-204). Justify it by the catalyst questions (SQ-02, SQ-04, SQ-72) and by Rob's wish to change the catalyst along
-with the growth. A faster search is no argument for it: the twin finds equally tall forests from ten lots
+that the robot serves through room air, in batches of 2 coupons and a witness, with every coupon's minutes in air
+logged (REQ-204). Justify it by the catalyst questions (SQ-02, SQ-04, SQ-72) and by Rob's wish to change the catalyst
+along with the growth. A faster search is no argument for it: the twin finds equally tall forests from ten lots
 (section 4). Keep it a separate line in the budget. If quotes put the request over $1.4M, or the room cannot grow to
 about 8.4 × 5.1 m with three-phase power, it is the first module to move to a later phase: the loop then runs on
 cleanroom lots (DEC-304), which the twin says costs little in forest height.
@@ -250,6 +249,7 @@ DEC-204 records this proposal; DEC-202 and DEC-304 stand until Sterling accepts 
 | [`arrangements.py`](arrangements.py), [`out/arrangements.md`](out/arrangements.md), [`out/arrangements.json`](out/arrangements.json) | parts by category for arrangements 1 to 3, and the request against the $1.4M line with and without the evaporator |
 | [`twin-lots/`](twin-lots/README.md) | per-coupon films against ten pre-made lots in the twin (48 campaigns, the lots' ceiling, the figure in section 4) |
 | [`fit/`](fit/README.md) | option C and the evaporator in the lab plan, the robot's reach at the evaporator, and what the room must provide |
+| [`schedule/`](schedule/README.md) | one robot serving the tube and the evaporator: time in air against REQ-204, tube idle time and robot load (SIMULATED) |
 | [`figure.py`](figure.py), [`out/layout_flow.png`](out/layout_flow.png) | the layout and sample-flow figure in section 5, drawn from `fit/out/plan_fit.json` |
 | [`../../../research/edison/2026-12-29-rob-call/`](../../../research/edison/2026-12-29-rob-call/README.md) | the literature behind sections 2 and 3 (Edison and manual searches, every claim tagged) |
 

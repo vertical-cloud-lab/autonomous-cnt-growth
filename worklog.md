@@ -24,7 +24,8 @@ release notes).
   - `design/substrate/catalyst-module/` (new): README (four arrangements, why the gun cannot share the growth chamber,
     air exposure, the twin, the fit, the recommendation), `arrangements.py` and `out/arrangements.*` (parts by
     category, the request with and without the evaporator), `figure.py` and `out/layout_flow.png`, `twin-lots/` (48
-    campaigns, the lots' ceiling, figure, manifest) and `fit/` (plan check, reach replay, room needs, manifest).
+    campaigns, the lots' ceiling, figure, manifest), `fit/` (plan check, reach replay, room needs, manifest) and
+    `schedule/` (one robot serving the tube and the evaporator: time in air, tube idle, robot load; manifest).
   - `research/edison/2026-12-29-rob-call/` (new): four Edison tasks with every artifact, manual searches, 43
     references, the synthesis.
   - Records: DEC-204 (new, agent-proposed); Rob's experience and preference appended to the evidence of DEC-301,
@@ -51,9 +52,11 @@ release notes).
   - Fit: option C alone needs about 6.0 × 5.1 m and C with the evaporator about 8.4 × 5.1 m, against 6.0 × 4.65 m
     drawn; the evaporator adds a 208 V three-phase circuit and a floor-rating question. The robot reaches the tray;
     one finger clearance is 1.29 mm against the robot model's 1.5 mm (a 1 mm change to the tray's reliefs gives 2.29
-    mm; not made). A rough time budget has the robot busy 5.0 to 8.5 h a day with the evaporator (a fifth to a
-    third of its time). Batches of 3 coupons leave about 15 min of slack under REQ-204's 120 min at C's slow end;
-    batches of 2 leave about an hour.
+    mm; not made).
+  - Schedule (simulated): batches of 2 coupons and a witness, started about 15 min ahead, keep every coupon under
+    120 min in air (worst 68 and 92 min at C's fast and slow ends) with the tube idle no longer than with cleanroom
+    coupons; the robot is busy 41 % and 25 % of the time (23 % and 14 % without the evaporator). Batches of 3 coupons
+    send a third of the coupons over 120 min at the slow end, so DEC-204 now says batches of 2.
   - With option C the request is $996,201 to $1,502,298 with the evaporator ($102,298 over $1.4M at the high end) and
     $859,476 to $1,320,924 without it.
 - **Decided (working):** DEC-204, agent-proposed: propose the separate robot-served module (arrangement 1) as its
@@ -62,8 +65,8 @@ release notes).
   chamber. DEC-301 stays open and DEC-340 stays proposed.
 - **Unsure or blocked:** Rob's systems ran at low pressure, so how fast carbon builds on A's wiring near 1 atm is
   unmeasured (POC-302). The twin's catalyst response comes from the literature, not this instrument. The fit is plan
-  view only (no heights, no swept volume, no drive times), the robot's schedule with the evaporator is a rough sum,
-  not a simulation, and the evaporator's flipper is still not modeled (RISK-203). The six quote-only evaporator items carry $60,000 to $93,000 of its parts.
+  view only (no heights, no swept volume, no drive times), the schedule simulation assumes the drives (1.2 min) and
+  leaves out charging and faults, and the evaporator's flipper is still not modeled (RISK-203). The six quote-only evaporator items carry $60,000 to $93,000 of its parts.
 - **Next:** Sterling: accept, change or drop DEC-204; send the evaporator quote drafts; ask Facilities section 11's
   questions. Rob (January meeting): the four questions. The tray's finger-relief change and a rerun of the evaporator
   CAD checks; a split-batch air-exposure test in the first build.
