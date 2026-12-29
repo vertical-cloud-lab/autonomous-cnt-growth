@@ -167,7 +167,8 @@ replays the robot placing a carrier in the evaporator's load lock, with the robo
 
 - **The room has to grow.** Neither option fits today's 6.0 × 4.65 m plan. Option C alone needs about 6.0 × 5.1 m;
   C with the evaporator needs about 8.4 × 5.1 m (42.7 m² against 27.9 m², all 43 rules pass). The evaporator
-  stands on the south wall between the hotel bench and the at-line bench, with its rack beside it. The at-line
+  stands on the south wall between the hotel bench (the storage rack, step 1 in the figure) and the at-line bench
+  (the indenter, step 5), with its rack beside it. The at-line
   bench and the door move 2.55 m east, and the chiller goes on the west wall. This is the smallest arrangement
   checked, not proven the smallest possible.
 - **The robot reaches both ends of the evaporator's tray** (684 mm of the arm's 1,125 mm, also with the base 9 mm

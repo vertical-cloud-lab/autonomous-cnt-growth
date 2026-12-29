@@ -34,11 +34,11 @@ EMPH, GRAY, LIGHT, MID, DARK = "#d55e00", "#8c8c8c", "#e6e6e6", "#c4c4c4", "#404
 
 # The five steps of one coupon's path: number, name, time (each line short enough for 48 px text)
 STEPS = [
-    ("Hotel", "bare coupons"),
-    ("Evaporator", "Al₂O₃ + Fe per coupon"),
+    ("Storage rack", "bare coupons"),
+    ("E-beam evaporator", "Al₂O₃ + Fe per coupon"),
     ("Room air", "under 2 h, logged"),
     ("Hot-wall tube", "H₂, then growth"),
-    ("At-line tests", "then back to the hotel"),
+    ("Indenter", "then back to the rack"),
 ]
 
 
