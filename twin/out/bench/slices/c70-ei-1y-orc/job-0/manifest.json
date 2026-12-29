@@ -1,0 +1,11 @@
+{
+ "plan": "c70-ei-1y-orc",
+ "job": 0,
+ "slice": "c70-ei-1y-orc-0",
+ "runs": {
+  "c70_ei~opt_s2_1y": "row"
+ },
+ "errors": [],
+ "n_rows": 1,
+ "n_waiting": 0
+}

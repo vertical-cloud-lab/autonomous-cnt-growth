@@ -37,7 +37,8 @@ the runner's row of the same run over the years both cover. With each pick optim
 seeds in ten years (6 of 16 on the old list, 14 of 16 for the furnace with a bubbler), and its best recipe at year 5 is
 87 % (88 % on the old list); see the section in [`twin/report/README.md`](report/README.md), its comparison table (now
 with both searches and random search) and [`twin/report/out_engine_fix/orc/`](report/out_engine_fix/orc/tables.md).
-<!-- c70-orc-provisional -->
+On the engine's log-EI year (`c70`, all 12 seeds) ORC's old-list rows give the published 96 % and 157 %; with each
+pick optimized log EI reaches 86 % of the maximum in a year, with a model off by 287 %.
 <!-- engine-fix:end -->
 
 Each page below carries a "Provisional" note at its top until its results are redone with both fixes; the note
@@ -92,8 +93,10 @@ but tables that rank them against BO arms are not.
 The cost-only cards (child 3's ten-year costs, `twin/econ_out/`) use the random policy on child 1's facility and
 are not affected.
 
-The exact cards and spoken lines that would change, with old and new numbers where the first year is redone:
-[`twin/report/out_engine_fix/videos.md`](report/out_engine_fix/videos.md).
+The exact cards and spoken lines that would change, with old and new numbers (the first year redone on the runner,
+the decade and the `c70` year on ORC): [`twin/report/out_engine_fix/videos.md`](report/out_engine_fix/videos.md).
+Card `twin_2` changes in three places: "the cell 6" becomes none (0 of 16), "88 %" becomes 87 %, and "96 %" and
+"157 %" become 86 % and 287 %.
 
 ## Proposal numbers
 

@@ -14,6 +14,8 @@ Same code tree, same Python, numpy, torch and botorch versions, and the runner's
 - Furnace, water set (bubbler), one factor at a time, `conv_w`: 16 of 16 seeds identical to child 6's committed rows, up to 10 years.
 - Furnace, optimizer (each pick optimized), `conv_bo`: 16 of 16 seeds identical to this branch's runner rows (two years), up to 2 years.
 - Furnace, optimizer (old candidate list), `conv_bo~list`: 16 of 16 seeds identical to child 6's committed rows, up to 5 years.
+- Engine grid, ei, `c70 ei`: 12 of 12 seeds identical to child 5's rows (initial.jsonl), up to 1 year.
+- Engine grid, ei~opt, `c70 ei~opt`: 3 of 3 seeds identical to the runner's three rows, up to 1 year.
 
 ## The narrated videos' numbers (card `twin_2`), on ORC rows
 
@@ -36,6 +38,8 @@ Paired on the same seeds (first minus second):
 - cell (new) minus furnace with a bubbler, year 10: best recipe -9.0 points [-10.6, -7.6]; 0 of 16 better; seeds within 5 % -0.88 [-1.00, -0.69]; 0 of 16 better, 2 tied
 - cell (old list) minus furnace with a bubbler, year 10: best recipe -5.7 points [-8.0, -3.3]; 3 of 16 better; seeds within 5 % -0.50 [-0.75, -0.25]; 0 of 16 better, 8 tied
 - cell (new) minus cell, random search, year 10: best recipe +30.1 points [+24.6, +35.7]; 16 of 16 better; seeds within 5 % +0.00 [+0.00, +0.00]; 0 of 16 better, 16 tied
+
+The engine's grid, log EI from day 0 (the card's "96 % in a year" and "off by 157 %"): on ORC the old list's 12 seeds reach 96 % (88 to 97) with a model error of 157 % (143 to 180); with each pick optimized, 12 seeds reach 86 % (84 to 89) with 287 % (220 to 938). The section above has the paired differences.
 
 ## Year 1, every arm that reaches it
 
@@ -86,7 +90,7 @@ Paired on the same seeds (first minus second):
 | Furnace, water not set, one factor at a time | 16 | 15 % (15 % to 15 %) | 0 of 16 | 552 % (370 % to 666 %) | 853 % (561 % to 1,055 %) | 35 % (20 % to 41 %) | 243 (239 to 249) | – | – |
 | Furnace, water set (bubbler), one factor at a time | 16 | 96 % (94 % to 97 %) | 14 of 16 | 390 % (311 % to 476 %) | 1,039 % (575 % to 1,247 %) | 53 % (36 % to 75 %) | 242 (238 to 252) | – | – |
 
-Costs are child 3's `econ` (`twin/econ.py`, this tree at bd2ca6c) on each seed's own counts at mid prices, then the median over seeds. Capital is this tree's BOM (`bom/bom.csv`), $67.9k a year amortized ($52.3k to $83.4k); the report's comparison table used $56.6k, from the BOM when it was made, so compare the costs with capital within this page only.
+Costs are child 3's `econ` (`twin/econ.py`, this tree at eedd57b) on each seed's own counts at mid prices, then the median over seeds. Capital is this tree's BOM (`bom/bom.csv`), $67.9k a year amortized ($52.3k to $83.4k); the report's comparison table used $56.6k, from the BOM when it was made, so compare the costs with capital within this page only.
 
 ## The cell's best recipe along year one (same seeds)
 
@@ -137,6 +141,15 @@ Where the picks sit: the share of a pick's ten inputs within 0.02 of a bound of 
 - auto, ei: optimized 42 %, the list's best 38 % (255,688 picks); most often t_g 98 % (96 %; low face 0 %), x_C2H4 91 % (91 %; low face 0 %), f_He 51 % (42 %; low face 17 %); exactly on a bound 40 % against 31 %
 - conv_bo, qnipv: optimized 47 %, the list's best 14 % (2,610 picks); most often f_He 100 % (100 %; low face 100 %), AlOx 63 % (4 %; low face 32 %), Q 61 % (5 %; low face 31 %); exactly on a bound 46 % against 10 %
 - conv_bo, ei: optimized 39 %, the list's best 36 % (37,820 picks); most often f_He 100 % (100 %; low face 100 %), AlOx 72 % (65 %; low face 0 %), Q 70 % (62 %; low face 37 %); exactly on a bound 37 % against 30 %
+
+## The campaign engine's own grid: log EI from day 0, a year (child 5's grid; the videos' 96 % and 157 %)
+
+| Search | Seeds | Model error, all inputs | Truths inside 90 % interval | Best recipe, share of the maximum | Seeds within 5 % |
+|---|---|---|---|---|---|
+| old candidate list (`ei`, ORC) | 12 | 157 % (143 to 180) | 43 % | 96 % (88 to 97) | 7 of 12 |
+| each pick optimized (`ei~opt`, ORC) | 12 | 287 % (220 to 938) | 43 % | 86 % (84 to 89) | 0 of 12 |
+
+Paired over 12 seeds (new minus old): best recipe -9.3 [-16.2, -3.7]; 2 of 12 better points of the maximum; model error +1723.0 [+164.4, +4251.2]; 1 of 12 better points.
 
 ## Head to head (same seeds)
 

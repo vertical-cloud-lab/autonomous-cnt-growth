@@ -70,7 +70,15 @@ the year-one numbers further down hold on ORC too. What follows compares ORC row
   of the cell's picks (qNIPV by a median factor of 1.47, log EI by 0.15 in log units) and 40,430 of 40,430 of the
   furnace optimizer's, at a median 0.10 and 0.06 CPU-seconds a pick. The picks sit where they did in year one: 43 % of
   the cell's qNIPV picks' inputs are within 0.02 of a bound of the recipe box, against 6 % for the list's best.
-<!-- c70-orc -->
+- **The engine's log-EI year (`c70`, log EI from day 0: the videos' "another rule"), all 12 seeds.** On the old list
+  ORC gives the published numbers exactly: after a year the best recipe is 96 % of the maximum (88 to 97), the
+  model misses held-out recipes by 157 % (143 to 180), and 7 of 12 seeds get within 5 %. With each pick optimized the
+  best recipe is 86 % (84 to 89), a paired change of -9.3 points (95 % interval -16.2 to -3.7; 2 of 12
+  seeds better), and no seed gets within 5 %. The model misses by 287 % (220 to 938), more than on the old list on
+  11 of 12 seeds; on 3 seeds its error passes 2,000 % (seeds 3, 2 and 10: 14,714 %, 3,213 % and 2,094 %). With the search
+  fixed, log EI from day 0 no longer reaches the furnace with a bubbler's 94 to 96 % in a year: it ends about where the
+  cell's optimizer is by year 5 (87 %), with a far worse model
+  ([`out_engine_fix/orc/tables.md`](out_engine_fix/orc/tables.md), section "The campaign engine's own grid").
 
 **Year one, on the runner (2026-12-25).**
 
