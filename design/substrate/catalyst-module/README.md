@@ -14,14 +14,14 @@ transfer, separate modules are totally fine, "maybe better even."
   the mobile robot serves, carrying coupons through room air to the hot-wall tube (arrangement 1, Sterling's lean):
   **$136,724 to $181,374** in parts. The loop chooses each coupon's Al2O3 and Fe, and each coupon's minutes in air
   are logged.
-- **Air is the reference, not a compromise.** BYU's recipe carries the catalyst through air and reduces the oxide
+- **Air is the reference.** BYU's recipe carries the catalyst through air and reduces the oxide
   in hydrogen during the ramp. Today's plan keeps cleanroom coupons in air for days; the module cuts that to under
   2 h. No study isolates an air-break penalty on forests, and the measured causes of run-to-run spread (water,
   oxygen, the reactor's history) act the same in every arrangement (section 3).
 - **What the loop gains, in the twin:** no taller forest than from ten pre-made lots within 140 runs (72 % against
   69 % of the tallest possible, the same within the noise), because the best lot already grows 97 % of it. The case
   for the module is the catalyst questions it opens (SQ-02, SQ-04, SQ-72) and the cleanroom work and air time it
-  removes, not a faster search (section 4).
+  removes (section 4).
 - **Later, if the instrument's own data call for it:** a pumped transfer chamber joining the evaporator to the
   tube's load lock (arrangement 3, $40,680 to $56,380 more). **Not worth it:** a sealed nitrogen carrier
   (arrangement 2), because the trace of oxygen in any nitrogen path still oxidizes the Fe, only more slowly.
@@ -56,7 +56,8 @@ coupons and a witness) keep every wait under 120 min (REQ-204) and still make 63
 
 ## 2. Why e-beam in the growth chamber is ruled out
 
-Yes, hydrocarbons, hydrogen, water and carbon deposits rule it out, each on its own ([literature, Q4](../../../research/edison/2026-12-29-rob-call/README.md)):
+Yes, hydrocarbons, hydrogen, water and carbon deposits rule it out, each on its own
+([literature, Q4](../../../research/edison/2026-12-29-rob-call/README.md)):
 
 - **Hydrogen and ethylene near 1 atm.** E-beam guns run only in high vacuum: Thermionics' rod-fed gun below
   5e-4 Torr, Oxford's mini evaporator typically below 1e-7 mbar, and this evaporator's interlock allows high voltage
@@ -80,7 +81,8 @@ chambers, Oida et al. 2011; Brookhaven's evaporator in the load lock, Carpena-N�
 
 ## 3. What air exposure does
 
-From the literature search of 2026-12-29 ([Q3](../../../research/edison/2026-12-29-rob-call/README.md); tags and page numbers there).
+From the literature search of 2026-12-29 ([Q3](../../../research/edison/2026-12-29-rob-call/README.md); tags and
+page numbers there).
 
 - **BYU's process is the reference, and it goes through air.** "Hydrogen gas (H2) flows at a rate of 232 sccm in
   order to reduce the iron oxide that forms between photolithography and growth steps" (Tanner and Jensen 2013).
@@ -117,7 +119,7 @@ arrangement the growth recipe's hydrogen step, not the transfer, sets the cataly
 batches. Then run the cheap test the literature proposes: split one batch into coupons kept in vacuum or nitrogen
 and coupons left in air for minutes, days and months, and grow them in random order in one stabilized tube. If the
 wait matters, the cheapest step is to park coated coupons in the evaporator's pumped load lock and vent it only to
-hand one over (it costs evaporator time, not parts; agent-proposed). Arrangement 3 removes the air entirely.
+hand one over (it costs evaporator time and no parts; agent-proposed). Arrangement 3 removes the air entirely.
 
 ## 4. What the loop gains from choosing thickness per coupon
 
@@ -148,8 +150,8 @@ Fe near 2.4 nm on thick Al2O3, between the 2 and 3 nm lots. The data rule out a 
   the real best film is off the grid (thin Al2O3, or Fe under 1 nm), ten lots reach less than 97 %.
 - **Questions about the film itself** (SQ-02, SQ-04, SQ-72): how Fe and Al2O3 thickness set a forest's density and
   mechanical response, and whether the best recipe moves with them. These need the film as a variable the loop sets
-  run by run, with wedges and stripes across one coupon (REQ-202), not ten films fixed weeks ahead. No commercial
-  CVD system makes its own catalyst, so this is also part of the answer to Rob's central question.
+  run by run, with wedges and stripes across one coupon (REQ-202); ten films fixed weeks ahead cannot do that. No
+  commercial CVD system makes its own catalyst, so this is also part of the answer to Rob's central question.
 - **Operations:** no cleanroom work (193 person-hours and $20,942 to $37,184 a year less, from
   [`../out/throughput.md`](../out/throughput.md)), coupons in air for under 2 h instead of days, and no lot running
   out.
@@ -186,17 +188,21 @@ replays the robot placing a carrier in the evaporator's load lock, with the robo
   the dose at first power-up.
 - **Floor:** about 306 kg on the frame's 0.61 m², or 5.0 kPa, about what a lab floor is often designed for (an
   assumption). Facilities confirms the room's rating (RISK-207).
-- **Not checked yet:** heights, the arm's swept volume between stations, and trip times.
+- **Not checked yet:** heights, the arm's swept volume between stations, and trip times. The robot's work at the
+  evaporator is about 3.8 min a coupon in batches of 8 ([`../out/throughput.md`](../out/throughput.md): 9.7 h a
+  week for 154 coupons), so at least 1.7 to 2.8 h a day at option C's 27 to 44 runs, and more in the smaller
+  batches proposed here (a witness carrier for every 2 or 3 coupons instead of every 7). Whether that fits between
+  the growth transfers is not checked.
 
 ## 6. Recommendation and cost by category
 
 **Put in the proposal now: arrangement 1**, the evaporator of [`design/substrate/`](../README.md) as its own module
 that the robot serves through room air, in batches of 3 or 4 carriers, with every coupon's minutes in air logged
 (REQ-204). Justify it by the catalyst questions (SQ-02, SQ-04, SQ-72) and by Rob's wish to change the catalyst along
-with the growth, not by a faster search: the twin finds equally tall forests from ten lots (section 4). Keep it a
-separate line in the budget. If quotes put the request over $1.4M, or the room cannot grow to about 8.4 × 5.1 m
-with three-phase power, it is the first module to move to a later phase: the loop then runs on cleanroom lots
-(DEC-304), which the twin says costs little in forest height.
+with the growth. A faster search is no argument for it: the twin finds equally tall forests from ten lots
+(section 4). Keep it a separate line in the budget. If quotes put the request over $1.4M, or the room cannot grow to
+about 8.4 × 5.1 m with three-phase power, it is the first module to move to a later phase: the loop then runs on
+cleanroom lots (DEC-304), which the twin says costs little in forest height.
 
 **Later, only if the instrument's own split-batch test shows that minutes in air matter: arrangement 3**, the vacuum
 link to the tube's load lock (the fit check has not placed it yet). **Not pursued:** the nitrogen carrier (2).
@@ -225,7 +231,7 @@ indirect costs, from [`bom/budget.yaml`](../../../bom/budget.yaml)):
 | Request | $859,476 to $1,320,924 | $996,201 to $1,502,298 | $1,036,880 to $1,558,678 |
 | High end against $1.4M | $79,076 under | $102,298 over | $158,678 over |
 
-The evaporator is what takes the high end over the line. Six of its items are quote-only placeholders ($60,000 to
+The evaporator takes the high end over the line. Six of its items are quote-only placeholders ($60,000 to
 $93,000 of its parts: the crosses, gun, supply, sweep, indexer and transfer arm), with drafts for Sterling to send in
 [`outreach/vendors/telemark-2026-12-12.md`](../../../outreach/vendors/telemark-2026-12-12.md) and
 [`outreach/vendors/kurt-j-lesker-evaporator-2026-12-12.md`](../../../outreach/vendors/kurt-j-lesker-evaporator-2026-12-12.md).

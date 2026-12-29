@@ -4,6 +4,70 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-29: agent run, issue 84, Rob's call of 2026-12-28: cold-wall experience and the e-beam catalyst module ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/52423130610), PR 110)
+
+- **Asked for:** Sterling, on [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84):
+  record Rob's cold-wall experience (relayed, a paraphrase) as evidence on DEC-301 and DEC-340 without accepting
+  anything; list what could be coated and short or arc in options A, B and C and say what carries over at near 1 atm
+  with no plasma; look for uptime or idle-time data and show how forests a year and cost move if the cold-wall cell
+  is down more; trim the questions for Rob. Then compare four ways to join e-beam catalyst deposition to the loop
+  (robot through air, sealed carrier, vacuum link, gun in the growth chamber) on cost, cycle time, contamination and
+  what the loop can change; what air exposure does, from the literature; what the loop gains from per-coupon films
+  against pre-made lots in the twin (the optimized search of PRs 107 and 108, 12 seeds an arm, and random search);
+  whether the evaporator fits option C's layout, the robot's reach, power, vacuum and safety; and one recommendation
+  with costs by category. One figure of the recommended layout and sample flow. A background sub-agent watched the
+  issue every 2 minutes for follow-ups (none came).
+- **Changed:**
+  - `design/growth/options/cold-wall-experience/` (new): README (parts that could be coated, by option; which of
+    Rob's problems carry over; published uptime proxies; the sensitivity sweep), `availability.py` (operations model
+    plus an unplanned-cleaning fault, 200 simulated years a case), `figure.py`, `out/` with its manifest.
+  - `design/substrate/catalyst-module/` (new): README (four arrangements, why the gun cannot share the growth chamber,
+    air exposure, the twin, the fit, the recommendation), `arrangements.py` and `out/arrangements.*` (parts by
+    category, the request with and without the evaporator), `figure.py` and `out/layout_flow.png`, `twin-lots/` (48
+    campaigns, the lots' ceiling, figure, manifest) and `fit/` (plan check, reach replay, room needs, manifest).
+  - `research/edison/2026-12-29-rob-call/` (new): four Edison tasks with every artifact, manual searches, 43
+    references, the synthesis.
+  - Records: DEC-204 (new, agent-proposed); Rob's experience and preference appended to the evidence of DEC-301,
+    DEC-340, DEC-202 and DEC-304; REQ-204 (minutes in air logged); RISK-206, RISK-207, RISK-354, RISK-355, RISK-957
+    (new); RISK-343's evidence (the fit check).
+  - `outreach/rob-cold-wall-reply.md`: four questions for the January meeting (cringe-filter 0 findings); a note on
+    the room for Sterling.
+  - `design/substrate/README.md`: the stale budget bullet (the evaporator now takes the high end over $1.4M) and a link
+    to the catalyst module. `design/lab-layout/site-requirements.md`: section 11 (the evaporator's room, power and
+    floor needs, only if funded) and question 5. `docs/overview.md`: a section for this run.
+- **Found:**
+  - Deposits on wiring carry over to A and B (heater element, leads, beads, thermocouple and connector sit in the
+    gas); plasma arcing does not (near 1 atm, 20 V at most in the gas, no gas breaks down below 137 V); an arc at an
+    opened lead can hold at 13 to 20 V, so RISK-354 proposes a 12 V limit on the heater supply. Option C has no heater
+    wiring in the gas.
+  - No published comparison of hot- and cold-wall uptime; the nearest proxy (a 1989 survey) gives cold-wall epitaxy
+    67 % available against 87 % for diffusion furnaces, mixed with other differences. One unplanned cleaning every
+    125 hot hours costs 8.9 % of the tested forests (5,160 against 5,661 a year).
+  - No study isolates an air-break penalty on forests; BYU's recipe already goes through air, and today's plan keeps
+    cleanroom coupons in air for days. Nitrogen with 1 ppm O2 still oxidizes 1 nm Fe within minutes. E-beam guns need
+    high vacuum, so a gun in the growth chamber is ruled out.
+  - Twin: per-coupon films find no taller forest than ten lots in 140 runs (qLogNEI 72 % against 69 %, paired median
+    -1.1 points, p = 0.85; random 15 % against 16 %); the best lot already grows 97 % of the tallest forest.
+  - Fit: option C alone needs about 6.0 × 5.1 m and C with the evaporator about 8.4 × 5.1 m, against 6.0 × 4.65 m
+    drawn; the evaporator adds a 208 V three-phase circuit and a floor-rating question. The robot reaches the tray;
+    one finger clearance is 1.29 mm against the robot model's 1.5 mm (a 1 mm change to the tray's reliefs gives 2.29
+    mm; not made).
+  - With option C the request is $996,201 to $1,502,298 with the evaporator ($102,298 over $1.4M at the high end) and
+    $859,476 to $1,320,924 without it.
+- **Decided (working):** DEC-204, agent-proposed: propose the separate robot-served module (arrangement 1) as its
+  own budget line, justified by the catalyst questions and the cleanroom work it removes; move it to a later phase
+  first if quotes or the room say no; keep the vacuum link for later; no nitrogen carrier; no gun in the growth
+  chamber. DEC-301 stays open and DEC-340 stays proposed.
+- **Unsure or blocked:** Rob's systems ran at low pressure, so how fast carbon builds on A's wiring near 1 atm is
+  unmeasured (POC-302). The twin's catalyst response comes from the literature, not this instrument. The fit is plan
+  view only (no heights, no swept volume, no trip times), and the evaporator's flipper is still not modeled
+  (RISK-203). The six quote-only evaporator items carry $60,000 to $93,000 of its parts.
+- **Next:** Sterling: accept, change or drop DEC-204; send the evaporator quote drafts; ask Facilities section 11's
+  questions. Rob (January meeting): the four questions. The tray's finger-relief change and a rerun of the evaporator
+  CAD checks; a split-batch air-exposure test in the first build.
+- **Time:** about 5 h 30 min of wall clock (01:14 to about 06:45 UTC), with four background agents (literature, twin,
+  fit, watcher); the twin used 4.96 CPU-hours.
+
 ## 2026-12-25: agent run, issue 72, the campaign engine's acquisition search fixed and the stand-ins' first year redone ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/51794937612))
 
 - **Asked for:** Sterling, on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72):
