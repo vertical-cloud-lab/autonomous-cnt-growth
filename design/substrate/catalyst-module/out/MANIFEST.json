@@ -1,0 +1,38 @@
+{
+  "generated_utc": "2026-12-29T04:11:01Z",
+  "git_commit": "d9ebf5bf2dc84acbdfa7cbdf51e27709e420bd0f",
+  "git_dirty": false,
+  "sources": [
+    "design/substrate/catalyst-module/arrangements.py",
+    "design/substrate/catalyst-module/figure.py",
+    "design/substrate/bom.csv",
+    "bom/bom.csv",
+    "bom/budget.yaml",
+    "design/substrate/catalyst-module/fit/out/plan_fit.json"
+  ],
+  "command": "python design/substrate/catalyst-module/arrangements.py; python design/substrate/catalyst-module/figure.py (issue 84, 2026-12-29)",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "pyyaml": "6.0.5",
+    "matplotlib": "3.11.2",
+    "shapely": "2.2.0"
+  },
+  "files": [
+    {
+      "path": "arrangements.json",
+      "bytes": 7132,
+      "sha256": "b5c44a9fc1ba84d2a1c06bf2bf6bb3b954f28547388ecd3061d7061dd64fe86c"
+    },
+    {
+      "path": "arrangements.md",
+      "bytes": 4672,
+      "sha256": "eecfce28214c5e2645da88a068c7a37f2b5e57ac1cb652d75145fba690505b90"
+    },
+    {
+      "path": "layout_flow.png",
+      "bytes": 162452,
+      "sha256": "ca9a886def3951b3bd18c330637ef4c388392c5de65c6d75e90023dfffb0b0c1"
+    }
+  ]
+}

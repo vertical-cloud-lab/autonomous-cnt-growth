@@ -1,0 +1,1572 @@
+[
+ {
+  "i": 0,
+  "role": "user",
+  "text": "Use the tools to answer the question: Context: we are designing an autonomous instrument that grows vertically aligned carbon nanotube (CNT) forests on silicon coupons (Fe about 1 nm on Al2O3 about 10 nm, both by electron-beam evaporation; ethylene and hydrogen near atmospheric pressure, about 1 kPa above; 700 to 800 C; no plasma). The team is choosing between a hot-wall quartz tube furnace and a cold-wall cell (a 1 in. resistive button heater inside a water-cooled stainless steel vacuum cross, with a tube furnace preheating the gas). The PI's group reports that cold-wall low-pressure CVD systems gave them trouble (carbon deposited on heater wires and insulators causing shorts, plasma arcing), that cold-wall tools sat idle more than hot-wall furnaces in facilities he has seen, and he would like the catalyst (Al2O3 then Fe) deposited in place so the closed loop can change it. Question: what published data compare the uptime, availability, mean time between failures, mean time to repair, preventive-maintenance or chamber-clean intervals, or idle time of hot-wall CVD tools (batch hot-wall LPCVD tube furnaces for polysilicon, silicon nitride or TEOS oxide; hot-wall tube furnaces for CNT or graphene growth) and cold-wall CVD tools (single-wafer cold-wall CVD or epitaxy chambers, lamp- or susceptor-heated reactors; cold-wall CNT and graphene systems such as the Aixtron Black Magic or Moorfield nanoCVD)? Include SEMI E10 equipment reliability, availability and maintainability figures reported for these tool types, chamber-clean intervals (in-situ NF3 or ClF3 cleans, wet cleans, tube replacement) and the downtime they cause, wall-deposit flaking and particle problems in each reactor type, and any shared university cleanroom or nanofabrication facility reports of tool utilization or downtime by tool type. Give numbers with DOIs or report numbers, and say plainly if no direct comparison exists.\n\nStart by making a plan, and update the plan as you go. Your answer will be returned to the user when all plan objectives are completed. Be thorough and ensure your evidence matches the user's question."
+ },
+ {
+  "i": 1,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_nIBPhwASnYsx7i9n8xIHenoU",
+    "name": "create_plan",
+    "arguments": "{\"plan_json\": \"{\\\"objectives\\\":[{\\\"id\\\":1,\\\"objective\\\":\\\"Locate published direct hot-wall versus cold-wall CVD reliability comparisons and SEMI E10 metrics\\\",\\\"rationale\\\":\\\"Establish whether comparative uptime/availability/MTBF/MTTR evidence exists and define its scope.\\\",\\\"status\\\":\\\"in-progress\\\"},{\\\"id\\\":2,\\\"objective\\\":\\\"Find quantitative chamber clean intervals, duration, deposits, flaking and particle evidence across LPCVD, epitaxy and CNT/graphene tools\\\",\\\"rationale\\\":\\\"Operational downtime can be dominated by deposition and maintenance even when E10 figures are unavailable.\\\",\\\"status\\\":\\\"pending\\\"},{\\\"id\\\":3,\\\"objective\\\":\\\"Find university facility utilization or downtime reports and assess transferability to specified near-atmospheric thermal CNT design\\\",\\\"rationale\\\":\\\"Distinguish facility anecdotes and plasma/LPCVD failures from the proposed instrument.\\\",\\\"status\\\":\\\"pending\\\"},{\\\"id\\\":4,\\\"objective\\\":\\\"Verify numerical claims and primary identifiers, inspect a pertinent visual and build evidence summary artifact\\\",\\\"rationale\\\":\\\"Ensure accurate citations, DOI/report numbers and transparent evidence gaps.\\\",\\\"status\\\":\\\"pending\\\"},{\\\"id\\\":5,\\\"objective\\\":\\\"Submit a comprehensive sourced final answer using the answer tool\\\",\\\"rationale\\\":\\\"Deliver findings and clearly state if direct comparisons are absent.\\\",\\\"status\\\":\\\"pending\\\"}]}\"}"
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "role": "tool",
+  "tool_call_id": "call_nIBPhwASnYsx7i9n8xIHenoU",
+  "chars": 1810,
+  "sha256": "84c419345c804e70cb907b6525d8bbd806158dfda0d593d687a5399a5271a9fe",
+  "cites": [],
+  "text": "Plan registered and formatted correctly, with some modifications:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate published direct hot-wall versus cold-wall CVD reliability comparisons and SEMI E10 metrics\",\n      \"rationale\": \"Establish whether comparative uptime/availability/MTBF/MTTR evidence exists and define its scope.\",\n      \"status\": \"in-progress\",\n      \"result\": null,\n      \"evaluation\": null\n    },\n    {\n      \"id\": 2,\n      \"objective\": \"Find quantitative chamber clean intervals, duration, deposits, flaking and particle evidence across LPCVD, epitaxy and CNT/gra"
+ },
+ {
+  "i": 3,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_4sCfpQMXrsidv7cwoUTPu49z",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"hot wall cold wall CVD equipment availability reliability mean time between failure SEMI E10 LPCVD epitaxy comparison\"}"
+   },
+   {
+    "id": "call_OKOyduKKLn0tqUlkl7ILr1Gm",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"LPCVD nitride polysilicon furnace availability MTBF MTTR preventive maintenance SEMI E10 equipment\"}"
+   },
+   {
+    "id": "call_8OlFie3HckD15cRr2UcW51rD",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"carbon nanotube CVD cold wall hot wall reactor maintenance cleaning uptime Aixtron Black Magic nanoCVD\"}"
+   },
+   {
+    "id": "call_n5D3NfAMQYAE7HxLnLSNJmVz",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"LPCVD chamber clean interval tube replacement particle flakes NF3 ClF3 in situ cleaning downtime\"}"
+   },
+   {
+    "id": "call_0AIOd12OMtlBCDsQOuVMauqf",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"university cleanroom equipment utilization downtime reliability LPCVD PECVD cold wall CVD report\"}"
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "role": "tool",
+  "tool_call_id": "call_4sCfpQMXrsidv7cwoUTPu49z",
+  "chars": 5133,
+  "sha256": "10ec3e1a8ce9370ffdcd02d8f7f50e1256ac57552c245274f60e3e9fc523e37e",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Advances in Multifunctional Bioactive Coatings for Metallic Bone Implants\nValid Text Names:\n'nikolova2022advancesinmultifunctional pages 1-2', 'nikolova2022advancesinmultifunctional pages 2-3', 'nikolova2022advancesinmultifunctional pages 3-5', 'nikolova2022advancesinmultifunctional pages 5-7', 'nikolova2022advancesinmultifunctional pages 7-9', 'nikolova2022advancesinmultifunctional pages 9-11', 'nikolova2022advancesinmultifunctional pages 11-12', 'nikolova2022advancesinmultifunctional pages 12-14', 'nikolova2022advancesinmultifunctional pages 14-16', 'nikolova2022advan"
+ },
+ {
+  "i": 5,
+  "role": "tool",
+  "tool_call_id": "call_OKOyduKKLn0tqUlkl7ILr1Gm",
+  "chars": 3431,
+  "sha256": "53619e45450bedc1fa62d253cb42f09734d6fcae954a21772020a082e70d08b5",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. AMM&NS Programme\nValid Text Names:\n'capacitorUnknownyearamm&nsprogramme pages 1-3', 'capacitorUnknownyearamm&nsprogramme pages 3-6', 'capacitorUnknownyearamm&nsprogramme pages 6-9', 'capacitorUnknownyearamm&nsprogramme pages 9-11', 'capacitorUnknownyearamm&nsprogramme pages 11-14', 'capacitorUnknownyearamm&nsprogramme pages 14-17', 'capacitorUnknownyearamm&nsprogramme pages 17-20', 'capacitorUnknownyearamm&nsprogramme pages 20-22', 'capacitorUnknownyearamm&nsprogramme pages 22-25', 'capacitorUnknownyearamm&nsprogramme pages 25-27', 'capacitorUnknownyearamm&nsprogramme p"
+ },
+ {
+  "i": 6,
+  "role": "tool",
+  "tool_call_id": "call_8OlFie3HckD15cRr2UcW51rD",
+  "chars": 639,
+  "sha256": "57aea7b5e69a1f4ba3355a769bd669e0e6075d7e5ee56cb661f1aa6733bfe044",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nUnobtainable Papers:\nSusan P. Krumdieck. Chapter 2. CVD Reactors and Delivery System Technology, pages 37-92. Royal Society of Chemistry, 2009. URL: https://doi.org/10.1039/9781847558794-00037, doi:10.1039/9781847558794-00037.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: []\n\nStatus: Paper Count=2 | Relevant Papers=0 | Clinical Trial Count=0 | Relevant Clinical Trials=0 | Current Evidence=0 | Current C"
+ },
+ {
+  "i": 7,
+  "role": "tool",
+  "tool_call_id": "call_n5D3NfAMQYAE7HxLnLSNJmVz",
+  "chars": 411,
+  "sha256": "789d15b7c13c807936130ffc15c75fdaa850a368468d453cab1226f593d2fe48",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: []\n\nStatus: Paper Count=0 | Relevant Papers=0 | Clinical Trial Count=0 | Relevant Clinical Trials=0 | Current Evidence=0 | Current Cost=$0.0000 | Disease-Target Evidence=0"
+ },
+ {
+  "i": 8,
+  "role": "tool",
+  "tool_call_id": "call_0AIOd12OMtlBCDsQOuVMauqf",
+  "chars": 7117,
+  "sha256": "79c63df805611b6ec68d4db5470852e323dd9324e6093476b8829a03e46f2b84",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. DIY MEMS\nValid Text Names:\n'munro2019diymems pages 1-8', 'munro2019diymems pages 8-10', 'munro2019diymems pages 10-11', 'munro2019diymems pages 11-13', 'munro2019diymems pages 13-16', 'munro2019diymems pages 16-19', 'munro2019diymems pages 19-22', 'munro2019diymems pages 22-26', 'munro2019diymems pages 26-29', 'munro2019diymems pages 29-32', 'munro2019diymems pages 32-36', 'munro2019diymems pages 36-39', 'munro2019diymems pages 39-44', 'munro2019diymems pages 44-47', 'munro2019diymems pages 47-50', 'munro2019diymems pages 50-53', 'munro2019diymems pages 53-57', 'munro20"
+ },
+ {
+  "i": 9,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_NwYtrOgDcrvb1nlxDzUwDn5C",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"LPCVD\\\" \\\"availability\\\" \\\"MTBF\\\"\"}"
+   },
+   {
+    "id": "call_Ir7USnKvo1L5NDaA0gLIjL3q",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"CVD\\\" \\\"SEMI E10\\\" availability maintenance\"}"
+   },
+   {
+    "id": "call_zKsygkTtKDH4PXzNpD7Fyufi",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"furnace\\\" \\\"mean time between failures\\\" semiconductor\"}"
+   },
+   {
+    "id": "call_DTnfjYtIeV6JM92vHseu6Wv1",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"NF3\\\" \\\"cleaning\\\" \\\"time\\\" \\\"CVD\\\" chamber\"}"
+   },
+   {
+    "id": "call_AWnHSB6baebIuJGOdJv6zfJ8",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"ClF3\\\" \\\"LPCVD\\\" cleaning polysilicon furnace\"}"
+   },
+   {
+    "id": "call_ZSg9wn0YxV8FG6vDuijTtkGe",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"CNT forest growth cold wall hot wall catalyst iron alumina ethylene reactor comparison lifetime\"}"
+   }
+  ]
+ },
+ {
+  "i": 10,
+  "role": "tool",
+  "tool_call_id": "call_NwYtrOgDcrvb1nlxDzUwDn5C",
+  "chars": 15370,
+  "sha256": "647ef2d621bec242ceaa0d1c0aaccab56a5c04618c28a3b1e97319b5f16a9e15",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Methodology for Integrated Failure-Cause Diagnosis with Bayesian Approach: Application to Semiconductor Manufacturing Equipment\nValid Text Names:\n'samah2014methodologyforintegrated pages 1-2', 'samah2014methodologyforintegrated pages 2-4', 'samah2014methodologyforintegrated pages 4-5', 'samah2014methodologyforintegrated pages 5-6', 'samah2014methodologyforintegrated pages 6-8', 'samah2014methodologyforintegrated pages 6-6', 'samah2014methodologyforintegrated pages 8-10', 'samah2014methodologyforintegrated pages 10-11', 'samah2014methodologyforintegrated pages 11-11'\n\nBi"
+ },
+ {
+  "i": 11,
+  "role": "tool",
+  "tool_call_id": "call_Ir7USnKvo1L5NDaA0gLIjL3q",
+  "chars": 7252,
+  "sha256": "8cb02f4af6271a7b6044f0ce78a93d315139091b5564bf1486b49494aaa06409",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Cost Analysis of TSV Process and Scaling Options\nValid Text Names:\n'vartanian2014costanalysisof pages 1-1', 'vartanian2014costanalysisof pages 1-2', 'vartanian2014costanalysisof pages 2-3', 'vartanian2014costanalysisof pages 3-4', 'vartanian2014costanalysisof pages 4-5', 'vartanian2014costanalysisof pages 5-5', 'vartanian2014costanalysisof pages 5-6', 'vartanian2014costanalysisof pages 6-7', 'vartanian2014costanalysisof pages 6-6', 'vartanian2014costanalysisof pages 7-7'\n\nBibTex:\n@article{vartanian2014costanalysisof,\n    author = \"Vartanian, Victor and Smith, Larry and "
+ },
+ {
+  "i": 12,
+  "role": "tool",
+  "tool_call_id": "call_zKsygkTtKDH4PXzNpD7Fyufi",
+  "chars": 13081,
+  "sha256": "f5e3d3fd0e12d186d0e657ead0e74e21ee448cc6ff2fbfa2fb9197e01543065e",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. A SIMULATION STUDY ON LOT RELEASE CONTROL, MASK SCHEDULING, AND BATCH SCHEDULING IN SEMICONDUCTOR WAFER FABRICATION FACILITIES\nValid Text Names:\n'yeongdae1998asimulationstudy pages 1-2', 'yeongdae1998asimulationstudy pages 2-4', 'yeongdae1998asimulationstudy pages 4-5', 'yeongdae1998asimulationstudy pages 5-7', 'yeongdae1998asimulationstudy pages 7-8', 'yeongdae1998asimulationstudy pages 8-9', 'yeongdae1998asimulationstudy pages 9-10', 'yeongdae1998asimulationstudy pages 10-11', 'yeongdae1998asimulationstudy pages 11-11'\n\nBibTex:\n@article{yeongdae1998asimulationstudy,\n "
+ },
+ {
+  "i": 13,
+  "role": "tool",
+  "tool_call_id": "call_DTnfjYtIeV6JM92vHseu6Wv1",
+  "chars": 11564,
+  "sha256": "ba2710d519c16eb1d396b515aa92dd7e36d1c6e6eb4a11c746e951489193f028",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. An Approach to Reduce Greenhouse Gases in the Semiconductor Industry Using F2 Dissociated in Plasma for CVD Chamber Cleaning\nValid Text Names:\n'boudaden2018anapproachto pages 1-3', 'boudaden2018anapproachto pages 3-5', 'boudaden2018anapproachto pages 5-8', 'boudaden2018anapproachto pages 8-8'\n\nBibTex:\n@article{boudaden2018anapproachto,\n    author = \"Boudaden, Jamila and Altmannshofer, Stephan and Wieland, Robert and Pittroff, Michael and Eisele, Ignaz\",\n    title = \"An Approach to Reduce Greenhouse Gases in the Semiconductor Industry Using F2 Dissociated in Plasma for C"
+ },
+ {
+  "i": 14,
+  "role": "tool",
+  "tool_call_id": "call_AWnHSB6baebIuJGOdJv6zfJ8",
+  "chars": 20999,
+  "sha256": "729a38f6d28ac3cd6cbf1f876e7a144932a298c7b8f9775daa3c52da19c2e823",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Study of cryoetching plasma processes using fluorocarbon gases\nValid Text Names:\n'nos2025studyofcryoetching pages 1-6', 'nos2025studyofcryoetching pages 6-10', 'nos2025studyofcryoetching pages 10-14', 'nos2025studyofcryoetching pages 14-18', 'nos2025studyofcryoetching pages 18-21', 'nos2025studyofcryoetching pages 21-24', 'nos2025studyofcryoetching pages 24-27', 'nos2025studyofcryoetching pages 27-31', 'nos2025studyofcryoetching pages 31-33', 'nos2025studyofcryoetching pages 33-37', 'nos2025studyofcryoetching pages 37-41', 'nos2025studyofcryoetching pages 41-45', 'nos20"
+ },
+ {
+  "i": 15,
+  "role": "tool",
+  "tool_call_id": "call_ZSg9wn0YxV8FG6vDuijTtkGe",
+  "chars": 26960,
+  "sha256": "cb2b26bdca272f53e1abd1267b882ebd1dfb4d98a2bc3686012d0c25828abf7d",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Boosting Catalytic Lifetime in Chemical Vapor Deposition of Carbon Nanotubes by Rapid Thermal Pretreatment of Alumina-Supported Metal Nanocatalysts\nValid Text Names:\n'lee2021boostingcatalyticlifetime pages 1-2', 'lee2021boostingcatalyticlifetime pages 2-3', 'lee2021boostingcatalyticlifetime pages 3-4', 'lee2021boostingcatalyticlifetime pages 4-6', 'lee2021boostingcatalyticlifetime pages 6-8', 'lee2021boostingcatalyticlifetime pages 8-9', 'lee2021boostingcatalyticlifetime pages 9-10', 'lee2021boostingcatalyticlifetime pages 10-11', 'lee2021boostingcatalyticlifetime pages"
+ },
+ {
+  "i": 16,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_wm9DwQ5Q5Fw1w09LBXUWpFfb",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find actual measured (not simulation input) availability, MTBF, MTTR, SEMI E10 state fractions and maintenance/cleaning or deposition particle problems in LPCVD batch furnaces, single wafer CVD, epitaxy or CNT reactors; specify tool type and numerical values DOI if given. Focus particularly Samah 2014 LPCVD, Vartanian 2014, Shinde 2018, Join 2020, Boudaden 2018 and In 2011.\", \"text_name_focus_list\": [\"samah2014methodologyforintegrated pages 4-5\", \"samah2014methodologyforintegrated pages 5-6\", \"vartanian2014costanalysisof pages 2-3\", \"join2020applied pages 3-5\", \"shinde2018modelingandsimulation pages 42-51\", \"boudaden2018anapproachto pages 3-5\", \"in2011reliablegrowthof pages 16-19\"]}"
+   }
+  ]
+ },
+ {
+  "i": 17,
+  "role": "tool",
+  "tool_call_id": "call_wm9DwQ5Q5Fw1w09LBXUWpFfb",
+  "chars": 5211,
+  "sha256": "8a78304db37282e5a6fe357c07250eed5d7a529f38b18fc10c602ccdf29d11e8",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000000\n\nFrom text 'boudaden2018anapproachto pages 3-5'.\n\nJamila Boudaden, Stephan Altmannshofer, Robert Wieland, Michael Pittroff, and Ignaz Eisele. An approach to reduce greenhouse gases in the semiconductor industry using f2 dissociated in plasma for cvd chamber cleaning. Applied Sciences, 8:846, May 2018. URL: https://doi.org/10.3390/app8060846, doi:10.3390/app8060846. This article has 25 citations.\n\nBoudaden et al. (2018), DOI 10.3390/app8060846, reports experimentally measured chamber-cleaning performance in PECVD systems rather than availabil"
+ },
+ {
+  "i": 18,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_ND6YN04WRPZRD1NYWnwZkITL",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 1, \"updated_plan_objective_json\": \"{\\\"id\\\":1,\\\"objective\\\":\\\"Locate published direct hot-wall versus cold-wall CVD reliability comparisons and SEMI E10 metrics\\\",\\\"rationale\\\":\\\"Establish whether comparative uptime/availability/MTBF/MTTR evidence exists and define its scope.\\\",\\\"status\\\":\\\"in-progress\\\",\\\"result\\\":\\\"Initial searches reveal no head-to-head E10 comparisons; seeking quantitative related furnace and single-wafer papers.\\\",\\\"evaluation\\\":null}\"}"
+   }
+  ]
+ },
+ {
+  "i": 19,
+  "role": "tool",
+  "tool_call_id": "call_ND6YN04WRPZRD1NYWnwZkITL",
+  "chars": 1874,
+  "sha256": "9f5c5e7ae3ca870217e3d0b4850c4d3835bacf161a1288f7af90adc866e09dc4",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate published direct hot-wall versus cold-wall CVD reliability comparisons and SEMI E10 metrics\",\n      \"rationale\": \"Establish whether comparative uptime/availability/MTBF/MTTR evidence exists and define its scope.\",\n      \"status\": \"in-progress\",\n      \"result\": \"Initial searches reveal no head-to-head E10 comparisons; seeking quantitative related furnace and single-wafer papers.\",\n      \"evaluation\": null\n    },\n    {\n      \"id\": 2,\n      \"objective\": \"Find quantitative chamber clean intervals, duration, deposits,"
+ },
+ {
+  "i": 20,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_4SewMZesI2nJE4AO1TnbBmMo",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"semiconductor LPCVD \\\"availability\\\" \\\"maintenance\\\" data furnace reactor\"}"
+   },
+   {
+    "id": "call_dpeydgWQPIw2dY0sbWQ1aXeW",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"furnace\\\" \\\"availability\\\" \\\"E10\\\" CVD\"}"
+   },
+   {
+    "id": "call_favSHw5MDkoRv1Pemv6OHIai",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"epitaxy\\\" \\\"MTBF\\\" \\\"MTTR\\\" semiconductor\"}"
+   },
+   {
+    "id": "call_LK4rbN7xohyGUkqgpoBtP6Sh",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"LPCVD\\\" \\\"mean time\\\" \\\"repair\\\" measured\"}"
+   },
+   {
+    "id": "call_ObZRgaRDYKxVyUM4mg0YrTMC",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"LPCVD\\\" \\\"cleaning\\\" \\\"wafers\\\" \\\"particles\\\" furnace quartz\"}"
+   },
+   {
+    "id": "call_81oPG6DOEYZak8rSJPqyAAnm",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"carbon nanotube\\\" \\\"reactor\\\" \\\"cleaning\\\" \\\"runs\\\" quartz furnace\"}"
+   },
+   {
+    "id": "call_R996O6azW194Jn8tDEbNJKKq",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"silicon nitride\\\" \\\"furnace\\\" \\\"clean\\\" \\\"cycles\\\" tube\"}"
+   },
+   {
+    "id": "call_GXlbauWFul91afHz1kNfigMp",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"cold-wall\\\" \\\"hot-wall\\\" \\\"maintenance\\\" \\\"CVD\\\"\"}"
+   }
+  ]
+ },
+ {
+  "i": 21,
+  "role": "tool",
+  "tool_call_id": "call_4SewMZesI2nJE4AO1TnbBmMo",
+  "chars": 7482,
+  "sha256": "69387566f5455226ddaa70e94719e483ac82fde07ede230f51b4248955777a99",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. KPI-Driven Evaluation of AI Predictive Maintenance Maturity Across Semiconductor Fab and Sub-Fab Arc-Protection Assets\nValid Text Names:\n'laurent2026kpidrivenevaluationof pages 1-2', 'laurent2026kpidrivenevaluationof pages 2-3', 'laurent2026kpidrivenevaluationof pages 3-4', 'laurent2026kpidrivenevaluationof pages 4-6', 'laurent2026kpidrivenevaluationof pages 6-7', 'laurent2026kpidrivenevaluationof pages 7-8', 'laurent2026kpidrivenevaluationof pages 8-9', 'laurent2026kpidrivenevaluationof pages 9-10', 'laurent2026kpidrivenevaluationof pages 10-11', 'laurent2026kpidrivene"
+ },
+ {
+  "i": 22,
+  "role": "tool",
+  "tool_call_id": "call_dpeydgWQPIw2dY0sbWQ1aXeW",
+  "chars": 20502,
+  "sha256": "2f4ebbe6c27bf71124b333948f1a9df165889b3b1b633ba8babd0fab2b0eed26",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. APPLIED\nValid Text Names:\n'join2020applieda pages 1-3', 'join2020applieda pages 3-5', 'join2020applieda pages 5-8', 'join2020applieda pages 8-10', 'join2020applieda pages 10-14', 'join2020applieda pages 14-16'\n\nBibTex:\n@article{join2020applied,\n    author = \"Join, WWK\",\n    title = \"APPLIED\",\n    year = \"2020\",\n    journal = \"Unknown journal\"\n}\n\n\nRelevant Snippet:\n… While recent improvements in furnace cleaning have helped … -mm low pressure chemical vapor deposition (LPCVD) nitride … E10 definitions for availability, reliability and maintainability. …\n\n\n---\n\n## 2. Tuni"
+ },
+ {
+  "i": 23,
+  "role": "tool",
+  "tool_call_id": "call_favSHw5MDkoRv1Pemv6OHIai",
+  "chars": 9724,
+  "sha256": "19aaf97c418dba64c50c0ea3eecca42ded61653b0ba613cb60b812824fee1036",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Design and operating characteristics of a metalorganic vapor phase epitaxy production scale, vertical, high speed, rotating disk reactor\nValid Text Names:\n'tompa1994designandoperating pages 1-3', 'tompa1994designandoperating pages 3-5', 'tompa1994designandoperating pages 5-7', 'tompa1994designandoperating pages 7-7'\n\nBibTex:\n@article{tompa1994designandoperating,\n    author = \"Tompa, G.S. and Zawadzki, P.A. and Moy, K. and McKee, M. and Thompson, A.G. and Gurary, A.I. and Wolak, E. and Esherick, P. and Breiland, W.G. and Evans, G.H. and Bulitka, N. and Hennessy, J. and M"
+ },
+ {
+  "i": 24,
+  "role": "tool",
+  "tool_call_id": "call_LK4rbN7xohyGUkqgpoBtP6Sh",
+  "chars": 11019,
+  "sha256": "7089b90e4e4f0310d22924d573f9228106880ed806d065408d199a079efc11e2",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Simulation of the solar cell production amorphous silicon thin-film solar cell production system\nValid Text Names:\n'dong2019simulationofthe pages 1-3', 'dong2019simulationofthe pages 3-6', 'dong2019simulationofthe pages 6-6'\n\nBibTex:\n@article{dong2019simulationofthe,\n    author = \"Dong, Xiaohui and Ma, Ruhong\",\n    title = \"Simulation of the solar cell production amorphous silicon thin-film solar cell production system\",\n    year = \"2019\",\n    journal = \"2ND INTERNATIONAL CONFERENCE ON GREEN ENERGY AND SUSTAINABLE DEVELOPMENT (GESD 2019)\",\n    month = \"Jul\",\n    doi = \""
+ },
+ {
+  "i": 25,
+  "role": "tool",
+  "tool_call_id": "call_ObZRgaRDYKxVyUM4mg0YrTMC",
+  "chars": 8191,
+  "sha256": "861f1a9757fe9d01a0e1b387ec3b67b055a82fa60faaa8570797668f52b662a9",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Low temperature Si epitaxy in a vertical LPCVD batch reactor\nValid Text Names:\n'ritter2000lowtemperaturesi pages 1-2', 'ritter2000lowtemperaturesi pages 2-3', 'ritter2000lowtemperaturesi pages 3-5', 'ritter2000lowtemperaturesi pages 5-5'\n\nBibTex:\n@article{ritter2000lowtemperaturesi,\n    author = \"Ritter, G and Harrington, J. and Tillack, B. and Morgenstern, Th. and Dietze, G.R. and Radzimski, Z.J.\",\n    title = \"Low temperature Si epitaxy in a vertical LPCVD batch reactor\",\n    year = \"2000\",\n    journal = \"Materials Science and Engineering B-advanced Functional Solid-s"
+ },
+ {
+  "i": 26,
+  "role": "tool",
+  "tool_call_id": "call_81oPG6DOEYZak8rSJPqyAAnm",
+  "chars": 16446,
+  "sha256": "5b6b8b67b93af3566a3ee5a509d379543ad45b006557a9808bd886b135575856",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Reactor Design for Manufacturing Carbon Hybrid Materials\nValid Text Names:\n'kim2022reactordesignfor pages 1-2', 'kim2022reactordesignfor pages 2-4', 'kim2022reactordesignfor pages 4-5', 'kim2022reactordesignfor pages 5-6', 'kim2022reactordesignfor pages 6-7', 'kim2022reactordesignfor pages 7-8', 'kim2022reactordesignfor pages 8-9', 'kim2022reactordesignfor pages 9-10'\n\nBibTex:\n@article{kim2022reactordesignfor,\n    author = \"Kim, Sung and Chitranshi, Megha and Pujari, Anuptha and Ng, Vianessa and Kubley, Ashley and Hudepohl, Ronald and Shanov, Vesselin and Anantharaman, "
+ },
+ {
+  "i": 27,
+  "role": "tool",
+  "tool_call_id": "call_R996O6azW194Jn8tDEbNJKKq",
+  "chars": 24403,
+  "sha256": "7274f405e333ecb0e79aa064d99f6941489e390b296a90b2586531cba43bb3da",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Feasibility study of silicon nitride regenerators\nValid Text Names:\n'fucinari1979feasibilitystudyof pages 1-7', 'fucinari1979feasibilitystudyof pages 7-12', 'fucinari1979feasibilitystudyof pages 12-15', 'fucinari1979feasibilitystudyof pages 15-20', 'fucinari1979feasibilitystudyof pages 20-22', 'fucinari1979feasibilitystudyof pages 22-25', 'fucinari1979feasibilitystudyof pages 25-29', 'fucinari1979feasibilitystudyof pages 29-33', 'fucinari1979feasibilitystudyof pages 33-37', 'fucinari1979feasibilitystudyof pages 37-41', 'fucinari1979feasibilitystudyof pages 41-45', 'fuci"
+ },
+ {
+  "i": 28,
+  "role": "tool",
+  "tool_call_id": "call_GXlbauWFul91afHz1kNfigMp",
+  "chars": 5496,
+  "sha256": "486599350e639209bf38711c3e730ed5469c428b50636ef6fedc60c8b571384c",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Properties of selective low pressure chemically vapor deposited tungsten films produced by hydrogen reduction in a cold wall system\nValid Text Names:\n'joshi1988propertiesofselective pages 1-4', 'joshi1988propertiesofselective pages 4-7', 'joshi1988propertiesofselective pages 7-7'\n\nBibTex:\n@article{joshi1988propertiesofselective,\n    author = \"Joshi, R. and Smith, David A. and Basavaiah, S. and Lin, T.\",\n    title = \"Properties of selective low pressure chemically vapor deposited tungsten films produced by hydrogen reduction in a cold wall system\",\n    year = \"1988\",\n   "
+ },
+ {
+  "i": 29,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_lDfCgs8kvOLXLwGvjdQq2FG8",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Extract exact quantitative measured reactor uptime/availability/MTBF/MTTR, routine maintenance durations and clean intervals, or particles / flakes in batch LPCVD poly/nitride/oxide and cold-wall CVD, distinguishing model inputs or process outcomes. Prioritize Samah LPCVD 2014, Ritter 2000 epitaxy, Join furnaceware report, Kim 2022 carbon reactor and In 2011 CNT.\", \"text_name_focus_list\": [\"samah2014methodologyforintegrated pages 4-5\", \"samah2014methodologyforintegrated pages 5-6\", \"samah2014methodologyforintegrated pages 6-8\", \"ritter2000lowtemperaturesi pages 1-2\", \"ritter2000lowtemperaturesi pages 2-3\", \"kim2022reactordesignfor pages 2-4\", \"in2011reliablegrowthofa pages 9-11\", \"join2020applieda pages 1-3\"]}"
+   }
+  ]
+ },
+ {
+  "i": 30,
+  "role": "tool",
+  "tool_call_id": "call_lDfCgs8kvOLXLwGvjdQq2FG8",
+  "chars": 2214,
+  "sha256": "2aa5e9f399213acefa3d954c9f1490045ddd862508fd2a4e604348f0a95f2b3f",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000003\n\nFrom text 'ritter2000lowtemperaturesi pages 2-3'.\n\nG Ritter, J. Harrington, B. Tillack, Th. Morgenstern, G.R. Dietze, and Z.J. Radzimski. Low temperature si epitaxy in a vertical lpcvd batch reactor. Materials Science and Engineering B-advanced Functional Solid-state Materials, 73:203-207, Apr 2000. URL: https://doi.org/10.1016/s0921-5107(99)00464-x, doi:10.1016/s0921-5107(99)00464-x. This article has 8 citations.\n\nThe Ritter et al. (2000) excerpt describes a vertical LPCVD silicon epitaxy reactor and provides qualitative information about "
+ },
+ {
+  "i": 31,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_7jjpOO30tV7ENhvsGS6j3JYt",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"samah2014methodologyforintegrated pages 4-5\", \"samah2014methodologyforintegrated pages 5-6\", \"samah2014methodologyforintegrated pages 6-8\", \"vartanian2014costanalysisof pages 2-3\"]}"
+   },
+   {
+    "id": "call_OFzmDzDIMPKpQNOUixzwOWph",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"join2020applied pages 1-3\", \"join2020applied pages 3-5\", \"join2020applied pages 5-8\", \"in2011reliablegrowthofa pages 9-11\", \"kim2022reactordesignfor pages 1-2\", \"kim2022reactordesignfor pages 2-4\"]}"
+   },
+   {
+    "id": "call_rCG9sdRyFDrfILpACQ1v7E4T",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"boudaden2018anapproachto pages 3-5\", \"boudaden2018anapproachto pages 5-8\", \"ritter2000lowtemperaturesi pages 1-2\", \"ritter2000lowtemperaturesi pages 2-3\", \"gausden2019nitrogenasa pages 1-4\"]}"
+   }
+  ]
+ },
+ {
+  "i": 32,
+  "role": "tool",
+  "tool_call_id": "call_7jjpOO30tV7ENhvsGS6j3JYt",
+  "chars": 36694,
+  "sha256": "488c4b731eb7a2a258ae63d2e5b19af9d7d1a1709469cc0a17385257be0071f4",
+  "cites": [
+   {
+    "doc": "vartanian2014costanalysisof",
+    "pages": "2-3",
+    "context_id": "pqac-00000004"
+   },
+   {
+    "doc": "samah2014methodologyforintegrated",
+    "pages": "4-5",
+    "context_id": "pqac-00000005"
+   },
+   {
+    "doc": "samah2014methodologyforintegrated",
+    "pages": "5-6",
+    "context_id": "pqac-00000006"
+   },
+   {
+    "doc": "samah2014methodologyforintegrated",
+    "pages": "6-8",
+    "context_id": "pqac-00000007"
+   }
+  ]
+ },
+ {
+  "i": 33,
+  "role": "tool",
+  "tool_call_id": "call_OFzmDzDIMPKpQNOUixzwOWph",
+  "chars": 54946,
+  "sha256": "41fb15f087bbfc8eb2893bf3efe194f608b96fbb63f937717f576f1119d7267f",
+  "cites": [
+   {
+    "doc": "join2020applied",
+    "pages": "1-3",
+    "context_id": "pqac-00000013"
+   },
+   {
+    "doc": "join2020applied",
+    "pages": "3-5",
+    "context_id": "pqac-00000014"
+   },
+   {
+    "doc": "join2020applied",
+    "pages": "5-8",
+    "context_id": "pqac-00000015"
+   },
+   {
+    "doc": "kim2022reactordesignfor",
+    "pages": "1-2",
+    "context_id": "pqac-00000016"
+   },
+   {
+    "doc": "kim2022reactordesignfor",
+    "pages": "2-4",
+    "context_id": "pqac-00000017"
+   },
+   {
+    "doc": "in2011reliablegrowthofa",
+    "pages": "9-11",
+    "context_id": "pqac-00000018"
+   }
+  ]
+ },
+ {
+  "i": 34,
+  "role": "tool",
+  "tool_call_id": "call_rCG9sdRyFDrfILpACQ1v7E4T",
+  "chars": 45789,
+  "sha256": "62f4653f8f6d1609e1555a761f6dc5458de26ff7cc65da49872cb3475bbdc307",
+  "cites": [
+   {
+    "doc": "boudaden2018anapproachto",
+    "pages": "3-5",
+    "context_id": "pqac-00000008"
+   },
+   {
+    "doc": "boudaden2018anapproachto",
+    "pages": "5-8",
+    "context_id": "pqac-00000009"
+   },
+   {
+    "doc": "ritter2000lowtemperaturesi",
+    "pages": "1-2",
+    "context_id": "pqac-00000010"
+   },
+   {
+    "doc": "ritter2000lowtemperaturesi",
+    "pages": "2-3",
+    "context_id": "pqac-00000011"
+   },
+   {
+    "doc": "gausden2019nitrogenasa",
+    "pages": "1-4",
+    "context_id": "pqac-00000012"
+   }
+  ]
+ },
+ {
+  "i": 35,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_VcHmmVMjoF1aGtIa4rnDxfQp",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 1, \"updated_plan_objective_json\": \"{\\\"id\\\":1,\\\"objective\\\":\\\"Locate published direct hot-wall versus cold-wall CVD reliability comparisons and SEMI E10 metrics\\\",\\\"rationale\\\":\\\"Establish whether comparative uptime/availability/MTBF/MTTR evidence exists and define its scope.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"No measured side-by-side E10/MTBF/MTTR hot-wall vs cold-wall CVD comparison found. Samah 2014 logs LPCVD symptoms but publishes prediction accuracy, Ritter 2000 compares estimated cost not availability; WWK 2006 E10-compliant modeled utilization change not paired tool reliability.\\\",\\\"evaluation\\\":\\\"Checked primary texts of the closest apparent comparisons, excluded non-measurement 97.8% accuracy and modeled utilization from actual reliability metrics.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 36,
+  "role": "tool",
+  "tool_call_id": "call_VcHmmVMjoF1aGtIa4rnDxfQp",
+  "chars": 2188,
+  "sha256": "ffd7378186953c420ecb3377517421b0f5210056248fbfb5727a80e726f39fac",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate published direct hot-wall versus cold-wall CVD reliability comparisons and SEMI E10 metrics\",\n      \"rationale\": \"Establish whether comparative uptime/availability/MTBF/MTTR evidence exists and define its scope.\",\n      \"status\": \"completed\",\n      \"result\": \"No measured side-by-side E10/MTBF/MTTR hot-wall vs cold-wall CVD comparison found. Samah 2014 logs LPCVD symptoms but publishes prediction accuracy, Ritter 2000 compares estimated cost not availability; WWK 2006 E10-compliant modeled utilization change not p"
+ },
+ {
+  "i": 37,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_F7Uj0Hml50UVa8m0vmz8Qcxk",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 2, \"updated_plan_objective_json\": \"{\\\"id\\\":2,\\\"objective\\\":\\\"Find quantitative chamber clean intervals, duration, deposits, flaking and particle evidence across LPCVD, epitaxy and CNT/graphene tools\\\",\\\"rationale\\\":\\\"Operational downtime can be dominated by deposition and maintenance even when E10 figures are unavailable.\\\",\\\"status\\\":\\\"in-progress\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 38,
+  "role": "tool",
+  "tool_call_id": "call_F7Uj0Hml50UVa8m0vmz8Qcxk",
+  "chars": 2192,
+  "sha256": "c83d05e7d6d0f3d453ef149a1df2a687a35032f91dd7449b62032d1d2ceae85f",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate published direct hot-wall versus cold-wall CVD reliability comparisons and SEMI E10 metrics\",\n      \"rationale\": \"Establish whether comparative uptime/availability/MTBF/MTTR evidence exists and define its scope.\",\n      \"status\": \"completed\",\n      \"result\": \"No measured side-by-side E10/MTBF/MTTR hot-wall vs cold-wall CVD comparison found. Samah 2014 logs LPCVD symptoms but publishes prediction accuracy, Ritter 2000 compares estimated cost not availability; WWK 2006 E10-compliant modeled utilization change not p"
+ },
+ {
+  "i": 39,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_HKmdl9k8QjOr0Q4zCNWTHKkR",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"in situ\\\" \\\"ClF3\\\" \\\"furnace\\\" \\\"cleaning\\\" particle deposition\"}"
+   },
+   {
+    "id": "call_giH05YZ9AzrMNdk7mef6aFCT",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"ClF3\\\" \\\"polysilicon\\\" \\\"furnace\\\" cleaning time\"}"
+   },
+   {
+    "id": "call_EkVq3jsdyvZXrCJiqM8qYYgs",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"NF3\\\" \\\"LPCVD\\\" \\\"clean\\\" \\\"minutes\\\"\"}"
+   },
+   {
+    "id": "call_d2ugk6NsTs7bJY8QhUXzH4Xx",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"LPCVD\\\" \\\"wet clean\\\" \\\"days\\\"\"}"
+   },
+   {
+    "id": "call_EcIFe8OchAJkPcxT5dDxWAla",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"epitaxial\\\" \\\"chamber clean\\\" \\\"wafers\\\" time\"}"
+   },
+   {
+    "id": "call_gU4lARZNou4R5Gdva9HPWSxX",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"CVD\\\" \\\"chamber cleaning\\\" \\\"wafers\\\" \\\"minutes\\\"\"}"
+   },
+   {
+    "id": "call_bxoHMI7qEK71fPHA11nYmPlz",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"polysilicon\\\" \\\"tube\\\" \\\"cleaning\\\" \\\"particle\\\" wafer furnace\"}"
+   },
+   {
+    "id": "call_DGOTV9dlSNTOssJmd3MljBDi",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"carbon nanotube\\\" \\\"cold wall\\\" \\\"hot wall\\\" \\\"cleaning\\\" reactor\"}"
+   }
+  ]
+ },
+ {
+  "i": 40,
+  "role": "tool",
+  "tool_call_id": "call_HKmdl9k8QjOr0Q4zCNWTHKkR",
+  "chars": 5256,
+  "sha256": "0c13dbe0954d778064bd2296790e506a8b3d8ec7d0568856b121c46a2e2ab6e0",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Advanced Reactor Technology Program Molten Salt Reactor Campaign FY 2018 Summary\nValid Text Names:\n'qualls2018advancedreactortechnology pages 1-11', 'qualls2018advancedreactortechnology pages 11-13', 'qualls2018advancedreactortechnology pages 13-16', 'qualls2018advancedreactortechnology pages 16-19', 'qualls2018advancedreactortechnology pages 19-21', 'qualls2018advancedreactortechnology pages 21-25', 'qualls2018advancedreactortechnology pages 25-30', 'qualls2018advancedreactortechnology pages 30-32', 'qualls2018advancedreactortechnology pages 32-35', 'qualls2018advanced"
+ },
+ {
+  "i": 41,
+  "role": "tool",
+  "tool_call_id": "call_giH05YZ9AzrMNdk7mef6aFCT",
+  "chars": 6524,
+  "sha256": "4cc22965ad457239df423973db9ff9a65452b5a936b75c0cc88be2f178762aa9",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Silicon Chemical Vapor Deposition Process Using a Half-Inch Silicon Wafer for Minimal Manufacturing System☆\nValid Text Names:\n'li2013siliconchemicalvapor pages 1-4', 'li2013siliconchemicalvapor pages 4-7', 'li2013siliconchemicalvapor pages 7-9'\n\nBibTex:\n@article{li2013siliconchemicalvapor,\n    author = \"Li, Ning and Habuka, Hitoshi and Ikeda, Shin-ichi and Hara, Shiro\",\n    title = \"Silicon Chemical Vapor Deposition Process Using a Half-Inch Silicon Wafer for Minimal Manufacturing System☆\",\n    year = \"2013\",\n    journal = \"Physics Procedia\",\n    volume = \"46\",\n    page"
+ },
+ {
+  "i": 42,
+  "role": "tool",
+  "tool_call_id": "call_EkVq3jsdyvZXrCJiqM8qYYgs",
+  "chars": 5374,
+  "sha256": "7de6a95df71c805f2496b0cccc811115d888e564e87d0c8fe3c29563e98ccd19",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Fluorinated oxidation in submicrometer regions and related phenomena\nValid Text Names:\n'raposo1995fluorinatedoxidationin pages 1-9', 'raposo1995fluorinatedoxidationin pages 9-13', 'raposo1995fluorinatedoxidationin pages 13-19', 'raposo1995fluorinatedoxidationin pages 19-39', 'raposo1995fluorinatedoxidationin pages 39-46', 'raposo1995fluorinatedoxidationin pages 46-52', 'raposo1995fluorinatedoxidationin pages 52-61', 'raposo1995fluorinatedoxidationin pages 61-67', 'raposo1995fluorinatedoxidationin pages 67-72', 'raposo1995fluorinatedoxidationin pages 72-77', 'raposo1995f"
+ },
+ {
+  "i": 43,
+  "role": "tool",
+  "tool_call_id": "call_d2ugk6NsTs7bJY8QhUXzH4Xx",
+  "chars": 5035,
+  "sha256": "c16efdca77b09b6773298d79d08e4e0f80a506f8dffc27e17dc44b4024e99fad",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. So, You Want to Have a Nanofab? Shared-Use Nanofabrication and Characterization Facilities: Cost-of-Ownership, Toolset, Utilization, and Lessons Learned\nValid Text Names:\n'liddle2020soyouwant pages 1-3', 'liddle2020soyouwant pages 3-5', 'liddle2020soyouwant pages 5-6', 'liddle2020soyouwant pages 6-8', 'liddle2020soyouwant pages 8-11', 'liddle2020soyouwant pages 11-12', 'liddle2020soyouwant pages 12-14', 'liddle2020soyouwant pages 14-17', 'liddle2020soyouwant pages 17-19', 'liddle2020soyouwant pages 19-21', 'liddle2020soyouwant pages 21-23', 'liddle2020soyouwant pages 23"
+ },
+ {
+  "i": 44,
+  "role": "tool",
+  "tool_call_id": "call_EcIFe8OchAJkPcxT5dDxWAla",
+  "chars": 11408,
+  "sha256": "b17e05b6b60455e13d0d782aca265007b019d628882c83a1699ba6f3d1f45438",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Doping Efficiency and Long-Term Stability of Various SiC Epitaxial Reactors and Process Chemistries\nValid Text Names:\n'spetik2024dopingefficiencyand pages 1-2', 'spetik2024dopingefficiencyand pages 2-3', 'spetik2024dopingefficiencyand pages 3-6', 'spetik2024dopingefficiencyand pages 6-7'\n\nBibTex:\n@article{spetik2024dopingefficiencyand,\n    author = \"Spetik, Radim and Novak, Tomas and Soroka, Miroslav and Vemolova, Hana and Ctvrtlik, Radim\",\n    title = \"Doping Efficiency and Long-Term Stability of Various SiC Epitaxial Reactors and Process Chemistries\",\n    year = \"2024"
+ },
+ {
+  "i": 45,
+  "role": "tool",
+  "tool_call_id": "call_gU4lARZNou4R5Gdva9HPWSxX",
+  "chars": 8701,
+  "sha256": "39b68918704616dba971a1892657bd2c8ac41bbae59ae52ed3659da21118c5ff",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Decarbonization Strategies in Semiconductor Manufacturing: Reducing Greenhouse Gas Emission and Energy Consumption in the CVD Process\nValid Text Names:\n'byeon2025decarbonizationstrategiesin pages 1-2', 'byeon2025decarbonizationstrategiesin pages 2-4', 'byeon2025decarbonizationstrategiesin pages 4-7', 'byeon2025decarbonizationstrategiesin pages 7-8', 'byeon2025decarbonizationstrategiesin pages 8-11', 'byeon2025decarbonizationstrategiesin pages 11-13', 'byeon2025decarbonizationstrategiesin pages 13-14', 'byeon2025decarbonizationstrategiesin pages 14-15', 'byeon2025decarbo"
+ },
+ {
+  "i": 46,
+  "role": "tool",
+  "tool_call_id": "call_bxoHMI7qEK71fPHA11nYmPlz",
+  "chars": 9047,
+  "sha256": "5766862a018f285adf97788e0bb07eb4aaca3978d1152731a4bb1a66ba5c133b",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Diffusion and Deposition Furnaces: Hazard Control Systems\nValid Text Names:\n'geissert1989diffusionanddeposition pages 1-7', 'geissert1989diffusionanddeposition pages 7-10', 'geissert1989diffusionanddeposition pages 10-17', 'geissert1989diffusionanddeposition pages 17-18'\n\nBibTex:\n@article{geissert1989diffusionanddeposition,\n    author = \"Geissert, JO\",\n    title = \"Diffusion and Deposition Furnaces: Hazard Control Systems\",\n    year = \"1989\",\n    journal = \"Unknown journal\"\n}\n\n\nRelevant Snippet:\n… into return air chases or other locations where particle generation does "
+ },
+ {
+  "i": 47,
+  "role": "tool",
+  "tool_call_id": "call_DGOTV9dlSNTOssJmd3MljBDi",
+  "chars": 14429,
+  "sha256": "2d6872d8d84db52c39c31a10890f29afbdca160e84aa784f3eac45e4e346ceca",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Reliable Growth of Vertically Aligned Carbon Nanotube Arrays by Chemical Vapor Deposition and In-situ Measurement of Fundamental Growth Kinetics in Oxygen …\nValid Text Names:\n'in2011reliablegrowthofb pages 1-6', 'in2011reliablegrowthofb pages 6-9', 'in2011reliablegrowthofb pages 9-11', 'in2011reliablegrowthofb pages 11-16', 'in2011reliablegrowthofb pages 16-19', 'in2011reliablegrowthofb pages 19-21', 'in2011reliablegrowthofb pages 21-24', 'in2011reliablegrowthofb pages 24-26', 'in2011reliablegrowthofb pages 26-28', 'in2011reliablegrowthofb pages 28-31', 'in2011reliableg"
+ },
+ {
+  "i": 48,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_Ej5GI2cAwsOnURvvzkloazsm",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"What actual quantitative cleaning intervals and time costs are documented? Extract Li Habuka 2013 half-inch cold-wall silicon CVD ClF3 cleaning times, whether after each wafer and exact chamber conditions; Kim 2022 daily hot-wall CNT clean; Boudaden 2018 F2/NF3 45 sec cleaning and 500 wafer results; NIST nanofab Liddle 2020 utilization breakdown by tool type; Spetik 2024 SiC epitaxy clean frequency.\", \"text_name_focus_list\": [\"li2013siliconchemicalvapor pages 1-4\", \"li2013siliconchemicalvapor pages 4-7\", \"kim2022reactordesignfor pages 1-2\", \"boudaden2018anapproachto pages 5-8\", \"liddle2020soyouwant pages 11-12\", \"liddle2020soyouwant pages 14-17\", \"spetik2024dopingefficiencyand pages 3-6\"]}"
+   }
+  ]
+ },
+ {
+  "i": 49,
+  "role": "tool",
+  "tool_call_id": "call_Ej5GI2cAwsOnURvvzkloazsm",
+  "chars": 5307,
+  "sha256": "ae1b2dab416b2f58c6fa9fdb3ec892d48771e4336a46b580a9cb1029f89f4897",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000019\n\nFrom text 'boudaden2018anapproachto pages 3-5'.\n\nJamila Boudaden, Stephan Altmannshofer, Robert Wieland, Michael Pittroff, and Ignaz Eisele. An approach to reduce greenhouse gases in the semiconductor industry using f2 dissociated in plasma for cvd chamber cleaning. Applied Sciences, 8:846, May 2018. URL: https://doi.org/10.3390/app8060846, doi:10.3390/app8060846. This article has 25 citations.\n\nThis excerpt provides quantitative cleaning-duration and performance data for Boudaden et al. (2018), but it does not document the requested 45-sec"
+ },
+ {
+  "i": 50,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_yt7AFcHoSPBr5zZDtP9dkSwq",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"li2013siliconchemicalvapor pages 4-7\", \"li2013siliconchemicalvapor pages 7-9\", \"spetik2024dopingefficiencyand pages 3-6\", \"spetik2024dopingefficiencyand pages 6-7\"]}"
+   },
+   {
+    "id": "call_gZnar263L4rLy0yscj8m9bKB",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"in2011reliablegrowthof pages 19-21\", \"in2011reliablegrowthof pages 21-24\", \"in2011reliablegrowthof pages 24-26\", \"liddle2020soyouwant pages 11-12\", \"liddle2020soyouwant pages 14-17\", \"liddle2020soyouwant pages 17-19\"]}"
+   }
+  ]
+ },
+ {
+  "i": 51,
+  "role": "tool",
+  "tool_call_id": "call_yt7AFcHoSPBr5zZDtP9dkSwq",
+  "chars": 28229,
+  "sha256": "ea1c2387a17ddf305e86a807838cc3083a59bd349bd0d48265024cc1f16eda5b",
+  "cites": [
+   {
+    "doc": "li2013siliconchemicalvapor",
+    "pages": "4-7",
+    "context_id": "pqac-00000028"
+   },
+   {
+    "doc": "li2013siliconchemicalvapor",
+    "pages": "7-9",
+    "context_id": "pqac-00000029"
+   },
+   {
+    "doc": "spetik2024dopingefficiencyand",
+    "pages": "3-6",
+    "context_id": "pqac-00000030"
+   },
+   {
+    "doc": "spetik2024dopingefficiencyand",
+    "pages": "6-7",
+    "context_id": "pqac-00000031"
+   }
+  ]
+ },
+ {
+  "i": 52,
+  "role": "tool",
+  "tool_call_id": "call_gZnar263L4rLy0yscj8m9bKB",
+  "chars": 55102,
+  "sha256": "f6dd60ff656e97a79a2c6dbaa35a1c8268158d7e004d8b8157e974e04b742450",
+  "cites": [
+   {
+    "doc": "in2011reliablegrowthof",
+    "pages": "19-21",
+    "context_id": "pqac-00000022"
+   },
+   {
+    "doc": "in2011reliablegrowthof",
+    "pages": "21-24",
+    "context_id": "pqac-00000023"
+   },
+   {
+    "doc": "in2011reliablegrowthof",
+    "pages": "24-26",
+    "context_id": "pqac-00000024"
+   },
+   {
+    "doc": "liddle2020soyouwant",
+    "pages": "11-12",
+    "context_id": "pqac-00000025"
+   },
+   {
+    "doc": "liddle2020soyouwant",
+    "pages": "14-17",
+    "context_id": "pqac-00000026"
+   },
+   {
+    "doc": "liddle2020soyouwant",
+    "pages": "17-19",
+    "context_id": "pqac-00000027"
+   }
+  ]
+ },
+ {
+  "i": 53,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_j5vRENmahKKzrguVYLi4xwyu",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"In NIST NanoFab Liddle et al. 2020 report DOI 10.6028/jres.125.009 what are the numeric percentages/hours for tool usage by category, notably furnace or LPCVD vs PECVD, and offline or maintenance hours? Are they tool-specific actual availability or only reservation utilization?\", \"text_name_focus_list\": [\"liddle2020soyouwant pages 6-8\", \"liddle2020soyouwant pages 8-11\", \"liddle2020soyouwant pages 11-12\", \"liddle2020soyouwant pages 12-14\", \"liddle2020soyouwant pages 21-23\", \"liddle2020soyouwant pages 23-27\", \"liddle2020soyouwant pages 27-28\"]}"
+   }
+  ]
+ },
+ {
+  "i": 54,
+  "role": "tool",
+  "tool_call_id": "call_j5vRENmahKKzrguVYLi4xwyu",
+  "chars": 12000,
+  "sha256": "cfa257a49d96177e35faea06b847a2884fd35a98a4d0d8caf8ac359338b8276a",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000032\n\nFrom text 'liddle2020soyouwant pages 27-28'.\n\nJ. Alexander Liddle, Jerry Bowser, B. Robert Ilic, and Vincent Luciani. So, you want to have a nanofab? shared-use nanofabrication and characterization facilities: cost-of-ownership, toolset, utilization, and lessons learned. Journal of Research of the National Institute of Standards and Technology, Feb 2020. URL: https://doi.org/10.6028/jres.125.009, doi:10.6028/jres.125.009. This article has 12 citations and is from a peer-reviewed journal.\n\nThe excerpt distinguishes tool-usage measures from s"
+ },
+ {
+  "i": 55,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_qSJNhPyaIPBHjUJ8Q2bkWg7R",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"liddle2020soyouwant pages 27-28\", \"liddle2020soyouwant pages 28-29\", \"liddle2020soyouwant pages 29-30\"]}"
+   }
+  ]
+ },
+ {
+  "i": 56,
+  "role": "tool",
+  "tool_call_id": "call_qSJNhPyaIPBHjUJ8Q2bkWg7R",
+  "chars": 28081,
+  "sha256": "46aaee9751b0f4f3d7c81e48ffa2a1cead174ae5c31b510b58286cf77c67ef82",
+  "cites": [
+   {
+    "doc": "liddle2020soyouwant",
+    "pages": "27-28",
+    "context_id": "pqac-00000038"
+   },
+   {
+    "doc": "liddle2020soyouwant",
+    "pages": "28-29",
+    "context_id": "pqac-00000039"
+   },
+   {
+    "doc": "liddle2020soyouwant",
+    "pages": "29-30",
+    "context_id": "pqac-00000040"
+   }
+  ]
+ },
+ {
+  "i": 57,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_EEmhQqiS0nTVU1pMSsBRH9HS",
+    "name": "view_images",
+    "arguments": "{\"text_name\": \"liddle2020soyouwant pages 29-30\", \"query\": \"Crop only Figure 14 chart (NOT the full page), display bars for CVD (PECVD LPCVD SiN, Poly, LTO) and Furnaces and legend for Usage Hours Staff Maintenance Vendor Maintenance Shutdown Facility Outage, with readable axes. Need assess whether numerical breakdown feasible and whether new furnaces commissioned.\"}"
+   }
+  ]
+ },
+ {
+  "i": 58,
+  "role": "tool",
+  "tool_call_id": "call_EEmhQqiS0nTVU1pMSsBRH9HS",
+  "chars": 1812,
+  "sha256": "04d19ce636527100a18660cbceb4e7a3823f5c38fb36775b581c80b38dd114a8",
+  "cites": [],
+  "text": "Retrieved 1 image(s) from liddle2020soyouwant.\n## Context ID: pqac-00000041\n\nThe requested Figure 14 chart has been cropped, showing the relevant bars for CVD (PECVD, Atomic Layer Deposition, SiN LPCVD, Poly LPCVD, and LTO LPCVD) and Furnaces, along with the legend and axes.\n\nRegarding your assessment:\n1. **Numerical breakdown feasibility:** A precise numerical breakdown is not directly provided in the chart itself, as it is a stacked bar chart without data labels for each segment. However, an approximate numerical breakdown can be estimated using the y-axis (Hours). \n2. **New furnaces commiss"
+ },
+ {
+  "i": 59,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_Y1u8nvSdl5hdYsWuRERrhRKq",
+    "name": "view_images",
+    "arguments": "{\"text_name\": \"liddle2020soyouwant pages 27-28\", \"query\": \"Return tight crop Figure 12 bar chart only, for user hours by CVD PECVD LPCVD SiN/poly/LTO vs furnaces (not full page); include legend and annotate low furnace hours were installation period.\"}"
+   }
+  ]
+ },
+ {
+  "i": 60,
+  "role": "tool",
+  "tool_call_id": "call_Y1u8nvSdl5hdYsWuRERrhRKq",
+  "chars": 1316,
+  "sha256": "493f43427a463ae2ed76aa9723ee6a8fea576b61e6bfa440b59c7aa4468fa3c4",
+  "cites": [],
+  "text": "Retrieved 1 image(s) from liddle2020soyouwant.\n## Context ID: pqac-00000042\n\nAs requested, here is a tight crop of Figure 12 from page 28. This bar chart displays the total and business hour utilization for various tools, including the CVD (PECVD, SiN/Poly/LTO LPCVD) and Furnaces sections. The caption includes the note that the low furnace hours were due to the installation period during the data collection.\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-000000"
+ },
+ {
+  "i": 61,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_HjZUHH9gPaGDQ26O7OCWJCYO",
+    "name": "view_images",
+    "arguments": "{\"text_name\": \"spetik2024dopingefficiencyand pages 3-6\", \"query\": \"Crop Figure 5 or Figure 6 only on SiC epitaxy cleaning interval and wafer number, with axis numbers legible (avoid full-page). Need see whether interval numerically stated.\"}"
+   }
+  ]
+ },
+ {
+  "i": 62,
+  "role": "tool",
+  "tool_call_id": "call_HjZUHH9gPaGDQ26O7OCWJCYO",
+  "chars": 2303,
+  "sha256": "87a87d53c4fd0acd0e3d1b675935b2ce94cb47be45cc0a5cf162657c17839e1e",
+  "cites": [],
+  "text": "Retrieved 2 image(s) from spetik2024dopingefficiencyand.\n## Context ID: pqac-00000043\n\nFigures 5 and 6 illustrate the cleaning intervals for SiC epitaxy processes. In Figure 5, the susceptor cleaning occurs at regular intervals, marked by dashed red lines at run numbers 677, 717, and 757, indicating a cleaning interval of 40 runs. Figure 6 shows the evolution of doping efficiency with respect to wafer number, featuring both susceptor/ceiling cleaning (green dashed lines) and total chamber refreshes (red dashed lines). While the specific numerical value of the interval is not explicitly labeled"
+ },
+ {
+  "i": 63,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_QgwzlxEiYfQW6SXiCnLAGZiF",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"spetik2024dopingefficiencyand pages 1-2\", \"spetik2024dopingefficiencyand pages 2-3\"]}"
+   }
+  ]
+ },
+ {
+  "i": 64,
+  "role": "tool",
+  "tool_call_id": "call_QgwzlxEiYfQW6SXiCnLAGZiF",
+  "chars": 18990,
+  "sha256": "d1eb4e163cc94a1a0988b7743ad2b160b3137eae4911296f234b9e3ea4bc31fb",
+  "cites": [
+   {
+    "doc": "spetik2024dopingefficiencyand",
+    "pages": "1-2",
+    "context_id": "pqac-00000045"
+   },
+   {
+    "doc": "spetik2024dopingefficiencyand",
+    "pages": "2-3",
+    "context_id": "pqac-00000046"
+   }
+  ]
+ },
+ {
+  "i": 65,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_2hbWEJ0182lDkTB490XgOOD3",
+    "name": "view_images",
+    "arguments": "{\"text_name\": \"spetik2024dopingefficiencyand pages 1-2\", \"query\": \"Find and tightly crop Table 1 reactor architectures A B C D and paragraph immediately after it stating all reactors hot-wall, to confirm no cold-wall comparisons. Do not return full page.\"}"
+   }
+  ]
+ },
+ {
+  "i": 66,
+  "role": "tool",
+  "tool_call_id": "call_2hbWEJ0182lDkTB490XgOOD3",
+  "chars": 1362,
+  "sha256": "7d5fbe29bd1500c98b5abd28e4b8bba0f66718d548f6faaa1ad254ad55ba0dcc",
+  "cites": [],
+  "text": "Retrieved 1 image(s) from spetik2024dopingefficiencyand.\n## Context ID: pqac-00000047\n\nI have extracted Table 1 and the following paragraph from page 2. Table 1 outlines the architectures for reactors A, B, C, and D. The paragraph immediately below explicitly states: \"All investigated reactors were hot wall type,\" confirming that no cold-wall reactors were compared in this study.\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000"
+ },
+ {
+  "i": 67,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_Hjp9yyFLR1w2EKcmV2Z8df0l",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 2, \"updated_plan_objective_json\": \"{\\\"id\\\":2,\\\"objective\\\":\\\"Find quantitative chamber clean intervals, duration, deposits, flaking and particle evidence across LPCVD, epitaxy and CNT/graphene tools\\\",\\\"rationale\\\":\\\"Operational downtime can be dominated by deposition and maintenance even when E10 figures are unavailable.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Located hot-wall floating catalyst CNT daily tube cleaning (Kim 2022), cold-wall half-inch Si epitaxy after-wafer 3-minute room-temperature ClF3 clean (Li 2013), PECVD 45-second F2/NF3 experimental clean and 500-wafer run (Boudaden 2018), LPCVD tube particle/remote clean (Ritter 2000), hot-wall nitride quartz cleaning/model utilization 9%/7% (WWK 2006); durations for standard LPCVD wet-clean/tube replacement and commercial CNT reactors unreported.\\\",\\\"evaluation\\\":\\\"Each interval tied to specific reactor chemistry and scale; excluded catalyst growth lifetime and process rate from equipment reliability.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 68,
+  "role": "tool",
+  "tool_call_id": "call_Hjp9yyFLR1w2EKcmV2Z8df0l",
+  "chars": 2775,
+  "sha256": "58c625019e2895357be746122bd1ed6100be44ff0800b2b778f348ce6acf8fb4",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate published direct hot-wall versus cold-wall CVD reliability comparisons and SEMI E10 metrics\",\n      \"rationale\": \"Establish whether comparative uptime/availability/MTBF/MTTR evidence exists and define its scope.\",\n      \"status\": \"completed\",\n      \"result\": \"No measured side-by-side E10/MTBF/MTTR hot-wall vs cold-wall CVD comparison found. Samah 2014 logs LPCVD symptoms but publishes prediction accuracy, Ritter 2000 compares estimated cost not availability; WWK 2006 E10-compliant modeled utilization change not p"
+ },
+ {
+  "i": 69,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_EGgXSbjbc5MuhUZwx2IczcgO",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 3, \"updated_plan_objective_json\": \"{\\\"id\\\":3,\\\"objective\\\":\\\"Find university facility utilization or downtime reports and assess transferability to specified near-atmospheric thermal CNT design\\\",\\\"rationale\\\":\\\"Distinguish facility anecdotes and plasma/LPCVD failures from the proposed instrument.\\\",\\\"status\\\":\\\"in-progress\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 70,
+  "role": "tool",
+  "tool_call_id": "call_EGgXSbjbc5MuhUZwx2IczcgO",
+  "chars": 2779,
+  "sha256": "9bf4f4cf10b7c7ab60ea61d4fb08a3ea8a246881ed2179db3077407d9207a8ef",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate published direct hot-wall versus cold-wall CVD reliability comparisons and SEMI E10 metrics\",\n      \"rationale\": \"Establish whether comparative uptime/availability/MTBF/MTTR evidence exists and define its scope.\",\n      \"status\": \"completed\",\n      \"result\": \"No measured side-by-side E10/MTBF/MTTR hot-wall vs cold-wall CVD comparison found. Samah 2014 logs LPCVD symptoms but publishes prediction accuracy, Ritter 2000 compares estimated cost not availability; WWK 2006 E10-compliant modeled utilization change not p"
+ },
+ {
+  "i": 71,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_2pw5KsPC4WpuzzKT71VAtz72",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Black Magic\\\" \\\"downtime\\\" CNT Aixtron cleanroom\"}"
+   },
+   {
+    "id": "call_MI1UUytC1LuHXQw36ovCBv9p",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Black Magic\\\" \\\"cleaning\\\" \\\"CNT\\\" reactor\"}"
+   },
+   {
+    "id": "call_mEEkZxfcQMKY5eJqmFKPsaCr",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"nanoCVD\\\" \\\"maintenance\\\" Moorfield graphene\"}"
+   },
+   {
+    "id": "call_bossnzfpJ3Oh9EPvP8HZSDv6",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Aixtron\\\" \\\"Black Magic\\\" \\\"uptime\\\"\"}"
+   },
+   {
+    "id": "call_RjYFPeyqakBNv8DMyyc5w2Bz",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"university\\\" \\\"cleanroom\\\" \\\"LPCVD\\\" \\\"downtime\\\" utilization\"}"
+   },
+   {
+    "id": "call_wuS04Z7rpUhdSRA6rDNVw3Fl",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"nanofab\\\" \\\"CNT CVD\\\" \\\"downtime\\\" furnace\"}"
+   },
+   {
+    "id": "call_Ax7DxhZdgUVccXMbw7XBhAhc",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"carbon nanotube\\\" \\\"catalyst\\\" \\\"in situ deposition\\\" CVD e-beam vacuum\"}"
+   },
+   {
+    "id": "call_7RW8yKrnGD8D9nx8Pt2grSJf",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"graphene\\\" \\\"hot wall\\\" \\\"cold wall\\\" \\\"maintenance\\\" reactor\"}"
+   }
+  ]
+ },
+ {
+  "i": 72,
+  "role": "tool",
+  "tool_call_id": "call_2pw5KsPC4WpuzzKT71VAtz72",
+  "chars": 1133,
+  "sha256": "9cd42ba032f66bc7bf095a1aac78f9bf3a623528cecf6057d7c104750ba5c033",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023,"
+ },
+ {
+  "i": 73,
+  "role": "tool",
+  "tool_call_id": "call_MI1UUytC1LuHXQw36ovCBv9p",
+  "chars": 25099,
+  "sha256": "91e83946db6a5a0793e07588ba76718566599e54a7346e8c6ffc83885ba2224f",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Differences in inflammation and acute phase response but similar genotoxicity in mice following pulmonary exposure to graphene oxide and reduced graphene oxide\nValid Text Names:\n'bengtson2017differencesininflammation pages 1-2', 'bengtson2017differencesininflammation pages 2-4', 'bengtson2017differencesininflammation pages 4-5', 'bengtson2017differencesininflammation pages 5-7', 'bengtson2017differencesininflammation pages 7-9', 'bengtson2017differencesininflammation pages 9-10', 'bengtson2017differencesininflammation pages 10-12', 'bengtson2017differencesininflammation"
+ },
+ {
+  "i": 74,
+  "role": "tool",
+  "tool_call_id": "call_mEEkZxfcQMKY5eJqmFKPsaCr",
+  "chars": 1133,
+  "sha256": "2e984140a04f0cd1600a0261d6ccb5e041da4be04fde651699b95ffa664c413b",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023,"
+ },
+ {
+  "i": 75,
+  "role": "tool",
+  "tool_call_id": "call_bossnzfpJ3Oh9EPvP8HZSDv6",
+  "chars": 1133,
+  "sha256": "9cd42ba032f66bc7bf095a1aac78f9bf3a623528cecf6057d7c104750ba5c033",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023,"
+ },
+ {
+  "i": 76,
+  "role": "tool",
+  "tool_call_id": "call_RjYFPeyqakBNv8DMyyc5w2Bz",
+  "chars": 11202,
+  "sha256": "e77d2ed7a1fed16246fff17f6ff86d80618d96c83aea18f51fb45b9836334766",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. What MEMS Research and Development Can Learn from a Production Environment\nValid Text Names:\n'niekiel2023whatmemsresearch pages 1-2', 'niekiel2023whatmemsresearch pages 2-4', 'niekiel2023whatmemsresearch pages 4-5', 'niekiel2023whatmemsresearch pages 5-6', 'niekiel2023whatmemsresearch pages 6-8', 'niekiel2023whatmemsresearch pages 8-10', 'niekiel2023whatmemsresearch pages 10-11', 'niekiel2023whatmemsresearch pages 11-13', 'niekiel2023whatmemsresearch pages 13-15', 'niekiel2023whatmemsresearch pages 13-13', 'niekiel2023whatmemsresearch pages 15-16', 'niekiel2023whatmemsr"
+ },
+ {
+  "i": 77,
+  "role": "tool",
+  "tool_call_id": "call_wuS04Z7rpUhdSRA6rDNVw3Fl",
+  "chars": 1133,
+  "sha256": "9cd42ba032f66bc7bf095a1aac78f9bf3a623528cecf6057d7c104750ba5c033",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023,"
+ },
+ {
+  "i": 78,
+  "role": "tool",
+  "tool_call_id": "call_Ax7DxhZdgUVccXMbw7XBhAhc",
+  "chars": 10395,
+  "sha256": "2c0d99bd513962cadd00b4976fd8b4e1fa78216e67c22c02921231b044d64d55",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Synthesis, characterization and macroscopic manipulation of carbon nanotubes\nValid Text Names:\n'miko2005synthesischaracterizationand pages 1-7', 'miko2005synthesischaracterizationand pages 7-14', 'miko2005synthesischaracterizationand pages 14-18', 'miko2005synthesischaracterizationand pages 18-21', 'miko2005synthesischaracterizationand pages 21-23', 'miko2005synthesischaracterizationand pages 23-29', 'miko2005synthesischaracterizationand pages 29-34', 'miko2005synthesischaracterizationand pages 34-37', 'miko2005synthesischaracterizationand pages 37-41', 'miko2005synthes"
+ },
+ {
+  "i": 79,
+  "role": "tool",
+  "tool_call_id": "call_7RW8yKrnGD8D9nx8Pt2grSJf",
+  "chars": 22404,
+  "sha256": "060d01abe8f915bb38537b434cc9fee1dacec6d65e1fb13abfdf9e0e41061b24",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Black Magic Pro 4” Graphene Furnace Development and Characterization\nValid Text Names:\n'wangUnknownyearblackmagicpro pages 1-4', 'wangUnknownyearblackmagicpro pages 4-8', 'wangUnknownyearblackmagicpro pages 8-12', 'wangUnknownyearblackmagicpro pages 12-18', 'wangUnknownyearblackmagicpro pages 18-23', 'wangUnknownyearblackmagicpro pages 23-25'\n\nBibTex:\n@article{wangUnknownyearblackmagicpro,\n    author = \"Wang, NC and Neumann, CM and Rincon, M and Berg, T\",\n    title = \"Black Magic Pro 4” Graphene Furnace Development and Characterization\",\n    year = \"Unknown year\",\n    j"
+ },
+ {
+  "i": 80,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_5raObSYzOSWR4vVngglO5VQ6",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"wangUnknownyearblackmagicpro pages 1-4\", \"wangUnknownyearblackmagicpro pages 4-8\", \"wangUnknownyearblackmagicpro pages 8-12\", \"wangUnknownyearblackmagicpro pages 12-18\", \"wangUnknownyearblackmagicpro pages 18-23\"]}"
+   }
+  ]
+ },
+ {
+  "i": 81,
+  "role": "tool",
+  "tool_call_id": "call_5raObSYzOSWR4vVngglO5VQ6",
+  "chars": 46439,
+  "sha256": "58d542771a037408b40be75cd491d2dde9ea65f9b1ca7afac2b02fad4200f9fe",
+  "cites": [
+   {
+    "doc": "wangUnknownyearblackmagicpro",
+    "pages": "1-4",
+    "context_id": "pqac-00000048"
+   },
+   {
+    "doc": "wangUnknownyearblackmagicpro",
+    "pages": "4-8",
+    "context_id": "pqac-00000049"
+   },
+   {
+    "doc": "wangUnknownyearblackmagicpro",
+    "pages": "8-12",
+    "context_id": "pqac-00000050"
+   },
+   {
+    "doc": "wangUnknownyearblackmagicpro",
+    "pages": "12-18",
+    "context_id": "pqac-00000051"
+   },
+   {
+    "doc": "wangUnknownyearblackmagicpro",
+    "pages": "18-23",
+    "context_id": "pqac-00000052"
+   }
+  ]
+ },
+ {
+  "i": 82,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_eKb31C1NSl0WdunyPJPabre3",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"wangUnknownyearblackmagicpro pages 23-25\"]}"
+   }
+  ]
+ },
+ {
+  "i": 83,
+  "role": "tool",
+  "tool_call_id": "call_eKb31C1NSl0WdunyPJPabre3",
+  "chars": 7205,
+  "sha256": "e940ca8324e64356f908d803a1d196190e1e0bfc0eda8d0d4b1711d452aa3683",
+  "cites": [
+   {
+    "doc": "wangUnknownyearblackmagicpro",
+    "pages": "23-25",
+    "context_id": "pqac-00000053"
+   }
+  ]
+ },
+ {
+  "i": 84,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_DgPvWIWk3uvuJclC1yLZ4Cd6",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find Stanford SNF Wang Neumann Shin Rincon Berg EE412 spring 2015 Black Magic Pro graphene cold-wall maintenance: exact >100 runs without major clean, alleged hot-wall copper tube change after ~10 runs, biannual clean including overnight 1000 C bake, and explicitly documented heater short or arc, process-interlock failures. Distinguish author's comparator anecdote from controlled measured comparison.\", \"text_name_focus_list\": [\"wangUnknownyearblackmagicpro pages 1-4\", \"wangUnknownyearblackmagicpro pages 18-23\", \"wangUnknownyearblackmagicpro pages 23-25\"]}"
+   }
+  ]
+ },
+ {
+  "i": 85,
+  "role": "tool",
+  "tool_call_id": "call_DgPvWIWk3uvuJclC1yLZ4Cd6",
+  "chars": 5632,
+  "sha256": "e4f84ca542dc9eedd07e5adfe7021d3a1d18b38f3a154bad63f04af3433dae87",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000054\n\nFrom text 'wangUnknownyearblackmagicpro pages 18-23'.\n\nNC Wang, CM Neumann, M Rincon, and T Berg. Black magic pro 4” graphene furnace development and characterization. Unknown journal, Unknown year.\n\nThe excerpt documents Black Magic Pro maintenance and process-interlock experience during the Spring 2015 EE412 work. More than 100 growths were performed, and despite visible copper and carbon contamination, the furnace continued to produce high-quality graphene. The authors therefore considered the chamber well seasoned and explicitly advised"
+ },
+ {
+  "i": 86,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_Fv3FdZt4PMTGp4BtU0w5HXwq",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"shivayogimath2017probingthegasphase pages 1-2\", \"shivayogimath2017probingthegasphase pages 3-4\", \"shivayogimath2017probingthegasphase pages 6-7\"]}"
+   },
+   {
+    "id": "call_J8aU7MJZ2Jvlo6knYQCakAJk",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"ning2017controlledsynthesisof pages 35-38\", \"ning2017controlledsynthesisof pages 38-42\", \"wang2009throughsiliconvias pages 4-7\", \"saeed2020chemicalvapourdeposition pages 2-3\"]}"
+   },
+   {
+    "id": "call_c2Mong3VxPnNF6pMzWP48bTU",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"in2011reliablegrowthof pages 53-56\", \"lee2021boostingcatalyticlifetime pages 2-3\", \"lee2021boostingcatalyticlifetime pages 4-6\", \"liddle2020soyouwant pages 29-30\"]}"
+   }
+  ]
+ },
+ {
+  "i": 87,
+  "role": "tool",
+  "tool_call_id": "call_Fv3FdZt4PMTGp4BtU0w5HXwq",
+  "chars": 1266,
+  "sha256": "a884f91cf449bb0ce8f9ece1f4b3827f0d3d016757ffdc27d76324b32efa5867",
+  "cites": [],
+  "text": "The read_text tool is unavailable for Nature paper(s): shivayogimath2017probingthegasphase pages 1-2, shivayogimath2017probingthegasphase pages 6-7.\n\n\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023, p"
+ },
+ {
+  "i": 88,
+  "role": "tool",
+  "tool_call_id": "call_J8aU7MJZ2Jvlo6knYQCakAJk",
+  "chars": 37487,
+  "sha256": "77f05eda4374276a592e5635bfd291b24e73d61544cbff5a30541ce61971a408",
+  "cites": [
+   {
+    "doc": "saeed2020chemicalvapourdeposition",
+    "pages": "2-3",
+    "context_id": "pqac-00000057"
+   },
+   {
+    "doc": "ning2017controlledsynthesisof",
+    "pages": "35-38",
+    "context_id": "pqac-00000058"
+   },
+   {
+    "doc": "ning2017controlledsynthesisof",
+    "pages": "38-42",
+    "context_id": "pqac-00000059"
+   },
+   {
+    "doc": "wang2009throughsiliconvias",
+    "pages": "4-7",
+    "context_id": "pqac-00000060"
+   }
+  ]
+ },
+ {
+  "i": 89,
+  "role": "tool",
+  "tool_call_id": "call_c2Mong3VxPnNF6pMzWP48bTU",
+  "chars": 28448,
+  "sha256": "54005a39fa4a20ba8f3e9100c6920d5d8387d7c78bc56345c4ad4cb9a0d31e28",
+  "cites": [
+   {
+    "doc": "lee2021boostingcatalyticlifetime",
+    "pages": "2-3",
+    "context_id": "pqac-00000061"
+   },
+   {
+    "doc": "lee2021boostingcatalyticlifetime",
+    "pages": "4-6",
+    "context_id": "pqac-00000062"
+   },
+   {
+    "doc": "liddle2020soyouwant",
+    "pages": "29-30",
+    "context_id": "pqac-00000063"
+   }
+  ]
+ },
+ {
+  "i": 90,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_aBlXAuVr3YancAMT9wJ11YX7",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find peer reviewed paper that actually grows CNTs in same study using both hot-wall atmospheric quartz tube and commercial cold-wall Aixtron Black Magic (Wang Jeppson 2009), and identify whether reactor uptime, MTBF, downtime, clean interval, PM or reliability measured, as distinct from differing CNT growth and uniformity and pressures.\", \"text_name_focus_list\": [\"wang2009throughsiliconvias pages 1-4\", \"wang2009throughsiliconvias pages 4-7\", \"wang2009throughsiliconvias pages 7-12\", \"wang2009throughsiliconvias pages 12-14\"]}"
+   }
+  ]
+ },
+ {
+  "i": 91,
+  "role": "tool",
+  "tool_call_id": "call_aBlXAuVr3YancAMT9wJ11YX7",
+  "chars": 6675,
+  "sha256": "fd4b20ce5240d946c2ecf25d3020b5fd9351039e6ce800a4bde284611eed938c",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000064\n\nFrom text 'wang2009throughsiliconvias pages 4-7'.\n\nTeng Wang, Kjell Jeppson, Niklas Olofsson, Eleanor E B Campbell, and Johan Liu. Through silicon vias filled with planarized carbon nanotube bundles. Nanotechnology, 20:485203, Dec 2009. URL: https://doi.org/10.1088/0957-4484/20/48/485203, doi:10.1088/0957-4484/20/48/485203. This article has 82 citations and is from a domain leading peer-reviewed journal.\n\nThe excerpt identifies Wang et al. (2009), “Through silicon vias filled with planarized carbon nanotube bundles,” as a peer-reviewed stud"
+ },
+ {
+  "i": 92,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_NamhGWYs2NFaSb3FNIYnIEFr",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 3, \"updated_plan_objective_json\": \"{\\\"id\\\":3,\\\"objective\\\":\\\"Find university facility utilization or downtime reports and assess transferability to specified near-atmospheric thermal CNT design\\\",\\\"rationale\\\":\\\"Distinguish facility anecdotes and plasma/LPCVD failures from the proposed instrument.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Stanford SNF 2015 Black Magic Pro report documents >100 Cu/CH4 graphene runs without major cleaning but heater warp/short/arcs and recommends twice-yearly quartz cleaning and overnight bake; NIST NanoFab 2020 tool-level logged hours/maintenance charts include LPCVD and PECVD yet furnace installation confounds and no E10 head-to-head; Wang 2009 directly used hot atmospheric tube and cold Black Magic for CNT via growth without operational metrics. No Moorfield nanoCVD reliability logs found.\\\",\\\"evaluation\\\":\\\"Evidence distinguishes methane/Cu low-pressure graphene, plasma problems and differing CNT conditions from near-atmospheric ethylene/hydrogen on Fe/Al2O3.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 93,
+  "role": "tool",
+  "tool_call_id": "call_NamhGWYs2NFaSb3FNIYnIEFr",
+  "chars": 3421,
+  "sha256": "eef6f3fcb34c3ac723083a611758424e8a918a5fb822dde00f4e293cf8c56fc9",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate published direct hot-wall versus cold-wall CVD reliability comparisons and SEMI E10 metrics\",\n      \"rationale\": \"Establish whether comparative uptime/availability/MTBF/MTTR evidence exists and define its scope.\",\n      \"status\": \"completed\",\n      \"result\": \"No measured side-by-side E10/MTBF/MTTR hot-wall vs cold-wall CVD comparison found. Samah 2014 logs LPCVD symptoms but publishes prediction accuracy, Ritter 2000 compares estimated cost not availability; WWK 2006 E10-compliant modeled utilization change not p"
+ },
+ {
+  "i": 94,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_L3vs5p4ORple4A8yfLRpbhg5",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 4, \"updated_plan_objective_json\": \"{\\\"id\\\":4,\\\"objective\\\":\\\"Verify numerical claims and primary identifiers, inspect a pertinent visual and build evidence summary artifact\\\",\\\"rationale\\\":\\\"Ensure accurate citations, DOI/report numbers and transparent evidence gaps.\\\",\\\"status\\\":\\\"in-progress\\\",\\\"result\\\":\\\"Figures 12 and 14 NIST and SiC epitaxy table inspected; checking E10 definitions, key report identifiers, and burn-box protocols before table.\\\",\\\"evaluation\\\":null}\"}"
+   }
+  ]
+ },
+ {
+  "i": 95,
+  "role": "tool",
+  "tool_call_id": "call_L3vs5p4ORple4A8yfLRpbhg5",
+  "chars": 3565,
+  "sha256": "64963c2d73617ef6e6687723760f0d6e5fbdee0177096d48b05080cca91578bb",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate published direct hot-wall versus cold-wall CVD reliability comparisons and SEMI E10 metrics\",\n      \"rationale\": \"Establish whether comparative uptime/availability/MTBF/MTTR evidence exists and define its scope.\",\n      \"status\": \"completed\",\n      \"result\": \"No measured side-by-side E10/MTBF/MTTR hot-wall vs cold-wall CVD comparison found. Samah 2014 logs LPCVD symptoms but publishes prediction accuracy, Ritter 2000 compares estimated cost not availability; WWK 2006 E10-compliant modeled utilization change not p"
+ },
+ {
+  "i": 96,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_ODcYPYcYToJZBPQce75XTOS3",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"SEMI E10 equipment states productive standby engineering scheduled downtime unscheduled downtime nonscheduled time operational availability definition\"}"
+   },
+   {
+    "id": "call_tVF78eKfe7eaY3bmWgmWaWeM",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"equipment reliability SEMI E10 operational availability total time scheduled downtime unscheduled downtime MTBF MTTR handbook\"}"
+   },
+   {
+    "id": "call_EaNSCbL2SyvraFHNbJvSQ9Zp",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Black Magic Pro 4\\\" \\\"Graphene Furnace Development\\\" Stanford EE412\"}"
+   },
+   {
+    "id": "call_8fWvIHnCYmdq5qvRkyOWEg0L",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"cold wall\\\" \\\"heater\\\" \\\"carbon\\\" \\\"short\\\" nanotube CVD\"}"
+   },
+   {
+    "id": "call_OrfN3Lp2a7JFlfGhNNmHzMol",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"carbon\\\" \\\"coating\\\" \\\"heating elements\\\" \\\"short\\\" \\\"CVD\\\"\"}"
+   },
+   {
+    "id": "call_ZE7MKBOUQoYoY5IDNgpXg3NQ",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"silicon carbide epi reactor particle flaking deposits cold wall hot wall clean interval susceptor\"}"
+   },
+   {
+    "id": "call_n2RWPDxLDDdB5vuk47vaS4Qf",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"SEMI E10\\\" \\\"LPCVD\\\" measured operational availability\"}"
+   },
+   {
+    "id": "call_U4qzzQb4gIDttIyDCViwMAtd",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"Moorfield nanoCVD cold wall quartz tube maintenance clean graphene CNT reactor\"}"
+   }
+  ]
+ },
+ {
+  "i": 97,
+  "role": "tool",
+  "tool_call_id": "call_ODcYPYcYToJZBPQce75XTOS3",
+  "chars": 20872,
+  "sha256": "4f58362665c7be1b4c00c26d27a9d89b890d77b2a44104c96c8cc4aa6b752ec5",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Towards a specification for measuring Red Storm reliability, availability, and serviceability (RAS)\nValid Text Names:\n'stearley2005towardsaspecification pages 1-3', 'stearley2005towardsaspecification pages 3-4', 'stearley2005towardsaspecification pages 4-6', 'stearley2005towardsaspecification pages 6-7'\n\nBibTex:\n@article{stearley2005towardsaspecification,\n    author = \"Stearley, J\",\n    title = \"Towards a specification for measuring Red Storm reliability, availability, and serviceability (RAS)\",\n    year = \"2005\",\n    journal = \"Unknown journal\"\n}\n\n\nRelevant Snippet:\n… "
+ },
+ {
+  "i": 98,
+  "role": "tool",
+  "tool_call_id": "call_tVF78eKfe7eaY3bmWgmWaWeM",
+  "chars": 12548,
+  "sha256": "95be904d98efbefdddcccc4f7db7a12446824163612cf2d2ee51d860abe0b8c1",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. service engineer minimization with availability per system and engineer knowledge constraints\nValid Text Names:\n'penevUnknownyearserviceengineerminimizationa pages 1-4', 'penevUnknownyearserviceengineerminimizationa pages 4-7', 'penevUnknownyearserviceengineerminimizationa pages 7-10', 'penevUnknownyearserviceengineerminimizationa pages 10-13', 'penevUnknownyearserviceengineerminimizationa pages 13-15', 'penevUnknownyearserviceengineerminimizationa pages 15-18', 'penevUnknownyearserviceengineerminimizationa pages 18-20', 'penevUnknownyearserviceengineerminimizationa pag"
+ },
+ {
+  "i": 99,
+  "role": "tool",
+  "tool_call_id": "call_EaNSCbL2SyvraFHNbJvSQ9Zp",
+  "chars": 2575,
+  "sha256": "607555e754dc7d3858379688a7b772b4b82de5b5531266c4dfd09df963849bbc",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Black Magic Pro 4” Graphene Furnace Development and Characterization\nValid Text Names:\n'wangUnknownyearblackmagicproa pages 1-4', 'wangUnknownyearblackmagicproa pages 4-8', 'wangUnknownyearblackmagicproa pages 8-12', 'wangUnknownyearblackmagicproa pages 12-18', 'wangUnknownyearblackmagicproa pages 18-23', 'wangUnknownyearblackmagicproa pages 23-25'\n\nBibTex:\n@article{wangUnknownyearblackmagicpro,\n    author = \"Wang, NC and Neumann, CM and Rincon, M and Berg, T\",\n    title = \"Black Magic Pro 4” Graphene Furnace Development and Characterization\",\n    year = \"Unknown year\","
+ },
+ {
+  "i": 100,
+  "role": "tool",
+  "tool_call_id": "call_8fWvIHnCYmdq5qvRkyOWEg0L",
+  "chars": 15347,
+  "sha256": "6c8aa4811a5d144199e0fef3c7824359960e848b39fd9c46ecd7e008f523ca4d",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Carbon nanotubes\nValid Text Names:\n'meyyappan2000carbonnanotubes pages 1-5', 'meyyappan2000carbonnanotubes pages 5-8', 'meyyappan2000carbonnanotubes pages 8-9', 'meyyappan2000carbonnanotubes pages 9-12', 'meyyappan2000carbonnanotubes pages 12-14', 'meyyappan2000carbonnanotubes pages 14-16', 'meyyappan2000carbonnanotubes pages 16-19', 'meyyappan2000carbonnanotubes pages 19-21', 'meyyappan2000carbonnanotubes pages 21-23', 'meyyappan2000carbonnanotubes pages 23-24', 'meyyappan2000carbonnanotubes pages 24-26', 'meyyappan2000carbonnanotubes pages 26-28', 'meyyappan2000carbon"
+ },
+ {
+  "i": 101,
+  "role": "tool",
+  "tool_call_id": "call_OrfN3Lp2a7JFlfGhNNmHzMol",
+  "chars": 15449,
+  "sha256": "fd50880f098d3f214177b051ad43005771bc69ff541c0813848587d1ce848e0a",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. DLC Layers Created Using CVD Techniques and Their Application\nValid Text Names:\n'janus2019dlclayerscreated pages 1-5', 'janus2019dlclayerscreated pages 5-9', 'janus2019dlclayerscreated pages 9-12', 'janus2019dlclayerscreated pages 12-16', 'janus2019dlclayerscreated pages 16-19', 'janus2019dlclayerscreated pages 19-20'\n\nBibTex:\n@article{janus2019dlclayerscreated,\n    author = \"Januś, Marta\",\n    title = \"DLC Layers Created Using CVD Techniques and Their Application\",\n    year = \"2019\",\n    journal = \"Chemical Vapor Deposition for Nanotechnology\",\n    month = \"Jan\",\n    d"
+ },
+ {
+  "i": 102,
+  "role": "tool",
+  "tool_call_id": "call_ZE7MKBOUQoYoY5IDNgpXg3NQ",
+  "chars": 4160,
+  "sha256": "9731d2921bfc8d2f5e8d1cdd2a01fb4a00513a1e5bc8df80f404b5d610957db7",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Deposition of Silicon Carbide Coatings on Alumina Particles in a Microwave Plasma-Assisted Spouted bed Reactor\nValid Text Names:\n'laar2018depositionofsilicon pages 1-10', 'laar2018depositionofsilicon pages 10-13', 'laar2018depositionofsilicon pages 13-16', 'laar2018depositionofsilicon pages 16-20', 'laar2018depositionofsilicon pages 20-29', 'laar2018depositionofsilicon pages 29-42', 'laar2018depositionofsilicon pages 42-50', 'laar2018depositionofsilicon pages 50-56', 'laar2018depositionofsilicon pages 56-63', 'laar2018depositionofsilicon pages 63-67', 'laar2018depositio"
+ },
+ {
+  "i": 103,
+  "role": "tool",
+  "tool_call_id": "call_n2RWPDxLDDdB5vuk47vaS4Qf",
+  "chars": 9499,
+  "sha256": "7597610144032a62f3a4bac8c65c62c8bb8697bbd5cc0fc16992aad2469d9431",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. KPI-Driven Evaluation of AI Predictive Maintenance Maturity Across Semiconductor Fab and Sub-Fab Arc-Protection Assets\nValid Text Names:\n'laurent2026kpidrivenevaluationofb pages 1-2', 'laurent2026kpidrivenevaluationofb pages 2-3', 'laurent2026kpidrivenevaluationofb pages 3-4', 'laurent2026kpidrivenevaluationofb pages 4-6', 'laurent2026kpidrivenevaluationofb pages 6-7', 'laurent2026kpidrivenevaluationofb pages 7-8', 'laurent2026kpidrivenevaluationofb pages 8-9', 'laurent2026kpidrivenevaluationofb pages 9-10', 'laurent2026kpidrivenevaluationofb pages 10-11', 'laurent2026k"
+ },
+ {
+  "i": 104,
+  "role": "tool",
+  "tool_call_id": "call_U4qzzQb4gIDttIyDCViwMAtd",
+  "chars": 11100,
+  "sha256": "c45a363305528ac8019ab1a3044ce5e38ca8d8ca91f7e42de243cdf0f955fd4f",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Monitoring and optimizing growth conditions for ultraclean carbon nanotubes and transport measurements\nValid Text Names:\n'tamburro2026monitoringandoptimizing pages 1-8', 'tamburro2026monitoringandoptimizing pages 8-12', 'tamburro2026monitoringandoptimizing pages 12-17', 'tamburro2026monitoringandoptimizing pages 17-21', 'tamburro2026monitoringandoptimizing pages 21-26', 'tamburro2026monitoringandoptimizing pages 26-31', 'tamburro2026monitoringandoptimizing pages 31-37', 'tamburro2026monitoringandoptimizing pages 37-42', 'tamburro2026monitoringandoptimizing pages 42-49',"
+ },
+ {
+  "i": 105,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_wydMMUx0kRGfyOyDBRGgN76r",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"ron2006oeeandequipmenteffectiveness pages 4-6\", \"ron2006oeeandequipmenteffectiveness pages 6-8\", \"lei2018toolefficiencyanalysis pages 1-3\"]}"
+   }
+  ]
+ },
+ {
+  "i": 106,
+  "role": "tool",
+  "tool_call_id": "call_wydMMUx0kRGfyOyDBRGgN76r",
+  "chars": 28540,
+  "sha256": "4f7c9d837417df3883e6728575caaf1adbe1e9be9feb8f04a035b2b186fa2d4f",
+  "cites": [
+   {
+    "doc": "ron2006oeeandequipmenteffectiveness",
+    "pages": "4-6",
+    "context_id": "pqac-00000067"
+   },
+   {
+    "doc": "ron2006oeeandequipmenteffectiveness",
+    "pages": "6-8",
+    "context_id": "pqac-00000068"
+   },
+   {
+    "doc": "lei2018toolefficiencyanalysis",
+    "pages": "1-3",
+    "context_id": "pqac-00000069"
+   }
+  ]
+ },
+ {
+  "i": 107,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_MAIm3MJttXFIe1x69T4H0LSU",
+    "name": "create_artifact",
+    "arguments": "{\"artifact_type\": \"table\", \"description\": \"Produce compact Markdown evidence matrix for hot wall/cold wall reactor reliability and chamber cleaning, columns Reactor/source (DOI or report id), directly measured quantitative observation, interpretation/limitations. Include Stanford SNF EE412 Spring 2015 Black Magic Pro >100 runs without major clean, 10-run hot-wall quartz tube comparison as anecdote not measured, biannual recommended chamber cleaning with 1000 C overnight bake and heater warping arc; Kim 2022 doi:10.5185/amlett.2022.011685 daily hot-wall floating-catalyst 1420 C CNT tube cleaning; Li 2013 doi:10.1016/j.phpro.2013.07.059 cold-wall half-inch Si ClF3 3 min clean after deposition not CNT; Boudaden 2018 doi:10.3390/app8060846 PECVD RPS 45 s clean 500 wafer run no downtime but not no maintenance across life; Ritter 2000 doi:10.1016/S0921-5107(99)00464-X hot-wall LPCVD batch remote F radical cleans unspecified frequency; WWK Applied Cost Modeling Spring 2006 v12 no3 ISSN1094-9739 model 9% 200 mm and >7% 300 mm increased production utilization capability alternative boat vs quartz/SiC not E10 observed; NIST NanoFab 2020 doi:10.6028/jres.125.009 33407 annual user tool hours tool-category figures, furnace commissioning confound. Avoid any numerical invented uptime MTBF MTTR, avoid unverified exact percentages, and cite source title inside cells for user-facing source traceability.\"}"
+   }
+  ]
+ },
+ {
+  "i": 108,
+  "role": "tool",
+  "tool_call_id": "call_MAIm3MJttXFIe1x69T4H0LSU",
+  "chars": 7553,
+  "sha256": "bc242ee10b9b4f5fe424a76ce92d6c18a5ae8a02cfe7ac0f1a91cf88ff4e0b07",
+  "cites": [],
+  "text": "### Artifact (ID artifact-00)\n\n| Reactor/source (DOI or report ID) | Directly measured quantitative observation | Interpretation / limitations |\n|---|---|---|\n| **Cold-wall graphene — Aixtron Black Magic Pro 4-inch**, Stanford Nanofabrication Facility, *Black Magic Pro 4” Graphene Furnace Development and Characterization*, EE412, Spring 2015; no DOI | More than **100 Cu/CH₄ growths** were completed without major cleaning while maintaining high-quality graphene. The top heater nevertheless warped into the IR tube, producing a ground path, heater short and arc discharge; interlock trips also occ"
+ },
+ {
+  "i": 109,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_dmR1uVqo5MpTfp9GPqNJnIOv",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 4, \"updated_plan_objective_json\": \"{\\\"id\\\":4,\\\"objective\\\":\\\"Verify numerical claims and primary identifiers, inspect a pertinent visual and build evidence summary artifact\\\",\\\"rationale\\\":\\\"Ensure accurate citations, DOI/report numbers and transparent evidence gaps.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Validated SEMI E10 six states in 2018 DOI 10.1051/e3sconf/20183802027; cross-checked Stanford EE412 2015 report, WWK 2006 newsletter actual date despite erroneous metadata, Li 3-min ClF3, Boudaden 45 s, NIST figures 12/14 and SiC table visuals; produced evidence matrix artifact-00.\\\",\\\"evaluation\\\":\\\"Primary source passages and visual captions distinguish measured clean times, anecdotal 10-run reference, modeled utilization, and unavailable hot/cold E10 measures.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 110,
+  "role": "tool",
+  "tool_call_id": "call_dmR1uVqo5MpTfp9GPqNJnIOv",
+  "chars": 3866,
+  "sha256": "be1fa214e8026d532f9cb55ebd0cb77a89bffbd77635c41fa8dad9400e39472e",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate published direct hot-wall versus cold-wall CVD reliability comparisons and SEMI E10 metrics\",\n      \"rationale\": \"Establish whether comparative uptime/availability/MTBF/MTTR evidence exists and define its scope.\",\n      \"status\": \"completed\",\n      \"result\": \"No measured side-by-side E10/MTBF/MTTR hot-wall vs cold-wall CVD comparison found. Samah 2014 logs LPCVD symptoms but publishes prediction accuracy, Ritter 2000 compares estimated cost not availability; WWK 2006 E10-compliant modeled utilization change not p"
+ },
+ {
+  "i": 111,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_Ty6F5TYarzw9DQdZ8UCRzzmU",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 5, \"updated_plan_objective_json\": \"{\\\"id\\\":5,\\\"objective\\\":\\\"Submit a comprehensive sourced final answer using the answer tool\\\",\\\"rationale\\\":\\\"Deliver findings and clearly state if direct comparisons are absent.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Synthesis prepared with artifact-00, quantitative evidence, DOI/report identifiers, explicit lack of comparable E10 measures and design-specific limitations; submitting immediately.\\\",\\\"evaluation\\\":\\\"All preceding research objectives and visual evidence checks completed.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 112,
+  "role": "tool",
+  "tool_call_id": "call_Ty6F5TYarzw9DQdZ8UCRzzmU",
+  "chars": 4464,
+  "sha256": "c0fa36540882a2c46f66951952c520cb4a67b3f59eb3ab53e38c430881ee5f05",
+  "cites": [],
+  "text": "Plan is complete, but no answer has been generated yet. Adding an additional objective.\nUpdated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate published direct hot-wall versus cold-wall CVD reliability comparisons and SEMI E10 metrics\",\n      \"rationale\": \"Establish whether comparative uptime/availability/MTBF/MTTR evidence exists and define its scope.\",\n      \"status\": \"completed\",\n      \"result\": \"No measured side-by-side E10/MTBF/MTTR hot-wall vs cold-wall CVD comparison found. Samah 2014 logs LPCVD symptoms but publishes prediction accuracy, Ritter 2000 compares "
+ },
+ {
+  "i": 113,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_JjaI7WWENAnp9SEroW9FSsyw",
+    "name": "answer",
+    "arguments": "{\"answer\": \"# Hot-wall versus cold-wall CVD: published operational evidence\\n\\n**Bottom line.** I found **no published, controlled hot-wall-versus-cold-wall comparison of equipment uptime, SEMI E10 availability, mean time between failures (MTBF), mean time to repair (MTTR), or idle time** for the specified furnace, epitaxy, CNT, or graphene tool classes. A study that used both an atmospheric quartz-tube furnace and an Aixtron Black Magic II to grow CNTs compared growth results, **not** maintenance or reliability; its reactors also differed in pressure and feed conditions. Neither a measured E10 comparison for batch LPCVD versus single-wafer cold-wall CVD nor a published Moorfield nanoCVD reliability series was identified. The closest evidence consists of individual cleaning experiments, facility reports, and a furnaceware cost model\\u2014not a basis for assigning either architecture a numerical uptime advantage. (pqac-00000064, pqac-00000065, pqac-00000013, pqac-00000014)\\n\\nSEMI E10 separates *productive, standby, engineering, scheduled-down, unscheduled-down,* and *non-scheduled* time. Consequently, a tool that is available but unused is not necessarily failed; a count of successful growths is not availability; and a clean-gas exposure time is not the total time to return a chamber to qualified service. The E10-based availability-efficiency formulation uses equipment uptime divided by total time, while productive time divided by uptime is a separate operational-efficiency factor. Reporting denominators and state definitions is essential when comparing a shared laboratory with a production fab. (pqac-00000069, pqac-00000067, pqac-00000038)\\n\\nThe following matrix separates directly reported observations from estimates and anecdotes.\\n\\n<artifact id=\\\"artifact-00\\\"/>\\n\\n## What the cleaning and particle data actually establish\\n\\n**Batch hot-wall LPCVD.** Deposits are not confined to cold-wall tools. Ritter *et al.* describe silicon accumulation on hot reactor walls and quartz boats, with thermal-expansion-related particles, in a vertical batch LPCVD epitaxy system. They used fluorine radicals from an **external microwave remote plasma** to remove silicon films and particles from quartz after an unspecified number of depositions. This is evidence that in-situ cleaning can mitigate a hot-wall particle problem, **not** a measured clean interval, clean downtime, or a plasma requirement for the proposed CNT growth process. DOI: **10.1016/S0921-5107(99)00464-X**. (pqac-00000010, pqac-00000011)\\n\\nFor nitride batch furnaces, a supplier-commissioned Wright Williams & Kelly analysis compared quartz, SiC, and polysilicon *boats and liners*, including external and in-situ cleaning\\u2014not hot- and cold-wall reactors. Its SEMI E10-compatible cost model predicted a **9%** increase in production-utilization capability for a 200-mm case and **more than 7%** for a 300-mm case when scheduled fixture cleans were eliminated. It reports production experience requiring no scheduled cleaning of the polysilicon boats. **These are modeled utilization changes and a furnaceware-specific observation, not measured E10 availability differences between reactor types.** The newsletter does not disclose an applicable standard quartz-tube clean duration, tube-replacement time, or measured MTBF/MTTR. Source: Jimenez, \\u201cCost of Ownership Impacts on LPCVD Nitride Deposition,\\u201d *Applied Cost Modeling* **12(3), Spring 2006**, ISSN **1094-9739**; no DOI identified. (pqac-00000013, pqac-00000014)\\n\\n**Single-wafer and other cold-wall chambers.** Cold walls reduce some unwanted deposition but do not eliminate it. In a lamp-heated **12.5-mm silicon-wafer** CVD reactor, Li *et al.* observed silicon on the holder **and quartz wall** after depositing approximately **10 \\u00b5m** on the wafer. They introduced atmospheric-pressure, room-temperature **5% ClF\\u2083** after unloading: visible wall deposits declined at **1 and 2 minutes** and were removed by **3 minutes**. The demonstrated gas-clean step excludes unloading, purging, qualification, and other turnaround; it is not a clean-time forecast for CNT carbon deposits. DOI: **10.1016/j.phpro.2013.07.059**. (pqac-00000028, pqac-00000029)\\n\\nBoudaden *et al.* studied fluorine-based cleaning in **PECVD** chambers, including a lamp-heated TEOS-oxide tool and a resistively heated-susceptor tool with a remote-plasma source. Their specified **45-second** remote-plasma clean at **400 \\u00b0C** and **3\\u20134 Torr** gave, at equal supplied fluorine mass, oxide etch rates of **1,150 nm/min with an F\\u2082 mixture** and **750 nm/min with NF\\u2083**. In a **500-wafer** test using **25-wafer lots**, **0.8-\\u00b5m oxide deposition followed by F\\u2082 cleaning** showed no reported tool downtime, unusual particles, O-ring damage, or chamber damage. That finite test does not measure lifetime availability or MTBF, and plasma oxide cleaning should not be assumed applicable to plasma-free ethylene/H\\u2082 CNT growth. DOI: **10.3390/app8060846**. (pqac-00000008, pqac-00000009)\\n\\n**Carbon reactors.** A **hot-wall, 1,420 \\u00b0C floating-catalyst** CNT-fabric reactor needed its ceramic tube cleaned **daily** because internal carbon deposits impaired production; after several hours, wall contact could break the emerging CNT sock. This is a documented hot-wall maintenance burden, but its ferrocene/floating-catalyst chemistry, continuous sock product, and temperature make it a poor clean-interval surrogate for supported Fe/Al\\u2082O\\u2083 forests at 700\\u2013800 \\u00b0C. Kim *et al.*, DOI: **10.5185/amlett.2022.011685**. More generally, the CNT-growth literature describes hot-gas hydrocarbon pyrolysis and soot-like wall contamination as possible hot-wall problems, while noting that colder walls can reduce gas-phase reactions; it supplies no paired equipment-failure rates. (pqac-00000016, pqac-00000022)\\n\\nThe particularly informative **Stanford Nanofabrication Facility EE412, Spring 2015** report, *Black Magic Pro 4\\u201d Graphene Furnace Development and Characterization*, records **more than 100** Cu/CH\\u2084 graphene growths in the cold-wall Aixtron Black Magic Pro **without major cleaning**, despite visible copper and carbon deposits. Its authors recommend cleaning **twice yearly** by removing quartz liners, chemically removing copper, and baking the liners at **1,000 \\u00b0C overnight** for carbon; spare liners are recommended to avoid occupying the reactor throughout that operation. They also say a conventional hot-wall quartz tube may need replacement after approximately **10 copper-graphene growths** because copper coats its cold end. That **10-run statement is the report authors\\u2019 comparator, not a monitored, matched furnace dataset**, and the twice-yearly interval is a recommendation, not measured downtime. No DOI or formal report number was identified. (pqac-00000048, pqac-00000053, pqac-00000055)\\n\\nThe same Stanford account **does not portray cold-wall hardware as failure-free**: it documents unexpected interlock trips and a top heater that warped into contact with an IR tube, making a path to ground, **shorting the heater and causing arc discharge**. This is a documented electrical/geometry failure in a cold-wall graphene system; it is not evidence that the PI\\u2019s reported carbon-on-wire shorts have a measured frequency, or that plasma arcing would occur in a reactor with **no plasma**. The reported >100 growths cannot be converted into MTBF without defined failure events and operating hours. (pqac-00000051, pqac-00000052, pqac-00000053)\\n\\n## Shared-facility utilization is not an uptime ranking\\n\\nThe **NIST NanoFab** report is a useful example of what a facility *can* publish. For **28 August 2017\\u201328 August 2018**, it reports **33,407 tool hours** and **27,263 cleanroom hours** overall. Its tool-level charts identify PECVD and SiN, polysilicon, and low-temperature-oxide LPCVD tools, and separately display user usage, staff work, staff maintenance, vendor maintenance, shutdown, and facility outages. The busiest tools reached approximately **50% use during staffed business hours**. However, the figures provide no tabulated, validated E10 availability, MTBF, or MTTR comparison for those CVD tools. Importantly, **new furnaces were being installed or commissioned** during the reporting period and showed little use: that observation cannot be read as either high reliability or low demand of established hot-wall furnaces. Liddle *et al.*, NIST *Journal of Research* **125, article 125009** (2020), DOI: **10.6028/jres.125.009**. (pqac-00000026, pqac-00000038, pqac-00000040, pqac-00000041, pqac-00000042)\\n\\n## Implications for the specified autonomous instrument\\n\\nThe strongest *same-study* CNT comparison is Wang *et al.*: supported **10-nm Al\\u2082O\\u2083/1-nm Fe** catalysts were grown both in an **atmospheric quartz-tube furnace** and on a **graphite heater** in a Black Magic II at approximately **10 mbar**. The reported endpoints were CNT-via growth and its uniformity\\u2014not clean cycles or tool uptime. Moreover, those trials used **acetylene**, not the proposed ethylene/H\\u2082 recipe, and changed pressure and gas delivery along with reactor architecture. DOI: **10.1088/0957-4484/20/48/485203**. (pqac-00000060, pqac-00000064, pqac-00000065)\\n\\nThus the PI\\u2019s facility experience is a legitimate **design-risk hypothesis**, not a published hot-wall reliability advantage. A furnace keeps exposed electrical heater elements outside the hydrocarbon flow, whereas the proposed internally heated cell places a heater and its insulation in a chamber that may acquire carbon deposits; accessible, replaceable shielding and electrical isolation would address the reported shorting mechanism. Conversely, a hot-wall tube can accumulate pyrolytic carbon and require tube/liner cleaning. A **gas-preheat furnace upstream of a water-cooled cross does not establish that downstream gas-phase chemistry, wall temperature, carbon deposition, or heater life will match either literature reactor**. These are engineering inferences, not published failure-rate estimates. (pqac-00000022, pqac-00000028, pqac-00000052, pqac-00000053)\\n\\nDepositing **Al\\u2082O\\u2083 and Fe in place** would add catalyst-deposition sources, surfaces, and turnaround steps to whichever growth architecture is selected. Literature on supported-catalyst CNT growth establishes the importance of catalyst-film preparation and the sensitivity of alumina-supported Fe to pretreatment, but provides **no measured net availability benefit** for integrating the evaporation sources into either proposed CVD tool. Catalyst *growth lifetime* must likewise not be labeled equipment MTBF. For a defensible choice, the relevant missing evidence is a matched, repeated-run log for the **actual ethylene/H\\u2082, near-atmospheric, plasma-free recipe**, recording E10 states and causes of shutdown, runs and deposited carbon between cleans, complete clean-to-qualified-run time, heater/insulator faults, and catalyst-source maintenance\\u2014with an explicit distinction between **available-but-idle** and **unavailable** time. (pqac-00000058, pqac-00000061, pqac-00000069, pqac-00000038)\"}"
+   }
+  ]
+ }
+]

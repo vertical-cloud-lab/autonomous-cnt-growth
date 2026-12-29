@@ -1,0 +1,23 @@
+[
+  {
+    "file": "agent_state_history.json",
+    "bytes": 136094554,
+    "sha256": "fa698809de36cb3d8a81e1f2fa1e124b1455612ea2213343e2f934ddb2112ea2",
+    "reason": "agent messages hold verbatim full-text chunks and page images of copyrighted papers",
+    "kept_at": "not in this repo; re-fetch from Edison by task id"
+  },
+  {
+    "file": "response.agent_state.json",
+    "bytes": 72,
+    "sha256": "c7b917ba972e91fb042c75be15cf515b851b2e6a6346832e37c9f54f33139b55",
+    "reason": "agent messages hold verbatim full-text chunks and page images of copyrighted papers",
+    "kept_at": "not in this repo; re-fetch from Edison by task id"
+  },
+  {
+    "file": "files/tmpa1vzs3ks.pkl",
+    "bytes": 217345812,
+    "sha256": "846d49b6e39497a79b0953bdfc6c55def51c378742d9ed41d6d53759becf5aed",
+    "reason": "PaperQA Docs pickle: full-text chunks of the papers read, e-mail addresses, over GitHub's 100 MB limit",
+    "kept_at": "not in this repo; re-fetch from Edison by task id"
+  }
+]

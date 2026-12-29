@@ -1,0 +1,48 @@
+{
+  "generated_utc": "2026-12-29T03:28:36Z",
+  "git_commit": "474bb38432fbd54b2e1d64c35f17038ba990c213",
+  "git_dirty": false,
+  "sources": [
+    "design/growth/options/cold-wall-experience/availability.py",
+    "design/growth/options/cold-wall-experience/figure.py",
+    "operations/model/des.py",
+    "operations/model/costs.py",
+    "operations/model/params.py",
+    "operations/model/run_all.py",
+    "operations/model/staffing.py",
+    "operations/model/hotel.py",
+    "operations/data/params.yaml",
+    "operations/data/failure_modes.csv",
+    "operations/data/maintenance_ops.csv",
+    "operations/data/manual_steps.csv",
+    "operations/data/labor_rates.csv",
+    "operations/data/consumables.csv",
+    "operations/data/byu_holidays.csv"
+  ],
+  "command": "cd design/growth/options/cold-wall-experience && python availability.py --n 200 --workers 3 && python figure.py (issue 84, 2026-12-29)",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "simpy": "4.1.2",
+    "numpy": "2.6.0",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.5"
+  },
+  "files": [
+    {
+      "path": "availability.json",
+      "bytes": 9913,
+      "sha256": "a1ac87952dda7c9b76511ab2a304578abaa61af95c6d59a32f200838fc055354"
+    },
+    {
+      "path": "availability.md",
+      "bytes": 1926,
+      "sha256": "6226ff7309e658732b71d05721043f01eeb1090035b1cdefa51e68715ae7515f"
+    },
+    {
+      "path": "availability.png",
+      "bytes": 184552,
+      "sha256": "91f2b2b8335a810d68e91ec3e00e0ac975d1033595b1fb985693d667ba92f389"
+    }
+  ]
+}

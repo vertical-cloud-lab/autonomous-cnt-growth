@@ -1,0 +1,996 @@
+{
+ "generated_by": "design/substrate/catalyst-module/fit/reach.py",
+ "seconds": 219,
+ "robot_model": "design/robotics/cad/model.py (unchanged)",
+ "carrier": {
+  "carrier_l": 44.0,
+  "carrier_w": 32.0,
+  "carrier_t": 3.0,
+  "grip_gap": 26.58,
+  "open_gap": 36.0
+ },
+ "dock_in_evaporator_frame": [
+  819.3,
+  -611.8,
+  0.0
+ ],
+ "dock_dx": 0.0,
+ "handoff_z_above_floor": 1009.2,
+ "approach_mm": 160.0,
+ "slots": {
+  "near (carrier 1)": 404.34,
+  "far (carrier 8)": 740.34
+ },
+ "reach_ok": true,
+ "reach_limit_mm": 1125.0,
+ "max_wrist_dist_mm": 684.2,
+ "max_pos_err_mm": 0.0,
+ "max_rot_err_deg": 0.0,
+ "joint_margin_deg": {
+  "near (carrier 1)": 53.2,
+  "far (carrier 8)": 53.6
+ },
+ "joint_ok": true,
+ "motion_threshold_mm": 1.5,
+ "motion_min_mm": {
+  "near (carrier 1)": 1.3,
+  "far (carrier 8)": 1.3
+ },
+ "motion_ok": false,
+ "closest": {
+  "near (carrier 1)": [
+   {
+    "robot_part": "finger_0",
+    "nearest": "evap_tray",
+    "mm": 1.3,
+    "frame": 37,
+    "phase": "down"
+   },
+   {
+    "robot_part": "finger_1",
+    "nearest": "evap_tray",
+    "mm": 1.3,
+    "frame": 37,
+    "phase": "down"
+   },
+   {
+    "robot_part": "finger_0",
+    "nearest": "placed carrier",
+    "mm": 3.3,
+    "frame": 44,
+    "phase": "up"
+   },
+   {
+    "robot_part": "finger_1",
+    "nearest": "placed carrier",
+    "mm": 3.3,
+    "frame": 44,
+    "phase": "up"
+   },
+   {
+    "robot_part": "carrier",
+    "nearest": "evap_dc2",
+    "mm": 8.7,
+    "frame": 35,
+    "phase": "down"
+   },
+   {
+    "robot_part": "arm_wrist3",
+    "nearest": "evap_gate_valve",
+    "mm": 10.9,
+    "frame": 48,
+    "phase": "up"
+   },
+   {
+    "robot_part": "gripper",
+    "nearest": "evap_gate_valve",
+    "mm": 14.4,
+    "frame": 48,
+    "phase": "up"
+   },
+   {
+    "robot_part": "arm_wrist2",
+    "nearest": "evap_gate_valve",
+    "mm": 16.0,
+    "frame": 37,
+    "phase": "down"
+   },
+   {
+    "robot_part": "arm_wrist1",
+    "nearest": "evap_gate_valve",
+    "mm": 16.7,
+    "frame": 30,
+    "phase": "down"
+   },
+   {
+    "robot_part": "camera",
+    "nearest": "evap_dc3",
+    "mm": 18.5,
+    "frame": 37,
+    "phase": "down"
+   },
+   {
+    "robot_part": "camera",
+    "nearest": "placed carrier",
+    "mm": 25.0,
+    "frame": 44,
+    "phase": "up"
+   },
+   {
+    "robot_part": "finger_0",
+    "nearest": "evap_load_lock",
+    "mm": 37.2,
+    "frame": 47,
+    "phase": "up"
+   }
+  ],
+  "near (carrier 1) base": [
+   {
+    "robot_part": "mir250_base",
+    "nearest": "evap_src_blank_px",
+    "mm": 410.4
+   },
+   {
+    "robot_part": "top_module",
+    "nearest": "evap_gate_valve",
+    "mm": 307.6
+   },
+   {
+    "robot_part": "transport_pod",
+    "nearest": "evap_load_lock",
+    "mm": 727.2
+   }
+  ],
+  "far (carrier 8)": [
+   {
+    "robot_part": "finger_0",
+    "nearest": "evap_tray",
+    "mm": 1.3,
+    "frame": 37,
+    "phase": "down"
+   },
+   {
+    "robot_part": "finger_1",
+    "nearest": "evap_tray",
+    "mm": 1.3,
+    "frame": 37,
+    "phase": "down"
+   },
+   {
+    "robot_part": "finger_1",
+    "nearest": "placed carrier",
+    "mm": 3.3,
+    "frame": 44,
+    "phase": "up"
+   },
+   {
+    "robot_part": "finger_0",
+    "nearest": "placed carrier",
+    "mm": 3.3,
+    "frame": 44,
+    "phase": "up"
+   },
+   {
+    "robot_part": "carrier",
+    "nearest": "evap_dc7",
+    "mm": 8.7,
+    "frame": 35,
+    "phase": "down"
+   },
+   {
+    "robot_part": "camera",
+    "nearest": "evap_dc6",
+    "mm": 18.5,
+    "frame": 37,
+    "phase": "down"
+   },
+   {
+    "robot_part": "camera",
+    "nearest": "placed carrier",
+    "mm": 25.0,
+    "frame": 44,
+    "phase": "up"
+   },
+   {
+    "robot_part": "gripper",
+    "nearest": "evap_transfer_arm",
+    "mm": 34.5,
+    "frame": 37,
+    "phase": "down"
+   },
+   {
+    "robot_part": "finger_1",
+    "nearest": "evap_load_lock",
+    "mm": 37.2,
+    "frame": 47,
+    "phase": "up"
+   },
+   {
+    "robot_part": "finger_0",
+    "nearest": "evap_load_lock",
+    "mm": 37.2,
+    "frame": 47,
+    "phase": "up"
+   },
+   {
+    "robot_part": "bracket",
+    "nearest": "evap_dc6",
+    "mm": 41.5,
+    "frame": 37,
+    "phase": "down"
+   },
+   {
+    "robot_part": "gripper",
+    "nearest": "evap_ll_lid",
+    "mm": 42.9,
+    "frame": 46,
+    "phase": "up"
+   }
+  ],
+  "far (carrier 8) base": [
+   {
+    "robot_part": "mir250_base",
+    "nearest": "evap_src_blank_px",
+    "mm": 410.4
+   },
+   {
+    "robot_part": "top_module",
+    "nearest": "evap_gate_valve",
+    "mm": 307.6
+   },
+   {
+    "robot_part": "transport_pod",
+    "nearest": "evap_load_lock",
+    "mm": 727.2
+   }
+  ]
+ },
+ "wrist_yaw": {
+  "near (carrier 1)": {
+   "wrist_yaw_deg": 180.0,
+   "frames": 82
+  },
+  "far (carrier 8)": {
+   "wrist_yaw_deg": 0.0,
+   "frames": 82
+  }
+ },
+ "tried": {
+  "near (carrier 1), wrist yaw 0": {
+   "min_mm": 0.0,
+   "closest": [
+    {
+     "robot_part": "bracket",
+     "nearest": "evap_gate_valve",
+     "mm": 0.0,
+     "frame": 22,
+     "phase": "over the slot"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "evap_gate_valve",
+     "mm": 0.0,
+     "frame": 22,
+     "phase": "over the slot"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "evap_tray",
+     "mm": 1.3,
+     "frame": 37,
+     "phase": "down"
+    }
+   ]
+  },
+  "near (carrier 1), wrist yaw 180": {
+   "min_mm": 1.3,
+   "closest": [
+    {
+     "robot_part": "finger_0",
+     "nearest": "evap_tray",
+     "mm": 1.3,
+     "frame": 37,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "evap_tray",
+     "mm": 1.3,
+     "frame": 37,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "placed carrier",
+     "mm": 3.3,
+     "frame": 44,
+     "phase": "up"
+    }
+   ]
+  },
+  "far (carrier 8), wrist yaw 0": {
+   "min_mm": 1.3,
+   "closest": [
+    {
+     "robot_part": "finger_0",
+     "nearest": "evap_tray",
+     "mm": 1.3,
+     "frame": 37,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "evap_tray",
+     "mm": 1.3,
+     "frame": 37,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "placed carrier",
+     "mm": 3.3,
+     "frame": 44,
+     "phase": "up"
+    }
+   ]
+  },
+  "far (carrier 8), wrist yaw 180": {
+   "min_mm": 0.0,
+   "closest": [
+    {
+     "robot_part": "camera",
+     "nearest": "evap_transfer_arm",
+     "mm": 0.0,
+     "frame": 35,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "evap_tray",
+     "mm": 1.3,
+     "frame": 37,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "evap_tray",
+     "mm": 1.3,
+     "frame": 37,
+     "phase": "down"
+    }
+   ]
+  }
+ },
+ "ik": [
+  {
+   "station": "evaporator near (carrier 1), wrist yaw 180",
+   "via": [
+    404.3,
+    -300.0,
+    1250.0
+   ],
+   "pos_err_mm": 1.1368683772161603e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    88.9,
+    -128.6,
+    126.0,
+    -87.4,
+    -90.0,
+    -91.1
+   ],
+   "wrist_dist_mm": 566.0686284370892,
+   "tag": "",
+   "margin_deg": 53.970292329614225
+  },
+  {
+   "station": "evaporator near (carrier 1), wrist yaw 180",
+   "via": [
+    404.3,
+    0.0,
+    1169.2
+   ],
+   "pos_err_mm": 2.363602992212212e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    89.4,
+    -94.7,
+    113.8,
+    -109.1,
+    -90.0,
+    -90.6
+   ],
+   "wrist_dist_mm": 670.9444827144549,
+   "tag": "",
+   "margin_deg": 66.23590026621255
+  },
+  {
+   "station": "evaporator near (carrier 1), wrist yaw 180",
+   "via": [
+    404.3,
+    0.0,
+    1009.2
+   ],
+   "pos_err_mm": 6.134009761387627e-14,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    89.4,
+    -86.6,
+    124.1,
+    -127.5,
+    -90.0,
+    -90.6
+   ],
+   "wrist_dist_mm": 583.2379436307177,
+   "tag": "",
+   "margin_deg": 55.942119870902346
+  },
+  {
+   "station": "evaporator near (carrier 1), wrist yaw 180",
+   "via": [
+    404.3,
+    -300.0,
+    1250.0
+   ],
+   "pos_err_mm": 2.4116620165382783e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    89.0,
+    -128.3,
+    125.9,
+    -87.6,
+    -90.0,
+    -89.5
+   ],
+   "wrist_dist_mm": 566.9132235811338,
+   "tag": " (dock off +9,+9 mm, +1.5 deg)",
+   "margin_deg": 54.06703136008089
+  },
+  {
+   "station": "evaporator near (carrier 1), wrist yaw 180",
+   "via": [
+    404.3,
+    0.0,
+    1169.2
+   ],
+   "pos_err_mm": 4.54791120663974e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    88.8,
+    -94.7,
+    113.8,
+    -109.1,
+    -90.0,
+    -89.7
+   ],
+   "wrist_dist_mm": 670.9688444511627,
+   "tag": " (dock off +9,+9 mm, +1.5 deg)",
+   "margin_deg": 66.23882237577251
+  },
+  {
+   "station": "evaporator near (carrier 1), wrist yaw 180",
+   "via": [
+    404.3,
+    0.0,
+    1009.2
+   ],
+   "pos_err_mm": 1.965114913681114e-13,
+   "rot_err_deg": 1.2074182697257333e-06,
+   "q_deg": [
+    88.8,
+    -86.6,
+    124.1,
+    -127.5,
+    -90.0,
+    -89.7
+   ],
+   "wrist_dist_mm": 583.26596868817,
+   "tag": " (dock off +9,+9 mm, +1.5 deg)",
+   "margin_deg": 55.94534789673055
+  },
+  {
+   "station": "evaporator near (carrier 1), wrist yaw 180",
+   "via": [
+    404.3,
+    -300.0,
+    1250.0
+   ],
+   "pos_err_mm": 0.0,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    88.7,
+    -128.9,
+    126.1,
+    -87.2,
+    -90.0,
+    -92.8
+   ],
+   "wrist_dist_mm": 565.351871604503,
+   "tag": " (dock off -9,-9 mm, -1.5 deg)",
+   "margin_deg": 53.888215813132945
+  },
+  {
+   "station": "evaporator near (carrier 1), wrist yaw 180",
+   "via": [
+    404.3,
+    0.0,
+    1169.2
+   ],
+   "pos_err_mm": 1.1508281223880857e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    90.1,
+    -94.7,
+    113.8,
+    -109.1,
+    -90.0,
+    -91.4
+   ],
+   "wrist_dist_mm": 671.0588811605359,
+   "tag": " (dock off -9,-9 mm, -1.5 deg)",
+   "margin_deg": 66.24962233196263
+  },
+  {
+   "station": "evaporator near (carrier 1), wrist yaw 180",
+   "via": [
+    404.3,
+    0.0,
+    1009.2
+   ],
+   "pos_err_mm": 1.6176496780723286e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    90.1,
+    -86.6,
+    124.0,
+    -127.5,
+    -90.0,
+    -91.4
+   ],
+   "wrist_dist_mm": 583.3695415343958,
+   "tag": " (dock off -9,-9 mm, -1.5 deg)",
+   "margin_deg": 55.957278064929504
+  },
+  {
+   "station": "evaporator near (carrier 1), wrist yaw 180",
+   "via": [
+    404.3,
+    -300.0,
+    1250.0
+   ],
+   "pos_err_mm": 5.684341886080802e-14,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    89.0,
+    -126.3,
+    125.2,
+    -88.9,
+    -90.0,
+    -89.5
+   ],
+   "wrist_dist_mm": 573.1959340003908,
+   "tag": " (dock off +9,-9 mm, +1.5 deg)",
+   "margin_deg": 54.7874661921623
+  },
+  {
+   "station": "evaporator near (carrier 1), wrist yaw 180",
+   "via": [
+    404.3,
+    0.0,
+    1169.2
+   ],
+   "pos_err_mm": 2.15962814269458e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    88.8,
+    -92.9,
+    112.2,
+    -109.2,
+    -90.0,
+    -89.7
+   ],
+   "wrist_dist_mm": 684.2120747631084,
+   "tag": " (dock off +9,-9 mm, +1.5 deg)",
+   "margin_deg": 67.83342891265973
+  },
+  {
+   "station": "evaporator near (carrier 1), wrist yaw 180",
+   "via": [
+    404.3,
+    0.0,
+    1009.2
+   ],
+   "pos_err_mm": 1.8733272283218186e-13,
+   "rot_err_deg": 1.2074182697257333e-06,
+   "q_deg": [
+    88.8,
+    -85.0,
+    122.3,
+    -127.3,
+    -90.0,
+    -89.7
+   ],
+   "wrist_dist_mm": 598.4531420732303,
+   "tag": " (dock off +9,-9 mm, +1.5 deg)",
+   "margin_deg": 57.699568479807304
+  },
+  {
+   "station": "evaporator near (carrier 1), wrist yaw 180",
+   "via": [
+    404.3,
+    -300.0,
+    1250.0
+   ],
+   "pos_err_mm": 1.6077746776921858e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    88.5,
+    -131.0,
+    126.8,
+    -85.8,
+    -90.0,
+    -93.0
+   ],
+   "wrist_dist_mm": 559.5251048215059,
+   "tag": " (dock off -9,+9 mm, -1.5 deg)",
+   "margin_deg": 53.22165603893249
+  },
+  {
+   "station": "evaporator near (carrier 1), wrist yaw 180",
+   "via": [
+    404.3,
+    0.0,
+    1169.2
+   ],
+   "pos_err_mm": 2.30362348809663e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    90.0,
+    -96.4,
+    115.3,
+    -108.9,
+    -90.0,
+    -91.5
+   ],
+   "wrist_dist_mm": 657.9318069865294,
+   "tag": " (dock off -9,+9 mm, -1.5 deg)",
+   "margin_deg": 64.680736129269
+  },
+  {
+   "station": "evaporator near (carrier 1), wrist yaw 180",
+   "via": [
+    404.3,
+    0.0,
+    1009.2
+   ],
+   "pos_err_mm": 2.1454555192356367e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    90.0,
+    -88.2,
+    125.8,
+    -127.6,
+    -90.0,
+    -91.5
+   ],
+   "wrist_dist_mm": 568.2202589226398,
+   "tag": " (dock off -9,+9 mm, -1.5 deg)",
+   "margin_deg": 54.21678858786572
+  },
+  {
+   "station": "evaporator far (carrier 8), wrist yaw 0",
+   "via": [
+    740.3,
+    -300.0,
+    1250.0
+   ],
+   "pos_err_mm": 1.1368683772161603e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    32.2,
+    -128.6,
+    126.0,
+    -87.4,
+    -90.0,
+    32.2
+   ],
+   "wrist_dist_mm": 566.0686284370892,
+   "tag": "",
+   "margin_deg": 53.970292329614225
+  },
+  {
+   "station": "evaporator far (carrier 8), wrist yaw 0",
+   "via": [
+    740.3,
+    0.0,
+    1169.2
+   ],
+   "pos_err_mm": 1.2917427159729434e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    58.7,
+    -94.7,
+    113.8,
+    -109.1,
+    -90.0,
+    58.7
+   ],
+   "wrist_dist_mm": 670.9444827144553,
+   "tag": "",
+   "margin_deg": 66.23590026621258
+  },
+  {
+   "station": "evaporator far (carrier 8), wrist yaw 0",
+   "via": [
+    740.3,
+    0.0,
+    1009.2
+   ],
+   "pos_err_mm": 2.29752053817969e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    58.7,
+    -86.6,
+    124.1,
+    -127.5,
+    -90.0,
+    58.7
+   ],
+   "wrist_dist_mm": 583.2379436307177,
+   "tag": "",
+   "margin_deg": 55.942119870902346
+  },
+  {
+   "station": "evaporator far (carrier 8), wrist yaw 0",
+   "via": [
+    740.3,
+    -300.0,
+    1250.0
+   ],
+   "pos_err_mm": 0.0,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    31.2,
+    -129.5,
+    126.3,
+    -86.8,
+    -90.0,
+    32.7
+   ],
+   "wrist_dist_mm": 563.6290212717778,
+   "tag": " (dock off +9,+9 mm, +1.5 deg)",
+   "margin_deg": 53.691005166562846
+  },
+  {
+   "station": "evaporator far (carrier 8), wrist yaw 0",
+   "via": [
+    740.3,
+    0.0,
+    1169.2
+   ],
+   "pos_err_mm": 3.6859757170128e-14,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    57.8,
+    -95.2,
+    114.2,
+    -109.0,
+    -90.0,
+    59.3
+   ],
+   "wrist_dist_mm": 667.3069826551753,
+   "tag": " (dock off +9,+9 mm, +1.5 deg)",
+   "margin_deg": 65.80004578119716
+  },
+  {
+   "station": "evaporator far (carrier 8), wrist yaw 0",
+   "via": [
+    740.3,
+    0.0,
+    1009.2
+   ],
+   "pos_err_mm": 1.1399338232112204e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    57.8,
+    -87.0,
+    124.5,
+    -127.5,
+    -90.0,
+    59.3
+   ],
+   "wrist_dist_mm": 579.04974665909,
+   "tag": " (dock off +9,+9 mm, +1.5 deg)",
+   "margin_deg": 55.46006645227578
+  },
+  {
+   "station": "evaporator far (carrier 8), wrist yaw 0",
+   "via": [
+    740.3,
+    -300.0,
+    1250.0
+   ],
+   "pos_err_mm": 1.2710574864626038e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    33.3,
+    -127.8,
+    125.7,
+    -88.0,
+    -90.0,
+    31.8
+   ],
+   "wrist_dist_mm": 568.5992709256685,
+   "tag": " (dock off -9,-9 mm, -1.5 deg)",
+   "margin_deg": 54.26022656938207
+  },
+  {
+   "station": "evaporator far (carrier 8), wrist yaw 0",
+   "via": [
+    740.3,
+    0.0,
+    1169.2
+   ],
+   "pos_err_mm": 1.2074678900700582e-13,
+   "rot_err_deg": 1.2074182697257333e-06,
+   "q_deg": [
+    59.6,
+    -94.2,
+    113.3,
+    -109.1,
+    -90.0,
+    58.1
+   ],
+   "wrist_dist_mm": 674.6399684550511,
+   "tag": " (dock off -9,-9 mm, -1.5 deg)",
+   "margin_deg": 66.67962706747147
+  },
+  {
+   "station": "evaporator far (carrier 8), wrist yaw 0",
+   "via": [
+    740.3,
+    0.0,
+    1009.2
+   ],
+   "pos_err_mm": 1.7665955924761578e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    59.6,
+    -86.1,
+    123.6,
+    -127.5,
+    -90.0,
+    58.1
+   ],
+   "wrist_dist_mm": 587.4853930462195,
+   "tag": " (dock off -9,-9 mm, -1.5 deg)",
+   "margin_deg": 56.431727078819655
+  },
+  {
+   "station": "evaporator far (carrier 8), wrist yaw 0",
+   "via": [
+    740.3,
+    -300.0,
+    1250.0
+   ],
+   "pos_err_mm": 2.2737367544323206e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    34.0,
+    -127.4,
+    125.6,
+    -88.2,
+    -90.0,
+    35.5
+   ],
+   "wrist_dist_mm": 569.8301498846092,
+   "tag": " (dock off +9,-9 mm, +1.5 deg)",
+   "margin_deg": 54.4013320377096
+  },
+  {
+   "station": "evaporator far (carrier 8), wrist yaw 0",
+   "via": [
+    740.3,
+    0.0,
+    1169.2
+   ],
+   "pos_err_mm": 8.286285683669014e-14,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    58.7,
+    -93.4,
+    112.6,
+    -109.2,
+    -90.0,
+    60.2
+   ],
+   "wrist_dist_mm": 680.5959437144669,
+   "tag": " (dock off +9,-9 mm, +1.5 deg)",
+   "margin_deg": 67.39678079534725
+  },
+  {
+   "station": "evaporator far (carrier 8), wrist yaw 0",
+   "via": [
+    740.3,
+    0.0,
+    1009.2
+   ],
+   "pos_err_mm": 1.361746658194826e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    58.7,
+    -85.4,
+    122.8,
+    -127.4,
+    -90.0,
+    60.2
+   ],
+   "wrist_dist_mm": 594.3154369577265,
+   "tag": " (dock off +9,-9 mm, +1.5 deg)",
+   "margin_deg": 57.22063948716992
+  },
+  {
+   "station": "evaporator far (carrier 8), wrist yaw 0",
+   "via": [
+    740.3,
+    -300.0,
+    1250.0
+   ],
+   "pos_err_mm": 3.9382275817135387e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    30.3,
+    -129.8,
+    126.4,
+    -86.6,
+    -90.0,
+    28.8
+   ],
+   "wrist_dist_mm": 562.6785755277974,
+   "tag": " (dock off -9,+9 mm, -1.5 deg)",
+   "margin_deg": 53.58225453402921
+  },
+  {
+   "station": "evaporator far (carrier 8), wrist yaw 0",
+   "via": [
+    740.3,
+    0.0,
+    1169.2
+   ],
+   "pos_err_mm": 2.3702282297232566e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    58.7,
+    -95.9,
+    114.9,
+    -109.0,
+    -90.0,
+    57.2
+   ],
+   "wrist_dist_mm": 661.557061808333,
+   "tag": " (dock off -9,+9 mm, -1.5 deg)",
+   "margin_deg": 65.11287737025266
+  },
+  {
+   "station": "evaporator far (carrier 8), wrist yaw 0",
+   "via": [
+    740.3,
+    0.0,
+    1009.2
+   ],
+   "pos_err_mm": 1.2751777578246174e-13,
+   "rot_err_deg": 0.0,
+   "q_deg": [
+    58.7,
+    -87.7,
+    125.3,
+    -127.6,
+    -90.0,
+    57.2
+   ],
+   "wrist_dist_mm": 572.4139638705946,
+   "tag": " (dock off -9,+9 mm, -1.5 deg)",
+   "margin_deg": 54.69771800056104
+  }
+ ]
+}

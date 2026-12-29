@@ -1,0 +1,70 @@
+{
+  "generated_utc": "2026-12-29T03:25:16Z",
+  "git_commit": "474bb38432fbd54b2e1d64c35f17038ba990c213",
+  "git_dirty": false,
+  "sources": [
+    "design/substrate/catalyst-module/fit/fit.py",
+    "design/substrate/catalyst-module/fit/arrangements.py",
+    "design/substrate/catalyst-module/fit/reach.py",
+    "design/lab-layout/layout.py",
+    "design/lab-layout/check_layout.py",
+    "design/lab-layout/out/plan_lab.json",
+    "design/growth/options/cad/out/info_c.json",
+    "design/substrate/cad/model.py",
+    "design/robotics/cad/model.py"
+  ],
+  "command": "CNT_VENDOR_CAD=off python design/substrate/catalyst-module/fit/fit.py; CNT_VENDOR_CAD=off python design/substrate/catalyst-module/fit/reach.py; CNT_VENDOR_CAD=off python design/substrate/catalyst-module/fit/reach.py --finger-detail (Python 3.12 venv with CadQuery, issue 84, 2026-12-29)",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "shapely": "2.2.0",
+    "trimesh": "5.2.6",
+    "python-fcl": "0.7.0.11",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5"
+  },
+  "files": [
+    {
+      "path": "evap_parts.json",
+      "bytes": 7470,
+      "sha256": "096135747bc1f51647b4cb23c92d90a9707bd08da00512dc4687d6b28902acf5"
+    },
+    {
+      "path": "finger_detail.json",
+      "bytes": 1723,
+      "sha256": "e523275fc6179b2f6be4bba67c82edd4c4b3cba2e03a33ca5345c142f31a0ef2"
+    },
+    {
+      "path": "fit.json",
+      "bytes": 39626,
+      "sha256": "89f99452c468e6759dcb0e49c680c6109deaab8f6538fec9728fa4da7aca4ce9"
+    },
+    {
+      "path": "fit.md",
+      "bytes": 11185,
+      "sha256": "114e30f91acbc1827b4085136175bc2b72e830e4ce442c12b6da94766ef7891a"
+    },
+    {
+      "path": "plan_fit.json",
+      "bytes": 18262,
+      "sha256": "8b311878593e4ba7b723f444dac81048e985762e5a21938232571c86a906e584"
+    },
+    {
+      "path": "plan_fit.png",
+      "bytes": 99290,
+      "sha256": "472c3844f0670b18f74eb0c6bdffa993a0926f1fc0430c28ed9f910b48b6d1a6"
+    },
+    {
+      "path": "reach.json",
+      "bytes": 17913,
+      "sha256": "a09165eed5751bc0c06be57e454db711626bd758f5f6c2cdb5e57e0c13c107d1"
+    },
+    {
+      "path": "reach.md",
+      "bytes": 6674,
+      "sha256": "3669abb5cd02ae57a454ad261d885cb2641b87f020e8103bf99306370fd07c8d"
+    }
+  ]
+}

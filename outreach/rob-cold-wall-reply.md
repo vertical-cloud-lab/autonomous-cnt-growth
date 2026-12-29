@@ -1,62 +1,59 @@
-# Draft reply to Rob's cold-wall comment on the v4 video (2:14)
+# Questions for Rob after the call of 2026-12-28 (cold wall and catalyst)
 
-Draft only, for Sterling to edit and send. Nothing here has been sent. Written by the agent run for issue 84
-(child 1), 2026-12-15. There are two versions: an email with the questions, and a short reply for the video's
-comment thread that points to the email.
+Draft only, for Sterling to edit and send, or to bring to the meeting in early January. Nothing here has been sent.
+Updated by the issue 84 run of 2026-12-29: the call answered "what went wrong" and part of "which systems", so
+those questions are cut. The first version (2026-12-15, a reply to Rob's comment on the v4 video at 2:14, with five
+questions and a short comment-thread reply) is in this file's git history.
 
-Rob's comment: "I'm concerned about having a cold wall reactor for the carbon nanotube growth. I know the optics
-are nice, but the cold wall reactors are kind of tough to deal with. We've had a lot of problems with them in the
-past. … Cold wall reactors are pretty tricky compared to hot wall furnaces."
+**What Rob has answered** (relayed by Sterling, a paraphrase, not a quote): his group had a lot of trouble with
+cold-wall systems across different low-pressure CVD setups. Material deposited where it shouldn't, even on the
+wires, which could cause shorts, and plasma arcing came up. In other facilities he has seen, cold-wall furnaces
+often sat idle much more than hot-wall ones. He really liked depositing the catalyst by e-beam in place, so the
+closed loop can change it along with the growth conditions.
 
-## Email
+## Email (or the list for the meeting)
 
-Subject: Cold wall: what changed, and five questions
-
----
-
-Thanks, Rob. This changed the design.
-
-Since v4 a tube furnace preheats the gas, which the cold-wall cell barely heats. In our model that raises acetylene at the catalyst from 29 to 576 ppm (gas at 750 °C); we haven't measured it yet.
-
-The closest failure in the cold-wall papers was a sample heated only from below: sparse, unaligned forests until a top heater was added (de Villoria et al. 2009). So we now propose a hot-wall baseline: a tube furnace like yours, with a camera slot and a load lock. The cold-wall cell, heated from both sides, stays as the challenger. A small test in your lab would decide.
-
-About your group's cold-wall systems:
-1. Which systems, and what heated the sample?
-2. Was it heated only from below?
-3. Was the gas preheated, and to what temperature?
-4. What went wrong?
-5. How did you measure substrate temperature, and how far off the setpoint was it?
-
-Could we try the camera through the end of your tube furnace?
+Subject: Cold wall and e-beam catalyst: four questions
 
 ---
 
-## Short reply for the comment thread
+Thanks for the call, Rob. Two things changed.
+
+The hot-wall tube stays our proposed baseline. Your deposits on the wires match the parts our cold-wall cell would put in the gas: its heater, leads and thermocouple. The tube has none.
+
+We'd propose the e-beam evaporator as its own module that the robot serves, so the loop can choose each coupon's Fe and Al2O3.
+
+Four questions:
+1. Where did deposits build up in those systems, and after how many runs did they cause trouble?
+2. Was the arcing from a plasma or from the heater's supply, and at what pressure?
+3. How long do your coupons wait in air between e-beam and growth? Has the wait ever changed forest height?
+4. In our simulation, ten pre-made films did as well as choosing each coupon's film. Which catalyst questions would need films chosen per coupon: Fe under 1 nm, thin Al2O3, wedges, or the anneal?
+
+Could we still try the camera through the end of your tube furnace?
 
 ---
 
-Thanks, Rob, this changed the design. We now propose a hot-wall tube furnace with a camera slot and a load lock as the baseline. The cold-wall cell, heated from both sides, becomes the challenger. I'll email you a few questions about your group's cold-wall systems: what heated the sample, what went wrong and how you measured its temperature.
+## Notes for Sterling (not part of the message)
 
----
-
-## Notes for Sterling (not part of either message)
-
-- **Sources:** the acetylene numbers are ping J's coupled model, BYU recipe A at 1200 sccm with the button at
-  950 °C and the gas leaving the preheat tube at 750 °C
-  ([`simulation/coupled-cht/README.md`](../simulation/coupled-cht/README.md), "Cantera in the loop"). The
-  literature and questions are from
-  [`research/edison/2026-12-15-cold-vs-hot-wall/README.md`](../research/edison/2026-12-15-cold-vs-hot-wall/README.md),
-  sections 3 and 6. The design is in [`design/growth/options/`](../design/growth/options/README.md); the test in
-  Rob's lab is POC-301's stage C (cell layout, preheat sweep, coupon thermocouple) and the camera question is
-  POC-IS-01's stage T (looking in through the end of his tube, no change to his furnace).
-- **What "propose" means here:** DEC-340 is agent-proposed. DEC-301 (today's cell) stays Rob's and Sterling's
-  to settle.
-- **If Rob asks what the model says about the three layouts** (added by the retry run, after the coupled model
-  ran on B and C; simulated, coarse mesh, unmeasured;
-  [`simulation/coupled-cht/options/`](../simulation/coupled-cht/options/README.md)): across a 15 mm coupon, the
-  hot-wall tube holds 1.9 K, today's cell 12.1 K and the cell heated from both sides 33.6 K. The hot-wall tube's
-  2 in. preheater keeps the gas 4.2 s at 750 °C, and at 850 and 950 °C the model has it over-cracking the feed,
-  so its useful preheat is off to 750 °C. Neither number changes the email above.
-- **Cringe-filter** (0.2.0, `cringe-filter lint`): the email has 0 findings in the `email` context (170 words,
-  at its budget); the short reply has 0 findings in the `message` context (58 words). The first draft had 281
-  words, bold headings and an "X, not Y" sentence; all three are gone.
+- **Cut, because Rob answered them:** "What went wrong?" (deposits, shorts, arcing, idle time) and most of
+  "Which systems?" (several low-pressure CVD setups).
+- **Cut, because they matter less with the hot-wall tube as the baseline:** "Was it heated only from below?",
+  "Was the gas preheated?" and "How did you measure substrate temperature?". They tested today's cold-wall cell
+  against de Villoria et al. 2009 (RISK-342). Ask them only if Rob wants to keep the cold-wall cell in play (DEC-301
+  stays his and Sterling's).
+- **Why these four:** question 1 sets how often a cold-wall cell would need cleaning, the one number the downtime
+  sweep had to assume ([`design/growth/options/cold-wall-experience/README.md`](../design/growth/options/cold-wall-experience/README.md),
+  section 3). Question 2 checks the claim that arcing does not carry over to a near-atmospheric, plasma-free cell
+  (section 2). Questions 3 and 4 are the catalyst study's open inputs: no controlled study of air exposure between
+  deposition and growth was found, and in the twin per-coupon films found no taller forest than ten lots (72 %
+  against 69 % of the tallest after 140 runs), so the evaporator's case rests on catalyst questions that ten films
+  cannot answer, which Rob is best placed to name
+  ([`design/substrate/catalyst-module/README.md`](../design/substrate/catalyst-module/README.md), sections 4 and 6).
+- **The room:** the fit check puts option C and the evaporator in about 8.4 × 5.1 m, against the 6.0 × 4.65 m
+  drawn for Rob's lab (C alone needs about 6.0 × 5.1 m), and the evaporator adds a 208 V three-phase circuit
+  ([`design/substrate/catalyst-module/README.md`](../design/substrate/catalyst-module/README.md), section 5). Worth
+  raising in person if Rob's lab is the room.
+- **The camera question** is POC-IS-01's stage T (looking in through the end of his tube, no change to his
+  furnace), still open from the first version.
+- **Cringe-filter** (0.2.0, `cringe-filter lint --context email`): 0 findings on the message (166 words, against the
+  email context's 170-word budget).

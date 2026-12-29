@@ -151,6 +151,22 @@ the row is instrument data only. Any other entry is a fact from the repo, with i
 | Signs | NFPA 704 placard and hazard signs on the door (REQ-930) | To check | Facilities to supply |
 | Eyewash and safety shower | No corrosive liquids at the instrument (isopropanol only, for optics; [`maintenance.csv`](../../tools/maintenance.csv)), so the repo sets no need; EHS decides | Nearest of each and walking distance: to measure | Facilities to supply |
 
+## 11. Only if the catalyst evaporator is funded (DEC-204, agent-proposed)
+
+Added 2026-12-29 (issue 84) from the fit check in
+[`design/substrate/catalyst-module/fit/`](../substrate/catalyst-module/fit/README.md), which puts option C's hot-wall
+module (DEC-340) and the robot-served e-beam evaporator (`design/substrate/`) into this plan. Nothing here is in the
+baseline; the rows above stay as they are until Sterling and Rob decide.
+
+| Item | Instrument needs (source) | Rob's lab | Tidy room |
+|---|---|---|---|
+| Floor plan | About 8.4 × 5.1 m (42.7 m²) for option C and the evaporator; about 6.0 × 5.1 m for option C alone (RISK-343) | Facilities to supply | Facilities to supply |
+| 208 V three-phase | One circuit for the e-beam supply (Telemark ST-6, SB17): 198 to 220 V AC three-phase, 23 A, at the evaporator's rack; Facilities sizes the breaker | Is three-phase power in the room? Facilities to supply | Facilities to supply |
+| 120 V | Two more 20 A circuits at the evaporator (its chiller alone on one; the scroll pump, turbo controller, sweep, gauges and crystal monitor on the other) | Facilities to supply | Facilities to supply |
+| Floor load | About 306 kg on the evaporator's 0.61 m² frame (5.0 kPa), the rack about 150 kg; a typical lab floor is rated near 4.8 kPa (an assumption), so a spreader plate or the room's rating decides | Rated live load: Facilities to supply | Facilities to supply |
+| Nitrogen and compressed air | Dry nitrogen to vent the load lock and chamber; compressed air for the gate valve, lid and shutter (SB33, SB44, SB48, SB23) | House nitrogen or air at the instrument? (question 12) | Facilities to supply |
+| X-rays | A 10 kV e-beam gun (RISK-201, RISK-205): a dose survey at first power-up with BYU Radiation Safety | none needed | none needed |
+
 ## Questions for Facilities
 
 For Rob's lab and for any room Facilities can suggest for the instrument alone:
@@ -165,7 +181,8 @@ For Rob's lab and for any room Facilities can suggest for the instrument alone:
    four 1/2 in. anchors? Are pumps, elevators or air handlers nearby?
 5. Electrical: how much spare capacity does the room's panel have? Can it take seven dedicated 20 A circuits (six
    at 120 V, and one at 208 V for the robot's charger) and a lockable disconnect near the instrument? Which
-   receptacle types are there now?
+   receptacle types are there now? If the catalyst evaporator is funded (section 11): is 208 V three-phase
+   available for a 23 A load, and two more 120 V circuits?
 6. Is the building on emergency or standby power, and are the lab exhaust fans on it?
 7. Cooling: is there process cooling water in or near the room (supply temperature, pressure difference between
    supply and return, pipe size, a drain)? If not, can the room's air conditioning take a small chiller's heat?
