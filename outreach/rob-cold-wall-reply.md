@@ -27,7 +27,7 @@ Four questions:
 1. Where did deposits build up in those systems, and after how many runs did they cause trouble?
 2. Was the arcing from a plasma or from the heater's supply, and at what pressure?
 3. How long do your coupons wait in air between e-beam and growth? Has the wait ever changed forest height?
-4. Which catalyst settings should the loop choose per coupon: Fe thickness, Al2O3 thickness, or the anneal too?
+4. In our simulation, ten pre-made films did as well as choosing each coupon's film. Which catalyst questions would need films chosen per coupon: Fe under 1 nm, thin Al2O3, wedges, or the anneal?
 
 Could we still try the camera through the end of your tube furnace?
 
@@ -45,14 +45,15 @@ Could we still try the camera through the end of your tube furnace?
   sweep had to assume ([`design/growth/options/cold-wall-experience/README.md`](../design/growth/options/cold-wall-experience/README.md),
   section 3). Question 2 checks the claim that arcing does not carry over to a near-atmospheric, plasma-free cell
   (section 2). Questions 3 and 4 are the catalyst study's open inputs: no controlled study of air exposure between
-  deposition and growth was found, and the twin's comparison of per-coupon thickness against pre-made lots
-  depends on which settings the loop may choose
-  ([`design/substrate/catalyst-module/README.md`](../design/substrate/catalyst-module/README.md)).
+  deposition and growth was found, and in the twin per-coupon films found no taller forest than ten lots (72 %
+  against 69 % of the tallest after 140 runs), so the evaporator's case rests on catalyst questions that ten films
+  cannot answer, which Rob is best placed to name
+  ([`design/substrate/catalyst-module/README.md`](../design/substrate/catalyst-module/README.md), sections 4 and 6).
 - **The room:** the fit check puts option C and the evaporator in about 8.4 × 5.1 m, against the 6.0 × 4.65 m
   drawn for Rob's lab (C alone needs about 6.0 × 5.1 m), and the evaporator adds a 208 V three-phase circuit
   ([`design/substrate/catalyst-module/README.md`](../design/substrate/catalyst-module/README.md), section 5). Worth
   raising in person if Rob's lab is the room.
 - **The camera question** is POC-IS-01's stage T (looking in through the end of his tube, no change to his
   furnace), still open from the first version.
-- **Cringe-filter** (0.2.0, `cringe-filter lint --context email`): 0 findings on the message (150 words, against the
+- **Cringe-filter** (0.2.0, `cringe-filter lint --context email`): 0 findings on the message (166 words, against the
   email context's 170-word budget).
