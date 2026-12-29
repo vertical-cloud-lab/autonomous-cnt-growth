@@ -1,0 +1,67 @@
+{
+ "job_id": "16646278",
+ "array_task": "11",
+ "restart": null,
+ "partition": "m12",
+ "qos": "normal",
+ "node_type": {
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus": "1",
+  "constraint": "zen3"
+ },
+ "start_utc": "2026-12-23T04:19:36Z",
+ "end_utc": "2026-12-26T00:33:15Z",
+ "commit": "d3341fc5bd17f4af417cb5dfe85bb18428181d53",
+ "command": "python -m twin.bench ids <job 11 of twin-window-1y-qnipv> --slice twin-window-1y-qnipv-11 --workers 1 --hours 69.68",
+ "pin": "portable",
+ "env_lock": {
+  "path": "twin/out/bench/slices/twin-window-1y-qnipv/job-11/env-lock.txt",
+  "sha256": "a55daec11b1f95fae8421bf3b54a4d85f098e83b2adfafd4bb60d79ea576dcf2"
+ },
+ "seeds": "every row records its seeds (row['seeds'], row['cfg']['seed']); see twin/seeding.py",
+ "inputs": [
+  {
+   "path": "twin/requirements.txt",
+   "bytes": 742,
+   "sha256": "032a8f9ba9219ff0627f0f50daec6bdf14954bbaa5b1e8f85a7ce23ba776f7aa"
+  },
+  {
+   "path": "simulation/campaign/out/truth_max.json",
+   "bytes": 629,
+   "sha256": "66ef4daa372772bd90bf8954181038392efef8342db423a2e9906e80aecafd6b"
+  },
+  {
+   "path": "twin/out/checks/gpcheck.json",
+   "bytes": 1796,
+   "sha256": "c854bc7b0f48e26eeb10187b68f145ddd47c1e564294bf92dd0009e8f88a5cdb"
+  },
+  {
+   "path": "twin/orc/twin_slices.sbatch",
+   "bytes": 5024,
+   "sha256": "16b6a60f5da9e91554ab08b5f0d52ba42b94bdc7f0058c7f362a5052ed0c91b6"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "twin/out/bench/slices/twin-window-1y-qnipv/job-11/env-lock.txt",
+   "bytes": 2886,
+   "sha256": "a55daec11b1f95fae8421bf3b54a4d85f098e83b2adfafd4bb60d79ea576dcf2"
+  },
+  {
+   "path": "twin/out/bench/slices/twin-window-1y-qnipv/job-11/gpcheck.json",
+   "bytes": 3202,
+   "sha256": "c0a68379be3e49f5a8c85311f4f7f1171a514d52ea6199131a6854014db32def"
+  },
+  {
+   "path": "twin/out/bench/slices/twin-window-1y-qnipv/job-11/ids.log",
+   "bytes": 652,
+   "sha256": "4efa6c848b8bfb839c1d7f6c6745d8e5ffb0201406d44b231eeeb0366b3075f4"
+  },
+  {
+   "path": "twin/out/bench/runs/initial_twin_window.slice-twin-window-1y-qnipv-11.jsonl",
+   "bytes": 17387,
+   "sha256": "e16a8490b16a829eeb38ebe72ae6c828c96509de99da4dd048344ad63eb83b21"
+  }
+ ],
+ "dropped": "nothing: rows are complete records (no checkpoints, no intermediate files)"
+}

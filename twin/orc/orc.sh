@@ -48,7 +48,8 @@
 # zen3 for m12's AMD nodes), THROTTLE (most array tasks at once), HOURS (else TIME less the longest row on ORC and
 # 15 min), ORC_FACTOR (an ORC core's time over the runner's, 1.5; the smoke job's GP check measures it), TWIN_CROSS_CPU
 # (1: accept a node of another CPU model where only torch's arithmetic differs; BRIEF.md step 2),
-# REPO (~/autonomous-cnt-growth), RUN_DIR, TWIN_ENV (cnt-twin).
+# REPO (~/autonomous-cnt-growth), RUN_DIR, TWIN_ENV (cnt-twin), TIERS (only those tiers' jobs, for a plan whose jobs
+# carry one: submitted, and given worktrees), JOBS (only those plan jobs, e.g. a smoke job: JOBS=30), TWIN_SPARSE (1 or a patterns file: sparse job worktrees, add_worktree).
 # submit is safe to repeat and is how a task that failed, was cancelled or hit its limit gets its runs done.
 
 set -eo pipefail
@@ -75,6 +76,24 @@ scrub() {
 ensure_repo() {  # a partial clone: every branch's history, file contents fetched when a checkout needs them
     [ -d "$REPO/.git" ] || git clone -q --filter=blob:none \
         https://github.com/vertical-cloud-lab/autonomous-cnt-growth.git "$REPO"
+}
+
+add_worktree() {  # PATH COMMIT: a detached worktree of REPO at COMMIT. TWIN_SPARSE=1 checks out everything but the
+    # folders the twin never reads (twin/orc/sparse-worktree.txt: CAD, media, the shop, the other simulations' cases),
+    # about a third of the repo's files, for the file-count limits of home and scratch (issue 72, 2026-12-29); or
+    # TWIN_SPARSE=<patterns file, relative to this checkout's root> (twin/orc/sparse-c70-rerun.txt also leaves out
+    # rows files, so twin.bench makes those run ids again). Git sees a sparse worktree as clean, so the code-tree
+    # check and the rows' seed records are the same.
+    local pat="${TWIN_SPARSE:-0}"
+    if [ "$pat" != 0 ]; then
+        [ "$pat" = 1 ] && pat="twin/orc/sparse-worktree.txt"
+        [ -f "$TOP/$pat" ] || die "TWIN_SPARSE: no patterns file $pat in this checkout"
+        git -C "$REPO" worktree add -q --no-checkout --detach "$1" "$2"
+        git -C "$1" sparse-checkout set --no-cone --stdin <"$TOP/$pat"
+        git -C "$1" read-tree -mu HEAD
+    else
+        git -C "$REPO" worktree add -q --detach "$1" "$2"
+    fi
 }
 
 need_run_dir() {
@@ -180,9 +199,10 @@ print(T.code_tree(sys.argv[1]))' "$commit" "$TOP/twin/ci" "$REPO")"
     fi
     d="$RUN_DIR/twin/$name"
     commit="$(cat "$d/commit")"
-    # one worktree a job, made here on the login node: a compute node can't fetch the files a checkout needs
+    # one worktree a job (only the TIERS asked for), made here on the login node: a compute node can't fetch the
+    # files a checkout needs; TWIN_SPARSE=1 makes them sparse (add_worktree)
     for k in $(python3 "$HERE/twin_orc.py" jobs "$d/$file"); do
-        [ -d "$d/jobs/job-$k" ] || git -C "$REPO" worktree add -q --detach "$d/jobs/job-$k" "$commit"
+        [ -d "$d/jobs/job-$k" ] || add_worktree "$d/jobs/job-$k" "$commit"
     done
     queued="$(squeue --me -h -r -o "%j %K" | awk -v n="cnt-twin-$name" '$1 == n && $2 ~ /^[0-9]+$/ {print $2}' |
         paste -sd, -)"

@@ -1,0 +1,162 @@
+{
+ "job_id": "16814079",
+ "array_task": "53",
+ "restart": null,
+ "partition": "m12",
+ "qos": "normal",
+ "node_type": {
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus": "1",
+  "constraint": "zen3"
+ },
+ "start_utc": "2026-12-29T02:06:48Z",
+ "end_utc": "2026-12-29T02:38:54Z",
+ "commit": "5efdedbc4d7e3f769692d55bf060787103c8cec0",
+ "command": "python -m twin.bench ids <job 53 of twin-fix-chain> --slice twin-fix-chain-53 --workers 1 --hours 71.50",
+ "pin": "portable",
+ "env_lock": {
+  "path": "twin/out/bench/slices/twin-fix-chain/job-53/env-lock.txt",
+  "sha256": "a55daec11b1f95fae8421bf3b54a4d85f098e83b2adfafd4bb60d79ea576dcf2"
+ },
+ "seeds": "every row records its seeds (row['seeds'], row['cfg']['seed']); see twin/seeding.py",
+ "inputs": [
+  {
+   "path": "twin/requirements.txt",
+   "bytes": 742,
+   "sha256": "032a8f9ba9219ff0627f0f50daec6bdf14954bbaa5b1e8f85a7ce23ba776f7aa"
+  },
+  {
+   "path": "simulation/campaign/out/truth_max.json",
+   "bytes": 629,
+   "sha256": "66ef4daa372772bd90bf8954181038392efef8342db423a2e9906e80aecafd6b"
+  },
+  {
+   "path": "twin/out/checks/gpcheck.json",
+   "bytes": 1796,
+   "sha256": "c854bc7b0f48e26eeb10187b68f145ddd47c1e564294bf92dd0009e8f88a5cdb"
+  },
+  {
+   "path": "twin/orc/twin_slices.sbatch",
+   "bytes": 10391,
+   "sha256": "733529e7652f6b0b7558ecd7e3cf2ca78f24279cad342d047ed6c4c16a930746"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "twin/out/bench/slices/twin-fix-chain/job-53/env-lock.txt",
+   "bytes": 2886,
+   "sha256": "a55daec11b1f95fae8421bf3b54a4d85f098e83b2adfafd4bb60d79ea576dcf2"
+  },
+  {
+   "path": "twin/out/bench/slices/twin-fix-chain/job-53/gpcheck.json",
+   "bytes": 3202,
+   "sha256": "1a0f1fa4f27fbc94dab9d9df70155dd911c0ef3c6513a1dc748f68d0fc64cc5a"
+  },
+  {
+   "path": "twin/out/bench/slices/twin-fix-chain/job-53/ids-16814108.log",
+   "bytes": 413,
+   "sha256": "363f058017900df643797d4f60e392797a7e549425076355bddc145eef8fd19e"
+  },
+  {
+   "path": "twin/out/bench/slices/twin-fix-chain/job-53/ids.log",
+   "bytes": 171,
+   "sha256": "bd8912e440de61e7baaad197487387323eb8ea4cb2eeeed9c32cca407baa51bf"
+  },
+  {
+   "path": "twin/out/bench/runs/fix_child6.slice-twin-fix-chain-53.jsonl",
+   "bytes": 18425,
+   "sha256": "5b2b65f791a731246490d7070f7f8ea79c3e6354e56ba9aa0fde685f6c621cfb"
+  },
+  {
+   "path": "<plan>/ckpt/twin_conventional+sparse_hybrid_s10_1y/DONE.json",
+   "bytes": 111,
+   "sha256": "70f320d16c31015c5ea11876ca927a4552ff664db6ece78964f772d3d0423ed2"
+  },
+  {
+   "path": "<plan>/ckpt/twin_conventional+sparse_hybrid_s11_1y/DONE.json",
+   "bytes": 111,
+   "sha256": "ad87c8a54a1e0b059e52239389c51e0e6ed1b9c6c41975a52f9ca8937e2d4ce9"
+  },
+  {
+   "path": "<plan>/ckpt/twin_conventional+sparse_hybrid_s12_1y/DONE.json",
+   "bytes": 111,
+   "sha256": "dab9551b625b98d850b438a007648965475de617bf9e65a30eedb3d5020485f0"
+  },
+  {
+   "path": "<plan>/ckpt/twin_conventional+sparse_hybrid_s14_1y/DONE.json",
+   "bytes": 111,
+   "sha256": "258ff944c4673afc254b390abf0d6e1607299b8918b3fe5bb144628f1cc80af0"
+  },
+  {
+   "path": "<plan>/ckpt/twin_conventional+sparse_hybrid_s15_1y/DONE.json",
+   "bytes": 111,
+   "sha256": "51f375f8d373768fcc9b9d7b257cf15483be8b8c1d9b937d31d75c63a8c5dabe"
+  },
+  {
+   "path": "<plan>/ckpt/twin_conventional+sparse_hybrid_s1_1y/DONE.json",
+   "bytes": 110,
+   "sha256": "10f15f721ae549aa4289929ed9f6aae5f1d049cd3fa830a8b1fcc5faffcf572f"
+  },
+  {
+   "path": "<plan>/ckpt/twin_conventional+sparse_hybrid_s2_1y/DONE.json",
+   "bytes": 110,
+   "sha256": "723c60654687f8e606fcf3d6a9ad09a3f194f4304d953ee56546fad0e570a52b"
+  },
+  {
+   "path": "<plan>/ckpt/twin_conventional+sparse_hybrid_s3_1y/DONE.json",
+   "bytes": 110,
+   "sha256": "aa5dbe324888bdb3b02cee89b090f0424acdb1143a56f27d390e92e4aaf418d1"
+  },
+  {
+   "path": "<plan>/ckpt/twin_conventional+sparse_hybrid_s5_1y/DONE.json",
+   "bytes": 110,
+   "sha256": "fbb257bfb44710839c15b7667a16c984057dd8e34023292d72f5edb4b1f449a2"
+  },
+  {
+   "path": "<plan>/ckpt/twin_conventional+sparse_hybrid_s6_1y/DONE.json",
+   "bytes": 110,
+   "sha256": "d2aed4a5f2cb188e4ac273de4a1b1a080d65aa1808345650464e44d6ca70d7c1"
+  },
+  {
+   "path": "<plan>/ckpt/twin_conventional+sparse_hybrid_s7_1y/DONE.json",
+   "bytes": 110,
+   "sha256": "b7534d95d770435134f2543344acd6ec8d4922c07e5709b984f39544efce7a31"
+  },
+  {
+   "path": "<plan>/ckpt/twin_conventional+sparse_hybrid_s8_1y/DONE.json",
+   "bytes": 110,
+   "sha256": "a5aa98f310243af171f4e65c08805ae2a007513cdb87927001d47db121fbc793"
+  },
+  {
+   "path": "<plan>/ckpt/twin_conventional+sparse_hybrid_s9_1y/DONE.json",
+   "bytes": 110,
+   "sha256": "9e7dd102480b1b4d5413f60d4bc67c1c3b870caec39b1cc58721c0ffe30cef64"
+  },
+  {
+   "path": "<plan>/ckpt/twin_proposed+sparse_hybrid_s11_1y/DONE.json",
+   "bytes": 109,
+   "sha256": "639cc28fe501f06b3f8248959f9e05ffbf0afbb6c4b9ca5ef90aa99316aa4279"
+  },
+  {
+   "path": "<plan>/ckpt/twin_proposed+sparse_hybrid_s12_1y/DONE.json",
+   "bytes": 109,
+   "sha256": "8cc3975a122802ff77edac1c5943af9d35c7cbeee815e699d9e683344ba0652e"
+  },
+  {
+   "path": "<plan>/ckpt/twin_proposed+sparse_hybrid_s13_1y/DONE.json",
+   "bytes": 109,
+   "sha256": "3ca9ca0b8103db566e7d44f9944a68714e6d2001ae048872aa3ca824d2679427"
+  },
+  {
+   "path": "<plan>/ckpt/twin_proposed+sparse_hybrid_s14_1y/DONE.json",
+   "bytes": 109,
+   "sha256": "88de917bfc873093741e4480c43d70d8cba47a60c4d30809296f6fc99c534e03"
+  },
+  {
+   "path": "<plan>/ckpt/twin_proposed+sparse_hybrid_s4_1y/DONE.json",
+   "bytes": 108,
+   "sha256": "c46582495a896df24cc1280cb46a08d987a685e3c98efa0907db62481f28b462"
+  }
+ ],
+ "dropped": "nothing: every checkpoint the rows wrote is kept (<plan>/ckpt/<run id>/keep/, listed with its sha256 in <plan>/CHECKPOINTS.csv, bundled by orc.sh pack-ckpt)"
+}

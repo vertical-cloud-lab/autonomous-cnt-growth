@@ -1,0 +1,28 @@
+{
+ "plan": "twin-fix-chain",
+ "job": 38,
+ "slice": "twin-fix-chain-38",
+ "runs": {
+  "twin_conventional+sparse_hybrid_s4_1y": "no row"
+ },
+ "errors": [
+  [
+   "twin_conventional+sparse_hybrid_s4_1y",
+   "torch._C._LinAlgError: linalg.cholesky: The factorization could not be completed because the input is not positive-definite (the leading minor of order 8 is not positive-definite)."
+  ],
+  [
+   "twin_conventional+sparse_hybrid_s4_1y",
+   "torch._C._LinAlgError: linalg.cholesky: The factorization could not be completed because the input is not positive-definite (the leading minor of order 8 is not positive-definite)."
+  ],
+  [
+   "twin_conventional+sparse_hybrid_s4_1y",
+   "torch._C._LinAlgError: linalg.cholesky: The factorization could not be completed because the input is not positive-definite (the leading minor of order 8 is not positive-definite)."
+  ],
+  [
+   "twin_conventional+sparse_hybrid_s4_1y",
+   "torch._C._LinAlgError: linalg.cholesky: The factorization could not be completed because the input is not positive-definite (the leading minor of order 8 is not positive-definite)."
+  ]
+ ],
+ "n_rows": 0,
+ "n_waiting": 1
+}

@@ -1,0 +1,5 @@
+plan twin-fix-chain, job 34: array job 16814180 on partition m12, 1 CPUs, --hours 71.50 (restart 0)
+model name	: AMD EPYC 7763 64-Core Processor
+python 3.14.4
+the code at HEAD is the plan's (f935f5ee7f6d5d0e)
+chain gate: end: the chain ended (done)

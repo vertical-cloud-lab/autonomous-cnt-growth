@@ -73,6 +73,76 @@ release notes).
 - **Time:** about 3 h 20 min of wall clock (01:14 to about 04:35 UTC), inside the 6 h box, with four background agents
   (literature, twin, fit, watcher); the twin used 4.96 CPU-hours and the schedule simulation 2 s.
 
+## 2026-12-29: agent run, issue 72, ORC session: the twin's reruns with the fixed BO submitted, the stand-ins' decade and the `c70` year redone, the old array fetched ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/52413025014))
+
+- **Asked for:** Sterling, on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72), in an
+  approval-gated ORC session: submit plan A (`FIX_PLAN.md` tiers 1 and 2), plan B (the stand-in rows of
+  `ENGINE_PLAN.md`) and a cut of the `c70` plan (the 9 missing one-year `ei~opt` rows, plus the old search on all 12
+  seeds and the new on seeds 0, 1 and 3 again), each from a worktree at its plan's commit, after a smoke job each and
+  a file-count check; fetch array 16646278 (the old code's qNIPV rows) as the "before" record; bring back what
+  finishes under the provenance rules; if B and C finish, update the report's tables, `videos.md` and
+  `PROVISIONAL.md` with random search everywhere, comparing ORC rows only with ORC rows. A background sub-agent
+  watched the issue every 2 minutes for follow-ups (none came).
+- **Changed:**
+  - `twin/orc/twin_orc.py`, `orc.sh`: `orc.sh submit` makes worktrees only for the tiers and jobs it submits (`TIERS`,
+    `JOBS`), and with `TWIN_SPARSE` they are sparse (`twin/orc/sparse-worktree.txt`, `sparse-c70-rerun.txt`).
+    `twin_slices.sbatch` runs the GP check without the decision-log variables (`ab5159a`), and `records.py` reads a
+    fetch folder's `MANIFEST.csv` by `path` or `file`.
+  - New plans: `twin/orc/c70_ei_plan.py` and `twin/out/bench/plans/c70-ei-1y-orc.json` (C, 24 rows), and
+    `engine-search-standin-extra.json` (B's arms without an acquisition search, 64 rows).
+  - `twin/orc/session-2026-12-29/` holds the setup, smoke, submit, watcher, packing and archive scripts and
+    `copies.csv`; `twin/orc/session-2026-12-29.md` is the session's record.
+  - Fetched, each with its record folder under `twin/out/bench/orc/` (manifests, sha256, PROVENANCE, logs):
+    - D's 10 rows (`twin/out/bench/runs/*.slice-twin-window-1y-qnipv-*.jsonl`);
+    - B's 128 rows (`twin/report/out_engine_fix/rows_orc/`);
+    - C's 24 rows (`*.slice-c70-ei-1y-orc-*.jsonl`);
+    - A's 28 tier-2 rows (`fix_child6.slice-twin-fix-chain-*.jsonl`);
+    - the decision logs of A's tier 2, B and C, and a snapshot of A's checkpoints.
+
+    `BUNDLES.csv` and `MANIFEST.csv` are regenerated.
+  - `twin/report/search_fix.py`: its page wording moved into `TEXT`, and the row globs are arguments; its page is
+    unchanged byte for byte. `search_fix_orc.py` (new) writes `twin/report/out_engine_fix/orc/` (tables, the
+    comparison table, summary, four figures).
+  - Pages updated: `twin/report/README.md` (the engine-fix section's ORC part, the comparison table with both searches
+    and random search, the banner), `out_engine_fix/README.md`, `videos.md` and `twin/PROVISIONAL.md`. The folder's
+    manifest is rewritten.
+  - `decisions/decisions.csv`: DEC-622 to DEC-625.
+- **Found:**
+  - Card `twin_2` of the narrated videos changes in three numbers (ORC rows only, with each pick optimized):
+    - the cell gets within 5 % of the tallest forest in 0 of 16 seeds in ten years (the card: 6; the furnace with a
+      bubbler 14 of 16, random search 0);
+    - its best recipe at year 5 is 87 % (the card: 88 %; paired -2.7 points, -4.5 to -1.2);
+    - log EI from day 0 reaches 86 % in a year with a model off by 287 % (the card: 96 % and 157 %; paired -9.3
+      points, -16.2 to -3.7).
+
+    So the card's "another rule reaches 96 % in a year" no longer supports "the gap is how the cell picks recipes".
+  - ORC reproduces the runner exactly: all eight stand-in arms 16 of 16 seeds over the years both cover, C's 12
+    old-search rows against child 5's published reports, and its 3 new-search rows against the runner's. So the
+    published old-list numbers stand.
+  - Over the decade the new search's extra model error fades on furnace recipes (+4.4 points at year 10, -6.1 to
+    +15.2) but not over all inputs (+11.2, +1.0 to +20.3). Every optimized pick still scores above the list's best on
+    the same model (285,288 of the cell's).
+  - Tier 2's first look (cell, both fixes, 14 of 16 seeds): 56 % of the year growing, 3,432 tested forests, $24 a tested
+    forest without capital, the same as the card `twin_1` numbers (a cross-machine comparison).
+  - Four tier-2 rows fail at the sparse GP's first fits, the bug the report describes for child 5's seed 1. Child 6's
+    old-code rows failed on the same seeds; `twin/bench.py`'s jitter retry covers only the campaign engine's rows.
+  - Tier-1 job 9 (UCB, seed 4) took about 25 CPU-minutes a pick in its first decision (py-spy), and peaked at 5.2 GB.
+  - Array 16646278: 10 rows completed in 40 to 68 h at 82 to 93 GB, and seeds 1 and 2 timed out at 72 h with nothing
+    written; kept as the "before" record.
+  - Core-hours by 04:39 UTC: 141 CPU (234 billed: ORC bills memory, 2 units an hour for 8 GB); B and C used about half
+    their estimates.
+  - Tests: the report's 14 and `test_orc_chain`/`test_slices`' 10 pass; ORC's checkpoint tests on an m12 node: 16 passed.
+- **Decided (working):** DEC-622 to DEC-625 (how A was submitted under the file limits, A's memory, where a large
+  decision-log bundle keeps its per-file list, how the report compares ORC rows); all agent-proposed.
+- **Unsure / blocked:** A's tier 1 runs for days yet: the qNIPV rows to about 2026-12-31, the UCB rows to about 2027-01-10.
+  Job 9 (UCB, seed 4) took about 25 CPU-minutes a pick in its first decision; if that pace holds it can't finish in
+  its chain. Four of tier 2's rows need the sparse-GP fit fixed and a plan of their own. The twin-year pages and card
+  `twin_1` are not redone: tier 2's rows only had a first look. No video was re-rendered.
+- **Next:** a later ORC session fetches A as `twin/orc/session-2026-12-29.md` says (its chains, rows, decision logs
+  and checkpoints) and publishes this session's bundles to Zenodo before the artifacts expire (about 2027-03-29).
+  Sterling decides whether to re-render card `twin_2`'s changed numbers and whether to fix the sparse-GP fit.
+- **Time:** agent about 3.8 h (01:10 to about 04:55 UTC), one background watcher sub-agent; person hands-on: Sterling's approval of the session (a verification code), nothing else.
+
 ## 2026-12-25: agent run, issue 72, the campaign engine's acquisition search fixed and the stand-ins' first year redone ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/51794937612))
 
 - **Asked for:** Sterling, on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72):

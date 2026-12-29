@@ -1,0 +1,11 @@
+plan c70-ei-1y-orc, job 7: array job 16814432 on partition m12, 1 CPUs, --hours 6.96 (restart 0)
+model name	: AMD EPYC 7763 64-Core Processor
+python 3.14.4
+the code at HEAD is the plan's (a7fe04c3083fc79d)
+{"match": false, "cpu": "AMD EPYC 7763 64-Core Processor", "reference_cpu": "Intel(R) Xeon(R) 6975P-C", "probe_differs": ["torch_math", "gp_fit"], "runs_differ": ["c70_ei_s0_400r", "c70_qnipv_s0_400r", "c70_ucb_s0_400r"], "versions_differ": {}, "secs": 257.6}
+Accepted: cross-CPU (AMD EPYC 7763 64-Core Processor; the reference is Intel(R) Xeon(R) 6975P-C): only torch's arithmetic differs (probe groups that differ: gp_fit, torch_math; runs that differ: c70_ei_s0_400r, c70_qnipv_s0_400r, c70_ucb_s0_400r). Rows made here replay bit for bit on this CPU model, not on the reference's
+1 of 1 runs to make (slice c70-ei-1y-orc-7)
+c70_ei~opt_s10_1y: row in 3181 s (1/1, 3200 s)
+{"done": 1, "failed": 0, "suspended": [], "not_started": []}
+PROVENANCE.json: 4 inputs, 4 outputs
+{"plan": "c70-ei-1y-orc", "job": 7, "n_rows": 1, "n_waiting": 0}

@@ -62,7 +62,7 @@ for b in bundles:
         where += ["Box (VCL ORC data)"] if b["box"] == "yes" else []
         where += ["OneDrive (lab folder)"] if b["onedrive"] == "yes" else []
         where += [f"repo twin/out/bench (folded rows), {b['repo_files']}"]
-        rows.append(dict(path=r["file"], bundle=b["bundle"], plan=b["plan"], job=b["job"], bytes=r["bytes"],
+        rows.append(dict(path=r.get("file") or r["path"], bundle=b["bundle"], plan=b["plan"], job=b["job"], bytes=r["bytes"],
                          sha256=r["sha256"], copies="; ".join(where)))
 with open(orc / "MANIFEST.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, ["path", "bundle", "plan", "job", "bytes", "sha256", "copies"])

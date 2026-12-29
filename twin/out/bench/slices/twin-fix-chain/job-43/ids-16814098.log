@@ -1,0 +1,5 @@
+1 of 1 runs to make (slice twin-fix-chain-43)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/torch/jit/_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+twin_proposed+sparse_hybrid_s7_1y: row in 1642 s (1/1, 1672 s)
+{"done": 1, "failed": 0, "suspended": [], "not_started": []}

@@ -1,0 +1,7 @@
+1 of 1 runs to make (slice twin-fix-chain-34)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/torch/jit/_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+  warnings.warn(
+twin_conventional+sparse_hybrid_s2_1y: row in 501 s (1/1, 531 s)
+{"done": 1, "failed": 0, "suspended": [], "not_started": []}

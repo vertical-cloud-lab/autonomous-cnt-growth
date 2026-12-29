@@ -1,0 +1,527 @@
+{
+ "name": "engine-search-standin",
+ "made_utc": "2026-12-25T18:15:18Z",
+ "code_tree": "a7fe04c3083fc79d",
+ "commit": "171acd0b501f409222b7bcad0dc686df80e1466a",
+ "script": "twin/orc/standin_engine.sbatch",
+ "rows_out": "twin/report/out_engine_fix/rows_orc",
+ "est": {
+  "m12_hours": 61.3,
+  "orc_factor": 1.73,
+  "longest_row_m12_h": 3.43
+ },
+ "tasks": [
+  {
+   "task": 0,
+   "arm": "auto",
+   "seed": 0,
+   "years": 10.0,
+   "est_m12_h": 3.43,
+   "basis": "old row without acquisition 174 s + 50 ei picks of B16 at 0.263 s (ei B16 measured); 6,183 ei picks of B56 at 0.360 s (ei B56 from B112); 9,708 ei picks of B112 at 0.360 s (ei B112 measured); 560 qnipv picks of B7 at 0.726 s (qnipv B7 measured); 1,390 qnipv picks of B16 at 0.600 s (qnipv B16 measured)"
+  },
+  {
+   "task": 1,
+   "arm": "auto",
+   "seed": 1,
+   "years": 10.0,
+   "est_m12_h": 3.43,
+   "basis": "old row without acquisition 174 s + 50 ei picks of B16 at 0.263 s (ei B16 measured); 6,183 ei picks of B56 at 0.360 s (ei B56 from B112); 9,708 ei picks of B112 at 0.360 s (ei B112 measured); 560 qnipv picks of B7 at 0.726 s (qnipv B7 measured); 1,390 qnipv picks of B16 at 0.600 s (qnipv B16 measured)"
+  },
+  {
+   "task": 2,
+   "arm": "auto",
+   "seed": 2,
+   "years": 10.0,
+   "est_m12_h": 3.43,
+   "basis": "old row without acquisition 174 s + 50 ei picks of B16 at 0.263 s (ei B16 measured); 6,183 ei picks of B56 at 0.360 s (ei B56 from B112); 9,708 ei picks of B112 at 0.360 s (ei B112 measured); 560 qnipv picks of B7 at 0.726 s (qnipv B7 measured); 1,390 qnipv picks of B16 at 0.600 s (qnipv B16 measured)"
+  },
+  {
+   "task": 3,
+   "arm": "auto",
+   "seed": 3,
+   "years": 10.0,
+   "est_m12_h": 3.43,
+   "basis": "old row without acquisition 174 s + 50 ei picks of B16 at 0.263 s (ei B16 measured); 6,183 ei picks of B56 at 0.360 s (ei B56 from B112); 9,708 ei picks of B112 at 0.360 s (ei B112 measured); 560 qnipv picks of B7 at 0.726 s (qnipv B7 measured); 1,390 qnipv picks of B16 at 0.600 s (qnipv B16 measured)"
+  },
+  {
+   "task": 4,
+   "arm": "auto",
+   "seed": 4,
+   "years": 10.0,
+   "est_m12_h": 3.43,
+   "basis": "old row without acquisition 174 s + 50 ei picks of B16 at 0.263 s (ei B16 measured); 6,183 ei picks of B56 at 0.360 s (ei B56 from B112); 9,708 ei picks of B112 at 0.360 s (ei B112 measured); 560 qnipv picks of B7 at 0.726 s (qnipv B7 measured); 1,390 qnipv picks of B16 at 0.600 s (qnipv B16 measured)"
+  },
+  {
+   "task": 5,
+   "arm": "auto",
+   "seed": 5,
+   "years": 10.0,
+   "est_m12_h": 3.43,
+   "basis": "old row without acquisition 174 s + 50 ei picks of B16 at 0.263 s (ei B16 measured); 6,183 ei picks of B56 at 0.360 s (ei B56 from B112); 9,708 ei picks of B112 at 0.360 s (ei B112 measured); 560 qnipv picks of B7 at 0.726 s (qnipv B7 measured); 1,390 qnipv picks of B16 at 0.600 s (qnipv B16 measured)"
+  },
+  {
+   "task": 6,
+   "arm": "auto",
+   "seed": 6,
+   "years": 10.0,
+   "est_m12_h": 3.43,
+   "basis": "old row without acquisition 174 s + 50 ei picks of B16 at 0.263 s (ei B16 measured); 6,183 ei picks of B56 at 0.360 s (ei B56 from B112); 9,708 ei picks of B112 at 0.360 s (ei B112 measured); 560 qnipv picks of B7 at 0.726 s (qnipv B7 measured); 1,390 qnipv picks of B16 at 0.600 s (qnipv B16 measured)"
+  },
+  {
+   "task": 7,
+   "arm": "auto",
+   "seed": 7,
+   "years": 10.0,
+   "est_m12_h": 3.43,
+   "basis": "old row without acquisition 174 s + 50 ei picks of B16 at 0.263 s (ei B16 measured); 6,183 ei picks of B56 at 0.360 s (ei B56 from B112); 9,708 ei picks of B112 at 0.360 s (ei B112 measured); 560 qnipv picks of B7 at 0.726 s (qnipv B7 measured); 1,390 qnipv picks of B16 at 0.600 s (qnipv B16 measured)"
+  },
+  {
+   "task": 8,
+   "arm": "auto",
+   "seed": 8,
+   "years": 10.0,
+   "est_m12_h": 3.43,
+   "basis": "old row without acquisition 174 s + 50 ei picks of B16 at 0.263 s (ei B16 measured); 6,183 ei picks of B56 at 0.360 s (ei B56 from B112); 9,708 ei picks of B112 at 0.360 s (ei B112 measured); 560 qnipv picks of B7 at 0.726 s (qnipv B7 measured); 1,390 qnipv picks of B16 at 0.600 s (qnipv B16 measured)"
+  },
+  {
+   "task": 9,
+   "arm": "auto",
+   "seed": 9,
+   "years": 10.0,
+   "est_m12_h": 3.43,
+   "basis": "old row without acquisition 174 s + 50 ei picks of B16 at 0.263 s (ei B16 measured); 6,183 ei picks of B56 at 0.360 s (ei B56 from B112); 9,708 ei picks of B112 at 0.360 s (ei B112 measured); 560 qnipv picks of B7 at 0.726 s (qnipv B7 measured); 1,390 qnipv picks of B16 at 0.600 s (qnipv B16 measured)"
+  },
+  {
+   "task": 10,
+   "arm": "auto",
+   "seed": 10,
+   "years": 10.0,
+   "est_m12_h": 3.43,
+   "basis": "old row without acquisition 174 s + 50 ei picks of B16 at 0.263 s (ei B16 measured); 6,183 ei picks of B56 at 0.360 s (ei B56 from B112); 9,708 ei picks of B112 at 0.360 s (ei B112 measured); 560 qnipv picks of B7 at 0.726 s (qnipv B7 measured); 1,390 qnipv picks of B16 at 0.600 s (qnipv B16 measured)"
+  },
+  {
+   "task": 11,
+   "arm": "auto",
+   "seed": 11,
+   "years": 10.0,
+   "est_m12_h": 3.43,
+   "basis": "old row without acquisition 174 s + 50 ei picks of B16 at 0.263 s (ei B16 measured); 6,183 ei picks of B56 at 0.360 s (ei B56 from B112); 9,708 ei picks of B112 at 0.360 s (ei B112 measured); 560 qnipv picks of B7 at 0.726 s (qnipv B7 measured); 1,390 qnipv picks of B16 at 0.600 s (qnipv B16 measured)"
+  },
+  {
+   "task": 12,
+   "arm": "auto",
+   "seed": 12,
+   "years": 10.0,
+   "est_m12_h": 3.43,
+   "basis": "old row without acquisition 174 s + 50 ei picks of B16 at 0.263 s (ei B16 measured); 6,183 ei picks of B56 at 0.360 s (ei B56 from B112); 9,708 ei picks of B112 at 0.360 s (ei B112 measured); 560 qnipv picks of B7 at 0.726 s (qnipv B7 measured); 1,390 qnipv picks of B16 at 0.600 s (qnipv B16 measured)"
+  },
+  {
+   "task": 13,
+   "arm": "auto",
+   "seed": 13,
+   "years": 10.0,
+   "est_m12_h": 3.43,
+   "basis": "old row without acquisition 174 s + 50 ei picks of B16 at 0.263 s (ei B16 measured); 6,183 ei picks of B56 at 0.360 s (ei B56 from B112); 9,708 ei picks of B112 at 0.360 s (ei B112 measured); 560 qnipv picks of B7 at 0.726 s (qnipv B7 measured); 1,390 qnipv picks of B16 at 0.600 s (qnipv B16 measured)"
+  },
+  {
+   "task": 14,
+   "arm": "auto",
+   "seed": 14,
+   "years": 10.0,
+   "est_m12_h": 3.43,
+   "basis": "old row without acquisition 174 s + 50 ei picks of B16 at 0.263 s (ei B16 measured); 6,183 ei picks of B56 at 0.360 s (ei B56 from B112); 9,708 ei picks of B112 at 0.360 s (ei B112 measured); 560 qnipv picks of B7 at 0.726 s (qnipv B7 measured); 1,390 qnipv picks of B16 at 0.600 s (qnipv B16 measured)"
+  },
+  {
+   "task": 15,
+   "arm": "auto",
+   "seed": 15,
+   "years": 10.0,
+   "est_m12_h": 3.43,
+   "basis": "old row without acquisition 174 s + 50 ei picks of B16 at 0.263 s (ei B16 measured); 6,183 ei picks of B56 at 0.360 s (ei B56 from B112); 9,708 ei picks of B112 at 0.360 s (ei B112 measured); 560 qnipv picks of B7 at 0.726 s (qnipv B7 measured); 1,390 qnipv picks of B16 at 0.600 s (qnipv B16 measured)"
+  },
+  {
+   "task": 16,
+   "arm": "auto~list",
+   "seed": 0,
+   "years": 10.0,
+   "est_m12_h": 0.16,
+   "basis": "child 6's committed rows (16): 343 s"
+  },
+  {
+   "task": 17,
+   "arm": "auto~list",
+   "seed": 1,
+   "years": 10.0,
+   "est_m12_h": 0.16,
+   "basis": "child 6's committed rows (16): 343 s"
+  },
+  {
+   "task": 18,
+   "arm": "auto~list",
+   "seed": 2,
+   "years": 10.0,
+   "est_m12_h": 0.16,
+   "basis": "child 6's committed rows (16): 343 s"
+  },
+  {
+   "task": 19,
+   "arm": "auto~list",
+   "seed": 3,
+   "years": 10.0,
+   "est_m12_h": 0.16,
+   "basis": "child 6's committed rows (16): 343 s"
+  },
+  {
+   "task": 20,
+   "arm": "auto~list",
+   "seed": 4,
+   "years": 10.0,
+   "est_m12_h": 0.16,
+   "basis": "child 6's committed rows (16): 343 s"
+  },
+  {
+   "task": 21,
+   "arm": "auto~list",
+   "seed": 5,
+   "years": 10.0,
+   "est_m12_h": 0.16,
+   "basis": "child 6's committed rows (16): 343 s"
+  },
+  {
+   "task": 22,
+   "arm": "auto~list",
+   "seed": 6,
+   "years": 10.0,
+   "est_m12_h": 0.16,
+   "basis": "child 6's committed rows (16): 343 s"
+  },
+  {
+   "task": 23,
+   "arm": "auto~list",
+   "seed": 7,
+   "years": 10.0,
+   "est_m12_h": 0.16,
+   "basis": "child 6's committed rows (16): 343 s"
+  },
+  {
+   "task": 24,
+   "arm": "auto~list",
+   "seed": 8,
+   "years": 10.0,
+   "est_m12_h": 0.16,
+   "basis": "child 6's committed rows (16): 343 s"
+  },
+  {
+   "task": 25,
+   "arm": "auto~list",
+   "seed": 9,
+   "years": 10.0,
+   "est_m12_h": 0.16,
+   "basis": "child 6's committed rows (16): 343 s"
+  },
+  {
+   "task": 26,
+   "arm": "auto~list",
+   "seed": 10,
+   "years": 10.0,
+   "est_m12_h": 0.16,
+   "basis": "child 6's committed rows (16): 343 s"
+  },
+  {
+   "task": 27,
+   "arm": "auto~list",
+   "seed": 11,
+   "years": 10.0,
+   "est_m12_h": 0.16,
+   "basis": "child 6's committed rows (16): 343 s"
+  },
+  {
+   "task": 28,
+   "arm": "auto~list",
+   "seed": 12,
+   "years": 10.0,
+   "est_m12_h": 0.16,
+   "basis": "child 6's committed rows (16): 343 s"
+  },
+  {
+   "task": 29,
+   "arm": "auto~list",
+   "seed": 13,
+   "years": 10.0,
+   "est_m12_h": 0.16,
+   "basis": "child 6's committed rows (16): 343 s"
+  },
+  {
+   "task": 30,
+   "arm": "auto~list",
+   "seed": 14,
+   "years": 10.0,
+   "est_m12_h": 0.16,
+   "basis": "child 6's committed rows (16): 343 s"
+  },
+  {
+   "task": 31,
+   "arm": "auto~list",
+   "seed": 15,
+   "years": 10.0,
+   "est_m12_h": 0.16,
+   "basis": "child 6's committed rows (16): 343 s"
+  },
+  {
+   "task": 32,
+   "arm": "conv_bo",
+   "seed": 0,
+   "years": 5.0,
+   "est_m12_h": 0.22,
+   "basis": "old row without acquisition 38 s + 179 qNIPV picks at 0.378 s (qnipv B10 measured) + 2,358 EI picks at 0.147 s (ei B10 measured)"
+  },
+  {
+   "task": 33,
+   "arm": "conv_bo",
+   "seed": 1,
+   "years": 5.0,
+   "est_m12_h": 0.22,
+   "basis": "old row without acquisition 38 s + 179 qNIPV picks at 0.378 s (qnipv B10 measured) + 2,358 EI picks at 0.147 s (ei B10 measured)"
+  },
+  {
+   "task": 34,
+   "arm": "conv_bo",
+   "seed": 2,
+   "years": 5.0,
+   "est_m12_h": 0.22,
+   "basis": "old row without acquisition 38 s + 179 qNIPV picks at 0.378 s (qnipv B10 measured) + 2,358 EI picks at 0.147 s (ei B10 measured)"
+  },
+  {
+   "task": 35,
+   "arm": "conv_bo",
+   "seed": 3,
+   "years": 5.0,
+   "est_m12_h": 0.22,
+   "basis": "old row without acquisition 38 s + 179 qNIPV picks at 0.378 s (qnipv B10 measured) + 2,358 EI picks at 0.147 s (ei B10 measured)"
+  },
+  {
+   "task": 36,
+   "arm": "conv_bo",
+   "seed": 4,
+   "years": 5.0,
+   "est_m12_h": 0.22,
+   "basis": "old row without acquisition 38 s + 179 qNIPV picks at 0.378 s (qnipv B10 measured) + 2,358 EI picks at 0.147 s (ei B10 measured)"
+  },
+  {
+   "task": 37,
+   "arm": "conv_bo",
+   "seed": 5,
+   "years": 5.0,
+   "est_m12_h": 0.22,
+   "basis": "old row without acquisition 38 s + 179 qNIPV picks at 0.378 s (qnipv B10 measured) + 2,358 EI picks at 0.147 s (ei B10 measured)"
+  },
+  {
+   "task": 38,
+   "arm": "conv_bo",
+   "seed": 6,
+   "years": 5.0,
+   "est_m12_h": 0.22,
+   "basis": "old row without acquisition 38 s + 179 qNIPV picks at 0.378 s (qnipv B10 measured) + 2,358 EI picks at 0.147 s (ei B10 measured)"
+  },
+  {
+   "task": 39,
+   "arm": "conv_bo",
+   "seed": 7,
+   "years": 5.0,
+   "est_m12_h": 0.22,
+   "basis": "old row without acquisition 38 s + 179 qNIPV picks at 0.378 s (qnipv B10 measured) + 2,358 EI picks at 0.147 s (ei B10 measured)"
+  },
+  {
+   "task": 40,
+   "arm": "conv_bo",
+   "seed": 8,
+   "years": 5.0,
+   "est_m12_h": 0.22,
+   "basis": "old row without acquisition 38 s + 179 qNIPV picks at 0.378 s (qnipv B10 measured) + 2,358 EI picks at 0.147 s (ei B10 measured)"
+  },
+  {
+   "task": 41,
+   "arm": "conv_bo",
+   "seed": 9,
+   "years": 5.0,
+   "est_m12_h": 0.22,
+   "basis": "old row without acquisition 38 s + 179 qNIPV picks at 0.378 s (qnipv B10 measured) + 2,358 EI picks at 0.147 s (ei B10 measured)"
+  },
+  {
+   "task": 42,
+   "arm": "conv_bo",
+   "seed": 10,
+   "years": 5.0,
+   "est_m12_h": 0.22,
+   "basis": "old row without acquisition 38 s + 179 qNIPV picks at 0.378 s (qnipv B10 measured) + 2,358 EI picks at 0.147 s (ei B10 measured)"
+  },
+  {
+   "task": 43,
+   "arm": "conv_bo",
+   "seed": 11,
+   "years": 5.0,
+   "est_m12_h": 0.22,
+   "basis": "old row without acquisition 38 s + 179 qNIPV picks at 0.378 s (qnipv B10 measured) + 2,358 EI picks at 0.147 s (ei B10 measured)"
+  },
+  {
+   "task": 44,
+   "arm": "conv_bo",
+   "seed": 12,
+   "years": 5.0,
+   "est_m12_h": 0.22,
+   "basis": "old row without acquisition 38 s + 179 qNIPV picks at 0.378 s (qnipv B10 measured) + 2,358 EI picks at 0.147 s (ei B10 measured)"
+  },
+  {
+   "task": 45,
+   "arm": "conv_bo",
+   "seed": 13,
+   "years": 5.0,
+   "est_m12_h": 0.22,
+   "basis": "old row without acquisition 38 s + 179 qNIPV picks at 0.378 s (qnipv B10 measured) + 2,358 EI picks at 0.147 s (ei B10 measured)"
+  },
+  {
+   "task": 46,
+   "arm": "conv_bo",
+   "seed": 14,
+   "years": 5.0,
+   "est_m12_h": 0.22,
+   "basis": "old row without acquisition 38 s + 179 qNIPV picks at 0.378 s (qnipv B10 measured) + 2,358 EI picks at 0.147 s (ei B10 measured)"
+  },
+  {
+   "task": 47,
+   "arm": "conv_bo",
+   "seed": 15,
+   "years": 5.0,
+   "est_m12_h": 0.22,
+   "basis": "old row without acquisition 38 s + 179 qNIPV picks at 0.378 s (qnipv B10 measured) + 2,358 EI picks at 0.147 s (ei B10 measured)"
+  },
+  {
+   "task": 48,
+   "arm": "conv_bo~list",
+   "seed": 0,
+   "years": 5.0,
+   "est_m12_h": 0.02,
+   "basis": "child 6's committed rows (16): 51 s"
+  },
+  {
+   "task": 49,
+   "arm": "conv_bo~list",
+   "seed": 1,
+   "years": 5.0,
+   "est_m12_h": 0.02,
+   "basis": "child 6's committed rows (16): 51 s"
+  },
+  {
+   "task": 50,
+   "arm": "conv_bo~list",
+   "seed": 2,
+   "years": 5.0,
+   "est_m12_h": 0.02,
+   "basis": "child 6's committed rows (16): 51 s"
+  },
+  {
+   "task": 51,
+   "arm": "conv_bo~list",
+   "seed": 3,
+   "years": 5.0,
+   "est_m12_h": 0.02,
+   "basis": "child 6's committed rows (16): 51 s"
+  },
+  {
+   "task": 52,
+   "arm": "conv_bo~list",
+   "seed": 4,
+   "years": 5.0,
+   "est_m12_h": 0.02,
+   "basis": "child 6's committed rows (16): 51 s"
+  },
+  {
+   "task": 53,
+   "arm": "conv_bo~list",
+   "seed": 5,
+   "years": 5.0,
+   "est_m12_h": 0.02,
+   "basis": "child 6's committed rows (16): 51 s"
+  },
+  {
+   "task": 54,
+   "arm": "conv_bo~list",
+   "seed": 6,
+   "years": 5.0,
+   "est_m12_h": 0.02,
+   "basis": "child 6's committed rows (16): 51 s"
+  },
+  {
+   "task": 55,
+   "arm": "conv_bo~list",
+   "seed": 7,
+   "years": 5.0,
+   "est_m12_h": 0.02,
+   "basis": "child 6's committed rows (16): 51 s"
+  },
+  {
+   "task": 56,
+   "arm": "conv_bo~list",
+   "seed": 8,
+   "years": 5.0,
+   "est_m12_h": 0.02,
+   "basis": "child 6's committed rows (16): 51 s"
+  },
+  {
+   "task": 57,
+   "arm": "conv_bo~list",
+   "seed": 9,
+   "years": 5.0,
+   "est_m12_h": 0.02,
+   "basis": "child 6's committed rows (16): 51 s"
+  },
+  {
+   "task": 58,
+   "arm": "conv_bo~list",
+   "seed": 10,
+   "years": 5.0,
+   "est_m12_h": 0.02,
+   "basis": "child 6's committed rows (16): 51 s"
+  },
+  {
+   "task": 59,
+   "arm": "conv_bo~list",
+   "seed": 11,
+   "years": 5.0,
+   "est_m12_h": 0.02,
+   "basis": "child 6's committed rows (16): 51 s"
+  },
+  {
+   "task": 60,
+   "arm": "conv_bo~list",
+   "seed": 12,
+   "years": 5.0,
+   "est_m12_h": 0.02,
+   "basis": "child 6's committed rows (16): 51 s"
+  },
+  {
+   "task": 61,
+   "arm": "conv_bo~list",
+   "seed": 13,
+   "years": 5.0,
+   "est_m12_h": 0.02,
+   "basis": "child 6's committed rows (16): 51 s"
+  },
+  {
+   "task": 62,
+   "arm": "conv_bo~list",
+   "seed": 14,
+   "years": 5.0,
+   "est_m12_h": 0.02,
+   "basis": "child 6's committed rows (16): 51 s"
+  },
+  {
+   "task": 63,
+   "arm": "conv_bo~list",
+   "seed": 15,
+   "years": 5.0,
+   "est_m12_h": 0.02,
+   "basis": "child 6's committed rows (16): 51 s"
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+1 of 1 runs to make (slice twin-fix-chain-38)
+twin_conventional+sparse_hybrid_s4_1y: FAILED torch._C._LinAlgError: linalg.cholesky: The factorization could not be completed because the input is not positive-definite (the leading minor of order 8 is not positive-definite).
+{"done": 0, "failed": 1, "suspended": [], "not_started": []}

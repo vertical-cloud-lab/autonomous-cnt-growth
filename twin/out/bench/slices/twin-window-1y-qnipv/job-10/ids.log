@@ -1,0 +1,6 @@
+1 of 1 runs to make (slice twin-window-1y-qnipv-10)
+/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-51214969545/B-twin/twin/twin/twin-window-1y-qnipv/jobs/job-10/twin/policies.py:717: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  noise = torch.full((C * S.N_STRIPES + npend,), float(model.likelihood.noise.reshape(-1)[0]))
+twin_proposed+qnipv-w24_s8_1y: row in 163442 s (1/1, 163457 s)
+{"done": 1, "failed": 0, "not_started": []}

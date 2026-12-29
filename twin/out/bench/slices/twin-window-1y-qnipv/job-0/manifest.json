@@ -1,0 +1,11 @@
+{
+ "plan": "twin-window-1y-qnipv",
+ "job": 0,
+ "slice": "twin-window-1y-qnipv-0",
+ "runs": {
+  "twin_proposed+qnipv-w24_s0_1y": "row"
+ },
+ "errors": [],
+ "n_rows": 1,
+ "n_waiting": 0
+}

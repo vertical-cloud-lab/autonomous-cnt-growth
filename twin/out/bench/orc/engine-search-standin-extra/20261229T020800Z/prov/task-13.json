@@ -1,0 +1,19 @@
+{
+ "job_id": "16813904",
+ "task": 13,
+ "partition": "m12",
+ "cpu": "AMD EPYC 7763 64-Core Processor",
+ "start_utc": "2026-12-29T01:58:08Z",
+ "end_utc": "2026-12-29T02:03:09Z",
+ "command": "python twin/report/standin.py --arms auto_random --seeds 13 --years 10.0 --workers 1 --out /nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/72-52413025014/standin/out-extra/rows --anim-seeds ",
+ "commit": "3a02ccdb529606dbd82f3c3446a18d5ec1364135",
+ "python": "3.14.4",
+ "env_lock_sha256": "2c6eb1be1645f954e263a45c83303996461cf584ccc518c6ab2210d6ebcfa798",
+ "outputs": [
+  {
+   "path": "rows/auto_random_y10_s13.json",
+   "bytes": 38337,
+   "sha256": "ee4e1aa983e6372eb2e47bd355de381779ff8853690d3e9ff8c8b1dd7bf40c56"
+  }
+ ]
+}
