@@ -1,0 +1,527 @@
+{
+ "name": "engine-search-standin-extra",
+ "made_utc": "2026-12-29T01:56:56Z",
+ "code_tree": "a7fe04c3083fc79d",
+ "commit": "3a02ccdb529606dbd82f3c3446a18d5ec1364135",
+ "script": "twin/orc/standin_engine.sbatch",
+ "rows_out": "twin/report/out_engine_fix/rows_orc",
+ "note": "Issue 72, ORC session of 2026-12-29: the stand-in arms that make no acquisition search (random search in the cell; the sweeps in the cell and in the furnace, water set or not), run on ORC beside engine-search-standin.json's BO arms, so every arm of the ORC tables is an ORC row (rows made on ORC are compared with ORC rows only). Same horizons as the runner's rows.",
+ "est": {
+  "total_m12_h": 5.39,
+  "orc_factor": 1.73
+ },
+ "tasks": [
+  {
+   "task": 0,
+   "arm": "auto_random",
+   "seed": 0,
+   "years": 10.0,
+   "est_m12_h": 0.13,
+   "basis": "the longest of the 16 committed rows (twin/report/out_engine_fix/rows) at 270 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 1,
+   "arm": "auto_random",
+   "seed": 1,
+   "years": 10.0,
+   "est_m12_h": 0.13,
+   "basis": "the longest of the 16 committed rows (twin/report/out_engine_fix/rows) at 270 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 2,
+   "arm": "auto_random",
+   "seed": 2,
+   "years": 10.0,
+   "est_m12_h": 0.13,
+   "basis": "the longest of the 16 committed rows (twin/report/out_engine_fix/rows) at 270 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 3,
+   "arm": "auto_random",
+   "seed": 3,
+   "years": 10.0,
+   "est_m12_h": 0.13,
+   "basis": "the longest of the 16 committed rows (twin/report/out_engine_fix/rows) at 270 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 4,
+   "arm": "auto_random",
+   "seed": 4,
+   "years": 10.0,
+   "est_m12_h": 0.13,
+   "basis": "the longest of the 16 committed rows (twin/report/out_engine_fix/rows) at 270 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 5,
+   "arm": "auto_random",
+   "seed": 5,
+   "years": 10.0,
+   "est_m12_h": 0.13,
+   "basis": "the longest of the 16 committed rows (twin/report/out_engine_fix/rows) at 270 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 6,
+   "arm": "auto_random",
+   "seed": 6,
+   "years": 10.0,
+   "est_m12_h": 0.13,
+   "basis": "the longest of the 16 committed rows (twin/report/out_engine_fix/rows) at 270 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 7,
+   "arm": "auto_random",
+   "seed": 7,
+   "years": 10.0,
+   "est_m12_h": 0.13,
+   "basis": "the longest of the 16 committed rows (twin/report/out_engine_fix/rows) at 270 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 8,
+   "arm": "auto_random",
+   "seed": 8,
+   "years": 10.0,
+   "est_m12_h": 0.13,
+   "basis": "the longest of the 16 committed rows (twin/report/out_engine_fix/rows) at 270 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 9,
+   "arm": "auto_random",
+   "seed": 9,
+   "years": 10.0,
+   "est_m12_h": 0.13,
+   "basis": "the longest of the 16 committed rows (twin/report/out_engine_fix/rows) at 270 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 10,
+   "arm": "auto_random",
+   "seed": 10,
+   "years": 10.0,
+   "est_m12_h": 0.13,
+   "basis": "the longest of the 16 committed rows (twin/report/out_engine_fix/rows) at 270 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 11,
+   "arm": "auto_random",
+   "seed": 11,
+   "years": 10.0,
+   "est_m12_h": 0.13,
+   "basis": "the longest of the 16 committed rows (twin/report/out_engine_fix/rows) at 270 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 12,
+   "arm": "auto_random",
+   "seed": 12,
+   "years": 10.0,
+   "est_m12_h": 0.13,
+   "basis": "the longest of the 16 committed rows (twin/report/out_engine_fix/rows) at 270 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 13,
+   "arm": "auto_random",
+   "seed": 13,
+   "years": 10.0,
+   "est_m12_h": 0.13,
+   "basis": "the longest of the 16 committed rows (twin/report/out_engine_fix/rows) at 270 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 14,
+   "arm": "auto_random",
+   "seed": 14,
+   "years": 10.0,
+   "est_m12_h": 0.13,
+   "basis": "the longest of the 16 committed rows (twin/report/out_engine_fix/rows) at 270 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 15,
+   "arm": "auto_random",
+   "seed": 15,
+   "years": 10.0,
+   "est_m12_h": 0.13,
+   "basis": "the longest of the 16 committed rows (twin/report/out_engine_fix/rows) at 270 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 16,
+   "arm": "conv",
+   "seed": 0,
+   "years": 10.0,
+   "est_m12_h": 0.035,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 73 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 17,
+   "arm": "conv",
+   "seed": 1,
+   "years": 10.0,
+   "est_m12_h": 0.035,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 73 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 18,
+   "arm": "conv",
+   "seed": 2,
+   "years": 10.0,
+   "est_m12_h": 0.035,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 73 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 19,
+   "arm": "conv",
+   "seed": 3,
+   "years": 10.0,
+   "est_m12_h": 0.035,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 73 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 20,
+   "arm": "conv",
+   "seed": 4,
+   "years": 10.0,
+   "est_m12_h": 0.035,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 73 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 21,
+   "arm": "conv",
+   "seed": 5,
+   "years": 10.0,
+   "est_m12_h": 0.035,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 73 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 22,
+   "arm": "conv",
+   "seed": 6,
+   "years": 10.0,
+   "est_m12_h": 0.035,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 73 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 23,
+   "arm": "conv",
+   "seed": 7,
+   "years": 10.0,
+   "est_m12_h": 0.035,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 73 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 24,
+   "arm": "conv",
+   "seed": 8,
+   "years": 10.0,
+   "est_m12_h": 0.035,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 73 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 25,
+   "arm": "conv",
+   "seed": 9,
+   "years": 10.0,
+   "est_m12_h": 0.035,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 73 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 26,
+   "arm": "conv",
+   "seed": 10,
+   "years": 10.0,
+   "est_m12_h": 0.035,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 73 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 27,
+   "arm": "conv",
+   "seed": 11,
+   "years": 10.0,
+   "est_m12_h": 0.035,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 73 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 28,
+   "arm": "conv",
+   "seed": 12,
+   "years": 10.0,
+   "est_m12_h": 0.035,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 73 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 29,
+   "arm": "conv",
+   "seed": 13,
+   "years": 10.0,
+   "est_m12_h": 0.035,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 73 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 30,
+   "arm": "conv",
+   "seed": 14,
+   "years": 10.0,
+   "est_m12_h": 0.035,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 73 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 31,
+   "arm": "conv",
+   "seed": 15,
+   "years": 10.0,
+   "est_m12_h": 0.035,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 73 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 32,
+   "arm": "conv_w",
+   "seed": 0,
+   "years": 10.0,
+   "est_m12_h": 0.054,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 112 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 33,
+   "arm": "conv_w",
+   "seed": 1,
+   "years": 10.0,
+   "est_m12_h": 0.054,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 112 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 34,
+   "arm": "conv_w",
+   "seed": 2,
+   "years": 10.0,
+   "est_m12_h": 0.054,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 112 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 35,
+   "arm": "conv_w",
+   "seed": 3,
+   "years": 10.0,
+   "est_m12_h": 0.054,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 112 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 36,
+   "arm": "conv_w",
+   "seed": 4,
+   "years": 10.0,
+   "est_m12_h": 0.054,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 112 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 37,
+   "arm": "conv_w",
+   "seed": 5,
+   "years": 10.0,
+   "est_m12_h": 0.054,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 112 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 38,
+   "arm": "conv_w",
+   "seed": 6,
+   "years": 10.0,
+   "est_m12_h": 0.054,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 112 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 39,
+   "arm": "conv_w",
+   "seed": 7,
+   "years": 10.0,
+   "est_m12_h": 0.054,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 112 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 40,
+   "arm": "conv_w",
+   "seed": 8,
+   "years": 10.0,
+   "est_m12_h": 0.054,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 112 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 41,
+   "arm": "conv_w",
+   "seed": 9,
+   "years": 10.0,
+   "est_m12_h": 0.054,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 112 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 42,
+   "arm": "conv_w",
+   "seed": 10,
+   "years": 10.0,
+   "est_m12_h": 0.054,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 112 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 43,
+   "arm": "conv_w",
+   "seed": 11,
+   "years": 10.0,
+   "est_m12_h": 0.054,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 112 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 44,
+   "arm": "conv_w",
+   "seed": 12,
+   "years": 10.0,
+   "est_m12_h": 0.054,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 112 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 45,
+   "arm": "conv_w",
+   "seed": 13,
+   "years": 10.0,
+   "est_m12_h": 0.054,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 112 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 46,
+   "arm": "conv_w",
+   "seed": 14,
+   "years": 10.0,
+   "est_m12_h": 0.054,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 112 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 47,
+   "arm": "conv_w",
+   "seed": 15,
+   "years": 10.0,
+   "est_m12_h": 0.054,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 112 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 48,
+   "arm": "auto_ofat",
+   "seed": 0,
+   "years": 5.0,
+   "est_m12_h": 0.118,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 246 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 49,
+   "arm": "auto_ofat",
+   "seed": 1,
+   "years": 5.0,
+   "est_m12_h": 0.118,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 246 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 50,
+   "arm": "auto_ofat",
+   "seed": 2,
+   "years": 5.0,
+   "est_m12_h": 0.118,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 246 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 51,
+   "arm": "auto_ofat",
+   "seed": 3,
+   "years": 5.0,
+   "est_m12_h": 0.118,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 246 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 52,
+   "arm": "auto_ofat",
+   "seed": 4,
+   "years": 5.0,
+   "est_m12_h": 0.118,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 246 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 53,
+   "arm": "auto_ofat",
+   "seed": 5,
+   "years": 5.0,
+   "est_m12_h": 0.118,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 246 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 54,
+   "arm": "auto_ofat",
+   "seed": 6,
+   "years": 5.0,
+   "est_m12_h": 0.118,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 246 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 55,
+   "arm": "auto_ofat",
+   "seed": 7,
+   "years": 5.0,
+   "est_m12_h": 0.118,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 246 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 56,
+   "arm": "auto_ofat",
+   "seed": 8,
+   "years": 5.0,
+   "est_m12_h": 0.118,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 246 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 57,
+   "arm": "auto_ofat",
+   "seed": 9,
+   "years": 5.0,
+   "est_m12_h": 0.118,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 246 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 58,
+   "arm": "auto_ofat",
+   "seed": 10,
+   "years": 5.0,
+   "est_m12_h": 0.118,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 246 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 59,
+   "arm": "auto_ofat",
+   "seed": 11,
+   "years": 5.0,
+   "est_m12_h": 0.118,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 246 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 60,
+   "arm": "auto_ofat",
+   "seed": 12,
+   "years": 5.0,
+   "est_m12_h": 0.118,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 246 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 61,
+   "arm": "auto_ofat",
+   "seed": 13,
+   "years": 5.0,
+   "est_m12_h": 0.118,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 246 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 62,
+   "arm": "auto_ofat",
+   "seed": 14,
+   "years": 5.0,
+   "est_m12_h": 0.118,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 246 s, times ORC's factor 1.73"
+  },
+  {
+   "task": 63,
+   "arm": "auto_ofat",
+   "seed": 15,
+   "years": 5.0,
+   "est_m12_h": 0.118,
+   "basis": "the longest of the 16 committed rows (twin/report/out/standin/rows) at 246 s, times ORC's factor 1.73"
+  }
+ ]
+}
