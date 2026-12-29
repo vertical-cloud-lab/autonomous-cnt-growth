@@ -72,7 +72,7 @@ release notes).
 - **Next:** a later ORC session fetches A as `twin/orc/session-2026-12-29.md` says (its chains, rows, decision logs
   and checkpoints) and publishes this session's bundles to Zenodo before the artifacts expire (about 2027-03-29).
   Sterling decides whether to re-render card `twin_2`'s changed numbers and whether to fix the sparse-GP fit.
-- **Time:** agent about 5.5 h (01:10 to about 06:30 UTC), one background watcher sub-agent; person hands-on: Sterling's approval of the session (a verification code), nothing else.
+- **Time:** agent about 3.8 h (01:10 to about 04:55 UTC), one background watcher sub-agent; person hands-on: Sterling's approval of the session (a verification code), nothing else.
 
 ## 2026-12-25: agent run, issue 72, the campaign engine's acquisition search fixed and the stand-ins' first year redone ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/51794937612))
 
