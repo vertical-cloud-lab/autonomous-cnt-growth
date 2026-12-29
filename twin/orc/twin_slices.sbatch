@@ -131,7 +131,10 @@ trap 'echo "SIGTERM: staging what this task made"; [ -n "${TWIN_STOP_FILE:-}" ] 
 python twin/ci/twin_slices.py done-ids >"$TMPD/done_before.txt"
 
 set +e
-TWIN_WORKERS="$WORKERS" python -m twin.gpcheck --out "$OUTD/gpcheck.json" 2>&1 | grep -v -E "FutureWarning|warnings.warn"
+# without the decision logs (CAMPAIGN_DECISION_LOG, TWIN_DECISION_LOG): the check's rows would log into the rows' log
+# folder, and its seed-0 engine rows share their folder names with the plan's seed-0 rows (issue 72, 2026-12-29)
+TWIN_WORKERS="$WORKERS" env -u CAMPAIGN_DECISION_LOG -u TWIN_DECISION_LOG python -m twin.gpcheck --out "$OUTD/gpcheck.json" 2>&1 |
+    grep -v -E "FutureWarning|warnings.warn"
 rc=${PIPESTATUS[0]}
 set -e
 # TWIN_CROSS_CPU=1 (exported by the session after the smoke job, twin/orc/BRIEF.md step 2): also accept a node of
