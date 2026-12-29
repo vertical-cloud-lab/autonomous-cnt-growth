@@ -1,6 +1,6 @@
 # Robot cell checks: the mobile manipulator's four sequences
 
-Written by `report.py` from `results.json` (commit `91e9165`, 2026-12-12). Units are millimeters, seconds and degrees. The plan, the exact check, the MuJoCo run and the renders all use the same samples (10 ms apart).
+Written by `report.py` from `results.json` (commit `72e24a1`, 2026-12-29). Units are millimeters, seconds and degrees. The plan, the exact check, the MuJoCo run and the renders all use the same samples (10 ms apart).
 
 **Result: PASS**.
 
@@ -9,7 +9,7 @@ Written by `report.py` from `results.json` (commit `91e9165`, 2026-12-12). Units
 | Reach | pass | 96 IK solves (hubs, approaches, picks and places); worst position error 0.000 mm; shoulder to wrist at most 873 mm | under 1125 mm (95 % of the upper arm plus forearm, UR12e-1300 kinematics); errors under 0.1 mm and 0.1 deg |
 | Joint limits | pass | smallest margin to a hardware limit 24 deg; fastest joint at 60 % of its limit | UR12e-1300: +/-360 deg (elbow +/-180), 120 deg/s base and shoulder, 180 deg/s elbow and wrists (tech sheet) |
 | Exact collision check | pass | 4,439 of 42,395 samples checked (355,211 distance queries), the rest covered by a continuous bound; 0 failing pairs, 0 unresolved intervals; closest approach S1 2.3, S2 2.3, S3 2.3, S4 12.4 | 1.5 mm between any robot part and anything in the cell (DAL's motion-replay threshold); the carrier may touch only the surface it is set on |
-| Keep-outs (REQ-704) | pass | closest robot part to the growth enclosure: 23 mm (wrist 3, S1); the gas cabinet: 604 mm (upper arm, S2) | growth enclosure 20 mm, gas cabinet 500 mm (REQ-704) |
+| Keep-outs (REQ-704) | pass | closest robot part to the growth enclosure: 23 mm (wrist 3, S2); the gas cabinet: 604 mm (upper arm, S2) | growth enclosure 20 mm, gas cabinet 500 mm (REQ-704) |
 | MuJoCo simulation | pass | carrier slip in the fingers at most 0.39 mm; set down within 0.34 mm of the plan; resting in the pod and hotel pockets within 1.78 mm per axis; joint torque at most 9 % of its limit | slip 0.5 mm, set-down 1.0 mm (agent-proposed); in a pocket 2.0 mm per axis (its 1.5 mm clearance plus MuJoCo's contact give); UR12e torque limits 330, 330, 150, 56, 56, 56 N m |
 | Charging spot (MiR's rules) | pass | the four pads under the MiR250's front rest on the station's four contacts, at least 5.4 mm inside each strip's edge, and 2.4 mm at MiR's worst docking error; front bumper 12.6 mm from the station's face (9.6 mm at worst); the plate with its contacts 23 mm high under the robot's 25 mm ground clearance (2 mm to spare; the plate's thickness is an estimate); free space 2800 mm in front and 550 mm each side: clear; marker 2317 and 2333 mm from the walls to its right and left; charger camera sees the docked robot: yes | MiR250 Specifications (2023): docking to a VL-marker +/-3 mm in x and y (p. 4); 2800 mm in front of chargers (p. 5); 550 mm to the sides (p. 8); 700 and 350 mm to walls right and left of the marker (p. 7); ground clearance 25 to 28 mm (p. 1); bumper gap over 1.5 mm |
 | Consumables routes (people) | pass | 9 of 9 routes have a path at the clear width they need (table below) | 711 mm on foot (OSHA 1910.37(a)(3)); 860 mm with a cylinder hand truck (agent-proposed) |
@@ -72,13 +72,13 @@ The 20 closest approaches over all four sequences, one row per robot part and ce
 
 ## MuJoCo
 
-MuJoCo 4.1.0, 1027 geoms (984 meshes), 424 s simulated at 1 ms in 4 min. The MiR250's x, y and heading, the six UR joints, the two fingers, the growth tray and the at-line shuttle are position servos tracking the plan; the carrier is a free body held by the fingers' PEEK V-inserts in its two 90 deg side notches (as drawn; the servo limits the grip to 60 N per finger, friction 0.6) and set on pads, pockets (walls as drawn, 1.5 mm clearance per side) and seats by contact.
+MuJoCo 4.2.0, 403 geoms (360 meshes), 424 s simulated at 1 ms in 1 min. The MiR250's x, y and heading, the six UR joints, the two fingers, the growth tray and the at-line shuttle are position servos tracking the plan; the carrier is a free body held by the fingers' PEEK V-inserts in its two 90 deg side notches (as drawn; the servo limits the grip to 60 N per finger, friction 0.6) and set on pads, pockets (walls as drawn, 1.5 mm clearance per side) and seats by contact.
 
 | Sequence | Carrier slip in the fingers (mm) | Set-down vs. plan (mm) | Resting in a pocket, per axis (mm) | Closest approach, convex hulls (mm) |
 |---|---|---|---|---|
 | S1 fresh coupon: hotel to growth tray | 0.39 | 0.33 (tray) | 0.09 (hotel) | 9.0 |
 | S2 grown forest: growth tray to the at-line indenter | 0.17 | 0.34 (seat) | 1.78 (pod) | 23.4 |
-| S3 unloading: tested forest to the hotel archive | 0.20 | 0.26 (pod) | 0.75 (pod) | 9.0 |
+| S3 unloading: tested forest to the hotel archive | 0.20 | 0.25 (pod) | 0.76 (pod) | 9.0 |
 | S4 docking to charge | n/a | n/a | 0.16 (hotel) | 12.3 |
 
 Tracking: base within 0.90 mm and 0.03 deg of the plan, joints within 0.09 deg. Torques at most 11, 12, 4, 2, 0, 5 N m (limits 330, 330, 150, 56, 56, 56). MuJoCo measures distance between convex hulls, so its clearances are lower bounds of the exact ones; near a pocket or a tray the hull of a part with a notch or a relief reads as touching.

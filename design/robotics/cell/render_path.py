@@ -60,8 +60,8 @@ SIGMA_S = 0.7                    # s: Gaussian smoothing of the camera track (ce
 COL_DONE, COL_TODO = "#1f4e79", "#e67e22"
 DIST = {"drive": 4600.0, "wait": 1700.0, "station": 1700.0, "arm": 1350.0, "grip": 750.0}
 GRIP_PAD_S = 1.2                 # s of video either side of a grip or a place filmed at the grip distance
-EL_DRIVE, EL_NEAR = -40.0, -27.0
-AZ = {"room": 118.0, "charger": 118.0, "hotel": 153.4, "growth": 128.0}   # render.py's shot directions
+# view directions (azimuth, elevation) are render.py's shots for the layout (the lab layout patches them on import):
+# each station's own direction near it, the room shot's while the base drives
 END_CARD_S = 6.0
 LABEL_PX = 40
 THR = P["contact_threshold"]
@@ -81,12 +81,19 @@ SOURCES = {
 
 def nice(name: str) -> str:
     n = str(name or "")
-    for pre in ("env:", "self:", "lab:", "mech:", "growth:", "cabinet:"):
+    if n.startswith("self:"):
+        return "its own " + nice(n[5:])
+    for pre in ("env:", "lab:", "mech:", "growth:", "cabinet:"):
         if n.startswith(pre):
             n = n[len(pre):]
+    if n.startswith("vl_"):
+        return f"{n[3:].replace('_', ' ')} VL-marker"
     n = n.replace("arm_", "").replace("_", " ")
     return {"wrist3": "wrist 3", "wrist2": "wrist 2", "wrist1": "wrist 1", "gripper": "Hand-E", "finger 0": "finger",
-            "finger 1": "finger", "upperarm": "upper arm", "mir250 base": "MiR250"}.get(n, n)
+            "finger 1": "finger", "upperarm": "upper arm", "mir250 base": "MiR250", "loadlock tray": "load-lock tray",
+            "pads growth": "growth tray pads", "outlets": "wall outlets", "shield wall s": "balance draft shield",
+            "shield wall w": "balance draft shield", "shield wall e": "balance draft shield",
+            "shield wall n": "balance draft shield"}.get(n, n)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -286,17 +293,25 @@ def plan_track(samples, frames, cell, robot, arm, per):
         if p == "grip":
             gz[max(0, f - pad):f + pad + 1] = True
     dist = np.array([DIST["grip"] if gz[f] else DIST.get(ph[f], 1700.0) for f in range(n)])
-    # the station a near frame belongs to (the hotel's and the growth tray's own directions); drives look from the room
-    az = np.array([AZ.get(st_[f], AZ["room"]) if near[f] else AZ["room"] for f in range(n)])
-    el = np.where(near, EL_NEAR, EL_DRIVE)
-    target = np.where(near[:, None], tcp, basec)
+    # each frame's shot: the station's own direction near it, the room's while driving; the camera and its look point
+    # are then smoothed in space (as the lab layout's straight blends move them), not in angle, so a change of direction
+    # never swings the camera round behind the drawn walls
+    shot = [R.SHOTS.get(st_[f], R.SHOTS["room"]) if near[f] else R.SHOTS["room"] for f in range(n)]
+    az = np.radians([sh[2] for sh in shot])
+    el = np.radians([sh[3] for sh in shot])
+    fwd = np.stack([np.cos(el) * np.cos(az), np.cos(el) * np.sin(az), np.sin(el)], 1)
+    look = np.where(near[:, None], tcp, basec)
+    cam = look - dist[:, None] * fwd
     sig = SIGMA_S * FPS
-    target_s = smooth(target, sig)
-    dist_s = np.exp(smooth(np.log(dist), sig))
-    az_s = smooth(np.unwrap(np.radians(az)), sig)
-    el_s = smooth(el, sig)
-    cams = [(tuple(map(float, target_s[f])), float(dist_s[f]), float(np.degrees(az_s[f])), float(el_s[f]))
-            for f in range(n)]
+    look_s, cam_s = smooth(look, sig), smooth(cam, sig)
+    cams = []
+    for f in range(n):
+        v = look_s[f] - cam_s[f]
+        d = float(np.linalg.norm(v))
+        v /= d
+        cams.append((tuple(map(float, look_s[f])), d, float(np.degrees(np.arctan2(v[1], v[0]))),
+                     float(np.degrees(np.arcsin(np.clip(v[2], -1.0, 1.0))))))
+    dist_s = np.array([c[1] for c in cams])
 
     # see-through: cell items and robot links between the camera and the hand (and the carrier's seat)
     env_keys, env_lo, env_hi, env_base = [], [], [], {}
@@ -374,7 +389,7 @@ def plan_track(samples, frames, cell, robot, arm, per):
             ahead = np.searchsorted(path_t, s.t + 6.0)
             if ahead < len(base_path) and np.linalg.norm(base_path[ahead][:2] - basec[f][:2]) > 600:
                 items.append((tuple(base_path[ahead]), "Planned base path"))
-            items += [((412.0, 3233.0, 1000.0), "Sample hotel"), ((2400.0, 4500.0, 1900.0), "Growth module")]
+            items += [(pt, t) for pt, t in R.STATION_LABELS.get("room", []) if t in ("Sample hotel", "Growth module")]
         else:
             items += [(tuple((t0 @ np.array([0, 0, 70.0, 1.0]))[:3]), "Hand-E, approximate"),
                       (tuple(fr[3][:3, 3]), "UR12e: UR's meshes")]
@@ -407,7 +422,7 @@ def plan_track(samples, frames, cell, robot, arm, per):
     readout = []
     for f, i in enumerate(frames):
         d, nm, pair = per[i]
-        readout.append(f"Closest approach now: {d:.1f} mm, {nice(nm)} to {nice(pair)} (limit {THR:g} mm)")
+        readout.append(f"Closest now: {d:.1f} mm, {nice(nm)} to {nice(pair)} (limit {THR:g} mm)")
     return dict(frames=frames, cams=cams, tcp_path=tcp_path, base_path=base_path, path_idx=path_idx, events=events,
                 env_op=env_op, rob_op=rob_op, ghosted=ghosted, placed=placed, alpha=alpha, readout=readout,
                 mode=mode)
@@ -444,7 +459,7 @@ def steady(raw, n, hold=8):
 class PathLabeler(R.Labeler):
     """render.Labeler with a reserved box (the legend and readout, top left) that no label may cover."""
 
-    RESERVED = (0, 0, 1240, 150)
+    RESERVED = (0, 0, 1330, 200)
 
     def __init__(self):
         super().__init__()
@@ -499,18 +514,20 @@ class PathOverlay(R.Overlay):
         self.fr = ImageFont.truetype(R.FONT, 34)
 
     def legend(self, frame, readout):
-        """The path legend and the closest approach, top left of the scene, on a 97 % opaque box."""
+        """The path legend, the closest approach and what is approximate, top left of the scene, on a 97 % opaque
+        box."""
         from PIL import Image, ImageDraw
         im = Image.fromarray(frame).convert("RGBA")
         lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
         d = ImageDraw.Draw(lay)
         x0, y0 = 14, TOP + 14
-        d.rounded_rectangle((x0, y0, x0 + 1210, y0 + 118), 10, fill=(255, 255, 255, 247), outline=(150, 150, 150, 255),
+        d.rounded_rectangle((x0, y0, x0 + 1300, y0 + 168), 10, fill=(255, 255, 255, 247), outline=(150, 150, 150, 255),
                             width=2)
-        y = y0 + 14
-        d.text((x0 + 16, y), "Planned tool path:", font=self.fr, fill=(20, 20, 20, 255))
-        x = x0 + 16 + d.textlength("Planned tool path:", font=self.fr) + 18
-        for col, txt in ((COL_DONE, "run so far"), (COL_TODO, "still to come"), ("#c8a000", "grip and place points")):
+        y = y0 + 12
+        head = "Planned path, tool (thick) and base (floor):"
+        d.text((x0 + 16, y), head, font=self.fr, fill=(20, 20, 20, 255))
+        x = x0 + 16 + d.textlength(head, font=self.fr) + 18
+        for col, txt in ((COL_DONE, "run"), (COL_TODO, "to come"), ("#c8a000", "grip, place")):
             if txt.startswith("grip"):
                 d.ellipse((x, y + 8, x + 22, y + 30), fill=col)
                 x += 32
@@ -519,7 +536,9 @@ class PathOverlay(R.Overlay):
                 x += 66
             d.text((x, y), txt, font=self.fr, fill=(20, 20, 20, 255))
             x += d.textlength(txt, font=self.fr) + 26
-        d.text((x0 + 16, y + 54), readout, font=self.fr, fill=(20, 20, 20, 255))
+        d.text((x0 + 16, y + 50), readout, font=self.fr, fill=(20, 20, 20, 255))
+        d.text((x0 + 16, y + 100), "Approximate: Hand-E, MiR250, the stations' bought parts (makers' drawings)",
+               font=self.fr, fill=(184, 92, 0, 255))
         return np.asarray(Image.alpha_composite(im, lay).convert("RGB"))
 
 
@@ -547,8 +566,8 @@ def cmd_frames(a) -> int:
         pl.add_mesh(ev[0].merge(ev[1:]) if len(ev) > 1 else ev[0], color="#c8a000", lighting=False)
     path_s = np.array(tr["path_idx"])
     ov = PathOverlay()
-    title = f"S1 as planned: hotel to growth tray in {res.get('times', {}).get(SEQ, {}).get('total_s', 0):.0f} s, path drawn"
-    tag = "RENDER: plan.py's own samples, every frame checked; lab layout"
+    title = f"S1 as planned, path drawn: hotel to growth tray in {res.get('times', {}).get(SEQ, {}).get('total_s', 0):.0f} s"
+    tag = "RENDER: plan samples, every frame checked"
     FRAMES.mkdir(parents=True, exist_ok=True)
     k0, nn = (int(x) for x in a.part.split("/"))
     todo = [f for f in range(len(frames)) if f % nn == k0]
@@ -582,22 +601,29 @@ def cmd_frames(a) -> int:
 # ---------------------------------------------------------------------------------------------------------------
 # finish: end card, problems, MP4, contact sheet, still
 # ---------------------------------------------------------------------------------------------------------------
-def problems(summary) -> list[tuple[str, str]]:
+def problems(summary, rows) -> list[tuple[str, str]]:
     """(kind, text) for every problem found: from the checks, then the approximations and the plan's known gaps."""
     out = []
     c = summary["closest"]
-    out.append(("tight", f"Closest approach in the frames drawn: {c['mm']:.1f} mm, {nice(c['robot_part'])} to "
-                         f"{nice(c['cell_item'])} at t = {c['t']:.1f} s ({c['caption']}); it passes the {THR:g} mm "
-                         f"threshold with little to spare for a real arm's path error"))
+    spare = c["mm"] - THR
+    out.append(("tight", f"A {nice(c['robot_part'])} passes {c['mm']:.1f} mm from the {nice(c['cell_item'])} at "
+                         f"t = {c['t']:.1f} s ({c['step']}): {spare:.1f} mm over the {THR:g} mm threshold, less than "
+                         f"MiR's 3 mm docking error, so the hand-off relies on the wrist D405 reading the station's "
+                         f"AprilTag and correcting the hand-off (POC-702, DEC-705)"))
+    tray = [r for r in rows if r["cell_item"] in ("loadlock_tray", "pads_growth")]
+    if tray:
+        t_ = min(tray, key=lambda r: float(r["closest_mm"]))
+        out.append(("tight", f"At the place, a {nice(t_['robot_part'])} passes {float(t_['closest_mm']):.1f} mm from "
+                             f"the {nice(t_['cell_item'])}, a placeholder: the margin is provisional until the tray "
+                             f"is designed"))
     for k, v in summary.get("keepouts", {}).items():
         lim = {"growth enclosure": 20.0, "gas cabinet": 500.0}.get(k)
-        if lim and v["mm"] < 1.5 * lim:
+        if lim and v["mm"] - lim < max(10.0, 0.2 * lim):
             out.append(("tight", f"Keep-out, {k}: {nice(v['robot_part'])} passes {v['mm']:.0f} mm from it, against "
                                  f"{lim:.0f} mm (REQ-704)"))
     if summary.get("ghosted"):
-        out.append(("view", "Drawn see-through where they hid the hand or the carrier: "
-                            + ", ".join(summary["ghosted"][:12])
-                            + (f" and {len(summary['ghosted']) - 12} more" if len(summary["ghosted"]) > 12 else "")))
+        g = sorted(set(summary["ghosted"]))
+        out.append(("view", "Drawn see-through while they hid the hand or the carrier: " + ", ".join(g)))
     out += [
         ("approximate", "The Hand-E and its coupling are envelope models from Robotiq's manual and drawings "
                         "(Robotiq's STEP may not be published); their insides, cables and lettering are not drawn"),
@@ -618,7 +644,7 @@ def card(summary, probs, commit):
     d = ImageDraw.Draw(im)
     ft = ImageFont.truetype(R.FONT_B, 56)
     fh = ImageFont.truetype(R.FONT_B, 40)
-    fs = ImageFont.truetype(R.FONT, 32)
+    fs = ImageFont.truetype(R.FONT, 30)
     d.text((60, 40), "Checked before any frame was drawn, and the problems found", font=ft, fill=(15, 15, 15))
     wp = summary["whole_plan"]
     c = summary["closest"]
@@ -638,29 +664,39 @@ def card(summary, probs, commit):
     y += 56
     for ln in lines:
         y = wrap(d, ln, fs, 80, y, W - 140) + 10
-    y += 18
+    y += 14
     d.text((60, y), "Problems found", font=fh, fill=(184, 92, 0))
-    y += 56
+    y += 54
+    shown = 0
     for kind, txt in probs:
-        y = wrap(d, f"{kind}: {txt}", fs, 80, y, W - 140) + 10
-        if y > H - 90:
+        need = len(wrap_lines(d, f"{kind}: {txt}", fs, W - 140)) * (fs.size + 8) + 8
+        if y + need > H - 80:
             break
+        y = wrap(d, f"{kind}: {txt}", fs, 80, y, W - 140) + 8
+        shown += 1
+    if shown < len(probs):
+        d.text((80, y), f"... and {len(probs) - shown} more in problems.md", font=fs, fill=(120, 120, 120))
     d.text((60, H - 60), f"RENDER card | commit {commit} | out/cell/path/problems.md has the full list",
            font=ImageFont.truetype(R.FONT, 28), fill=(120, 120, 120))
     return im
 
 
-def wrap(d, text, font, x, y, width):
-    words, line = text.split(), ""
+def wrap_lines(d, text, font, width):
+    words, line, lines = text.split(), "", []
     for w_ in words:
         t = (line + " " + w_).strip()
         if d.textlength(t, font=font) > width and line:
-            d.text((x, y), line, font=font, fill=(25, 25, 25))
-            y += font.size + 8
+            lines.append(line)
             line = w_
         else:
             line = t
     if line:
+        lines.append(line)
+    return lines
+
+
+def wrap(d, text, font, x, y, width):
+    for line in wrap_lines(d, text, font, width):
         d.text((x, y), line, font=font, fill=(25, 25, 25))
         y += font.size + 8
     return y
@@ -669,10 +705,15 @@ def wrap(d, text, font, x, y, width):
 def cmd_finish(a) -> int:
     from PIL import Image
     tr = pickle.loads(TRACK.read_bytes())
-    summary = tr["summary"] | {"ghosted": tr["ghosted"]}
+    summary = tr["summary"] | {"ghosted": sorted({nice(g) for g in tr["ghosted"]})}
+    samples = pickle.loads((BUILD_DIR / "plan.pkl").read_bytes())
+    summary["closest"] = summary["closest"] | {"step": R.step_text(samples[tr["frames"][summary["closest"]["frame"]]])
+                                               .replace("The Hand-E lifts", "the Hand-E lifting").rstrip(".")}
     commit = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short=7", "HEAD"], capture_output=True,
                             text=True).stdout.strip()
-    probs = problems(summary)
+    with open(OUTP / "frame_checks.csv") as fh:
+        rows = list(csv.DictReader(fh))
+    probs = problems(summary, rows)
     n = len(tr["frames"])
     files = sorted(FRAMES.glob("[0-9]*.jpg"))
     have = {int(f.stem) for f in files}
@@ -714,7 +755,7 @@ def cmd_finish(a) -> int:
     md += [f"| {k} | {t} |" for k, t in probs]
     (OUTP / "problems.md").write_text("\n".join(md) + "\n")
     meta = dict(clip=CLIP, mp4_sha256=sha, mp4_bytes=mp4.stat().st_size, frames=n, fps=FPS, card_s=END_CARD_S,
-                commit=commit, stills=stills, ghosted=tr["ghosted"])
+                commit=commit, stills=stills, ghosted=summary["ghosted"])
     (OUTP / "clip.json").write_text(json.dumps(meta, indent=1))
     print(json.dumps(meta, indent=1))
     return 0
