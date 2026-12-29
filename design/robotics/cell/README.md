@@ -162,6 +162,7 @@ render's decimation); MuJoCo renders through software EGL (`libegl1 libegl-mesa0
 | `routes.py` | Floor routes for people and carts, the extinguisher walking distance |
 | `run.py`, `run_faults.py`, `report.py` | Run everything, the planted faults, and `out/checks.md` |
 | `render.py` | Stills and 1920 x 1080 clips (MuJoCo and pyvista), contact sheets |
+| `render_path.py` | S1 under the planned-path rule (issue 112): the tool and base paths drawn in 3D, a camera that follows the hand, every drawn frame checked again first, problems on the last card; lab layout only ([`../../lab-layout/out/cell/path/`](../../lab-layout/out/cell/path/)) |
 
 ## Not covered, and open
 

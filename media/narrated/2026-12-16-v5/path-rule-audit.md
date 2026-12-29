@@ -59,6 +59,9 @@ a voxel model of the stock, from FreeCAD CAM's own G-code, but:
 ## Redone here
 
 S1 (a fresh coupon from the hotel to the growth tray, lab layout) is rendered again by
-[`design/robotics/cell/render_path.py`](../../../design/robotics/cell/render_path.py); its README, checks and the
-problems it found are in [`design/lab-layout/out/cell/path/`](../../../design/lab-layout/out/cell/path/). The full
-v5 video is not re-rendered.
+[`design/robotics/cell/render_path.py`](../../../design/robotics/cell/render_path.py), unlisted at
+[WxEfLg3L_pQ](https://youtu.be/WxEfLg3L_pQ): the planned tool and base paths drawn in 3D on UR's own UR12e meshes, the
+Hand-E, MiR250 and tray labeled as approximate or placeholder, a camera that follows the hand, every frame checked
+again before rendering, and the problems found on its last card. Its README, checks and problem list are in
+[`design/lab-layout/out/cell/path/`](../../../design/lab-layout/out/cell/path/). The full v5 video is not re-rendered,
+and the other robot clips above are not redone.

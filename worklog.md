@@ -4,6 +4,37 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-29: agent run, issue 112, the planned-path rule for videos and S1 redone ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/52611708635))
+
+- **Asked for:** Sterling, on [issue 112](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/112):
+  add one rule for videos (the actual planned path with the actual machine or arm, tool or gripper, workholding,
+  stock and part, in 3D; material coming off in machining clips; no flat toolpath diagrams or stand-in tools; the
+  maker's CAD where its license allows and anything approximate labeled; collisions, reach and leftover material
+  checked before rendering, problems listed) to the cad-and-visualization skill; list the v5 status video's clips that
+  break it; redo one robot transfer and upload it unlisted; leave the G-code clips for digital-alloy-lab's shared
+  tool; open a PR, don't merge, don't re-render the full video.
+- **Changed:**
+  - `.claude/skills/cad-and-visualization/SKILL.md`: section 5.2 (the rule, in five points), a pointer from section
+    3's motion replay, the description and the sources. CLAUDE.md already points to the skill, so it is unchanged.
+  - `media/narrated/2026-12-16-v5/path-rule-audit.md` (new): v5's clips against the rule, from its shot list,
+    timeline, beat sheets and full-size frames of the source clips. 12 beats break it (the robot transfers' CAD and
+    MuJoCo clips, S4's MuJoCo docking, option C's loading, the evaporator's two beats, the three CAM clips), 3 break
+    part of it (the dock close-up, the indentation close-up, the gripper fixture step); assembly by hand is left to
+    section 5.1, and whether the rule should reach hand tools in assembly clips is Sterling's call.
+  - `design/robotics/cell/render_path.py` (new): S1 on the lab layout with the tool point's and the base's planned
+    paths drawn in 3D, a camera that follows the hand with occluders drawn see-through, labels for what is
+    approximate, every drawn frame re-checked (exact distances, reach, joint limits) before rendering, and an end
+    card with the checks and the problems found. Outputs in `design/lab-layout/out/cell/path/`; uploaded unlisted as
+    [WxEfLg3L_pQ](https://youtu.be/WxEfLg3L_pQ) (`videos.json`).
+  - `design/lab-layout/out/cell/results.json` and `checks.md`: the lab layout's cell checks re-run at 72e24a1 for the
+    render. PASS with the same clearances; the growth module has 158 parts now, 7 more than at 91e9165.
+- **Found:** a finger passes 2.3 mm from the hotel rack at the pick and from the growth tray's placeholder pads at the
+  place (0.8 mm over the 1.5 mm threshold, less than MiR's 3 mm docking error, so both hand-offs depend on the AprilTag
+  correction, POC-702); wrist 3 passes 23 mm from the growth enclosure against 20 mm; five items had to be drawn
+  see-through to keep the hand in view, and v5's fixed station shot filmed the place past one of them.
+- **Not done:** the other robot clips, option C's loading, the evaporator and the CAM clips are not redone; the full
+  v5 video is not re-rendered; nothing merged.
+
 ## 2026-12-29: agent run, issue 84, Rob's call of 2026-12-28: cold-wall experience and the e-beam catalyst module ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/52423130610), PR 110)
 
 - **Asked for:** Sterling, on [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84):

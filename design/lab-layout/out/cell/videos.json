@@ -61,5 +61,13 @@
   "privacy": "unlisted",
   "source": "out/cell/clips/S4_mujoco.mp4 (not committed)",
   "rendered_from": "af5bc8e"
+ },
+ "S1_path": {
+  "id": "WxEfLg3L_pQ",
+  "url": "https://youtu.be/WxEfLg3L_pQ",
+  "privacy": "unlisted",
+  "source": "out/cell/clips/S1_path.mp4 (not committed), sha256 in out/cell/path/clip.json",
+  "rendered_from": "0dbf874",
+  "note": "issue 112: S1 with its planned path drawn (design/robotics/cell/render_path.py)"
  }
 }
