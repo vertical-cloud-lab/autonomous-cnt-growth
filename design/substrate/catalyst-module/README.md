@@ -188,11 +188,13 @@ replays the robot placing a carrier in the evaporator's load lock, with the robo
   the dose at first power-up.
 - **Floor:** about 306 kg on the frame's 0.61 m², or 5.0 kPa, about what a lab floor is often designed for (an
   assumption). Facilities confirms the room's rating (RISK-207).
-- **Not checked yet:** heights, the arm's swept volume between stations, and trip times. The robot's work at the
-  evaporator is about 3.8 min a coupon in batches of 8 ([`../out/throughput.md`](../out/throughput.md): 9.7 h a
-  week for 154 coupons), so at least 1.7 to 2.8 h a day at option C's 27 to 44 runs, and more in the smaller
-  batches proposed here (a witness carrier for every 2 or 3 coupons instead of every 7). Whether that fits between
-  the growth transfers is not checked.
+- **Not checked yet:** heights, the arm's swept volume between stations, the drives to and from the evaporator, and a
+  schedule. A rough sum (agent's estimate) says the robot has the time. Its work at the evaporator is about 3.3 min a
+  carrier ([`../out/throughput.md`](../out/throughput.md): 9.7 h a week for 22 batches of 8), so 4.4 to 5.0 min a
+  coupon in batches of 3 or 4 carriers: 2.0 to 3.6 h a day at option C's 27 to 44 runs. Its growth-side transfers take
+  6.6 min a run ([`design/robotics/cell/out/checks.md`](../../robotics/cell/out/checks.md), S1 to S4), 3.0 to 4.8 h a
+  day. Together that is 5.0 to 8.5 h a day, about a fifth to a third of the robot's time, before the balance visits
+  and those drives. Whether an evaporator trip ever delays a growth run needs a schedule simulation.
 
 ## 6. Recommendation and cost by category
 

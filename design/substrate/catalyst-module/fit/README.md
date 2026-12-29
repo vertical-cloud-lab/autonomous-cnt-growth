@@ -2,7 +2,8 @@
 
 Issue 84. A plan-view fit of the robot-loaded e-beam catalyst evaporator (`design/substrate/`) next to option C's
 hot-wall growth module, served by ping A's mobile robot (MiR250, UR12e, Hand-E), plus a reach check at the
-evaporator's load lock. Work in progress, not reviewed; every arrangement here is agent-proposed.
+evaporator's load lock. Status 2026-12-29: complete for issue 84's question, not reviewed by a person; every
+arrangement here is agent-proposed.
 
 ## Answer
 
