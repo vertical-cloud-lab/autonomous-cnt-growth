@@ -28,7 +28,13 @@ Cards and lines that don't rest on the campaign engine:
 
 - Card `twin_1` and the spoken `[twin_1]` ("The cell grows forests 56 percent of the year, the furnace 10, so it tests
   about 18 times as many, at 40 dollars a forest against 267"): child 6's twin year (the twin's own sparse-GP arm in
-  child 1's facility), fixed in PR 107 but not redone; tier 2 of `twin/orc/FIX_PLAN.md`.
+  child 1's facility), fixed in PR 107. Tier 2 of `twin/orc/FIX_PLAN.md` reran the cell's arm on ORC with both fixes
+  (2026-12-29, 14 of 16 seeds; seeds 1 and 15 fail at the sparse GP's first fits). A first look (`compare.py --bench`
+  on `twin/out/bench/runs/fix_child6.slice-twin-fix-chain-*.jsonl`): the cell grows forests 56 % of the year (4,951 of
+  8,766 hours, median), tests 3,432 forests in year one (3,233 to 3,697) and spends $24 a tested forest without
+  capital. The published numbers are 56 %, 3,448 and $24 (old code, runner rows, 12 seeds), so the card's cell numbers
+  look unchanged. That's a cross-machine comparison, though, and a first look, not a redone page. The furnace's
+  numbers come from child 4's weekly sweeps, which use no Bayesian optimization and were not rerun.
 - Card `twin_3` and the spoken `[twin_3]` (ten years, "11 times as many tested forests for 1.7 times the cost"):
   child 3's random policy, not affected.
 

@@ -1,11 +1,12 @@
 # The autonomous lab against the conventional lab (twin child 6, issue 72)
 
-> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind this report (the sparse-GP arms and the campaign engine's stand-ins included) had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. Both are fixed now: the twin's arms in PR 107, and the campaign engine behind the stand-ins on 2026-12-25 (branch `claude/issue-72-20261225-1350`). Redone with the fixed engine: the stand-ins' first year for the cell's optimizer and the first two for the furnace's, on 16 seeds (section "The campaign engine's search, fixed" below). Everything else here (the stand-ins past those years, the decade, the twin year) still rests on the old code: treat it as provisional. Status and the full list: [`twin/PROVISIONAL.md`](../PROVISIONAL.md).
+> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind this report (the sparse-GP arms and the campaign engine's stand-ins included) had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. Both are fixed now: the twin's arms in PR 107, and the campaign engine behind the stand-ins on 2026-12-25 (branch `claude/issue-72-20261225-1350`). Redone with the fixed engine: the stand-ins' first year for the cell's optimizer and the first two for the furnace's, on 16 seeds, on the runner (2026-12-25), then every stand-in arm over its full horizon on ORC, the decade included (2026-12-29; section "The campaign engine's search, fixed" below, and the comparison table). Everything else here (the stand-ins' other tables and figures, the twin year) still rests on the old code: treat it as provisional. Status and the full list: [`twin/PROVISIONAL.md`](../PROVISIONAL.md).
 
 > **PRELIMINARY.** Most of this report rests on stand-in campaigns run on the GitHub runner: 16 seeds per arm on the
 > campaign run's virtual lab (PR 70), with stand-ins for the twin's facility, truth and policies. A first year on the
 > integrated twin (child 5's engine with children 1, 2 and 4's modules, four arms, 12 seeds) ran here too and has its
-> own section. The ORC grid hasn't run. Every figure says so in its gray tag.
+> own section. Apart from the stand-ins' rows with the fixed engine (ORC, 2026-12-29), the ORC grid hasn't run. Every
+> figure says so in its gray tag.
 
 ## In short
 
@@ -19,7 +20,8 @@
   hand-run lab's model does about as well in the first year, and run by child 4's sweeps the cell's is worse than the
   furnace's (1,381 % against 530 %), so most of that gap is how recipes are chosen.
 - Which lab finds the tallest forest first depends on the truth. On the stand-in truth a furnace with a bubbler gets
-  within 5 % sooner than the cell's optimizer, with the engine's search fixed too (year one, below). On child 2's
+  within 5 % sooner than the cell's optimizer, with the engine's search fixed too: over ten years (ORC rows) it gets
+  there in 14 of 16 seeds, the cell in none with each pick optimized and in 6 on the old list. On child 2's
   truth a single-zone furnace with a bubbler tops out near 85 % of the maximum, and in the twin's first year the
   cell's best recipe is already ahead (65 % against 30 %, or 37 % with child 4's sweep bug fixed).
 - Open: the twin covers one year, with a sparse-GP stand-in for the cell's exact-GP policy; child 1's furnace has no
@@ -384,8 +386,8 @@ stays higher.
 - The cell needs about 1,040 person-hours in year 2, against 1,290 by hand, and more of them are undergraduate hours
   (628 against 419).
 - Its model gets worse after year 1. The error on furnace recipes rises from 51 % at day 365 to 76 % at year 5, on the
-  old list (with each pick optimized it is 69 % at day 365; later years are not redone), and the share of truths
-  inside the 90 % interval falls from 84 % to 49 %. The steps line up with the campaign engine's refits, which come on
+  old list (with each pick optimized, on ORC, 69 % at day 365 and 82 % at year 5), and the share of truths inside the
+  90 % interval falls from 84 % to 49 % (78 % to 47 %). The steps line up with the campaign engine's refits, which come on
   a doubling schedule. Whether a policy that keeps spending runs on the map holds the error down is untested.
 - The furnace runs from day 0; the cell is ready between day 60 and day 100. In the twin both labs wait for the
   facility (a median of 83 days).

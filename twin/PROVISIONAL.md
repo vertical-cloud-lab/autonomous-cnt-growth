@@ -23,7 +23,8 @@ fixed list until branch `claude/issue-72-20261225-1350`, which optimizes each pi
 it on the runner: the stand-ins' first year for the cell's optimizer and the first two for the furnace's (16 seeds),
 random search in the cell (new); see [`twin/report/README.md`](report/README.md), section "The campaign engine's
 search, fixed", and [`twin/report/out_engine_fix/`](report/out_engine_fix/tables.md). The rest (the stand-ins past
-those years and the `c70` grid) is planned in [`twin/orc/ENGINE_PLAN.md`](orc/ENGINE_PLAN.md), not submitted. The raw
+those years and the `c70` grid) was planned in [`twin/orc/ENGINE_PLAN.md`](orc/ENGINE_PLAN.md); on 2026-12-29 ORC
+ran the stand-ins and the `c70` grid's log-EI year (below), not the rest of that grid. The raw
 record of every optimized decision (the list and its values, every start and where it ended, the optimizer's path, the
 picks, and the sparse GP every tenth decision) is kept out of git, in the pre-release
 [`engine-search-decision-logs-2026-12-25`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/tag/engine-search-decision-logs-2026-12-25)
