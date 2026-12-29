@@ -1,6 +1,6 @@
 {
- "commit": "91e9165",
- "date": "2026-12-12",
+ "commit": "72e24a1",
+ "date": "2026-12-29",
  "plant_fault": null,
  "params": {
   "shuttle_travel": [
@@ -191,7 +191,7 @@
   "at-line dock 250 mm farther from the enclosure front: arm base axis at y = 1540 mm (DEC-713)",
   "at-line seat: the KB25/M top was at 956.0 mm and the robot's hand-off (carrier bottom) is 956.0 mm; X-LSM150A 21.4 mm + seat block 19.9 mm + pads 6.4 mm replace the 41.3 mm riser and the KB25/M",
   "IF-17 fix: the at-line station moved 130 mm along -y; its seat rides a Zaber X-LSM150A between y = 470 (under the punch) and y = 600 (the robot's hand-off); the stage body starts 25 mm in front of the column",
-  "lab layout (design/lab-layout): room 6000 x 4650 mm; groups moved: {'growth': 151, 'balance': 6, 'mechanical': 69, 'panel': 17, 'cabinet': 5, 'hotel': 1}"
+  "lab layout (design/lab-layout): room 6000 x 4650 mm; groups moved: {'growth': 158, 'balance': 6, 'mechanical': 69, 'panel': 17, 'cabinet': 5, 'hotel': 1}"
  ],
  "reach": {
   "ik_solves": 96,
@@ -2814,14 +2814,14 @@
     "caption": "Pads on the contacts; CAN handshake, then charging starts"
    }
   },
-  "seconds": 379.2449960708618,
+  "seconds": 198.258638381958,
   "threshold_mm": 1.5,
   "keepout": {
    "growth enclosure": {
     "min_mm": 22.93723252415566,
     "limit_mm": 20.0,
-    "t": 89.51034495403445,
-    "seq": "S1",
+    "t": 121.5620504227403,
+    "seq": "S2",
     "part": "arm_wrist3",
     "item": "growth_enclosure"
    },
@@ -2835,8 +2835,8 @@
    }
   },
   "inside_enclosure": {
-   "items": 147,
-   "triangles": 7022357
+   "items": 154,
+   "triangles": 7276525
   },
   "seqs": [
    "S1",
@@ -3215,19 +3215,19 @@
    },
    {
     "mm": 23.8,
-    "seq": "S1",
-    "part": "camera",
-    "nearest": "pads_growth",
-    "t": 91.4,
-    "caption": "Growth load-lock tray: place"
-   },
-   {
-    "mm": 23.8,
     "seq": "S2",
     "part": "camera",
     "nearest": "pads_growth",
     "t": 123.45,
     "caption": "Growth load-lock tray (grown forest): pick"
+   },
+   {
+    "mm": 23.8,
+    "seq": "S1",
+    "part": "camera",
+    "nearest": "pads_growth",
+    "t": 91.4,
+    "caption": "Growth load-lock tray: place"
    },
    {
     "mm": 26.4,
@@ -3489,10 +3489,10 @@
  },
  "mujoco": {
   "model": "build/lab/mjcf/cell.xml",
-  "geoms": 1027,
-  "meshes": 984,
+  "geoms": 403,
+  "meshes": 360,
   "sim_s": 423.939999996887,
-  "wall_s": 233.9611735343933,
+  "wall_s": 64.34806680679321,
   "clearance": {
    "S1": {
     "min_mm": 9.039435722878796,
@@ -3501,78 +3501,78 @@
     "t": 44.999999999985825
    },
    "S2": {
-    "min_mm": 23.35017579258425,
+    "min_mm": 23.350175794078606,
     "robot_geom": "wrist3",
     "env": "growth_enclosure",
     "t": 126.00000000023758
    },
    "S3": {
-    "min_mm": 9.025459517757795,
+    "min_mm": 9.0254580368061,
     "robot_geom": "finger_1",
     "env": "bench_s1_top",
     "t": 341.99999999882465
    },
    "S4": {
-    "min_mm": 12.282793394842503,
+    "min_mm": 12.282793394842502,
     "robot_geom": "mir250_body",
     "env": "charger",
     "t": 420.99999999695655
    }
   },
   "carrier_slip_mm": {
-   "S1": 0.3859246138278604,
-   "S2": 0.17107581432845667,
-   "S3": 0.20087211388029977
+   "S1": 0.3859253632138371,
+   "S2": 0.17107602946962852,
+   "S3": 0.20087232911899255
   },
   "set_down_dev": {
    "S1": {
-    "mm": 0.33245892793093074,
+    "mm": 0.3327524387980953,
     "t": 105.88619768838736,
     "where": "tray"
    },
    "S2": {
-    "mm": 0.34160071665547964,
+    "mm": 0.3418915838321507,
     "t": 230.4935967902731,
     "where": "seat"
    },
    "S3": {
-    "mm": 0.2593340278427516,
+    "mm": 0.2522453024393294,
     "t": 273.93448460859656,
     "where": "pod"
    }
   },
   "in_pocket": {
    "S1": {
-    "mm": 0.08734607256721816,
-    "lift_mm": 0.05498870611875262,
+    "mm": 0.08734607256777327,
+    "lift_mm": 0.05498870611853057,
     "t": 45.27700589208805,
     "where": "hotel",
-    "dx": 0.016545627455233358,
-    "dy": 0.08734607256721816
+    "dx": 0.016545627454012113,
+    "dy": 0.08734607256777327
    },
    "S2": {
-    "mm": 1.7751628067288472,
-    "lift_mm": 0.07879667769217225,
+    "mm": 1.7770438239530506,
+    "lift_mm": 0.08230100709483157,
     "t": 185.3775320167877,
     "where": "pod",
-    "dx": 1.7751628067288472,
-    "dy": 0.6431784202818316
+    "dx": 1.7770438239530506,
+    "dy": 0.7193670115808184
    },
    "S3": {
-    "mm": 0.7485862665514986,
-    "lift_mm": 0.09332813456447431,
+    "mm": 0.7564299099427352,
+    "lift_mm": 0.08366357296019089,
     "t": 297.7028456222826,
     "where": "pod",
-    "dx": 0.7485862665514986,
-    "dy": 0.13042475053515198
+    "dx": 0.7564299099427352,
+    "dy": 0.12958605011181853
    },
    "S4": {
-    "mm": 0.15692948662759942,
+    "mm": 0.15601729576097956,
     "lift_mm": -0.005824869989790038,
     "t": 351.91622948452635,
     "where": "hotel",
-    "dx": 0.016551676702447615,
-    "dy": 0.15692948662759942
+    "dx": 0.017684993526945192,
+    "dy": 0.15601729576097956
    }
   },
   "grip_force_n": 60.0,
@@ -3581,20 +3581,20 @@
    "base_heading_deg": 0.0288141250564299,
    "joints_deg": [
     0.0567235778047182,
-    0.027836691033737867,
+    0.027836691032745532,
     0.0452082062155174,
-    0.059458264920348836,
+    0.05945826492020889,
     0.01749649423526788,
     0.09220498121612576
    ],
-   "fingers_mm": 1.0095984032730998
+   "fingers_mm": 1.009598403284148
   },
   "max_torque_nm": [
-   11.232876468358882,
-   12.387520009098807,
-   4.482393351459905,
-   2.3357701862178146,
-   0.47848032442061594,
+   11.232876468369795,
+   12.387520009138825,
+   4.482393351458086,
+   2.33577018621736,
+   0.4784803244210707,
    5.079282210194833
   ],
   "torque_limit_nm": [
@@ -3623,7 +3623,7 @@
     "UR12e-1300 joint torque limits (UR ROS 2 description, robot_mjcf.LIMITS)"
    ]
   },
-  "mujoco_version": "4.1.0"
+  "mujoco_version": "4.2.0"
  },
  "dock": {
   "ok": true,
@@ -4073,5 +4073,5 @@
  },
  "fails": [],
  "result": "PASS",
- "seconds": 792.0816035270691
+ "seconds": 338.1616985797882
 }

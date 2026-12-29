@@ -1,6 +1,6 @@
 ---
 name: cad-and-visualization
-description: Build parametric CAD of the CNT growth instrument as code that runs on the GitHub runner (CadQuery), check it (interference, clearances, line of sight, motion), export STEP and STL, and make 3D renders and animations rather than 2D sketches. Also says how to hand CAD work to byu-vcl, which has the Onshape and printer credentials this repo lacks. Use when modeling a part or subsystem, when someone asks for a render, cutaway, exploded view or assembly animation, when exporting files for a shop or a printer, or when a design needs to go into or come out of Onshape.
+description: Build parametric CAD of the CNT growth instrument as code that runs on the GitHub runner (CadQuery), check it (interference, clearances, line of sight, motion), export STEP and STL, and make 3D renders and animations rather than 2D sketches; a clip of a robot or machine at work shows its real planned path with the real arm or machine, tool, workholding and part. Also says how to hand CAD work to byu-vcl, which has the Onshape and printer credentials this repo lacks. Use when modeling a part or subsystem, when someone asks for a render, cutaway, exploded view or assembly animation, when exporting files for a shop or a printer, or when a design needs to go into or come out of Onshape.
 ---
 
 # CAD and visualization
@@ -69,7 +69,8 @@ writes a table next to the model, and runs again after any geometry change:
 - **Line of sight** from every in-situ sensor to the substrate through opaque parts
   (design-for-x skill, section 2).
 - **Motion replay** for every animation and robot path, without rendering, at a stated threshold
-  (DAL used 1.5 mm) before any frame is drawn.
+  (DAL used 1.5 mm) before any frame is drawn. A clip of a machine or robot at work also re-checks the
+  exact frames it draws (section 5.2).
 - **Tool access** and the buildability replay (assembly-instructions skill).
 - Structural, thermal and flow checks import the same model (simulation skill).
 
@@ -162,6 +163,46 @@ used by [`animate_assembly.py`](../../../design/integrated/animate_assembly.py).
    without the beauty pass; `--steps 7,8 --parts A --preview --reuse-check` renders a few steps at
    640 x 360 in a few minutes for a contact sheet. Run the full render only when the table is clean.
 
+### 5.2 Machines and robots at work: the real planned path, in 3D (issue 112)
+
+**The rule:** a clip of a robot, machine tool, stage or transfer arm doing work shows the actual planned
+path, run by the actual machine or arm, with the actual tool or gripper, workholding, stock and part, in
+3D. In machining clips, material comes off as the tool cuts it. No flat toolpath diagrams and no stand-in
+tools. Use the maker's CAD where its license allows, and label anything approximate. Check for
+collisions, reach and leftover material before rendering, and list the problems found. Sterling's reason:
+real 3D renders of the real machine, tools and parts are easier to give feedback on, and they let the
+agent catch its own mistakes.
+
+1. **The motion is the plan.** Pose every frame from the planner's own output (base pose, joint angles,
+   gripper opening, G-code), the same samples the checks used. Never key a "looks right" move by hand.
+   Draw the planned path in the scene: the tool center point's or cutter tip's path in 3D, the part
+   already run solid and the part still to come lighter, with the approach, grip, place and via points
+   marked, and a mobile base's path on the floor.
+2. **The real machine and tool.** Render the maker's CAD where its terms allow (UR's ROS 2 meshes, BSD-3;
+   Intel's RealSense meshes, Apache-2.0). Where they forbid publishing (Robotiq, McMaster-Carr, Omron;
+   `libcad` refuses them in any process that renders), render the reconstruction from the maker's
+   drawing and say so in the frame ("Hand-E: envelope model from Robotiq's drawing"). A box, cylinder,
+   generic gripper or plain-cylinder end mill is a stand-in; a placeholder station or fixture says
+   "placeholder" in its label.
+3. **Everything that holds or is held.** The workholding (vise, chuck, fixture, hotel pocket, load-lock
+   tray, shuttle seat), the stock and the part are in the frame with the tool, as they are at that
+   moment. A cutter carries its holder and real geometry (diameter, flute length, corner radius), and
+   the stock is a voxel, dexel or boolean model that loses material along the cut.
+4. **Check before rendering.** Run the exact frames you will draw through the checks first: exact
+   distances from every moving part to everything else (1.5 mm here), reach, IK error and joint
+   margins, and for machining the material left against the finished part, gouges, and holder and
+   spindle clearance. Render only when they pass; then show the closest approach in each frame, and
+   list the problems found (fixed and open) in the clip's README, on its last card and in the reply.
+5. **Keep the tool and the part in view.** Frame each segment on the tool, the part and its
+   workholding (section 5.1's camera rules), make see-through whatever stands between the camera and
+   them, and pull back only to show where the machine goes. A gripper a few pixels wide in a room-wide
+   shot is not shown.
+
+The reference implementation is [`design/robotics/cell/render_path.py`](../../../design/robotics/cell/render_path.py)
+(S1 on the lab layout). G-code clips wait for the shared machining tool a digital-alloy-lab run is
+building; until then they count as breaking this rule. The v5 status video's clips, checked against it:
+[`media/narrated/2026-12-16-v5/path-rule-audit.md`](../../../media/narrated/2026-12-16-v5/path-rule-audit.md).
+
 ## 6. Starter script
 
 [`scripts/cad_starter.py`](scripts/cad_starter.py) builds a placeholder hot-wall tube concept with
@@ -206,6 +247,7 @@ threshold", "labels on every part"), give a time budget and ask for a plan first
 
 ## Sources
 
+- Issue 112 (Sterling, 2026-12-29): the planned-path rule of section 5.2, "real 3D renders with the real machine and tools and parts" in place of simulated stand-ins.
 - byu-vcl PR 491 (open), skills `cad-renders` and `visual-requests`,
   [byu-vcl@f0f6ca2](https://github.com/vertical-cloud-lab/byu-vcl/tree/f0f6ca2/.claude/skills): the
   render recipe, PIL text, cutaway timing, no human figures, GIF size, "say which renders were not

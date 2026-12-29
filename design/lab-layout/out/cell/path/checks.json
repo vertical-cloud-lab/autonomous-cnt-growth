@@ -1,0 +1,86 @@
+{
+ "seq": "S1",
+ "layout": "lab",
+ "frames": 1287,
+ "fps": 30,
+ "plan_samples_drawn": 1199,
+ "threshold_mm": 1.5,
+ "whole_plan_checks_failed": [],
+ "whole_plan": {
+  "result": "PASS",
+  "commit": "72e24a1",
+  "exact_by_seq": {
+   "S1": {
+    "min_mm": 2.289999999999509,
+    "part": "finger_0",
+    "nearest": "pads_growth",
+    "t": 91.27367828736779,
+    "caption": "Growth load-lock tray: place"
+   },
+   "S2": {
+    "min_mm": 2.2899999999996545,
+    "part": "finger_0",
+    "nearest": "self:transport_pod_open",
+    "t": 144.38207764607174,
+    "caption": "Transport pod on the deck: place"
+   },
+   "S3": {
+    "min_mm": 2.2899999999996226,
+    "part": "finger_0",
+    "nearest": "hotel_rack",
+    "t": 341.4455150242038,
+    "caption": "Sample hotel, archive pocket: place"
+   },
+   "S4": {
+    "min_mm": 12.435008382797605,
+    "part": "mir250_base",
+    "nearest": "charger",
+    "t": 420.45814055758717,
+    "caption": "Pads on the contacts; CAN handshake, then charging starts"
+   }
+  },
+  "exact_checked": 4439,
+  "exact_samples": 42395,
+  "ik_solves": 96,
+  "ik_failed": 0,
+  "ik_max_wrist_mm": 872.5,
+  "joint_margin_deg": 24.0
+ },
+ "frames_pass": true,
+ "frame_fails": [],
+ "closest": {
+  "mm": 2.29,
+  "frame": 494,
+  "t": 45.227,
+  "robot_part": "finger_1",
+  "cell_item": "hotel_rack",
+  "caption": "Sample hotel (fresh coupon on its carrier): pick"
+ },
+ "keepouts": {
+  "growth enclosure": {
+   "mm": 22.9,
+   "robot_part": "arm_wrist3",
+   "item": "growth_enclosure"
+  },
+  "gas cabinet": {
+   "mm": 631.7,
+   "robot_part": "mir250_base",
+   "item": "cabinet:01"
+  }
+ },
+ "reach": {
+  "pass_": true,
+  "worst_shoulder_to_wrist_mm": 700.8,
+  "limit_mm": 1125.0,
+  "frame": 435
+ },
+ "joints": {
+  "pass_": true,
+  "smallest_margin_deg": 33.9,
+  "frame": 0,
+  "joint": 3
+ },
+ "leftover_material": "not applicable: no cutting in this clip",
+ "seconds": 57.3,
+ "pass": true
+}
