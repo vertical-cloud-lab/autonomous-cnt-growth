@@ -30,8 +30,8 @@ release notes).
   - Records: DEC-204 (new, agent-proposed); Rob's experience and preference appended to the evidence of DEC-301,
     DEC-340, DEC-202 and DEC-304; REQ-204 (minutes in air logged); RISK-206, RISK-207, RISK-354, RISK-355, RISK-957
     (new); RISK-343's evidence (the fit check).
-  - `outreach/rob-cold-wall-reply.md`: four questions for the January meeting (cringe-filter 0 findings); a note on
-    the room for Sterling.
+  - `outreach/rob-cold-wall-reply.md`: four questions for the January meeting (cringe-filter 0 findings); question 4
+    now names the twin's result; a note on the room for Sterling.
   - `design/substrate/README.md`: the stale budget bullet (the evaporator now takes the high end over $1.4M) and a link
     to the catalyst module. `design/lab-layout/site-requirements.md`: section 11 (the evaporator's room, power and
     floor needs, only if funded) and question 5. `docs/overview.md`: a section for this run.
@@ -51,7 +51,9 @@ release notes).
   - Fit: option C alone needs about 6.0 × 5.1 m and C with the evaporator about 8.4 × 5.1 m, against 6.0 × 4.65 m
     drawn; the evaporator adds a 208 V three-phase circuit and a floor-rating question. The robot reaches the tray;
     one finger clearance is 1.29 mm against the robot model's 1.5 mm (a 1 mm change to the tray's reliefs gives 2.29
-    mm; not made).
+    mm; not made). A rough time budget has the robot busy 5.0 to 8.5 h a day with the evaporator (a fifth to a
+    third of its time). Batches of 3 coupons leave about 15 min of slack under REQ-204's 120 min at C's slow end;
+    batches of 2 leave about an hour.
   - With option C the request is $996,201 to $1,502,298 with the evaporator ($102,298 over $1.4M at the high end) and
     $859,476 to $1,320,924 without it.
 - **Decided (working):** DEC-204, agent-proposed: propose the separate robot-served module (arrangement 1) as its
@@ -60,8 +62,8 @@ release notes).
   chamber. DEC-301 stays open and DEC-340 stays proposed.
 - **Unsure or blocked:** Rob's systems ran at low pressure, so how fast carbon builds on A's wiring near 1 atm is
   unmeasured (POC-302). The twin's catalyst response comes from the literature, not this instrument. The fit is plan
-  view only (no heights, no swept volume, no trip times), and the evaporator's flipper is still not modeled
-  (RISK-203). The six quote-only evaporator items carry $60,000 to $93,000 of its parts.
+  view only (no heights, no swept volume, no drive times), the robot's schedule with the evaporator is a rough sum,
+  not a simulation, and the evaporator's flipper is still not modeled (RISK-203). The six quote-only evaporator items carry $60,000 to $93,000 of its parts.
 - **Next:** Sterling: accept, change or drop DEC-204; send the evaporator quote drafts; ask Facilities section 11's
   questions. Rob (January meeting): the four questions. The tray's finger-relief change and a rerun of the evaporator
   CAD checks; a split-batch air-exposure test in the first build.

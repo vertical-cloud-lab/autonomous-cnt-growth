@@ -47,12 +47,15 @@ transfer, separate modules are totally fine, "maybe better even."
 | Layout | anywhere the robot docks | as 1, plus two purged hoods | must sit against C's load lock, whose only spare port is a blank on top, so a third arm would come down from above; C is already too long for the drawn room (RISK-343) | no room: a 4-pocket gun needs a 10 in. cross; C's tube has a 44 mm bore at 750 C |
 | Verdict | **propose now** | not worth it | later phase, if minutes in air matter | ruled out |
 
-The batch numbers are [`../out/throughput.md`](../out/throughput.md)'s (pump-down 12 min, deposition rates
-assumed; the first build measures them). Each batch has 30 min of fixed steps and about 5 min per carrier. A full
-batch of 8 makes the last coupon wait six growth runs, 3.2 to 5.3 h at option C's 32 to 53 min a run
+The batch numbers are [`../out/throughput.md`](../out/throughput.md)'s (pump-down 12 min, deposition rates assumed;
+the first build measures them). Each batch has 30 min of fixed steps and about 5 min per carrier. A full batch of 8
+makes the last coupon wait six growth runs, 3.2 to 5.3 h at option C's 32 to 53 min a run
 ([`../../growth/options/cycle-time.md`](../../growth/options/cycle-time.md)). Batches of 3 or 4 carriers (2 or 3
-coupons and a witness) keep every wait under 120 min (REQ-204) and still make 63 to 85 coupons a day, against C's
-27 to 44.
+coupons and a witness) keep every wait under 120 min (REQ-204) and still make 63 to 85 coupons a day, against C's 27
+to 44. The margin is thin for 3 coupons: the last one waits two runs, 65 to 105 min, so at C's slow end the batch can
+finish at most about 15 min before the first coupon's run starts. With 2 coupons a batch the margin is about an hour.
+The robot is busy a fifth to a third of the time (section 5), so its other work can shift a batch by a few minutes; a
+schedule simulation would check whether 15 min is enough.
 
 ## 2. Why e-beam in the growth chamber is ruled out
 
