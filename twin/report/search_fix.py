@@ -46,6 +46,19 @@ ARMS = [
 ]
 LONG_ONLY = {"cell_old_c6"}            # the same runs as cell_old for its two years: reported at years 5 and 10 only
 LABEL = {k: lab for k, _, _, lab in ARMS}
+# the page's fixed wording (twin/report/search_fix_orc.py swaps it for the ORC page, where every arm is an ORC row)
+TEXT = dict(
+    title="# The campaign engine's search fix in the stand-ins (issue 72, 2026-12-25)",
+    intro=("Made by `twin/report/search_fix.py` from `out_engine_fix/rows/` (this run) and `out/standin/rows/` "
+           "(child 6's committed rows). Stand-in labs on the campaign run's virtual lab; simulated and preliminary. "
+           "Medians over seeds with the interquartile range; effects are means of paired differences (new minus old) "
+           "with paired-bootstrap 95 % intervals."),
+    repro_head="## The old search reproduces child 6's rows on this runner",
+    long_note=" (none uses the new search: it was run for one year in the cell, two in the furnace)",
+    c70_old="old candidate list (`ei`, child 5's rows)",
+    c70_new="each pick optimized (`ei~opt`, this run)",
+    fig_foot="the ORC grid has not run",
+)
 
 
 def load() -> tuple[dict, dict, dict]:
@@ -283,16 +296,17 @@ def same_model(path=Path(__file__).resolve().parents[1] / "out" / "checks" / "en
     return out
 
 
-def c70_log_ei(bench_runs=Path(__file__).resolve().parents[1] / "out" / "bench" / "runs") -> dict | None:
+def c70_log_ei(bench_runs=Path(__file__).resolve().parents[1] / "out" / "bench" / "runs", old_glob="initial.jsonl",
+               new_glob="engine_opt_1y.slice-runner-ei-s*.jsonl") -> dict | None:
     """Child 5's campaign-engine grid, log EI from day 0, a year (the narrated videos' "96 % in a year, then off by
     157 %"): the old list's 12 rows (``initial.jsonl``, arm ``ei``) against the new search's (``ei~opt``, made here as
     ``engine_opt_1y.slice-runner-ei-s*.jsonl``), with child5_initial.py's quantities (its ``summarize``: medians and
     quartiles of the year-1 report) and paired differences over the seeds both have."""
     import child5_initial as C5
-    old = [json.loads(x) for x in (bench_runs / "initial.jsonl").read_text().splitlines() if x.strip()]
+    old = [json.loads(x) for f in sorted(bench_runs.glob(old_glob)) for x in f.read_text().splitlines() if x.strip()]
     old = {r["cfg"]["seed"]: r for r in old if r["cfg"]["arm"] == "ei"}
     new = {}
-    for f in sorted(bench_runs.glob("engine_opt_1y.slice-runner-ei-s*.jsonl")):
+    for f in sorted(bench_runs.glob(new_glob)):
         for x in f.read_text().splitlines():
             if x.strip():
                 r = json.loads(x)
@@ -509,27 +523,27 @@ def _eff(e, nd=1, unit=""):
             + (f", {e['ties']} tied" if e.get("ties") else ""))
 
 
+def repro_lines(rp) -> list:
+    """The page's reproduction section: the ``~list`` reruns against child 6's committed rows."""
+    if not rp:
+        return []
+    L = [TEXT["repro_head"], ""]
+    for tag, o in rp.items():
+        L.append(f"- `{tag}`: {o['identical']} of {o['seeds']} seeds identical to the committed rows up to "
+                 f"{max(x['horizon_days'] for x in o['rows']) / YEAR:.0f} years (every recommendation, quality "
+                 "checkpoint and yearly count).")
+    return L + [""]
+
+
 def tables(s) -> str:
-    L = ["# The campaign engine's search fix in the stand-ins (issue 72, 2026-12-25)", "",
-         "Made by `twin/report/search_fix.py` from `out_engine_fix/rows/` (this run) and `out/standin/rows/` "
-         "(child 6's committed rows). Stand-in labs on the campaign run's virtual lab; simulated and preliminary. "
-         "Medians over seeds with the interquartile range; effects are means of paired differences (new minus old) "
-         "with paired-bootstrap 95 % intervals.", ""]
-    rp = s["reproduction"]
-    if rp:
-        L += ["## The old search reproduces child 6's rows on this runner", ""]
-        for tag, o in rp.items():
-            L.append(f"- `{tag}`: {o['identical']} of {o['seeds']} seeds identical to the committed rows up to "
-                     f"{max(x['horizon_days'] for x in o['rows']) / YEAR:.0f} years (every recommendation, quality "
-                     "checkpoint and yearly count).")
-        L.append("")
+    L = [TEXT["title"], "", TEXT["intro"], ""]
+    L += repro_lines(s["reproduction"])
     per = s["per_arm"]
     for y in (1, 2, 5, 10):
         keys = [k for k in LABEL if k in per and f"y{y}" in per[k] and (y > 2 or k not in LONG_ONLY)]
         if not keys:
             continue
-        L += [f"## Year {y}, every arm that reaches it" + ("" if y <= 2 else " (none uses the new search: it was "
-                                                           "run for one year in the cell, two in the furnace)"), "",
+        L += [f"## Year {y}, every arm that reaches it" + ("" if y <= 2 else TEXT["long_note"]), "",
               "| Arm | Seeds | Best recipe's true height | Within 5 % | Model error, held-out furnace recipes | "
               "the same, all ten inputs | Truths inside the 90 % interval (furnace recipes) | Tested forests | "
               "Cost per tested forest, with capital | the same, without capital |",
@@ -637,11 +651,11 @@ def tables(s) -> str:
               "157 %)", "",
               "| Search | Seeds | Model error, all inputs | Truths inside 90 % interval | Best recipe, share of the "
               "maximum | Seeds within 5 % |", "|---|---|---|---|---|---|"]
-        rows_ = [("old candidate list (`ei`, child 5's rows)", o)]
+        rows_ = [(TEXT["c70_old"], o)]
         if ce.get("old_same_seeds") and ce["old_same_seeds"]["seeds"] != o["seeds"]:
             rows_.append((f"the same, on the {ce['old_same_seeds']['seeds']} seeds the new search finished",
                           ce["old_same_seeds"]))
-        rows_.append(("each pick optimized (`ei~opt`, this run)", n))
+        rows_.append((TEXT["c70_new"], n))
         for lab, a in rows_:
             e, c, b = a["err_pct"], a["cover90"], a["best_frac"]
             L.append(f"| {lab} | {a['seeds']} | {e[1]:,.0f} % ({e[0]:,.0f} to {e[2]:,.0f}) | {100 * c[1]:.0f} % | "
@@ -723,7 +737,7 @@ def figures(s):
         top = F._header(fig, title, sub)
         seeds = "16 seeds" if n_new == 16 else f"{n_new} to 16 seeds"
         bot = F._footer(fig, f"stand-in labs on the campaign run's virtual lab, {seeds} per arm, medians; "
-                             "the ORC grid has not run")
+                             + TEXT["fig_foot"])
         ax.set_xlabel("Days from the start (the cell is ready on day 60 to 100)")
         ax.set_ylabel(ylab)
         ax.set_xlim(0, 365)
