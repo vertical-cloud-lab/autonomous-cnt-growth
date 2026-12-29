@@ -1,0 +1,9 @@
+plan twin-fix-chain, job 14: array job 16813772 on partition m12, 1 CPUs, --hours 71.50 (restart 0)
+model name	: AMD EPYC 7763 64-Core Processor
+python 3.14.4
+the code at HEAD is the plan's (f935f5ee7f6d5d0e)
+chain gate: go
+Submitted batch job 16813820
+chain: checkpoints in /nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/72-52413025014/twin/twin-fix-chain/ckpt every 1800 s; rows stop by 2027-01-01T01:40:43Z (this job ends 01:50:43Z)
+{"match": false, "cpu": "AMD EPYC 7763 64-Core Processor", "reference_cpu": "Intel(R) Xeon(R) 6975P-C", "probe_differs": ["torch_math", "gp_fit"], "runs_differ": ["c70_ei_s0_400r", "c70_qnipv_s0_400r", "c70_ucb_s0_400r"], "versions_differ": {}, "secs": 248.6}
+Accepted: cross-CPU (AMD EPYC 7763 64-Core Processor; the reference is Intel(R) Xeon(R) 6975P-C): only torch's arithmetic differs (probe groups that differ: gp_fit, torch_math; runs that differ: c70_ei_s0_400r, c70_qnipv_s0_400r, c70_ucb_s0_400r). Rows made here replay bit for bit on this CPU model, not on the reference's

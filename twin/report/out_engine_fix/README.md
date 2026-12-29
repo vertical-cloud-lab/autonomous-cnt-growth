@@ -1,4 +1,4 @@
-# The stand-ins with the campaign engine's search fixed (issue 72, 2026-12-25)
+# The stand-ins with the campaign engine's search fixed (issue 72, 2026-12-25; ORC rows, 2026-12-29)
 
 Simulated and preliminary. Child 6's stand-in labs (`twin/report/standin.py`) rerun with
 `simulation/campaign/engine.py`'s new acquisition search, which optimizes each pick of the greedy batch over the
@@ -14,8 +14,16 @@ same runner. The section "The campaign engine's search, fixed" in [`../README.md
 - `rows/`: one JSON per stand-in row. Untagged arms (`auto`, `conv_bo`) use the new search; `~list` arms use the
   old candidate list (these reproduce child 6's committed rows in `../out/standin/rows/` exactly); `auto_random` is
   random search in the cell. `auto_y1_s1_anim.npz` is seed 1's animation record for year one.
-- `rows_orc/` (not there yet): where the rows of [`../../orc/ENGINE_PLAN.md`](../../orc/ENGINE_PLAN.md) go when
-  ORC runs them. ORC rows are compared with ORC rows only.
+- `rows_orc/`: the 128 stand-in rows ORC made on 2026-12-29 (plan B of
+  [`../../orc/ENGINE_PLAN.md`](../../orc/ENGINE_PLAN.md), `engine-search-standin.json`, 64 rows, and its extra arms
+  without an acquisition search, `engine-search-standin-extra.json`, 64 rows): the cell's optimizer on both searches,
+  random search in the cell and the two furnaces for ten years, the cell's sweeps and the furnace's optimizer for
+  five, 16 seeds each. Every row matches the runner's row of the same run over the years both cover.
+- `orc/`: [`tables.md`](orc/tables.md), [`comparison.md`](orc/comparison.md) (the report's comparison table with both
+  searches and random search), `summary.json`, and the figures (`fig/within5_decade.png`,
+  `fig/best_recipe_decade.png`, and the year-one pair redrawn from ORC rows), made by
+  [`../search_fix_orc.py`](../search_fix_orc.py) from `rows_orc/` and the `c70` ORC rows
+  (`twin/out/bench/runs/*.slice-c70-ei-1y-orc-*.jsonl`). ORC rows are compared with ORC rows only.
 
 The furnace arms and the cell's sweeps (`auto_ofat`) run one factor at a time and use no Bayesian optimization, so
 they are read from child 6's rows (`../out/standin/rows/`), as are the cell optimizer's ten-year rows on the old list
@@ -37,3 +45,12 @@ python twin/report/search_fix.py
 
 The decision logs (`CAMPAIGN_DECISION_LOG`) are kept out of git, in the pre-release
 [`engine-search-decision-logs-2026-12-25`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/tag/engine-search-decision-logs-2026-12-25).
+
+The ORC part: the rows, PROVENANCE files, Slurm logs and decision logs came back in the bundles listed in
+`twin/out/bench/orc/BUNDLES.csv` (plans `engine-search-standin`, `engine-search-standin-extra`, `c70-ei-1y-orc`; how
+they were made is in [`../../orc/session-2026-12-29.md`](../../orc/session-2026-12-29.md)). With plan B's bundles
+unpacked in `/tmp/orc-declogs` (for the per-pick table) and the `c70` slices in `twin/out/bench/runs/`:
+
+```
+python twin/report/search_fix_orc.py
+```

@@ -1,0 +1,92 @@
+{
+ "job_id": "16814418",
+ "array_task": "38",
+ "restart": null,
+ "partition": "m12",
+ "qos": "normal",
+ "node_type": {
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus": "1",
+  "constraint": "zen3"
+ },
+ "start_utc": "2026-12-29T02:24:08Z",
+ "end_utc": "2026-12-29T02:29:08Z",
+ "commit": "5efdedbc4d7e3f769692d55bf060787103c8cec0",
+ "command": "python -m twin.bench ids <job 38 of twin-fix-chain> --slice twin-fix-chain-38 --workers 1 --hours 71.50",
+ "pin": "portable",
+ "env_lock": {
+  "path": "twin/out/bench/slices/twin-fix-chain/job-38/env-lock.txt",
+  "sha256": "a55daec11b1f95fae8421bf3b54a4d85f098e83b2adfafd4bb60d79ea576dcf2"
+ },
+ "seeds": "every row records its seeds (row['seeds'], row['cfg']['seed']); see twin/seeding.py",
+ "inputs": [
+  {
+   "path": "twin/requirements.txt",
+   "bytes": 742,
+   "sha256": "032a8f9ba9219ff0627f0f50daec6bdf14954bbaa5b1e8f85a7ce23ba776f7aa"
+  },
+  {
+   "path": "simulation/campaign/out/truth_max.json",
+   "bytes": 629,
+   "sha256": "66ef4daa372772bd90bf8954181038392efef8342db423a2e9906e80aecafd6b"
+  },
+  {
+   "path": "twin/out/checks/gpcheck.json",
+   "bytes": 1796,
+   "sha256": "c854bc7b0f48e26eeb10187b68f145ddd47c1e564294bf92dd0009e8f88a5cdb"
+  },
+  {
+   "path": "twin/orc/twin_slices.sbatch",
+   "bytes": 10391,
+   "sha256": "733529e7652f6b0b7558ecd7e3cf2ca78f24279cad342d047ed6c4c16a930746"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "twin/out/bench/slices/twin-fix-chain/job-38/env-lock.txt",
+   "bytes": 2886,
+   "sha256": "a55daec11b1f95fae8421bf3b54a4d85f098e83b2adfafd4bb60d79ea576dcf2"
+  },
+  {
+   "path": "twin/out/bench/slices/twin-fix-chain/job-38/gpcheck.json",
+   "bytes": 3202,
+   "sha256": "30f344fa1cd1aebf9192c941188b79d4b3832ca12faf94cae02ad0e5c120c15a"
+  },
+  {
+   "path": "twin/out/bench/slices/twin-fix-chain/job-38/ids-16814093.log",
+   "bytes": 576,
+   "sha256": "c57eb391dc0eb2042fcfb2063805a3ae183f7a4cfdba448aa762f0852a56815b"
+  },
+  {
+   "path": "twin/out/bench/slices/twin-fix-chain/job-38/ids-16814164.log",
+   "bytes": 576,
+   "sha256": "c57eb391dc0eb2042fcfb2063805a3ae183f7a4cfdba448aa762f0852a56815b"
+  },
+  {
+   "path": "twin/out/bench/slices/twin-fix-chain/job-38/ids-16814332.log",
+   "bytes": 576,
+   "sha256": "c57eb391dc0eb2042fcfb2063805a3ae183f7a4cfdba448aa762f0852a56815b"
+  },
+  {
+   "path": "twin/out/bench/slices/twin-fix-chain/job-38/ids-16814418.log",
+   "bytes": 576,
+   "sha256": "c57eb391dc0eb2042fcfb2063805a3ae183f7a4cfdba448aa762f0852a56815b"
+  },
+  {
+   "path": "twin/out/bench/slices/twin-fix-chain/job-38/ids.log",
+   "bytes": 334,
+   "sha256": "1a39e6bf591a8ab5dc68947a5ec1c449faaeb3d2a7441a6985441df77d0428cc"
+  },
+  {
+   "path": "twin/out/bench/runs/fix_child6.slice-twin-fix-chain-38.errors.jsonl",
+   "bytes": 16908,
+   "sha256": "6308cade17a2940b3d9574331f2f1cf4cd2d6592524e4049c49330aa0dd7e327"
+  },
+  {
+   "path": "<plan>/ckpt/twin_conventional+sparse_hybrid_s1_1y/DONE.json",
+   "bytes": 110,
+   "sha256": "10f15f721ae549aa4289929ed9f6aae5f1d049cd3fa830a8b1fcc5faffcf572f"
+  }
+ ],
+ "dropped": "nothing: every checkpoint the rows wrote is kept (<plan>/ckpt/<run id>/keep/, listed with its sha256 in <plan>/CHECKPOINTS.csv, bundled by orc.sh pack-ckpt)"
+}

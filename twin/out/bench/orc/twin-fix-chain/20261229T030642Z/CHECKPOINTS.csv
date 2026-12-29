@@ -1,0 +1,4 @@
+run_id,job,slurm_job,n_calls,day,why,written_utc,file,bytes,sha256,copies
+twin_proposed+sparse_hybrid_s0_1y,29,16814085,6609,363.1122,interval,2026-12-29T02:42:16Z,ckpt/twin_proposed+sparse_hybrid_s0_1y/keep/call0006609.bin,21636446,7462ae2c84c2535b1cc66cfc1cba8fd3650d9d5c486af8bf2f6798e374eb812e,ORC working space; the lab's archive after orc.sh pack-ckpt
+twin_proposed+sparse_hybrid_s9_1y,47,16814102,7139,363.0026,interval,2026-12-29T02:43:00Z,ckpt/twin_proposed+sparse_hybrid_s9_1y/keep/call0007139.bin,23160129,2689bba7d27145d254a879478952f848a96f37cc70b4e0e06e7a22536a9d7276,ORC working space; the lab's archive after orc.sh pack-ckpt
+twin_proposed+sparse_hybrid_s2_1y,33,16814088,6195,304.1042,interval,2026-12-29T02:42:19Z,ckpt/twin_proposed+sparse_hybrid_s2_1y/keep/call0006195.bin,21109584,e81e2901c230f8e1274c9be471bd65295ffe8ec772922b7cbb3fb25b21991815,ORC working space; the lab's archive after orc.sh pack-ckpt

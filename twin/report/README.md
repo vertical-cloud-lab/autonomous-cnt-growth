@@ -27,7 +27,7 @@
   for children 4 and 5.
 
 <!-- engine-fix:start -->
-## The campaign engine's search, fixed (issue 72, 2026-12-25)
+## The campaign engine's search, fixed (issue 72, 2026-12-25; the decade on ORC, 2026-12-29)
 
 The stand-ins' optimizer is the campaign engine (`simulation/campaign/engine.py`). It used to pick each run from a
 fixed list of 512 or 1,024 Sobol candidates (plus 256 local ones for log EI). It now optimizes every pick over the
@@ -37,6 +37,40 @@ old list still selectable. On this runner the cell's optimizer was rerun both wa
 committed rows exactly (16 of 16 cell seeds and 16 of 16 furnace seeds). Random search in the cell, on the same seeds
 and schedule, is new. Medians over seeds; paired differences (new minus old, same seed) with bootstrap 95 % intervals;
 every table is in [`out_engine_fix/tables.md`](out_engine_fix/tables.md).
+
+**The decade, on ORC (2026-12-29).** ORC then ran every stand-in arm on the fixed engine, 16 seeds each, one AMD EPYC
+7763 core a row: the cell's optimizer both ways, random search in the cell and the two hand-run furnaces for ten
+years, and the cell's sweeps and the furnace's optimizer for five (plan `engine-search-standin.json` and its extra
+arms). Over the years both cover, every arm's ORC rows are identical to the runner's (8 arms, 16 of 16 seeds each), so
+the year-one numbers further down hold on ORC too. What follows compares ORC rows with ORC rows only
+([`out_engine_fix/orc/tables.md`](out_engine_fix/orc/tables.md), made by
+[`search_fix_orc.py`](search_fix_orc.py)):
+
+- **With each pick optimized, the cell never gets within 5 % of the tallest forest in ten years** (0 of 16 seeds).
+  On the old list it does in 6 of 16, the first on day 1,326 and the last on day 2,566. The furnace with a bubbler
+  does in 14 of 16, and random search in the cell in 0 of 16. The cell's best recipe settles a little lower: 87 % of
+  the maximum at year 5 (86 to 88) against 88 % (88 to 89), a paired change of -2.7 points (95 % interval -4.5 to
+  -1.2; 1 of 16 seeds better), and -3.3 points at year 10 (-5.7 to -1.2). At year 5 the furnace with a bubbler leads
+  the cell by 9.0 points (95 % interval 7.8 to 10.2) with each pick optimized, against 6.3 on the old list. The cell
+  leads random search by 28.7 points (16 of 16 seeds).
+- **The model's extra error fades on furnace recipes but not over all ten inputs.** On held-out furnace recipes the
+  new search's model misses by 82 % against 76 % at year 5 (paired +6.5 points, 95 % interval -2.5 to +16.4) and 73 %
+  against 72 % at year 10 (+4.4, -6.1 to +15.2), down from +15.9 points in year one. Over all ten inputs it stays
+  worse, 77 % against 63 % at year 10 (+11.2, +1.0 to +20.3). Its 90 % intervals also hold fewer truths by then: 32 %
+  against 46 % (paired -13.5 points, -21.3 to -6.3). Random search keeps the best map (37 % at year 10, with 82 % of
+  truths inside its intervals).
+- **Throughput hardly changes:** 3,565 tested forests in year 2 against 3,603 (paired -41, 95 % interval -46 to -35),
+  and 3,572 against 3,612 in year 10 (-63, -109 to -23).
+- **The furnace run by the optimizer**, over five years: its best recipe stays at 15 % on both searches, the ceiling
+  without water control. At year 5 its model misses its own held-out recipes by 50 % with each pick optimized against
+  41 % on the old list (paired +67.7 points, 95 % interval +18.1 to +139.9, pulled up by a quarter of the seeds).
+- **Every optimized pick still beats the list's best on the same model**, over the whole decade: 285,288 of 285,288
+  of the cell's picks (qNIPV by a median factor of 1.47, log EI by 0.15 in log units) and 40,430 of 40,430 of the
+  furnace optimizer's, at a median 0.10 and 0.06 CPU-seconds a pick. The picks sit where they did in year one: 43 % of
+  the cell's qNIPV picks' inputs are within 0.02 of a bound of the recipe box, against 6 % for the list's best.
+<!-- c70-orc -->
+
+**Year one, on the runner (2026-12-25).**
 
 - **The search works as intended.** Every optimized pick scores higher than the list's best on the same model (54,960
   of 54,960 picks; qNIPV by a median factor of 1.47, log EI by 0.043 in log units), and whole batches score higher on
@@ -78,18 +112,21 @@ every table is in [`out_engine_fix/tables.md`](out_engine_fix/tables.md).
   quarter of its seeds miss by more than 117 %, which pulls the paired mean up to +83.6 points (95 % interval +23.3 to
   +163.5). It still has the best model on furnace recipes of the like-with-like arms (the cell's optimizer: 69 %), and
   its best recipe stays at the ceiling of a furnace without water control (13 % against 15 %).
-- **Not redone here:** the cell's years 2 to 10 with the new search (so the decade's "within 5 %" counts and the
-  year-5 best recipe), the twin year (tier 2 of [`twin/orc/FIX_PLAN.md`](../orc/FIX_PLAN.md)) and the engine's own
-  `c70` rows (only 3 of the log-EI year's 12 seeds finished here. On all 3 the model's error rose with the new search,
-  to 182 %, 303 % and 14,714 % from 133 %, 148 % and 145 %, and the best recipe rose on 1 and fell on 2; seed 3's
-  model breaks down, with only 18 % of held-out truths inside its 90 % intervals against 73 % on the old list; too few
-  to compare, [`out_engine_fix/tables.md`](out_engine_fix/tables.md)). They are planned for ORC in
-  [`twin/orc/ENGINE_PLAN.md`](../orc/ENGINE_PLAN.md), not submitted. The rest of this report still uses the old list.
+- **Not redone yet:** child 6's twin year (tier 2 of [`twin/orc/FIX_PLAN.md`](../orc/FIX_PLAN.md); 28 of its 32 rows
+  finished on ORC on 2026-12-29 and are fetched, the other 4 fail at the sparse GP's first fits, see
+  [`twin/orc/session-2026-12-29.md`](../orc/session-2026-12-29.md)). The comparison table below has both searches and
+  random search, all ORC rows; the rest of this report still uses the old list.
 
 ![The cell's best recipe in year one, each pick optimized against the old list, with random search and the two
 furnaces](out_engine_fix/fig/best_recipe_year1.png)
 
 ![The model's error on held-out furnace recipes in year one](out_engine_fix/fig/model_error_year1.png)
+
+![Seeds within 5 % of the tallest forest over ten years on ORC: none with each pick optimized, 6 on the old list, 14
+for the furnace with a bubbler, none for random search](out_engine_fix/orc/fig/within5_decade.png)
+
+![The cell's best recipe over ten years on ORC, both searches, random search and the two
+furnaces](out_engine_fix/orc/fig/best_recipe_decade.png)
 <!-- engine-fix:end -->
 
 ## What is compared
@@ -112,29 +149,37 @@ furnaces](out_engine_fix/fig/best_recipe_year1.png)
 
 ## The comparison
 
-Medians over 16 seeds; 10th to 90th percentile for counts, interquartile range otherwise. The autonomous lab here is
-the old candidate-list search; its first year with the search fixed is in the section above.
+Medians over 16 seeds; 10th to 90th percentile for counts, interquartile range otherwise. Every column is ORC rows
+(2026-12-29): the autonomous lab on the old candidate list (whose rows, like the two furnaces', are identical to the
+runner's rows this table was first made from), with each pick optimized, and with random search, on the same seeds
+and schedule (`out_engine_fix/orc/comparison.md`, made by [`search_fix_orc.py`](search_fix_orc.py) with
+`compare.py`'s measures).
 
-| Measure | Autonomous lab | Furnace, water not set | Furnace, water set (bubbler) |
-|---|---|---|---|
-| Forests grown, year 2 | 3,603 (3,289 to 3,841) | 499 (486 to 516) | 498 (484 to 518) |
-| Tested forests, year 2 | 3,603 (3,289 to 3,841) | 254 (237 to 262) | 250 (232 to 264) |
-| Model error on held-out furnace recipes, day 365 | 51 % (48 to 57) | 155 % (118 to 196) | 179 % (119 to 223) |
-| the same, year 5 | 76 % (68 to 83) | 446 % (235 to 693) | 319 % (236 to 612) |
-| Model error over all ten inputs, day 365 | 46 % (45 to 49) | 328 % (293 to 352) | 378 % (333 to 468) |
-| Truths inside the 90 % interval (furnace recipes), day 365 and year 5 | 84 % and 49 % | 84 % and 38 % | 85 % and 64 % |
-| Seeds within 5 % of the true maximum (2,532 µm) in 10 years | 6 of 16 (median not reached) | 0 of 16 (median not reached) | 14 of 16 (day 588) |
-| within 2 % | 4 of 16 (median not reached) | 0 of 16 (median not reached) | 5 of 16 (median not reached) |
-| within 1 % | 0 of 16 (median not reached) | 0 of 16 (median not reached) | 0 of 16 (median not reached) |
-| Best recipe's true height, year 1 | 2,182 µm (86 %) | 376 µm (15 %) | 2,368 µm (94 %) |
-| Best recipe's true height, year 5 | 2,240 µm (88 %) | 379 µm (15 %) | 2,437 µm (96 %) |
-| Year 2 cost, consumables (midpoint, range) | $37.8k ($21.9k to $58.9k) | $5.2k ($2.9k to $8.2k) | $5.1k ($2.9k to $8.2k) |
-| running (power, cooling, exhaust, cylinders) | $21.9k ($11.7k to $32.9k) | $16.0k ($5.6k to $29.1k) | $15.9k ($5.6k to $28.9k) |
-| labor | $28.5k ($24.3k to $36.9k) | $41.2k ($38.2k to $51.6k) | $41.1k ($38.1k to $51.5k) |
-| capital, amortized over 7 years, kept apart | $56.6k ($43.9k to $69.2k) | $2.3k ($1.8k to $3.3k) | $2.3k ($1.8k to $3.3k) |
-| Per tested forest, without capital | $24 ($16 to $36) | $246 ($184 to $351) | $248 ($186 to $354) |
-| Per tested forest, with capital | $40 ($28 to $55) | $255 ($191 to $364) | $257 ($193 to $367) |
-| Labor, year 2 | 0.19 GRA-equivalents; 628 undergraduate h | 0.77 GRA-equivalents; 419 undergraduate h | 0.77 GRA-equivalents; 418 undergraduate h |
+| Measure | Autonomous lab, old candidate list | Autonomous lab, each pick optimized | Autonomous lab, random search | Furnace, water not set | Furnace, water set (bubbler) |
+|---|---|---|---|---|---|
+| Forests grown, year 2 | 3,603 (3,289 to 3,841) | 3,565 (3,258 to 3,778) | 1,865 (1,698 to 2,017) | 499 (486 to 516) | 498 (484 to 518) |
+| Tested forests, year 2 | 3,603 (3,289 to 3,841) | 3,565 (3,258 to 3,778) | 2,984 (2,716 to 3,216) | 254 (237 to 262) | 250 (232 to 264) |
+| Model error on held-out furnace recipes, day 365 | 51 % (48 to 57) | 69 % (60 to 77) | 39 % (38 to 44) | 155 % (118 to 196) | 179 % (119 to 223) |
+| the same, year 5 | 76 % (68 to 83) | 82 % (68 to 94) | 39 % (37 to 41) | 446 % (235 to 693) | 319 % (236 to 612) |
+| Model error over all ten inputs, day 365 | 46 % (45 to 49) | 61 % (59 to 64) | 41 % (40 to 42) | 328 % (293 to 352) | 378 % (333 to 468) |
+| Truths inside the 90 % interval (furnace recipes), day 365 and year 5 | 84 % and 49 % | 78 % and 47 % | 80 % and 80 % | 84 % and 38 % | 85 % and 64 % |
+| Seeds within 5 % of the true maximum (2,532 µm) in 10 years | 6 of 16 (median not reached) | 0 of 16 (median not reached) | 0 of 16 (median not reached) | 0 of 16 (median not reached) | 14 of 16 (day 588) |
+| within 2 % | 4 of 16 (median not reached) | 0 of 16 (median not reached) | 0 of 16 (median not reached) | 0 of 16 (median not reached) | 5 of 16 (median not reached) |
+| within 1 % | 0 of 16 (median not reached) | 0 of 16 (median not reached) | 0 of 16 (median not reached) | 0 of 16 (median not reached) | 0 of 16 (median not reached) |
+| Best recipe's true height, year 1 | 2,182 µm (86 %) | 2,089 µm (83 %) | 1,309 µm (52 %) | 376 µm (15 %) | 2,368 µm (94 %) |
+| Best recipe's true height, year 5 | 2,240 µm (88 %) | 2,208 µm (87 %) | 1,341 µm (53 %) | 379 µm (15 %) | 2,437 µm (96 %) |
+| Year 2 cost, consumables (midpoint, range) | $37.8k ($21.9k to $58.9k) | $37.4k ($21.7k to $58.3k) | $51.7k ($30.2k to $81.0k) | $5.2k ($2.9k to $8.2k) | $5.1k ($2.9k to $8.2k) |
+| running (power, cooling, exhaust, cylinders) | $21.9k ($11.7k to $32.9k) | $21.9k ($11.7k to $32.8k) | $24.3k ($13.4k to $36.0k) | $16.0k ($5.6k to $29.1k) | $15.9k ($5.6k to $28.9k) |
+| labor | $28.5k ($24.3k to $36.9k) | $28.4k ($24.2k to $36.8k) | $33.7k ($28.6k to $43.8k) | $41.2k ($38.2k to $51.6k) | $41.1k ($38.1k to $51.5k) |
+| capital, amortized over 7 years, kept apart | $56.6k ($43.9k to $69.2k) | – | – | $2.3k ($1.8k to $3.3k) | $2.3k ($1.8k to $3.3k) |
+| Per tested forest, without capital | $24 ($16 to $36) | $25 ($16 to $36) | $37 ($24 to $54) | $246 ($184 to $351) | $248 ($186 to $354) |
+| Per tested forest, with capital | $40 ($28 to $55) | – | – | $255 ($191 to $364) | $257 ($193 to $367) |
+| Labor, year 2 | 0.19 GRA-equivalents; 628 undergraduate h | 0.19 GRA-equivalents; 623 undergraduate h | 0.19 GRA-equivalents; 847 undergraduate h | 0.77 GRA-equivalents; 419 undergraduate h | 0.77 GRA-equivalents; 418 undergraduate h |
+
+Random search tests more coupons than it grows forests: the cell indents every stripe from 20 µm, and random recipes
+keep growing stripes between 20 and 50 µm, which are tested but don't count as forests (it grows 5,408 times in year
+2). The two new columns leave capital blank: `compare.py` now prices it from this tree's BOM, which has grown since
+the table was made ($67.9k a year against $56.6k), so it would not compare with the old list's $56.6k.
 
 Costs are child 3's `econ.annual` (`claude/twin-econ` at b96507d, with its sourced cleanroom-evaporator and
 shared-indenter rates) applied to each arm's counts; one GRA-equivalent is 20 hours a week for 52 weeks. The furnace

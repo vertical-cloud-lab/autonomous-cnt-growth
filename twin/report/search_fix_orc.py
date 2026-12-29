@@ -274,7 +274,8 @@ def figures_decade(s) -> dict:
     n = {k: len(A[k]) for k in keys}
 
     def finish(fig, ax, title, sub, name, ends, ylab, ylim):
-        top = F._header(fig, title, sub)
+        # wrapped short of the edge first: figures.py's wrap runs a line or two up to the right edge at this size
+        top = F._header(fig, title, F._wrap(fig, sub, F.SMALL_PT, frac=0.92))
         bot = F._footer(fig, f"stand-in labs on the campaign run's virtual lab, {min(n.values())} seeds per arm; "
                              "every arm made on ORC")
         ax.set_xlabel("Years from the start (the cell is ready on day 60 to 100)")
@@ -282,7 +283,7 @@ def figures_decade(s) -> dict:
         ax.set_xlim(0, round(grid[-1] / YEAR))
         ax.set_xticks(range(0, round(grid[-1] / YEAR) + 1, 2))
         ax.set_ylim(*ylim)
-        fig.subplots_adjust(left=0.10, right=0.74, top=top - 0.02, bottom=bot + 0.13)
+        fig.subplots_adjust(left=0.10, right=0.71, top=top - 0.02, bottom=bot + 0.13)
         y0, y1 = ax.get_ylim()
         ks = list(ends)
         pos = SF._spread([(ends[k][0] - y0) / (y1 - y0) for k in ks], 0.02, 0.98, 0.06)

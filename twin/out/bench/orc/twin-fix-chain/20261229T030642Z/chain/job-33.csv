@@ -1,0 +1,2 @@
+slurm_job,array_task,restart,start_utc,end_utc,elapsed_s,cpus,core_h,rc,rows,rows_done,calls_before,calls_after,max_day,verdict
+16814088,33,,2026-12-29T02:06:41Z,2026-12-29T02:51:00Z,2659,1,0.739,0,1,1,0,7526,,done

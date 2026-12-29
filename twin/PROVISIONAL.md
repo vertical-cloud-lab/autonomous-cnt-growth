@@ -28,6 +28,15 @@ record of every optimized decision (the list and its values, every start and whe
 picks, and the sparse GP every tenth decision) is kept out of git, in the pre-release
 [`engine-search-decision-logs-2026-12-25`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/tag/engine-search-decision-logs-2026-12-25)
 (the size and sha256 of every file in its `LOGS_MANIFEST.csv`).
+
+**On ORC, 2026-12-29** ([`twin/orc/session-2026-12-29.md`](orc/session-2026-12-29.md)): plan B of `ENGINE_PLAN.md` and
+its extra arms ran every stand-in arm on the fixed engine, the cell's optimizer both ways, random search and the two
+furnaces for ten years and the cell's sweeps and the furnace's optimizer for five (16 seeds each). Every ORC row matches
+the runner's row of the same run over the years both cover. With each pick optimized the cell gets within 5 % of the tallest forest in 0 of 16
+seeds in ten years (6 of 16 on the old list, 14 of 16 for the furnace with a bubbler), and its best recipe at year 5 is
+87 % (88 % on the old list); see the section in [`twin/report/README.md`](report/README.md), its comparison table (now
+with both searches and random search) and [`twin/report/out_engine_fix/orc/`](report/out_engine_fix/orc/tables.md).
+<!-- c70-orc-provisional -->
 <!-- engine-fix:end -->
 
 Each page below carries a "Provisional" note at its top until its results are redone with both fixes; the note
@@ -39,7 +48,7 @@ but tables that rank them against BO arms are not.
 | Page | Rests on | Status |
 |---|---|---|
 | [`twin/POLICIES.md`](POLICIES.md) (results tables) and its figures in `twin/out/policies/` | child 4's 140-run grid in `policy_loop.py`: fault 2 | **child 2's truth: redone** with both fixes (7 of 8 arms, 12 seeds, 2026-12-25; the physics-mean GP arm is in the ORC plan); the virtual lab's table and figures: provisional |
-| [`twin/report/README.md`](report/README.md) and `twin/report/out/` (tables, headline, `child5_initial.md`, the sweep diagnostic) | child 6's twin year (sparse-GP qNIPV then EI in the facility) and the stand-ins (campaign engine's sparse arms): fault 2; the twin year's GP arms also fault 1 | provisional, except the section "The campaign engine's search, fixed" and [`twin/report/out_engine_fix/`](report/out_engine_fix/tables.md): **redone** with the fixed engine (2026-12-25; the cell's first year, the furnace optimizer's first two, random search) |
+| [`twin/report/README.md`](report/README.md) and `twin/report/out/` (tables, headline, `child5_initial.md`, the sweep diagnostic) | child 6's twin year (sparse-GP qNIPV then EI in the facility) and the stand-ins (campaign engine's sparse arms): fault 2; the twin year's GP arms also fault 1 | provisional, except the section "The campaign engine's search, fixed", [`twin/report/out_engine_fix/`](report/out_engine_fix/tables.md) and the comparison table: **redone** with the fixed engine (2026-12-25 on the runner: the cell's first year, the furnace optimizer's first two, random search; 2026-12-29 on ORC: every stand-in arm over its full horizon, ten years for the cell's optimizer on both searches, and the comparison table with both searches and random search) |
 | [`twin/out/bench/sizing.md`](out/bench/sizing.md), `sizing.json` | exact-GP row costs measured with fault 1 | provisional; the rows with both fixes are re-timed in [`twin/orc/FIX_PLAN.md`](orc/FIX_PLAN.md) (2026-12-25), this page is not rewritten |
 | [`twin/orc/BRIEF.md`](orc/BRIEF.md) and its template | the same sizes | provisional; the plan for the fixed code is [`twin/orc/FIX_PLAN.md`](orc/FIX_PLAN.md) |
 | [`twin/out/checks/pace/README.md`](out/checks/pace/README.md) | measures the old code by design | stays as the "before" record |
@@ -63,6 +72,8 @@ but tables that rank them against BO arms are not.
 - `twin/out/checks/pace/pace.png`: the old code's pace, kept as the "before".
 - `twin/report/out_engine_fix/fig/best_recipe_year1.png` and `model_error_year1.png`: **new**, the stand-ins' first
   year with the fixed engine (2026-12-25).
+- `twin/report/out_engine_fix/orc/fig/within5_decade.png`, `best_recipe_decade.png` (and the year-one pair redrawn
+  from ORC rows): **new**, the stand-ins' decade with the fixed engine, every arm an ORC row (2026-12-29).
 
 ## Videos (none re-rendered or uploaded here)
 
@@ -93,9 +104,13 @@ should cite only redone results.
 
 Array 16646278 (the twin's exact-GP qNIPV one-year rows, plan `d3341fc`), the 2026-12-14 tier-1 rows (`twin-decade`
 sparse rows, `twin-window-1y*`, `c70-decade`) and the calibration rows all ran with both faults. They stay as "before"
-comparisons and are not mixed with new rows. The fixed engine's remaining rows (the stand-ins' cell decade, old list
-and new search, the furnace optimizer's five years, and the `c70` grid with `~opt`) are planned in
-[`twin/orc/ENGINE_PLAN.md`](orc/ENGINE_PLAN.md), not submitted; `FIX_PLAN.md` is unchanged.
+comparisons and are not mixed with new rows. Array 16646278's results were fetched on 2026-12-29 (10 rows; seeds 1 and 2 were cut
+at 72 h and wrote nothing) and stay that "before" record. On 2026-12-29 ORC ran the fixed engine's stand-in rows (plan B
+of [`twin/orc/ENGINE_PLAN.md`](orc/ENGINE_PLAN.md) and its extra arms, all fetched), the `c70` log-EI year on all 12
+seeds, both searches (`c70-ei-1y-orc.json`, cut from `engine-search-c70.json`; the rest of that plan was not
+submitted), and tiers 1 and 2 of [`twin/orc/FIX_PLAN.md`](orc/FIX_PLAN.md) (chained, still running; tier 2's single
+rows finished, 28 of 32, and are fetched; tier 3 not submitted). See
+[`twin/orc/session-2026-12-29.md`](orc/session-2026-12-29.md).
 
 ## Not affected
 

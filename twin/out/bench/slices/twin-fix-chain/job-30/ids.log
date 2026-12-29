@@ -1,0 +1,4 @@
+1 of 1 runs to make (slice twin-fix-chain-30)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+sparse_hybrid_s0_1y: row in 369 s (1/1, 393 s)
+{"done": 1, "failed": 0, "suspended": [], "not_started": []}

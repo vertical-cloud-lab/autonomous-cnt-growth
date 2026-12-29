@@ -1,0 +1,5 @@
+slurm_job,array_task,restart,start_utc,end_utc,elapsed_s,cpus,core_h,rc,rows,rows_done,calls_before,calls_after,max_day,verdict
+16814111,56,,2026-12-29T02:06:45Z,2026-12-29T02:12:13Z,329,1,0.091,1,1,0,0,0,,"continue (short job without progress, 1 of 3)"
+16814158,56,,2026-12-29T02:12:44Z,2026-12-29T02:17:35Z,291,1,0.081,1,1,0,0,0,,"continue (short job without progress, 2 of 3)"
+16814324,56,,2026-12-29T02:18:04Z,2026-12-29T02:22:35Z,271,1,0.075,1,1,0,0,0,,"continue (short job without progress, 3 of 3)"
+16814378,56,,2026-12-29T02:23:10Z,2026-12-29T02:28:12Z,303,1,0.084,1,1,0,0,0,,stop: 4 short jobs in a row without progress (exit 1)

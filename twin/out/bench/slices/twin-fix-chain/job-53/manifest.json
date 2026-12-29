@@ -1,0 +1,11 @@
+{
+ "plan": "twin-fix-chain",
+ "job": 53,
+ "slice": "twin-fix-chain-53",
+ "runs": {
+  "twin_proposed+sparse_hybrid_s12_1y": "row"
+ },
+ "errors": [],
+ "n_rows": 1,
+ "n_waiting": 0
+}

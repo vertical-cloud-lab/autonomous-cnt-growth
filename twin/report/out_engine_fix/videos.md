@@ -1,11 +1,13 @@
-# What would change in the videos (issue 72, 2026-12-25)
+# What would change in the videos (issue 72, 2026-12-25; the decade and the `c70` year on ORC, 2026-12-29)
 
 Nothing here was re-rendered or uploaded. "Old" is what the published cut shows; "new" is the same quantity with the
-campaign engine's search fixed (each pick optimized), where this branch redid it on the runner. "Not redone" means it
-needs rows the runner could not finish in this session: the cell's years 2 to 10 with the new search are in
-[`twin/orc/ENGINE_PLAN.md`](../../orc/ENGINE_PLAN.md) and child 6's twin year is tier 2 of
-[`twin/orc/FIX_PLAN.md`](../../orc/FIX_PLAN.md). Numbers: [`summary.json`](summary.json), made by
-[`twin/report/search_fix.py`](../search_fix.py).
+campaign engine's search fixed (each pick optimized). The first year was redone on the runner (2026-12-25); the
+decade, random search over it and the engine's log-EI year (`c70`, 12 seeds) were redone on ORC (2026-12-29), where
+every arm, old and new, is an ORC row and ORC rows are compared only with ORC rows. On the old list ORC reproduces the
+published numbers exactly. Numbers: [`summary.json`](summary.json) (runner) and
+[`orc/summary.json`](orc/summary.json) (ORC), made by [`twin/report/search_fix.py`](../search_fix.py) and
+[`search_fix_orc.py`](../search_fix_orc.py). Child 6's twin year (tier 2 of
+[`twin/orc/FIX_PLAN.md`](../../orc/FIX_PLAN.md)) is not redone here.
 
 ## Narrated status v4 ([Z0ajEvhfwhA](https://www.youtube.com/watch?v=Z0ajEvhfwhA)) and v5 ([b2hv5sJhPR4](https://www.youtube.com/watch?v=b2hv5sJhPR4))
 
@@ -14,12 +16,12 @@ Both videos show the same card `twin_2` (v4 `cards.py` lines 284 to 310, v5 line
 
 | Where | What it says now | Old | New | Status |
 |---|---|---|---|---|
-| Card `twin_2`, title | "A furnace that sets the water finds the tallest forest more often: 14 of 16 tries, the cell 6" | 14 and 6 of 16 seeds within 5 % of the maximum in 10 years | not redone. The same count at day 365, redone: furnace with a bubbler 5 of 16, the cell 0 of 16 with each pick optimized (0 of 16 on the old list) | the decade is in the ORC plan |
-| Card `twin_2`, bar "the cell" under "Best recipe after 5 years, share of the tallest forest possible:" | "88 %" | 88 % at year 5 | not redone. At year 1, redone: 83 % with each pick optimized against 86 % on the old list (paired -3.5 points, -6.2 to -0.9) | year 5 is in the ORC plan |
+| Card `twin_2`, title | "A furnace that sets the water finds the tallest forest more often: 14 of 16 tries, the cell 6" | 14 and 6 of 16 seeds within 5 % of the maximum in 10 years | 14 and **0** of 16 (ORC). With each pick optimized the cell gets within 5 % in none of 16 seeds in ten years; on the old list ORC gives the published 6 of 16. The furnace with a bubbler is unchanged (14 of 16, median day 588), and random search in the cell gets 0 of 16 | **changes**: "the cell 6" becomes "the cell none"; the title's point, that the furnace with a bubbler finds the tallest forest more often, holds and grows |
+| Card `twin_2`, bar "the cell" under "Best recipe after 5 years, share of the tallest forest possible:" | "88 %" | 88 % at year 5 | **87 %** (86 to 88) with each pick optimized (ORC); the old list on ORC gives the published 88 % (88 to 89). Paired change -2.7 points (95 % interval -4.5 to -1.2; 1 of 16 seeds better). Random search in the cell: 53 % | **changes** by one point |
 | Card `twin_2`, bars "furnace, water set" and "furnace, no water control" | "96 %", "15 %" | 96 %, 15 % | unchanged: the hand-run furnaces sweep one factor at a time and use no Bayesian optimization | not affected |
 | Card `twin_2`, lines 1 and 2 | "The gap is how the cell picks recipes: another rule reaches 96 % in a year," / "but its predictions for untried recipes are then off by 157 %." | 96 %, 157 % (log EI from day 0, the engine's `c70` grid, 12 seeds, old list) | not redone on this runner (the engine's `ei~opt` year is in the ORC plan); 3 of its 12 seeds finished here, too few to compare (seed 0: best recipe 89 % against 85 %, model error 182 % against 133 %; seed 1: best recipe 82 % against 88 %, model error 303 % against 148 %; seed 3: best recipe 84 % against 95 %, model error 14,714 % against 145 %, against the old list on the same seeds) | in the ORC plan |
 | Card `twin_2`, last line | "Where the best recipe also needs the gas preheated on its own, the furnace gets within 5 % in none of 16." | 0 of 16 | unchanged: the hand-run furnace on child 2's truth | not affected |
-| Spoken `[twin_2]`, sentence 2 | "If the tallest forest only needs the water set right, a furnace with a bubbler gets within 5 percent of it in 14 of 16 simulated tries, the cell in 6." | 14, 6 | not redone (as the title) | the decade is in the ORC plan |
+| Spoken `[twin_2]`, sentence 2 | "If the tallest forest only needs the water set right, a furnace with a bubbler gets within 5 percent of it in 14 of 16 simulated tries, the cell in 6." | 14, 6 | 14, **0** (as the title) | **changes**: "the cell in 6" becomes "the cell in none" |
 | Spoken `[twin_2]`, sentence 3 | "The gap is how the cell picks recipes, so that's what we'd tune next." | no number | No number changes. "How the cell picks" means its rule (qNIPV, then EI), and with the search fixed the rule still trails in year one: the cell's best recipe is 83 % against the bubbler furnace's 94 %. Whether another rule still does better needs the engine's log-EI year with the new search (ORC plan). | holds; the year-five and ten-year counts it sits beside are not redone |
 
 Cards and lines that don't rest on the campaign engine:
@@ -43,5 +45,5 @@ recomputed as `animate.py` does (the old values come out exactly as published in
 | the same, day 273 | 2,344 growths, 1,316 tested / model's typical error here: 86 % | 2,385 growths, 1,194 tested / model's typical error here: 87 % |
 | the same, day 364 | 3,307 growths, 2,263 tested / model's typical error here: 70 % | 3,339 growths, 2,132 tested / model's typical error here: 87 % |
 
-Years 2 to 10 of the animation (its frames from day 371 to day 3,640) need the cell's decade with the new search,
-which is in the ORC plan.
+Years 2 to 10 of the animation (its frames from day 371 to day 3,640) were not recomputed: the cell's decade with the
+new search now exists on ORC (`rows_orc/auto_y10_s1.json`), but plan B's rows carry no animation snapshots.
