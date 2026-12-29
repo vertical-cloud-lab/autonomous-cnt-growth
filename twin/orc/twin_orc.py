@@ -553,7 +553,11 @@ def main(argv) -> int:
     elif c == "tree":
         print(load(argv[1])["code_tree"])
     elif c == "jobs":
-        print(" ".join(str(j["job"]) for j in load(argv[1])["jobs"]))
+        # the plan jobs that need a worktree; with TIERS (as todo), only those tiers' jobs, so a TIERS=1,2 submit
+        # doesn't check out tier 3's worktrees too (issue 72, 2026-12-29: file-count limits)
+        tiers = {x.strip() for x in re.split(r"[ ,]+", os.environ.get("TIERS", "")) if x.strip()}
+        print(" ".join(str(j["job"]) for j in load(argv[1])["jobs"]
+                       if not tiers or str(j.get("tier", "")) in tiers))
     elif c == "todo":
         ex = argv[argv.index("--exclude") + 1] if "--exclude" in argv else ""
         cmd_todo(Path(argv[1]), ex)

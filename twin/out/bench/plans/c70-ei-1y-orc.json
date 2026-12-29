@@ -1,0 +1,264 @@
+{
+ "name": "c70-ei-1y-orc",
+ "experiments": [
+  "engine_opt_1y",
+  "initial"
+ ],
+ "source_plan": "engine-search-c70.json",
+ "n_runs": 24,
+ "est_core_h": 29.02,
+ "workers": 1,
+ "hours": 10.0,
+ "code_tree": "a7fe04c3083fc79d",
+ "commit": "e8f759eecabbb5198ce147d3650b181bf4b1fcda",
+ "made_utc": "2026-12-29T01:24:52Z",
+ "too_long": [],
+ "sparse": "twin/orc/sparse-c70-rerun.txt",
+ "decision_log": "CAMPAIGN_DECISION_LOG=declogs",
+ "est": {
+  "basis": "m12 hours: the new search at the c70 plan's calibrated estimate (2073.4 runner s x 2.314 x 1.73); the old list at its runner row's timing.total_s x 1.73",
+  "orc_factor": 1.73
+ },
+ "jobs": [
+  {
+   "job": 0,
+   "est_core_h": 2.31,
+   "est_wall_h": 2.31,
+   "max_row_h": 2.306,
+   "runs": [
+    "c70_ei~opt_s2_1y"
+   ],
+   "why": "missing: new search, in engine-search-c70.json"
+  },
+  {
+   "job": 1,
+   "est_core_h": 2.31,
+   "est_wall_h": 2.31,
+   "max_row_h": 2.306,
+   "runs": [
+    "c70_ei~opt_s4_1y"
+   ],
+   "why": "missing: new search, in engine-search-c70.json"
+  },
+  {
+   "job": 2,
+   "est_core_h": 2.31,
+   "est_wall_h": 2.31,
+   "max_row_h": 2.306,
+   "runs": [
+    "c70_ei~opt_s5_1y"
+   ],
+   "why": "missing: new search, in engine-search-c70.json"
+  },
+  {
+   "job": 3,
+   "est_core_h": 2.31,
+   "est_wall_h": 2.31,
+   "max_row_h": 2.306,
+   "runs": [
+    "c70_ei~opt_s6_1y"
+   ],
+   "why": "missing: new search, in engine-search-c70.json"
+  },
+  {
+   "job": 4,
+   "est_core_h": 2.31,
+   "est_wall_h": 2.31,
+   "max_row_h": 2.306,
+   "runs": [
+    "c70_ei~opt_s7_1y"
+   ],
+   "why": "missing: new search, in engine-search-c70.json"
+  },
+  {
+   "job": 5,
+   "est_core_h": 2.31,
+   "est_wall_h": 2.31,
+   "max_row_h": 2.306,
+   "runs": [
+    "c70_ei~opt_s8_1y"
+   ],
+   "why": "missing: new search, in engine-search-c70.json"
+  },
+  {
+   "job": 6,
+   "est_core_h": 2.31,
+   "est_wall_h": 2.31,
+   "max_row_h": 2.306,
+   "runs": [
+    "c70_ei~opt_s9_1y"
+   ],
+   "why": "missing: new search, in engine-search-c70.json"
+  },
+  {
+   "job": 7,
+   "est_core_h": 2.31,
+   "est_wall_h": 2.31,
+   "max_row_h": 2.306,
+   "runs": [
+    "c70_ei~opt_s10_1y"
+   ],
+   "why": "missing: new search, in engine-search-c70.json"
+  },
+  {
+   "job": 8,
+   "est_core_h": 2.31,
+   "est_wall_h": 2.31,
+   "max_row_h": 2.306,
+   "runs": [
+    "c70_ei~opt_s11_1y"
+   ],
+   "why": "missing: new search, in engine-search-c70.json"
+  },
+  {
+   "job": 9,
+   "est_core_h": 2.31,
+   "est_wall_h": 2.31,
+   "max_row_h": 2.306,
+   "runs": [
+    "c70_ei~opt_s0_1y"
+   ],
+   "why": "comparison: new search, made on the runner, made again here"
+  },
+  {
+   "job": 10,
+   "est_core_h": 2.31,
+   "est_wall_h": 2.31,
+   "max_row_h": 2.306,
+   "runs": [
+    "c70_ei~opt_s1_1y"
+   ],
+   "why": "comparison: new search, made on the runner, made again here"
+  },
+  {
+   "job": 11,
+   "est_core_h": 2.31,
+   "est_wall_h": 2.31,
+   "max_row_h": 2.306,
+   "runs": [
+    "c70_ei~opt_s3_1y"
+   ],
+   "why": "comparison: new search, made on the runner, made again here"
+  },
+  {
+   "job": 12,
+   "est_core_h": 0.1,
+   "est_wall_h": 0.1,
+   "max_row_h": 0.104,
+   "runs": [
+    "c70_ei_s0_1y"
+   ],
+   "why": "comparison: old list, made on the runner, made again here"
+  },
+  {
+   "job": 13,
+   "est_core_h": 0.11,
+   "est_wall_h": 0.11,
+   "max_row_h": 0.107,
+   "runs": [
+    "c70_ei_s1_1y"
+   ],
+   "why": "comparison: old list, made on the runner, made again here"
+  },
+  {
+   "job": 14,
+   "est_core_h": 0.11,
+   "est_wall_h": 0.11,
+   "max_row_h": 0.108,
+   "runs": [
+    "c70_ei_s2_1y"
+   ],
+   "why": "comparison: old list, made on the runner, made again here"
+  },
+  {
+   "job": 15,
+   "est_core_h": 0.11,
+   "est_wall_h": 0.11,
+   "max_row_h": 0.106,
+   "runs": [
+    "c70_ei_s3_1y"
+   ],
+   "why": "comparison: old list, made on the runner, made again here"
+  },
+  {
+   "job": 16,
+   "est_core_h": 0.12,
+   "est_wall_h": 0.12,
+   "max_row_h": 0.12,
+   "runs": [
+    "c70_ei_s4_1y"
+   ],
+   "why": "comparison: old list, made on the runner, made again here"
+  },
+  {
+   "job": 17,
+   "est_core_h": 0.12,
+   "est_wall_h": 0.12,
+   "max_row_h": 0.123,
+   "runs": [
+    "c70_ei_s5_1y"
+   ],
+   "why": "comparison: old list, made on the runner, made again here"
+  },
+  {
+   "job": 18,
+   "est_core_h": 0.12,
+   "est_wall_h": 0.12,
+   "max_row_h": 0.122,
+   "runs": [
+    "c70_ei_s6_1y"
+   ],
+   "why": "comparison: old list, made on the runner, made again here"
+  },
+  {
+   "job": 19,
+   "est_core_h": 0.12,
+   "est_wall_h": 0.12,
+   "max_row_h": 0.123,
+   "runs": [
+    "c70_ei_s7_1y"
+   ],
+   "why": "comparison: old list, made on the runner, made again here"
+  },
+  {
+   "job": 20,
+   "est_core_h": 0.11,
+   "est_wall_h": 0.11,
+   "max_row_h": 0.113,
+   "runs": [
+    "c70_ei_s8_1y"
+   ],
+   "why": "comparison: old list, made on the runner, made again here"
+  },
+  {
+   "job": 21,
+   "est_core_h": 0.11,
+   "est_wall_h": 0.11,
+   "max_row_h": 0.114,
+   "runs": [
+    "c70_ei_s9_1y"
+   ],
+   "why": "comparison: old list, made on the runner, made again here"
+  },
+  {
+   "job": 22,
+   "est_core_h": 0.11,
+   "est_wall_h": 0.11,
+   "max_row_h": 0.11,
+   "runs": [
+    "c70_ei_s10_1y"
+   ],
+   "why": "comparison: old list, made on the runner, made again here"
+  },
+  {
+   "job": 23,
+   "est_core_h": 0.1,
+   "est_wall_h": 0.1,
+   "max_row_h": 0.101,
+   "runs": [
+    "c70_ei_s11_1y"
+   ],
+   "why": "comparison: old list, made on the runner, made again here"
+  }
+ ]
+}
