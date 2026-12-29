@@ -163,7 +163,9 @@ SF.reproduction, SF.repro_lines = reproduction, repro_lines
 # ------------------------------------------------------------------ the decade and the videos' numbers
 def decade(s) -> dict:
     """The narrated videos' card twin_2 on ORC rows: seeds within 5 % in ten years (furnace with a bubbler against
-    the cell, each search, and random search), the best recipe at year 5, with paired effects on the same seeds."""
+    the cell, each search, and random search), the best recipe at year 5, with paired effects on the same seeds. Year
+    y is day y x 365.25, as compare.py (the card's and the README table's source) counts it; search_fix.py's per-arm
+    tables use whole days (1,826 for year 5), where a seed's recommendation can differ."""
     A, _, _ = SF.load()
     out = {}
     for k in ("cell_new", "cell_old", "cell_random", "cell_sweeps", "furn_w", "furn"):
@@ -172,7 +174,7 @@ def decade(s) -> dict:
         rows = A[k]
         hz = min(r["horizon_days"] for r in rows.values())
         o = dict(seeds=len(rows), horizon_years=round(hz / YEAR, 2))
-        for y, d in ((5, 1826), (10, 3652)):
+        for y, d in ((5, 5 * YEAR), (10, 10 * YEAR)):
             if hz >= d - 1:
                 o[f"within5_y{y}"] = sum(bool(SF.within(r, 0.95, d)) for r in rows.values())
                 o[f"best_y{y}"] = SF.med_iqr([SF.best(r, d) for r in rows.values()])
@@ -181,7 +183,7 @@ def decade(s) -> dict:
         o["days_to_5pct"] = sorted(round(a) for a, b in tt if b)
         out[k] = o
     pair = {}
-    for y, d in ((5, 1826), (10, 3652)):
+    for y, d in ((5, 5 * YEAR), (10, 10 * YEAR)):
         for a, b in (("cell_new", "cell_old"), ("cell_new", "furn_w"), ("cell_old", "furn_w"),
                      ("cell_new", "cell_random")):
             if a in A and b in A and min(r["horizon_days"] for r in A[a].values()) >= d - 1 and \
