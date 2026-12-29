@@ -299,6 +299,24 @@
    ],
    "over_line_high": 115405.90999999968,
    "over_line_high_with_option_c": 158677.90999999968
+  },
+  "0": {
+   "total": [
+    0.0,
+    0.0
+   ],
+   "by_category": {},
+   "added": [],
+   "request": [
+    847601.2599999995,
+    1277651.8499999996
+   ],
+   "request_with_option_c": [
+    859476.2599999995,
+    1320923.8499999996
+   ],
+   "over_line_high": -122348.15000000037,
+   "over_line_high_with_option_c": -79076.15000000037
   }
  }
 }

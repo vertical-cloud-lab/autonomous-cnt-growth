@@ -19,9 +19,9 @@ Subject: Cold wall and e-beam catalyst: four questions
 
 Thanks for the call, Rob. Two things changed.
 
-The hot-wall tube stays our baseline. Your deposits on the wires match the parts our cold-wall cell would put in the gas: its heater, leads and thermocouple. The tube has none.
+The hot-wall tube stays our proposed baseline. Your deposits on the wires match the parts our cold-wall cell would put in the gas: its heater, leads and thermocouple. The tube has none.
 
-The e-beam evaporator becomes its own module that the robot serves, so the loop can choose each coupon's Fe and Al2O3.
+We'd propose the e-beam evaporator as its own module that the robot serves, so the loop can choose each coupon's Fe and Al2O3.
 
 Four questions:
 1. Where did deposits build up in those systems, and after how many runs did they cause trouble?
@@ -48,7 +48,11 @@ Could we still try the camera through the end of your tube furnace?
   deposition and growth was found, and the twin's comparison of per-coupon thickness against pre-made lots
   depends on which settings the loop may choose
   ([`design/substrate/catalyst-module/README.md`](../design/substrate/catalyst-module/README.md)).
+- **The room:** the fit check puts option C and the evaporator in about 8.4 × 5.1 m, against the 6.0 × 4.65 m
+  drawn for Rob's lab (C alone needs about 6.0 × 5.1 m), and the evaporator adds a 208 V three-phase circuit
+  ([`design/substrate/catalyst-module/README.md`](../design/substrate/catalyst-module/README.md), section 5). Worth
+  raising in person if Rob's lab is the room.
 - **The camera question** is POC-IS-01's stage T (looking in through the end of his tube, no change to his
   furnace), still open from the first version.
-- **Cringe-filter** (0.2.0, `cringe-filter lint --context email`): 0 findings on the message (147 words, against the
+- **Cringe-filter** (0.2.0, `cringe-filter lint --context email`): 0 findings on the message (150 words, against the
   email context's 170-word budget).
