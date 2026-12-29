@@ -608,8 +608,8 @@ def problems(summary, rows) -> list[tuple[str, str]]:
     spare = c["mm"] - THR
     out.append(("tight", f"A {nice(c['robot_part'])} passes {c['mm']:.1f} mm from the {nice(c['cell_item'])} at "
                          f"t = {c['t']:.1f} s ({c['step']}): {spare:.1f} mm over the {THR:g} mm threshold, less than "
-                         f"MiR's 3 mm docking error, so the hand-off relies on the wrist D405 reading the station's "
-                         f"AprilTag and correcting the hand-off (POC-702, DEC-705)"))
+                         f"MiR's 3 mm docking error, so this hand-off depends on the wrist D405 correcting for it "
+                         f"from the station's AprilTag (POC-702, DEC-705)"))
     tray = [r for r in rows if r["cell_item"] in ("loadlock_tray", "pads_growth")]
     if tray:
         t_ = min(tray, key=lambda r: float(r["closest_mm"]))
