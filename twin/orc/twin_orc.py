@@ -102,13 +102,28 @@ def left_by_job(d: Path) -> dict:
     return out
 
 
+def only_jobs() -> set:
+    """JOBS (e.g. "30" or "0-3,12"): only those plan jobs, as a smoke job before the rest (issue 72, 2026-12-29)."""
+    out = set()
+    for x in re.split(r"[ ,]+", os.environ.get("JOBS", "")):
+        if x.strip():
+            a, _, b = x.partition("-")
+            out |= set(range(int(a), int(b or a) + 1))
+    return out
+
+
+def wanted(j: dict) -> bool:
+    """A plan job TIERS and JOBS leave in (both unset: every job)."""
+    tiers = {x.strip() for x in re.split(r"[ ,]+", os.environ.get("TIERS", "")) if x.strip()}
+    jobs = only_jobs()
+    return (not tiers or str(j.get("tier", "")) in tiers) and (not jobs or int(j["job"]) in jobs)
+
+
 def cmd_todo(d: Path, exclude: str):
     skip = {int(x) for x in re.split(r"[ ,]+", exclude or "") if x.strip()}
-    # TIERS (e.g. "1,2"): only the plan jobs of those tiers, for a plan whose jobs carry one (issue 72, 2026-12-25)
-    tiers = {x.strip() for x in re.split(r"[ ,]+", os.environ.get("TIERS", "")) if x.strip()}
-    if tiers:
-        tier_of = {int(j["job"]): str(j.get("tier", "")) for j in load(plan_in(d))["jobs"]}
-        skip |= {k for k, t in tier_of.items() if t not in tiers}
+    # TIERS (e.g. "1,2"): only the plan jobs of those tiers, for a plan whose jobs carry one (issue 72, 2026-12-25);
+    # JOBS: only those plan jobs (issue 72, 2026-12-29)
+    skip |= {int(j["job"]) for j in load(plan_in(d))["jobs"] if not wanted(j)}
     todo = [k for k, rs in left_by_job(d).items() if rs and k not in skip]
     if todo:
         print(array_spec(todo))
@@ -553,11 +568,9 @@ def main(argv) -> int:
     elif c == "tree":
         print(load(argv[1])["code_tree"])
     elif c == "jobs":
-        # the plan jobs that need a worktree; with TIERS (as todo), only those tiers' jobs, so a TIERS=1,2 submit
+        # the plan jobs that need a worktree; with TIERS or JOBS (as todo), only those, so a TIERS=1,2 submit
         # doesn't check out tier 3's worktrees too (issue 72, 2026-12-29: file-count limits)
-        tiers = {x.strip() for x in re.split(r"[ ,]+", os.environ.get("TIERS", "")) if x.strip()}
-        print(" ".join(str(j["job"]) for j in load(argv[1])["jobs"]
-                       if not tiers or str(j.get("tier", "")) in tiers))
+        print(" ".join(str(j["job"]) for j in load(argv[1])["jobs"] if wanted(j)))
     elif c == "todo":
         ex = argv[argv.index("--exclude") + 1] if "--exclude" in argv else ""
         cmd_todo(Path(argv[1]), ex)

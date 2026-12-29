@@ -49,7 +49,7 @@
 # 15 min), ORC_FACTOR (an ORC core's time over the runner's, 1.5; the smoke job's GP check measures it), TWIN_CROSS_CPU
 # (1: accept a node of another CPU model where only torch's arithmetic differs; BRIEF.md step 2),
 # REPO (~/autonomous-cnt-growth), RUN_DIR, TWIN_ENV (cnt-twin), TIERS (only those tiers' jobs, for a plan whose jobs
-# carry one: submitted, and given worktrees), TWIN_SPARSE (1 or a patterns file: sparse job worktrees, add_worktree).
+# carry one: submitted, and given worktrees), JOBS (only those plan jobs, e.g. a smoke job: JOBS=30), TWIN_SPARSE (1 or a patterns file: sparse job worktrees, add_worktree).
 # submit is safe to repeat and is how a task that failed, was cancelled or hit its limit gets its runs done.
 
 set -eo pipefail
