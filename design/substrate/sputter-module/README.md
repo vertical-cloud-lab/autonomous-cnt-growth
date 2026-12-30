@@ -12,9 +12,9 @@ e-beam design, its CAD and the instrument BOM are unchanged. Nothing here has be
   simulation with one robot, the tube makes 42.4 or more runs a day, against 42.8 with a ready stock of cleanroom coupons.
 - **Ellipsometry in the chamber is a core requirement** (REQ-205): every iron film is measured as metal, before it sees
   air (section 5). It is in the parts, the times and the layout below.
-- **Cost:** parts of **$105,036 to $146,486**, which is $31,688 to $34,888 less than the e-beam module. This counts the
+- **Cost:** parts of **$104,836 to $145,986**, which is $31,888 to $35,388 less than the e-beam module. This counts the
   ports and windows; the ellipsometer head is the one the instrument already plans to buy (MTR1), moved into this chamber.
-  With the hot-wall tube, the request's high end is $67,410 over $1.4M (placeholder personnel rates).
+  With the hot-wall tube, the request's high end is $66,910 over $1.4M (placeholder personnel rates).
 - **Patterned and unpatterned growth, with the same module:** blanket and patterned alumina coupons run the same way. For
   patterned ones, pattern the alumina, not the iron: iron thickness stays free for every coupon and the iron never sees
   resist.
@@ -90,8 +90,8 @@ or an iron wedge, would cover that gap.
 
 ## 4. Pre-patterned alumina coupons
 
-- **Stack:** 100 mm silicon, 350 nm of thermal SiO2 for the ellipsometry (section 5), 50 nm sputtered Al2O3 (BYU's recent theses use 50 to 70 nm),
-  patterned by photolithography, then cut into 15 mm coupons, 21 a wafer. The resist is gone before any iron arrives.
+- **Stack:** 100 mm silicon with only its native oxide, then 50 nm of sputtered Al2O3 (BYU's recent theses use 50 to
+  70 nm). No thick silica layer: the ellipsometry does not need it (section 5). The alumina is patterned by photolithography, then cut into 15 mm coupons, 21 a wafer. The resist is gone before any iron arrives.
 - **Off the pattern:** growth is minimal without alumina (Rob's experience). Published work agrees: Turner's 2008
   [BYU thesis](https://physics.byu.edu/docs/thesis/100) found an 11 um forest on alumina and a sparse, random mat on
   native and thermal oxide with the same 2 nm of iron. Noda et al. found the same contrast with sputtered iron.
@@ -123,35 +123,44 @@ against it:
 | The 1 nm film was fully oxidized and thicker ones were mixtures (p. 6, p. 9). The iron equivalent of one film is 4.0 nm, or anywhere from 3.7 to 4.9 nm, depending on which oxide is assumed (p. 10) | read the metal in vacuum, so no oxide has to be assumed |
 | 1 nm of error in the alumina shifts the iron by about 0.2 nm; same-location readings on every layer matter (p. 7, p. 10) | read the alumina, then the iron, with the coupon not moved in between |
 | Alumina with a 50 nm target came out 52 to 59 nm (p. 6) | measure every coupon's alumina; do not rely on the wafer's nominal value |
-| 350 nm of silica under the alumina improves contrast (p. 2 to 4) | coupons are made on 350 nm of thermal SiO2 |
-| Full spectra, at two angles for the lower layers and seven (55 to 85 degrees) for the full stack (p. 3 to 4) | **conflict:** fixed ports give one angle, and the planned FS-8 has 8 wavelengths. See below |
+| 350 nm of silica under the alumina improves contrast (p. 2 to 4) | left out: without it the simulated random error is 1.3 to 3.6 times larger, but still small once the iron's constants are known |
+| Full spectra, at two angles for the lower layers and seven (55 to 85 degrees) for the full stack (p. 3 to 4) | one angle and 8 wavelengths here. Metal needs no oxide in the model, and the film is read many times as it grows. See below |
 | Repeat readings of iron at one spot agree within about 0.015 nm (p. 8) | sets the target for REQ-205 |
 | Iron of 7 to 8 nm gives the best edges and straightness in patterned growth (p. 1) | the iron range goes up to 10 nm; 8 nm takes 2.8 min at 100 W |
 
-**One angle is probably enough in vacuum, with a full-spectrum head** (simulated, [`insitu_se.py`](insitu_se.py),
-[`out/insitu_se.md`](out/insitu_se.md)). Reading the film many times as it grows replaces some of what the extra angles give.
-Random error for 1 nm of iron on the silica stack, at 70 degrees:
+**Base case: one angle and a few wavelengths, with a Film Sense head** (simulated, [`insitu_se.py`](insitu_se.py),
+[`out/insitu_se.md`](out/insitu_se.md)). Film Sense makes two current models: the FS-4 (450, 525, 595 and 660 nm) and the
+FS-8 (370, 450, 525, 595, 660, 735, 850 and 950 nm). Its [in situ page](https://film-sense.com/film-sense-in-situ-monitoring-system/)
+lists adapters for 2.75 in. CF ports (windows not included), heads under 1 kg, tilt stages, an auto-align option and a
+software interface. It shows one on a sputter chamber. Random error at 70 degrees, no silica layer:
 
-| Head | Iron's optical constants known | Constants fitted from the same growing film |
-|---|---|---|
-| 8 wavelengths (FS-8 class) | 0.0005 nm | 0.077 nm |
-| Full spectrum, 400 to 1000 nm (Woollam iSE class) | 0.0002 nm | 0.028 nm |
+| Head | 1 nm of iron, constants known | 1 nm, constants fitted from one growing film | 4 nm, fitted | 8 nm, fitted |
+|---|---|---|---|---|
+| FS-4 | 0.0025 nm | 0.16 nm | 0.058 nm | 0.037 nm |
+| **FS-8 (proposed)** | 0.0010 nm | 0.10 nm | 0.048 nm | 0.029 nm |
+| Full spectrum, 400 to 1000 nm | 0.0006 nm | 0.046 nm | 0.018 nm | 0.011 nm |
 
-- **Recommended head: full spectrum.** It cuts the error by nearly 3 times when the constants are uncertain, which they
-  will be for sputtered iron at first. No public price was found, so the FS-8 placeholder ($25,000 to $60,000, MTR1) stands
-  in for it and may be low.
-- **Alumina errors matter less for metal.** The model shifts 1 nm of iron by 0.02 nm per 1 nm of alumina error, against
-  0.19 nm for an oxidized film. The paper measured about 0.2 nm for oxidized films. At 4 nm the model gives 0.40 nm,
-  about twice the paper's value, so treat it as a scale only.
-- **Calibration is still needed.** The paper's constants are for evaporated, oxidized films, not sputtered metal. A set
-  of about five thicknesses should be measured in the chamber and by an independent method such as RBS. Before that, the
-  silica and alumina can be measured outside the chamber at several angles.
-- **Assumptions:** bulk constants and assumed instrument noise. A bench test on a silica and alumina coupon would check it.
+- **One angle works.** With known constants, every head is far below the 0.1 nm that REQ-205 asks for.
+- **Best wavelengths:** the short ones. At 370 nm, 1 nm of iron turns Delta by about 15 degrees per nm, against 3 at 450 nm.
+  The best pair is 370 and 450 nm, and adding 525 and 595 nm gives most of what all eight do.
+- **Best angle:** 60 to 65 degrees, but broad. 70 degrees raises the error at 1 nm by about 10 % and fits the 10 in. cross.
+- **FS-8 or FS-4:** the FS-8, because only it has 370 nm. The simpler FS-4 would do once the iron's constants are
+  calibrated; before that it misses 0.1 nm at 1 nm of iron. Neither has a public price. The FS-8 is already in the budget
+  (MTR1, $25,000 to $60,000, an estimate), so no extra full-spectrum head is needed.
+- **Calibration sets the accuracy.** If the assumed constants (n and k) are 5 % off, the iron reads wrong by 0.11 nm at
+  1 nm, 0.53 nm at 4 nm and 1.1 nm at 8 nm. The paper's constants are for evaporated, oxidized films, so about five
+  thicknesses of sputtered metal should be measured in the chamber and by an independent method such as RBS.
+- **Read the alumina first, at the same spot.** With the FS-8, 1 nm of alumina error shifts the iron by 0.01 nm at 1 nm
+  and about 0.25 nm at 4 to 8 nm.
+- **Assumptions:** bulk constants that do not change with thickness, and assumed noise. For the paper's own case (oxidized
+  film, 350 nm of silica) the model gives 0.19 nm per nm of alumina at 1 nm of iron, where the paper found about 0.2, but
+  0.40 at 4 nm. Treat the numbers as a scale; a demonstration on a real coupon would check them.
 
 **How it fits.** The gun looks down, so windows are out of its direct line. A beam 70 degrees from normal leaves the 10 in.
 cross 69 mm above the coupon, inside the end flange. It needs two custom flanges with tilted ports, the turbo moved to the
-bottom, and the aperture plate slotted or within 4.4 mm of the coupon. At 65 degrees the port does not fit this cross, so
-the head's allowed angle must be confirmed.
+bottom, and the aperture plate slotted or within 4.4 mm of the coupon. At 65 degrees the port does not fit this cross.
+Film Sense's standard beam covers 4 by 9 mm at 65 degrees, so about 4 by 11 mm at 70, which is tight in the 13 mm window.
+Its focused beam (0.8 by 1.9 mm) would solve that if it works at this chamber's distance. The quote request asks.
 
 **How it is used.** Read the alumina, read the iron as it grows, stop at the target. That also corrects for target wear.
 Patterned coupons need a blanket pad larger than the beam spot, or the blanket witness is read instead.
@@ -178,5 +187,7 @@ need the link. Costs and pace: [`options.py`](options.py), [`out/options.md`](ou
 3. Pump-down time, rate at 20 to 50 W and target drift need the real gun.
 4. Twenty-one of the 55 prices are estimates. The gun's $3,000 to $10,000 is a guess; a request is
    drafted in [`outreach/vendors/meivac-2026-12-30.md`](../../../outreach/vendors/meivac-2026-12-30.md).
-5. The growth difference between patterned and bare areas should be measured across the iron range:
+5. Film Sense's price, in situ angle, beam size and working distance: a request is drafted in
+   [`outreach/vendors/film-sense-insitu-2026-12-30.md`](../../../outreach/vendors/film-sense-insitu-2026-12-30.md).
+6. The growth difference between patterned and bare areas should be measured across the iron range:
    [POC-204](../poc/POC-204-patterned-alumina-contrast/README.md).

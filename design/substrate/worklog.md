@@ -105,3 +105,5 @@ quoted in `decisions/decisions.csv`).
 - **Unsure:** gun price, load-lock pump time, iron rate at low power; no CAD of the gun's fit.
 - **Next:** Rob's review; then CAD, and REQ-201 changed to iron only if DEC-205 is accepted.
 - **Added the same day:** in-situ ellipsometry and an air-free link as priced add-ons (`options.py`, DEC-206). Then ellipsometry before air became a core requirement (REQ-205, Allen et al. 2026) and the link a later option.
+- **After Rob's comments:** no thick silica layer, one angle, a few wavelengths, Film Sense (FS-8 proposed, 370 nm matters
+  most). `insitu_se.py` uses its real wavelengths; a quote request is drafted, not sent.
