@@ -1,35 +1,46 @@
 {
-  "generated_utc": "2026-12-30T18:19:40Z",
-  "git_commit": "d6f4ab737c9cd030223f39fb7f71a57fd7a46dd4",
+  "generated_utc": "2026-12-30T18:48:18Z",
+  "git_commit": "034f6b4ceb288542b663ac3fae222073e32b3815",
   "git_dirty": false,
   "sources": [
     "design/substrate/sputter-module/build.py",
-    "design/substrate/sputter-module/options.py"
+    "design/substrate/sputter-module/options.py",
+    "design/substrate/sputter-module/insitu_se.py"
   ],
-  "command": "python design/substrate/sputter-module/build.py && python design/substrate/sputter-module/options.py",
+  "command": "build.py, options.py and insitu_se.py in design/substrate/sputter-module/",
   "python": "3.13.18",
   "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
   "packages": {},
   "files": [
     {
+      "path": "insitu_se.json",
+      "bytes": 866,
+      "sha256": "37545f86e89bd2c8a2cc6988829a2747f6dd6f3885e779241c10ac55120582eb"
+    },
+    {
+      "path": "insitu_se.md",
+      "bytes": 521,
+      "sha256": "63b45b0fd69d45992464edc17dc353ac6258a46f3a476d4020f7a0ef1b5f536d"
+    },
+    {
       "path": "options.json",
-      "bytes": 1414,
-      "sha256": "3ca29889cd206c94e447a6c3fae436658bfa94c1fe570876683221a8feb9eb6a"
+      "bytes": 1061,
+      "sha256": "45ca15e73daead98f1eb70e213a2841486385d7e2f50656a746534b6eb88ae43"
     },
     {
       "path": "options.md",
-      "bytes": 1208,
-      "sha256": "e79864aee6245b14b60696d60fdd8e5ad5dc39c118bcb0bc67d6af9341325878"
+      "bytes": 919,
+      "sha256": "1b8a158f15eb561cb6db2062349bc6571494a6f4661d39b25f5b29ab2d34bb35"
     },
     {
       "path": "results.json",
-      "bytes": 11467,
-      "sha256": "d19cb87e10deed4bb014aeb0af4780cc409113acf522e4b08d9f5abf01eadbbe"
+      "bytes": 11455,
+      "sha256": "1a425baf0826849a9d9cfc177a9561e043549f33c6c9629a5dd60a43ed34955d"
     },
     {
       "path": "results.md",
-      "bytes": 2955,
-      "sha256": "562f3505420e6268705825b052117148d58443a8aaab22fc5d6c96a7980fc47d"
+      "bytes": 2956,
+      "sha256": "60ebaffd32b60f27ef473b71106e672b6d6a92fd395e652f6862261f311898a8"
     }
   ]
 }
