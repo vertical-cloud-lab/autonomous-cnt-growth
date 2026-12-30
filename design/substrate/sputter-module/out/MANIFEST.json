@@ -1,17 +1,28 @@
 {
-  "generated_utc": "2026-12-30T20:11:45Z",
-  "git_commit": "3e91790988a3db42dfc2a51db6035474657fdcfa",
+  "generated_utc": "2026-12-30T20:19:40Z",
+  "git_commit": "94ba35fada2baef15d2b2a78cbc401335f3bde6a",
   "git_dirty": false,
   "sources": [
     "design/substrate/sputter-module/build.py",
     "design/substrate/sputter-module/options.py",
-    "design/substrate/sputter-module/insitu_se.py"
+    "design/substrate/sputter-module/insitu_se.py",
+    "design/substrate/sputter-module/argon_transfer.py"
   ],
-  "command": "build.py, options.py and insitu_se.py in design/substrate/sputter-module/",
+  "command": "build.py, options.py, insitu_se.py and argon_transfer.py in design/substrate/sputter-module/",
   "python": "3.13.18",
   "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
   "packages": {},
   "files": [
+    {
+      "path": "argon_transfer.json",
+      "bytes": 1633,
+      "sha256": "2eddd349de5c0149a153af904b7a49321b8d1fa3d617263fa9c6437965f91c30"
+    },
+    {
+      "path": "argon_transfer.md",
+      "bytes": 1758,
+      "sha256": "ebe726246c18f045c1d54267f8ae927bb71c6b2a9aa4632eaca0c6fbb944deea"
+    },
     {
       "path": "insitu_se.json",
       "bytes": 18274,
