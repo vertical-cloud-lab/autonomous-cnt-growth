@@ -8,19 +8,19 @@ e-beam design, its CAD and the instrument BOM are unchanged. Nothing here has be
 - **Concept:** alumina goes on in the BYU cleanroom, blanket or patterned, because its thickness does not need to vary.
   The instrument's own module then sputters only iron, with the thickness chosen for each coupon by the control software.
 - **Speed:** it keeps pace with the hot-wall tube. A coupon needs about 2 to 3 min of iron. With a fast load lock, a
-  batch of one coupon and one witness takes 23 to 25 min door to door, against 32 to 53 min for a growth run. In a
-  simulation with one robot, the tube makes 42.4 or more runs a day, against 42.8 with a ready stock of cleanroom coupons.
+  batch of one coupon and one witness takes 23 to 25 min door to door, against 34 to 57 min for a growth run. In a
+  simulation with one robot, the tube makes 39.8 or more runs a day, against 40.3 with a ready stock of cleanroom coupons.
 - **Ellipsometry in the chamber is a core requirement** (REQ-205): every iron film is measured as metal, before it sees
   air (section 5). It is in the parts, the times and the layout below.
 - **Cost:** parts of **$104,836 to $145,986**, which is $31,888 to $35,388 less than the e-beam module. This counts the
   ports and windows; the ellipsometer head is the one the instrument already plans to buy (MTR1), moved into this chamber.
-  With the hot-wall tube, the request's high end is $66,910 over $1.4M (placeholder personnel rates).
+  With the hot-wall tube, the request's high end is $30,110 over $1.4M (placeholder personnel rates).
 - **Patterned and unpatterned growth, with the same module:** blanket and patterned alumina coupons run the same way. For
   patterned ones, pattern the alumina, not the iron: iron thickness stays free for every coupon and the iron never sees
   resist.
 
-- **Dry loading of the tube:** an option at $2,950 to $8,200 that keeps room moisture out (section 6). It is far cheaper than an
-  air-free vacuum link, which stays a later option.
+- **Dry loading of the tube is in the base design:** $2,950 to $8,200 keeps room moisture out at each load (section 6). A sealed
+  argon carrier for the iron is a priced option, and an air-free vacuum link stays a later one.
 
 All numbers come from [`build.py`](build.py), written to [`out/results.md`](out/results.md) and [`bom.csv`](bom.csv).
 
@@ -91,10 +91,10 @@ carriers is the thing that could slow it.
 
 Against the hot-wall tube (one robot, simulated):
 
-- **Fast load lock:** one coupon at a time keeps up at both ends of the tube's 32 to 53 min cycle.
-- **Slow load lock:** one at a time costs the fast tube 4 to 6 runs a day (38.3 or 37.1, against 42.8). Batches of 2
+- **Fast load lock:** one coupon at a time keeps up at both ends of the tube's 34 to 57 min cycle, dry loading included.
+- **Slow load lock:** one at a time costs the fast tube 3 to 4 runs a day (36.9 or 36.2, against 40.3). Batches of 2
   remove the loss.
-- **Time in air** stays under 30 min one at a time and under 85 min in pairs (REQ-204 allows 120).
+- **Time in air** stays under 30 min one at a time and under 90 min in pairs (REQ-204 allows 120).
 
 **What it means for the AI loop:** each film has to be chosen about 40 min before its growth starts, so with the fastest
 tube cycle the choice is made before the previous forest has been tested. A few ready coupons at different thicknesses,
@@ -191,7 +191,7 @@ has been drawn.
 2013, [doi:10.1021/nn400507y](https://doi.org/10.1021/nn400507y)). Li et al. 2016 cut the spread in forest height from 20 %
 to 4 to 6 % by keeping moisture transients away from the sample.
 
-**What each load brings in today.** The robot door opens to room air (about 10,000 ppm of water) on every run. The plan then
+**What each load brought in before.** The robot door opens to room air (about 10,000 ppm of water) on every run. The plan then
 pumps the load lock once to 10 Torr and refills it with argon. That leaves about 140 ppm of water and 0.3 % oxygen in the
 gas, and the damp walls could add 20 to 200 ppm. The recipe doses 0 to 300 ppm on purpose. The lock sits downstream of the
 sample, so the tube's gas flow should carry most of this to the exhaust; how much reaches the sample is not known.
@@ -200,11 +200,15 @@ sample, so the tube's gas flow should carry most of this to the exhaust; how muc
 each growth until the baseline after loading is below 10 ppm. It reads after the sample, and its accuracy is 2 to 3 C of
 frost point, so 100 ppm reads as about 79 to 126.
 
-| Option | Parts | Added a run | Runs a day, fast tube (now 43) | Keeps room water out | Keeps iron metallic |
+**In the base design: dry loading,** $2,950 to $8,200 in parts and 2 to 4 min a run
+([`dry-loading-bom.csv`](dry-loading-bom.csv)): a second purge cycle to 1 Torr, a trap on the argon, and a purged cover over
+the robot door. The run times and paces in section 3 include it. It keeps most room water out but does not keep the iron
+metallic. The options add to it:
+
+| Option, on top of dry loading | Added parts | Added a run | Runs a day, fast tube (base 40) | Keeps room water out | Keeps iron metallic |
 |---|---|---|---|---|---|
-| **Dry loading (proposed):** a second purge cycle to 1 Torr, a trap on the argon, a purged cover over the robot door | $2,950 to $8,200 | 2 to 4 min | 38 to 40 | yes, mostly | no |
-| Dry loading and a lidded argon carrier | $9,650 to $21,400 | 3 to 5 min | 37 to 39 | yes, and the coupon stays dry too | mostly, if the argon is purified |
-| Vacuum link | $42,480 to $62,980 | 10 to 20 min | 27 to 33 | **not by itself:** finished forests still leave through the robot door every run | yes |
+| **Sealed argon carrier** | $6,700 to $13,200 | about 1 min | 39 | the coupon stays dry too | mostly, if the argon is purified |
+| Vacuum link | $42,480 to $62,980 | 10 to 20 min | 26 to 31 | **not by itself:** finished forests still leave through the robot door every run | yes |
 
 - **Start with the purge.** Two cycles to 1 Torr leave about 0.02 ppm of water and 0.4 ppm of oxygen from room air in the lock's
   gas. The argon itself then sets the level: ultra-high-purity grade allows 1 ppm of each
@@ -219,8 +223,9 @@ frost point, so 100 ppm reads as about 79 to 126.
   nitrogen is the cheaper choice there, with argon in the lock. In a closed 126 m3 room that is enough to approach the
   19.5 % oxygen limit in a day, so the room oxygen monitor (SF16, already planned) should shut it off. The lock needs a
   relief valve for the refill.
-- **Budget.** None of these is in the base request, whose high end is already $66,910 over $1.4M. Dry loading makes that $75,110,
-  the lidded carrier $88,310 and the vacuum link $129,890. The low ends stay well under $1.4M.
+- **Budget.** With dry loading, the request is $955,263 to $1,430,110, so its high end is $30,110 over $1.4M. The sealed carrier
+  would make that $43,310 and the vacuum link $93,090. These totals leave out the in-situ balance (C20), which fits only the
+  cold-wall cell; earlier versions counted it and read $45,000 too high.
 - **To keep the vacuum link possible,** leave the port that faces the tube free ([`options.py`](options.py)).
 
 ## 7. Compared with depositing iron from solution (ultrasonic spray)

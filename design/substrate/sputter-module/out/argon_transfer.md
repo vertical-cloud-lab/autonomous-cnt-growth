@@ -20,11 +20,13 @@ Water the load lock's walls could add if all of it came off: 20 to 203 ppm.
 
 A closed 40 cm3 carrier holds oxygen for at most 9 % of a 1 nm film for each ppm in it.
 
-| Option | Parts | Minutes a run | High end over $1.4M | Runs a day, fast tube | slow tube |
+Dry loading (in the base): $2,950 to $8,200, 2.1 to 3.9 min a run.
+
+| Option | Added parts | Added minutes a run | High end over $1.4M | Runs a day, fast tube | slow tube |
 |---|---|---|---|---|---|
-| dry loading (cover, trap, second purge cycle) | $2,950 to $8,200 | 2.1 to 3.9 | $75,110 | 38 to 40 | 25 to 26 |
-| dry loading + lidded argon carrier | $9,650 to $21,400 | 3.1 to 4.9 | $88,310 | 37 to 39 | 24 to 25 |
-| vacuum link | $42,480 to $62,980 | 10.0 to 20.0 | $129,890 | 27 to 33 | 19 to 23 |
+| base, with dry loading | $0 to $0 | 0.0 to 0.0 | $30,110 | 40 to 40 | 25 to 25 |
+| + sealed argon carrier | $6,700 to $13,200 | 1.0 to 1.0 | $43,310 | 39 to 39 | 24 to 24 |
+| + vacuum link | $42,480 to $62,980 | 10.0 to 20.0 | $93,090 | 26 to 31 | 19 to 21 |
 
 | Part | Low | High |
 |---|---|---|

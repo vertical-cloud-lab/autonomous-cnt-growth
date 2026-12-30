@@ -36,7 +36,7 @@ def main():
     cost = dict(link=tot(link), dose=tot(DOSE))
     cost["air_free"] = [a + b for a, b in zip(cost["link"], cost["dose"])]
     over = base["over_line_high"]
-    cases = {"module with in-chamber ellipsometry": 0, "+ air-free link": cost["air_free"][1]}
+    cases = {"base: sputter module, in-chamber ellipsometry, dry loading": 0, "+ air-free link": cost["air_free"][1]}
     # beam geometry: coupon at the cross's center, beam 70 degrees from normal along y, end flange at 190.5 mm
     face, bore = 190.5, 98.5
     beam = {a: dict(height_at_flange_mm=face * math.tan(math.radians(90 - a)),
