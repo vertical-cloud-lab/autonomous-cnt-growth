@@ -16,7 +16,11 @@ e-beam design, its CAD and the instrument BOM are unchanged. Nothing here has be
   patterned ones, pattern the alumina, not the iron: iron thickness stays free for every coupon and the iron never sees
   resist.
 
-All numbers come from [`build.py`](build.py), written to [`out/results.md`](out/results.md) and [`bom.csv`](bom.csv).
+- **Two add-ons** (section 5): ellipsometry of the iron before it sees air is practical, cheap if the planned at-line head
+  moves into the chamber, and costs almost no time. An air-free path to the tube is possible but costs $42,480 to $62,980
+  and 10 to 20 min a run, so it is best kept for exposure studies.
+
+All base numbers come from [`build.py`](build.py), written to [`out/results.md`](out/results.md) and [`bom.csv`](bom.csv).
 
 ## 1. Why sputtering is enough once alumina is made beforehand
 
@@ -105,7 +109,51 @@ pattern and growth all adjustable. New patterns need a cleanroom run.
 **Patterned iron** stays possible with a shadow mask in the tray for simple shapes of roughly 100 um and up. The source's
 size alone blurs an edge by about 13 um at a 0.1 mm gap, and scattering adds more.
 
-## 5. Open points
+## 5. Add-ons: measuring the iron before air, and an air-free path
+
+Costs, geometry and pace: [`options.py`](options.py), [`out/options.md`](out/options.md),
+[`options-bom.csv`](options-bom.csv). All estimates.
+
+| | In-situ ellipsometry | Air-free link to the tube, with controlled exposure |
+|---|---|---|
+| Practical? | yes | yes in principle; not placed in the room or CAD yet |
+| Parts | $6,000 to $14,000 if the planned at-line head moves here; $31,000 to $74,000 with a second head | $42,480 to $62,980 |
+| Speed | about 0.3 min a coupon | 10 to 20 min a run when used: 27 to 33 runs a day in place of 43, or 19 to 23 in place of 27 |
+| Proposal | **include** | **include as a separately priced option, used for exposure studies, not every run** |
+
+**In-situ ellipsometry.**
+
+- **Why before air:** the instrument's optical model finds that fitting oxidized iron with the wrong oxide shifts a 0.5 to
+  1 nm film by 0.14 to 0.42 nm ([`metrology/README.md`](../../../metrology/README.md)). Before air, the film is metal with
+  one set of constants, and the model's precision is 0.001 to 0.005 nm. Constants of nanometer iron still differ from
+  bulk, so a few films need an independent check such as RBS.
+- **How it fits:** the gun looks down, so windows are out of its direct line, unlike in the e-beam design. A beam 70
+  degrees from normal leaves the 10 in. cross 69 mm above the coupon, inside the end flange. It needs two custom flanges
+  with tilted ports, the turbo moved to the bottom, and the aperture plate slotted or within 4.4 mm of the coupon. At 65
+  degrees the port does not fit this cross, so the head's allowed angle must be confirmed.
+- **How it is used:** read the alumina first, then the iron while it grows, and stop at the target thickness. That also
+  corrects the drift of the iron target. The tray can move a coupon under the beam for a line scan.
+- **Patterned coupons** need a blanket pad larger than the beam spot, or the blanket witness is read instead.
+- **Moving the at-line head** gives up its map of finished coupons, which this design needs less.
+
+**Air exposure as a variable.**
+
+- **Without the link**, exposure can run from about 10 min to days, logged per coupon. That already covers what any
+  predeposited iron sees.
+- **With the link**, it can start from no air, then add a measured dose of dry air, oxygen or water vapor in the link
+  chamber. The coupon can go back under the ellipsometer to watch the iron oxidize.
+- **Air-free does not mean oxide-free.** 5 min at 1e-6 Torr is about 300 langmuir. Oida et al. 2011
+  ([doi:10.1063/1.3552306](https://doi.org/10.1063/1.3552306)) fully oxidized 0.3 nm of iron with 5,000. Argon at 1 atm
+  with 1 ppm of oxygen delivers 760 every second, so the tube's gas has to be purified, and the coupon should heat in
+  hydrogen. Without that, the tube oxidizes the iron and the link gains nothing.
+- **What is known:** no published study isolates the effect of an air break on forest growth
+  ([literature, Q3](../../../research/edison/2026-12-29-rob-call/README.md)), which makes this a real question for the
+  instrument.
+
+**Budget:** at the high end, the request with the hot-wall tube is over $1.4M by $52,910 with the module alone, by
+$66,910 with ellipsometry (moved head), and by $129,890 with both add-ons.
+
+## 6. Open points
 
 1. Is fixed alumina right for the first build? REQ-201 now asks for both films per coupon, and would change to iron only.
 2. Does scattered iron reach the neighboring coupons in the tray? A witness beside the opening would show it.
