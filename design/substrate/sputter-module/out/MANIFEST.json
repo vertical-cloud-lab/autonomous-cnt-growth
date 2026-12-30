@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-30T18:50:36Z",
-  "git_commit": "df3e3f0a3d6323152c15d87216fda0ed09e7eb83",
+  "generated_utc": "2026-12-30T18:55:51Z",
+  "git_commit": "8e589add3026fb18ab8c288aa3e60968d5e38e0b",
   "git_dirty": false,
   "sources": [
     "design/substrate/sputter-module/build.py",
@@ -14,33 +14,33 @@
   "files": [
     {
       "path": "insitu_se.json",
-      "bytes": 2402,
-      "sha256": "1e675ceed2155ea858ad5b472e91c29badd42f8c49a247233685ecad9894e0e9"
+      "bytes": 18274,
+      "sha256": "83f15f5aaecc01037f928faa5eca6485571cb940307a9896ce61c9c2b1bb8447"
     },
     {
       "path": "insitu_se.md",
-      "bytes": 1444,
-      "sha256": "0ad40aa8bfa4ac5640ac6856f6f1978f1287fdfb3edee40c233e8d5c6df7c2b6"
+      "bytes": 5810,
+      "sha256": "d47c786d2b1c1f36ce3a441d8ca0e32653a1bb9dbda2a2ba6c98f6fed3255482"
     },
     {
       "path": "options.json",
       "bytes": 1061,
-      "sha256": "45ca15e73daead98f1eb70e213a2841486385d7e2f50656a746534b6eb88ae43"
+      "sha256": "d29cde1758a89571233a9bf3776a2761f46be5613a50cb54e15c7d07404537da"
     },
     {
       "path": "options.md",
       "bytes": 919,
-      "sha256": "1b8a158f15eb561cb6db2062349bc6571494a6f4661d39b25f5b29ab2d34bb35"
+      "sha256": "9d9bcbbb727bb8beabe5db9f0115a0fcbeb0084585ca4352b847c69c38d034e3"
     },
     {
       "path": "results.json",
       "bytes": 16611,
-      "sha256": "454372bc1c139ddcc189b13c9921fb2a3a419783cab6905b2bda3a9c82829769"
+      "sha256": "b0e7b39056d247882ae739592048a4db3577d94be2b6f9934d8583757bee61dc"
     },
     {
       "path": "results.md",
       "bytes": 3942,
-      "sha256": "a2133d11fe461fb5f9ee9511e4e9e540a09a769c047b36c1c756185889915395"
+      "sha256": "00137a590e70037540d605b07f19940dcae7d04afa0e00dc578a8b02879a0f68"
     }
   ]
 }
