@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-30T18:55:51Z",
-  "git_commit": "8e589add3026fb18ab8c288aa3e60968d5e38e0b",
+  "generated_utc": "2026-12-30T20:11:45Z",
+  "git_commit": "3e91790988a3db42dfc2a51db6035474657fdcfa",
   "git_dirty": false,
   "sources": [
     "design/substrate/sputter-module/build.py",
@@ -34,13 +34,13 @@
     },
     {
       "path": "results.json",
-      "bytes": 16611,
-      "sha256": "b0e7b39056d247882ae739592048a4db3577d94be2b6f9934d8583757bee61dc"
+      "bytes": 16864,
+      "sha256": "e1c0bdcc9cffa15d8126ca431c054a5462de9a085b356c4147e2893dd531a97a"
     },
     {
       "path": "results.md",
-      "bytes": 3942,
-      "sha256": "00137a590e70037540d605b07f19940dcae7d04afa0e00dc578a8b02879a0f68"
+      "bytes": 4095,
+      "sha256": "52cd7db8b802b62434e193fef151f7d1ca69b54902178559946c659249f9bff3"
     }
   ]
 }
