@@ -1,15 +1,26 @@
 {
-  "generated_utc": "2026-12-30T18:17:56Z",
-  "git_commit": "4e47236ba3fd4e83b98cad062dd8978bffea104a",
+  "generated_utc": "2026-12-30T18:19:40Z",
+  "git_commit": "d6f4ab737c9cd030223f39fb7f71a57fd7a46dd4",
   "git_dirty": false,
   "sources": [
-    "design/substrate/sputter-module/build.py"
+    "design/substrate/sputter-module/build.py",
+    "design/substrate/sputter-module/options.py"
   ],
-  "command": "python design/substrate/sputter-module/build.py",
+  "command": "python design/substrate/sputter-module/build.py && python design/substrate/sputter-module/options.py",
   "python": "3.13.18",
   "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
   "packages": {},
   "files": [
+    {
+      "path": "options.json",
+      "bytes": 1414,
+      "sha256": "3ca29889cd206c94e447a6c3fae436658bfa94c1fe570876683221a8feb9eb6a"
+    },
+    {
+      "path": "options.md",
+      "bytes": 1208,
+      "sha256": "e79864aee6245b14b60696d60fdd8e5ad5dc39c118bcb0bc67d6af9341325878"
+    },
     {
       "path": "results.json",
       "bytes": 11467,
