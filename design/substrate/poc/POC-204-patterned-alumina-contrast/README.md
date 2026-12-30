@@ -1,42 +1,45 @@
-# POC-204: how much grows off the alumina pattern, across the iron range?
+# POC-204: do the openings stay clear, and does sputtered iron grow like evaporated iron?
 
 | | |
 |---|---|
 | Subsystem | substrate |
-| Status | planned; needs no new equipment |
+| Status | planned; needs no new equipment if a sputter tool with an iron target is available at BYU |
 | Owner | to be named; plan drafted by Claude (agent), 2026-12-30 |
-| Traces to | REQ-201, REQ-202, DEC-205 |
+| Traces to | REQ-201, REQ-202, REQ-206, DEC-205 |
 
 ## Decision this supports
 
-DEC-205 proposes patterned alumina under blanket iron. Growth without alumina is minimal in Rob's experience and in
-Turner 2008 (2 nm Fe). This test puts a number on it across the iron range the loop would use, and gives the proposal a
-first image. It is not a gate for the concept as a whole, but the 7 nm film decides whether it also covers thick iron:
-the group's patterned growth works best at 7 to 8 nm (Allen et al. 2026, doi:10.1116/6.0005371, p. 1), and the published
-contrast found so far stops at about 3 nm (Noda et al. 2007, arXiv:0704.0915). If 7 nm fails the limit below, thick films
-need patterned iron (a shadow mask, or lift-off outside the module).
+**A gate for DEC-205.** The module puts blanket iron over patterned alumina, while the group's collimators and chromatography
+plates use patterned iron. Patterned, infiltrated forests are the main use, so the openings must stay clear at the iron
+thicknesses and feature sizes those devices use. Turner 2008 saw a sparse mat on oxide with 2 nm of iron, and the published contrast
+for sputtered iron stops at 3 nm (Noda et al. 2007, arXiv:0704.0915), below the 4 to 8 nm the devices use. The same samples also
+give the numbers missing from Pei et al. 2011 (doi:10.1166/nnl.2011.1195), which reported slower growth on sputtered iron.
 
 ## Question and limits (agent-proposed, Rob to set)
 
 | Criterion | Limit |
 |---|---|
-| Mat height off the pattern, against forest height on it | at most 5 % |
-| Height of a 1 mm pillar against the blanket coupon in the same run | reported, no limit |
-| Edge of a 0.1 mm pillar straight over its height | no visible lean in SEM |
+| Nanotubes in the openings, seen in SEM from above | none crossing an opening; area covered at most 1 % |
+| Wall width at the top and base, against the same mask with patterned iron | within 10 % |
+| Height on sputtered iron, against evaporated iron in the same run | reported, no limit |
+| Openings after 10 min of carbon infiltration | as clear as with patterned iron |
 
 ## Method
 
-1. Pattern 50 nm Al2O3 on silicon with only its native oxide (pillars of 1, 0.5, 0.25 and 0.1 mm); keep one blanket wafer.
-2. Put 1, 2, 4 and 7 nm of iron over the whole surface, in one run each, with a witness for thickness.
-3. Grow one patterned and one blanket piece side by side with BYU's 750 C ethylene recipe; 3 runs each, random order.
-4. Measure height on and off the pattern by SEM.
+1. One mask: grids with 25 and 100 um openings and 4 um walls, 3 um walls with 5 to 6 um channels, a 1 mm pillar, and a flat pad.
+2. Make four kinds of coupon on silicon with native oxide and 50 nm of Al2O3: patterned alumina under blanket iron, and blanket alumina
+   under patterned iron (the group's lift-off), each with sputtered and with evaporated iron.
+3. First 4 nm of iron, then 7 nm. Add 1 and 2 nm only for patterned alumina. Check every thickness on a witness.
+4. Grow the four kinds side by side with BYU's 750 C ethylene recipe, 3 runs at each thickness, random order. Stop some at about 50 um
+   and some at about 500 um.
+5. Infiltrate one set at 900 C for 10 min. Measure height, wall width and openings by SEM.
 
-If the iron comes from BYU's thermal evaporator, the test says nothing about sputtered iron. Repeat one thickness with
-sputtered iron if a tool is available.
+If patterned alumina fails and patterned iron passes, use the fallback in the module's README (resist on the coupon, lift-off after the iron
+has been measured).
 
 ## Safety
 
-As POC-303: existing furnace procedure for H2 and C2H4, nanotube handling in a hood, cleanroom rules for resist.
+As POC-303: existing furnace procedure for H2 and C2H4, nanotube handling in a hood, cleanroom rules for resist and solvents.
 
 ## Results
 

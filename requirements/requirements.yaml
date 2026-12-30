@@ -2104,6 +2104,25 @@
   evidence: "design/substrate/sputter-module/README.md section 5"
   pass_fail: true
 
+- id: REQ-206
+  statement: >-
+    Take coupons with lithographic patterns of 3 to 10 um walls and 5 to 200 um openings; deposit Fe that varies by 2 %
+    or less across the 13 mm window; and read it by ellipsometry on flat pads of at least 1.8 x 3.3 mm on the same coupon.
+  traces_to: [SQ-02, SQ-04, SQ-08, SQ-72]
+  enabling: null
+  subsystem: substrate
+  source: >-
+    Rob: patterned, partly infiltrated forests for optics and chromatography are the main interest and need reproducible
+    geometry and pore structure (2026-12-30). Numbers agent-proposed, from the group's published feature sizes and the
+    Film Sense focused beam (design/substrate/sputter-module/README.md section 4)
+  standard: null
+  verification: test
+  verified_by: "POC-204; five-point Fe map of a blanket coupon at commissioning"
+  result: null
+  result_note: null
+  evidence: "design/substrate/sputter-module/out/patterned.md"
+  pass_fail: true
+
 - id: REQ-204
   statement: >-
     Record for every coupon its minutes in air, from the evaporator load lock's vent to the start of the

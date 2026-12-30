@@ -114,9 +114,12 @@ for n in (1, 2, 3, 4):
     c = [(max(sigma(np.array(s), NAT, f, True) for f in FE), s) for s in itertools.combinations(FS8, n)]
     for tag, (e, s) in (("best", min(c)), ("worst", max(c))):
         subsets.append(dict(n=n, which=tag, nm=list(s), worst_fitted=e, known=max(sigma(np.array(s), NAT, f, False) for f in FE)))
+AL = 0.0                      # a bare pad: iron on silicon with native oxide only (no alumina)
+bare = [dict(head=k, **row(w, 70.0, f)) for k, w in list(HEADS.items())[:2] for f in FE]
+AL = 50.0
 paper = [dict(fe_nm=f, shift=alumina_error(FULL, (65, 75), OX, f, "Fe2O3")) for f in (1.0, 4.0)]
 (HERE / "out/insitu_se.json").write_text(json.dumps(dict(heads_70=heads, angles=angles, silica=silica, lines_70=lines,
-                                                         subsets_70=subsets, oxidized_check=paper), indent=1) + "\n")
+                                                         subsets_70=subsets, bare_pad_70=bare, oxidized_check=paper), indent=1) + "\n")
 HDR = ["Largest change in Psi (deg/nm)", "in Delta (deg/nm)", "Random error, constants known (nm)",
        "constants fitted from one growing film (nm)", "Shift per 1 nm of alumina error (nm)", "Shift if n and k are 5 % off (nm)"]
 
@@ -142,6 +145,9 @@ L += table(["Wavelength (nm)", "Psi (deg/nm)", "Delta (deg/nm)"],
 L += ["Best and worst choices from the FS-8's eight, by the largest fitted-constants error over 1, 4 and 8 nm:", ""]
 L += table(["Number", "", "Wavelengths (nm)", "Fitted (nm)", "Known (nm)"],
            [[str(r["n"]), r["which"], ", ".join(f"{x:g}" for x in r["nm"]), f"{r['worst_fitted']:.3f}", f"{r['known']:.4f}"] for r in subsets])
+L += ["## Reading the iron on a bare pad: no alumina, silicon with native oxide (70 degrees)", ""]
+L += table(["Head", "Iron (nm)", "Psi (deg/nm)", "Delta (deg/nm)", "Known (nm)", "Fitted (nm)", "Shift if n and k are 5 % off (nm)"],
+           [[r["head"].split(" (")[0], f"{r['fe_nm']:g}", *cells(r)[:4], cells(r)[5]] for r in bare])
 L += ["## Native oxide against 350 nm of silica (70 degrees)", ""]
 L += table(["Head", "Silica (nm)", "Iron (nm)", "Known (nm)", "Fitted (nm)"],
            [[r["head"].split(" (")[0], f"{r['silica_nm']:g}", f"{r['fe_nm']:g}", f"{r['known']:.4f}", f"{r['fitted']:.3f}"] for r in silica])

@@ -15,6 +15,8 @@ e-beam design, its CAD and the instrument BOM are unchanged. Nothing here has be
 - **Cost:** parts of **$104,836 to $145,986**, which is $31,888 to $35,388 less than the e-beam module. This counts the
   ports and windows; the ellipsometer head is the one the instrument already plans to buy (MTR1), moved into this chamber.
   With the hot-wall tube, the request's high end is $30,110 over $1.4M (placeholder personnel rates).
+- **Patterned coupons are the main case** (section 4). Walls of 3 to 4 um need lithography, each coupon carries flat pads for the
+  ellipsometer, and a test must first show that the openings stay clear of nanotubes.
 - **Patterned and unpatterned growth, with the same module:** blanket and patterned alumina coupons run the same way. For
   patterned ones, pattern the alumina, not the iron: iron thickness stays free for every coupon and the iron never sees
   resist.
@@ -100,29 +102,87 @@ Against the hot-wall tube (one robot, simulated):
 tube cycle the choice is made before the previous forest has been tested. A few ready coupons at different thicknesses,
 or an iron wedge, would cover that gap.
 
-## 4. Pre-patterned alumina coupons
+## 4. Patterned coupons: the main case
 
-- **Stack:** 100 mm silicon with only its native oxide, then 50 nm of sputtered Al2O3 (BYU's recent theses use 50 to
-  70 nm). No thick silica layer: the ellipsometry does not need it (section 5). The alumina is patterned by photolithography, then cut into 15 mm coupons, 21 a wafer. The resist is gone before any iron arrives.
-- **Off the pattern:** growth is minimal without alumina (Rob's experience). Published work agrees: Turner's 2008
-  [BYU thesis](https://physics.byu.edu/docs/thesis/100) found an 11 um forest on alumina and a sparse, random mat on
-  native and thermal oxide with the same 2 nm of iron. Noda et al. found the same contrast with sputtered iron.
-  Their iron stops at 3 nm, so the contrast at the 7 to 8 nm used for patterned growth is untested here (POC-204 covers 7 nm).
-- **Starting pattern set (agent-proposed):**
+The main use is patterned forests, partly infiltrated with carbon or other materials, for optics (collimators, ultra-black) and
+chromatography. They need the same geometry and pore structure every time. Numbers: [`patterned.py`](patterned.py),
+[`out/patterned.md`](out/patterned.md).
+
+**Feature sizes the group has published:**
+
+| Use | Pattern | Height | Iron |
+|---|---|---|---|
+| Collimators ([Westover et al. 2022](https://doi.org/10.1364/OE.458656); [Kemper 2025](https://physics.byu.edu/docs/thesis/1845)) | openings of 25 to 200 um; 4 um walls on Kemper's mask | 100 to 880 um | 4 nm |
+| Chromatography plates ([Jensen et al. 2012](https://doi.org/10.1016/j.chroma.2012.07.086); [Kanyal et al. 2013](https://doi.org/10.1116/1.4795859)) | walls of 3 to 4 um, channels of about 5 to 6 um | about 50 um | best at 4 to 6 nm |
+| Straightest walls ([Moulton et al. 2012](https://doi.org/10.1088/0960-1317/22/5/055004)) | | | 7 to 8 nm |
+| Ultra-black ([Laughlin 2022](https://scholarsarchive.byu.edu/etd/9579)) | unpatterned | 0.6 to 0.9 mm | 1 nm |
+
+(Kanyal, Moulton and Laughlin as summarized in the project's review of the group's papers; not reread here.)
+
+- **Walls of 3 to 4 um need lithography.** A shadow mask cannot make them: the source's size alone blurs an edge by about 13 um
+  at a 0.1 mm gap. So the pattern is made in the cleanroom, before the coupon enters the instrument.
+- **Stack:** 100 mm silicon with only its native oxide, then 50 nm of sputtered Al2O3, patterned by photolithography and cut into
+  15 mm coupons, 21 a wafer. No thick silica layer: the ellipsometry does not need it (section 5). The resist is gone before
+  any iron arrives.
+- **The biggest open question is what grows in the openings.** The group patterns the iron and lifts off the rest, so its openings
+  hold no iron. Here iron covers everything, and only the alumina is patterned. Growth is minimal without alumina (Rob's
+  experience), but Turner's 2008 [BYU thesis](https://physics.byu.edu/docs/thesis/100) saw a sparse mat on oxide with 2 nm
+  of iron, and even a sparse mat could block or scatter light in a 25 um opening or slow flow in a 5 um channel. Published
+  contrast with sputtered iron stops at 3 nm (Noda et al. 2007). [POC-204](../poc/POC-204-patterned-alumina-contrast/README.md)
+  is therefore a gate for this concept.
+- **Fallback if the openings are not clean:** bring coupons in with a resist pattern on blanket alumina, sputter over it, read the
+  iron on an open pad before air, and lift off the resist afterwards, outside the instrument. The iron's thickness is still known
+  from before air. It adds a wet step by hand, the iron then meets solvent and air, and resist outgassing must be checked.
+
+**Iron uniformity.** Height depends most on thin iron: 3 nm grew about 50 % faster than 2 nm, while 7 and 10 nm differed by less
+than 10 % (Moulton et al. 2012). So 0.1 nm of iron moves height by about 4 % at 2 to 3 nm and 0.3 % at 7 to 10 nm. The calculated
+0.7 to 1.5 % variation across the coupon (section 2) would change height by at most about 1.5 % at 2.5 nm and 0.4 % at 8 nm.
+That is small next to the run-to-run spread the group reports, so iron uniformity should not limit geometry. It also says
+nothing about density or pore structure, which have to be measured on forests.
+
+**Where the ellipsometer reads.** The spot is far larger than the features, so over a pattern it would mix walls and openings.
+Each patterned coupon therefore carries two flat pads at opposite ends, along the tray's travel, so the tray can bring each under
+the beam:
+
+| Film Sense beam | Spot at 70 degrees | Pad needed | Share of the 13 mm window |
+|---|---|---|---|
+| Standard | 4 x 11 mm | 5 x 12 mm | 36 %: only for blanket coupons |
+| **Focused (proposed)** | 0.8 x 2.4 mm | 1.8 x 3.3 mm | 3.6 % |
+| Finely focused | 0.25 x 0.7 mm | 1.2 x 1.7 mm | 1.2 % |
+
+- **One pad has alumina, the other is bare.** The alumina pad reads both films as grown under the forest. The bare pad has no
+  alumina to correct for, and in the simulation reads the iron at least as well (1 nm: 0.07 nm with fitted constants, against
+  0.10 nm). Both get the same iron as the pattern. Very thin iron may lie differently on the two surfaces; the
+  pads would show it.
+- **The alumina pad grows a forest too,** and a 100 um grid with 4 um walls covers only about 8 % of the area. If the pad takes gas from
+  the pattern, drop it and keep the bare one.
+- **Coupons on fused silica** (used for some collimators) reflect from the back as well. Read a silicon witness in the same batch.
+
+**Starting pattern set (agent-proposed):**
 
 | Pattern | Question |
 |---|---|
-| Blanket | reference for every pattern |
-| Pillars 1, 0.5, 0.25 and 0.1 mm wide | how strength and buckling depend on size and height |
-| Fixed pillar size, spacing varied | whether neighbors compete for gas |
-| Fixed spacing, coverage varied | how the total forest area changes growth rate |
-| Lines 5 to 100 um wide | how fine features grow and stay straight |
+| Grids with 25, 50, 100 and 200 um openings and 4 um walls | collimators: wall width, straightness, clean openings |
+| 3 and 4 um walls with 5 to 6 um channels | chromatography: channel width and pore structure |
+| Blanket | ultra-black, and the reference for every pattern |
+| Pillars 0.1 to 1 mm wide, spacing varied | strength, and whether neighbors compete for gas |
 
-The AI chooses the pattern from stock, and the iron thickness and growth recipe for each run. That makes catalyst,
-pattern and growth all adjustable. New patterns need a cleanroom run.
+The AI chooses the pattern from stock, and the iron thickness and growth recipe for each run. New patterns need a cleanroom run.
 
-**Patterned iron** stays possible with a shadow mask in the tray for simple shapes of roughly 100 um and up. The source's
-size alone blurs an edge by about 13 um at a 0.1 mm gap, and scattering adds more.
+**Infiltration is not in the run times above.** The group infiltrates in the same tube at 900 C for about 10 min after growing at
+750 C (Westover et al. 2022). The 34 to 57 min cycle covers growth alone.
+
+**Sputtered against evaporated iron.** Pei et al. 2011 ([doi:10.1166/nnl.2011.1195](https://doi.org/10.1166/nnl.2011.1195)) reported
+slower growth on sputtered iron and better adhesion, without side-by-side numbers.
+
+- **Only partly comparable:** 6 nm of iron on 30 nm of alumina, grown for 1 s to 2.0 to 2.4 um, for thin polymer membranes. In
+  1 s the start of growth dominates. This design grows for minutes, to 50 to 900 um.
+- **Tall forests do grow on sputtered iron:** 2.5 mm (Noda et al. 2007), and over 400 um in 10 min in work Rob co-authored
+  (Chen et al. 2016, [doi:10.1039/c5nr05537g](https://doi.org/10.1039/c5nr05537g)), which found that particle size and spacing matter,
+  not how the iron was made. Those were mostly thinner iron grown with water, not BYU's recipe.
+- **What it means:** the choice of sputtering stands, but recipes will not carry over from evaporated iron, and growth has to be
+  mapped again. If growth were half as fast, a 10 min growth becomes 20 min and the tube drops from about 42 to 32 runs a day
+  at the fast end, or 25 to 22 at the slow end. The sputter module would still keep up.
 
 ## 5. Ellipsometry of the iron before air (core)
 
@@ -176,7 +236,7 @@ Film Sense's standard beam covers 4 by 9 mm at 65 degrees, so about 4 by 11 mm a
 Its focused beam (0.8 by 1.9 mm) would solve that if it works at this chamber's distance. The quote request asks.
 
 **How it is used.** Read the alumina, read the iron as it grows, stop at the target. That also corrects for target wear.
-Patterned coupons need a blanket pad larger than the beam spot, or the blanket witness is read instead.
+Patterned coupons are read on flat pads (section 4).
 
 **One head or two.** The base plan puts the only head in this chamber and gives up the at-line map of finished coupons. A
 second, at-line head would cost about $25,000 to $60,000 more.
@@ -254,7 +314,6 @@ test would be sprayed and sputtered iron of equal amount per area, grown side by
 3. Pump-down time, rate at 20 to 50 W and target drift need the real gun.
 4. Twenty-one of the 55 prices are estimates. The gun's $3,000 to $10,000 is a guess; a request is
    drafted in [`outreach/vendors/meivac-2026-12-30.md`](../../../outreach/vendors/meivac-2026-12-30.md).
-5. Film Sense's price, in situ angle, beam size and working distance: a request is drafted in
+5. Whether openings of 5 to 200 um stay clear, and how growth on sputtered iron compares with evaporated iron: POC-204.
+6. Film Sense's price, in situ angle, beam size and working distance: a request is drafted in
    [`outreach/vendors/film-sense-insitu-2026-12-30.md`](../../../outreach/vendors/film-sense-insitu-2026-12-30.md).
-6. The growth difference between patterned and bare areas should be measured across the iron range:
-   [POC-204](../poc/POC-204-patterned-alumina-contrast/README.md).

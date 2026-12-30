@@ -83,6 +83,17 @@ Best and worst choices from the FS-8's eight, by the largest fitted-constants er
 | 4 | best | 370, 450, 525, 595 | 0.115 | 0.0021 |
 | 4 | worst | 660, 735, 850, 950 | 0.269 | 0.0047 |
 
+## Reading the iron on a bare pad: no alumina, silicon with native oxide (70 degrees)
+
+| Head | Iron (nm) | Psi (deg/nm) | Delta (deg/nm) | Known (nm) | Fitted (nm) | Shift if n and k are 5 % off (nm) |
+|---|---|---|---|---|---|---|
+| FS-4 | 1 | 1.36 | 5.19 | 0.0021 | 0.098 | 0.11 |
+| FS-4 | 4 | 1.14 | 3.28 | 0.0030 | 0.032 | 0.43 |
+| FS-4 | 8 | 0.86 | 2.18 | 0.0043 | 0.019 | 0.78 |
+| FS-8 | 1 | 1.36 | 5.19 | 0.0015 | 0.065 | 0.11 |
+| FS-8 | 4 | 1.14 | 3.64 | 0.0022 | 0.022 | 0.41 |
+| FS-8 | 8 | 0.90 | 2.64 | 0.0031 | 0.013 | 0.69 |
+
 ## Native oxide against 350 nm of silica (70 degrees)
 
 | Head | Silica (nm) | Iron (nm) | Known (nm) | Fitted (nm) |
