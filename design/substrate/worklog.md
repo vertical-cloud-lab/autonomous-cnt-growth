@@ -104,4 +104,4 @@ quoted in `decisions/decisions.csv`).
 - **Found:** with a fast load lock, one coupon at a time keeps up with the hot-wall tube (42.6 against 42.8 runs a day).
 - **Unsure:** gun price, load-lock pump time, iron rate at low power; no CAD of the gun's fit.
 - **Next:** Rob's review; then CAD, and REQ-201 changed to iron only if DEC-205 is accepted.
-- **Added the same day:** in-situ ellipsometry and an air-free link as priced add-ons (`options.py`, DEC-206).
+- **Added the same day:** in-situ ellipsometry and an air-free link as priced add-ons (`options.py`, DEC-206). Then ellipsometry before air became a core requirement (REQ-205, Allen et al. 2026) and the link a later option.

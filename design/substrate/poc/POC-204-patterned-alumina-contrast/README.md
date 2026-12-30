@@ -23,7 +23,7 @@ first image. It is not a gate for the concept.
 
 ## Method
 
-1. Pattern 50 nm Al2O3 on silicon with native oxide (pillars of 1, 0.5, 0.25 and 0.1 mm); keep one blanket wafer.
+1. Pattern 50 nm Al2O3 on silicon with 350 nm thermal SiO2 (and one piece on native oxide) (pillars of 1, 0.5, 0.25 and 0.1 mm); keep one blanket wafer.
 2. Put 1, 2 and 4 nm of iron over the whole surface, in one run each, with a witness for thickness.
 3. Grow one patterned and one blanket piece side by side with BYU's 750 C ethylene recipe; 3 runs each, random order.
 4. Measure height on and off the pattern by SEM.

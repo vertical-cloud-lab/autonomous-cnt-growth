@@ -59,8 +59,17 @@ NEW = [  # id, item, spec, unit, vendor, pn, link, low, high, basis, note
     ("SP10", "Border masks for face-up coupons, set of 24", "304 or 6061 ring, 13 mm window, sits on the growth carrier",
      "set", "", "", "", 500, 1200, "estimate", "Shop-made; keeps iron off the carrier and coupon edge"),
     ("SP11", "Pre-patterned alumina wafers, 100 mm, set of 10, with photomasks",
-     "50 nm sputtered Al2O3, lithographic pattern, 21 coupons of 15 mm a wafer", "set of 10", "", "", "",
-     1000, 4000, "estimate", "Made by people in the BYU cleanroom; rates not public, so this is a guess"),
+     "350 nm thermal SiO2, 50 nm sputtered Al2O3, blanket or lithographic pattern, 21 coupons of 15 mm a wafer", "set of 10", "", "", "",
+     1200, 4500, "estimate", "Made by people in the BYU cleanroom; rates not public, so this is a guess"),
+    ("SP12", "Two custom 10 in. CF end flanges, each with a tilted 2.75 in. CF port", "beam 70 degrees from normal", "set of 2",
+     "", "", "", 4000, 8000, "estimate", "In-chamber ellipsometry (REQ-205). The head itself is MTR1 in metrology/bom.csv, "
+     "moved here from the at-line station"),
+    ("SP13", "Low-strain windows and port adapters, set of 2", "2.75 in. CF, low birefringence", "set of 2", "", "", "",
+     1000, 3000, "estimate", "In-chamber ellipsometry (REQ-205)"),
+    ("SP14", "Window shields or shutters", "keep iron off the windows", "set of 2", "", "", "", 500, 1500, "estimate",
+     "In-chamber ellipsometry (REQ-205)"),
+    ("SP15", "Slotted aperture plate, and turbo moved to the bottom port", "clears the ellipsometer beam", "EA", "", "", "",
+     500, 1500, "estimate", "In-chamber ellipsometry (REQ-205)"),
 ]
 
 # --- time ---------------------------------------------------------------------------------------------------------
@@ -69,7 +78,7 @@ NEW = [  # id, item, spec, unit, vendor, pn, link, low, high, basis, note
 THROW_MM = 150.0
 RATE_200W = 35 * 0.56 * (33.0 / THROW_MM) ** 2      # A/s at the coupon
 FILMS = {"1 nm Fe at 20 W": (10.0, 20.0), "4 nm Fe at 50 W": (40.0, 50.0)}   # angstrom, W
-STEP_S = 15.0                                         # tray step and settle, as throughput.py
+STEP_S = 15.0 + 20.0                                  # tray step and settle (throughput.py), plus ellipsometer alignment and reads
 ROBOT_MIN = 2.0                                       # load and unload a carrier, as throughput.py; no flip
 ROUGH, TRAY, ARGON, PRESPUTTER, VENT = 3.0, 2.0, 1.0, 3.0, 2.0   # min; argon and pre-sputter are assumptions
 PUMP = {"fast load lock": 3.0, "slow load lock": 12.0}   # 12 is the e-beam module's assumption

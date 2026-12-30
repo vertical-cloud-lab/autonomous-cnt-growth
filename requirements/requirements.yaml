@@ -2084,6 +2084,26 @@
   evidence: null
   pass_fail: true
 
+- id: REQ-205
+  statement: >-
+    Measure every Fe film by ellipsometry inside the deposition chamber, before it is exposed to air, with the
+    Al2O3 measured at the same spot just before the Fe: Fe repeatable to 0.02 nm (1 sigma) and within 0.1 nm or
+    10 % of an independent method (whichever is larger), in 1 minute or less added per coupon.
+  traces_to: [SQ-02, SQ-04, SQ-08, SQ-72]
+  enabling: null
+  subsystem: substrate
+  source: >-
+    Rob: measuring the iron before air exposure is critical, because oxidation complicates ellipsometry of iron
+    (2026-12-30). Numbers agent-proposed; repeatability from Allen et al. 2026, doi:10.1116/6.0005371 (about
+    0.015 nm, abstract)
+  standard: null
+  verification: test
+  verified_by: "calibration films of 0.5, 1, 2 and 4 nm measured in the chamber, then by RBS"
+  result: null
+  result_note: null
+  evidence: "design/substrate/sputter-module/README.md section 5"
+  pass_fail: true
+
 - id: REQ-204
   statement: >-
     Record for every coupon its minutes in air, from the evaporator load lock's vent to the start of the
