@@ -77,7 +77,7 @@ NEW = [  # id, item, spec, unit, vendor, pn, link, low, high, basis, note
 # as 0.56 of copper's. Scaled here with power and 1/distance^2 (an estimate that ignores gas scattering).
 THROW_MM = 150.0
 RATE_200W = 35 * 0.56 * (33.0 / THROW_MM) ** 2      # A/s at the coupon
-FILMS = {"1 nm Fe at 20 W": (10.0, 20.0), "4 nm Fe at 50 W": (40.0, 50.0)}   # angstrom, W
+FILMS = {"1 nm Fe at 20 W": (10.0, 20.0), "4 nm Fe at 50 W": (40.0, 50.0), "8 nm Fe at 100 W": (80.0, 100.0)}   # angstrom, W
 STEP_S = 15.0 + 20.0                                  # tray step and settle (throughput.py), plus ellipsometer alignment and reads
 ROBOT_MIN = 2.0                                       # load and unload a carrier, as throughput.py; no flip
 ROUGH, TRAY, ARGON, PRESPUTTER, VENT = 3.0, 2.0, 1.0, 3.0, 2.0   # min; argon and pre-sputter are assumptions

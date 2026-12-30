@@ -20,6 +20,12 @@ Parts $105,036 to $146,486, against $136,724 to $181,374 for the e-beam module (
 | 4 nm Fe at 50 W | slow load lock | 1 | 2.8 | 33.8 | 33.8 |
 | 4 nm Fe at 50 W | slow load lock | 2 | 2.8 | 39.2 | 19.6 |
 | 4 nm Fe at 50 W | slow load lock | 7 | 2.8 | 66.2 | 9.5 |
+| 8 nm Fe at 100 W | fast load lock | 1 | 2.8 | 24.8 | 24.8 |
+| 8 nm Fe at 100 W | fast load lock | 2 | 2.8 | 30.2 | 15.1 |
+| 8 nm Fe at 100 W | fast load lock | 7 | 2.8 | 57.2 | 8.2 |
+| 8 nm Fe at 100 W | slow load lock | 1 | 2.8 | 33.8 | 33.8 |
+| 8 nm Fe at 100 W | slow load lock | 2 | 2.8 | 39.2 | 19.6 |
+| 8 nm Fe at 100 W | slow load lock | 7 | 2.8 | 66.2 | 9.5 |
 
 ## One robot serving the hot-wall tube and the sputter module (SIMULATED, 14 days, 20 seeds)
 
@@ -34,6 +40,10 @@ Parts $105,036 to $146,486, against $136,724 to $181,374 for the e-beam module (
 | 32.4 | sputter | 4 nm Fe at 50 W | fast load lock | 2 | 42.7 | 0.1 | 64 |
 | 32.4 | sputter | 4 nm Fe at 50 W | slow load lock | 1 | 37.1 | 5.1 | 11 |
 | 32.4 | sputter | 4 nm Fe at 50 W | slow load lock | 2 | 42.7 | 0.1 | 65 |
+| 32.4 | sputter | 8 nm Fe at 100 W | fast load lock | 1 | 42.7 | 0.1 | 27 |
+| 32.4 | sputter | 8 nm Fe at 100 W | fast load lock | 2 | 42.7 | 0.1 | 64 |
+| 32.4 | sputter | 8 nm Fe at 100 W | slow load lock | 1 | 37.1 | 5.1 | 11 |
+| 32.4 | sputter | 8 nm Fe at 100 W | slow load lock | 2 | 42.7 | 0.1 | 65 |
 | 52.7 | cleanroom stock |  |  |  | 26.7 | 0.1 |  |
 | 52.7 | sputter | 1 nm Fe at 20 W | fast load lock | 1 | 26.6 | 0.1 | 24 |
 | 52.7 | sputter | 1 nm Fe at 20 W | fast load lock | 2 | 26.7 | 0.1 | 84 |
@@ -43,6 +53,10 @@ Parts $105,036 to $146,486, against $136,724 to $181,374 for the e-beam module (
 | 52.7 | sputter | 4 nm Fe at 50 W | fast load lock | 2 | 26.6 | 0.1 | 84 |
 | 52.7 | sputter | 4 nm Fe at 50 W | slow load lock | 1 | 26.6 | 0.1 | 25 |
 | 52.7 | sputter | 4 nm Fe at 50 W | slow load lock | 2 | 26.6 | 0.1 | 83 |
+| 52.7 | sputter | 8 nm Fe at 100 W | fast load lock | 1 | 26.6 | 0.1 | 24 |
+| 52.7 | sputter | 8 nm Fe at 100 W | fast load lock | 2 | 26.6 | 0.1 | 84 |
+| 52.7 | sputter | 8 nm Fe at 100 W | slow load lock | 1 | 26.6 | 0.1 | 25 |
+| 52.7 | sputter | 8 nm Fe at 100 W | slow load lock | 2 | 26.6 | 0.1 | 83 |
 
 ## Geometry
 

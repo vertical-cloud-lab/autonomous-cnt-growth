@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""How well could an 8-wavelength ellipsometer in the sputter chamber measure metallic iron? (SIMULATED, draft)
+"""How well could a fixed-angle ellipsometer in the sputter chamber measure metallic iron? (SIMULATED, draft)
 
-Follows the consecutive-layer idea and the silica interference layer of Allen et al. 2026 (10.1116/6.0005371; abstract
-read, not the full text). Uses the optical model and noise of metrology/analysis/thin_film_optics.py. Linear error
+Follows the consecutive-layer idea and the silica interference layer of Allen et al. 2026 (10.1116/6.0005371). Uses the optical model and noise of metrology/analysis/thin_film_optics.py. Linear error
 propagation, 70 degrees. Unknowns: Al2O3 thickness, silica thickness, and the iron's thickness at each reading; either
 with the iron's optical constants known, or with n and k free at every wavelength.
 
@@ -20,48 +19,64 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "metrology/analysis"))
 import thin_film_optics as t  # noqa: E402
 
-WAVES = np.linspace(370.0, 950.0, 8)     # FS-8 span from the maker; even spacing is an assumption
-AOI, AL, READS = 70.0, 50.0, 10
-SW = np.concatenate([np.full(8, 1 / t.SIGMA_PSI_DEG), np.full(8, 1 / t.SIGMA_DELTA_DEG)])
-FE0 = t.NK["Fe"](WAVES)
+HEADS = {"8 wavelengths, 370 to 950 nm (FS-8 class)": np.linspace(370.0, 950.0, 8),   # even spacing assumed
+         "full spectrum, 400 to 1000 nm (iSE class)": np.arange(400.0, 1001.0, 10.0)}
+AL, READS, OX = 50.0, 10, 350.0
 
 
-def meas(d_al, d_ox, d_fe, nk):
-    t.NK["FeFit"] = lambda w: nk
+def meas(w, aoi, d_al, d_ox, d_fe, nk):
+    t.NK["FeFit"] = lambda _: nk
     layers = ([("FeFit", d_fe)] if d_fe > 0 else []) + [("Al2O3", d_al), ("SiO2", d_ox)]
-    p, d = t.psi_delta(layers, "Si", WAVES, AOI)
-    return np.concatenate([p, d])
+    return np.concatenate(t.psi_delta(layers, "Si", w, aoi))
 
 
-def model(x, free_nk):
-    d_al, d_ox, fe = x[0], x[1], x[2:2 + READS]
-    nk = FE0 + (x[2 + READS:2 + READS + 8] + 1j * x[2 + READS + 8:] if free_nk else 0)
-    return [meas(d_al, d_ox, 0.0, nk)] + [meas(d_al, d_ox, f, nk) for f in fe]
+def wrap(d):
+    return (d + 180) % 360 - 180
 
 
-def sigma(d_ox, final, free_nk):
-    x0 = np.concatenate([[AL, d_ox], np.linspace(final / READS, final, READS), np.zeros(16 if free_nk else 0)])
+def sigma(w, d_ox, final, free_nk, aoi=70.0):
+    """1-sigma error of the last reading: one bare reading, then READS readings of the growing film."""
+    m, fe0 = len(w), t.NK["Fe"](w)
+    sw = np.concatenate([np.full(m, 1 / t.SIGMA_PSI_DEG), np.full(m, 1 / t.SIGMA_DELTA_DEG)])
+    x0 = np.concatenate([[AL, d_ox], np.linspace(final / READS, final, READS), np.zeros(2 * m if free_nk else 0)])
+
+    def model(x):
+        nk = fe0 + (x[2 + READS:2 + READS + m] + 1j * x[2 + READS + m:] if free_nk else 0)
+        return [meas(w, aoi, x[0], x[1], f, nk) for f in [0.0, *x[2:2 + READS]]]
     J = []
     for i in range(len(x0)):
         h = np.zeros(len(x0))
         h[i] = 1e-4
-        a, b = model(x0 + h, free_nk), model(x0 - h, free_nk)
-        J.append(np.concatenate([((p - q + 180) % 360 - 180) / 2e-4 * SW for p, q in zip(a, b)]))
+        J.append(np.concatenate([wrap(p - q) / 2e-4 * sw for p, q in zip(model(x0 + h), model(x0 - h))]))
     J = np.array(J).T
     prior = np.zeros(len(x0))
-    if free_nk:
-        prior[2 + READS:] = 1 / 1.0           # n and k known only to about +-1
+    prior[2 + READS:] = 1.0                   # n and k known only to about +-1
     C = np.linalg.inv(J.T @ J + np.diag(prior ** 2))
     return float(np.sqrt(C[1 + READS, 1 + READS]))
 
 
-rows = [dict(silica_nm=ox, fe_nm=f, known=sigma(ox, f, False), free=sigma(ox, f, True))
-        for ox in (t.NATIVE_SIO2_NM, 350.0) for f in (0.5, 1.0, 2.0, 4.0)]
-(HERE / "out/insitu_se.json").write_text(json.dumps(rows, indent=1) + "\n")
+def alumina_error(w, aois, fe, state, err=1.0):
+    """Shift of the fitted iron (nm) when the alumina is assumed err nm too thick (linearized, thicknesses only)."""
+    r = t.FE_TO_FE2O3 if state == "Fe2O3" else 1.0
+    f = lambda a, d: np.concatenate([meas(w, x, a, OX, d * r, t.NK[state](w)) for x in aois])  # noqa: E731
+    gf = wrap(f(AL, fe + 1e-3) - f(AL, fe - 1e-3)) / 2e-3
+    ga = wrap(f(AL + 1e-3, fe) - f(AL - 1e-3, fe)) / 2e-3
+    return float(-(gf @ ga) / (gf @ gf) * err)
+
+
+rows = [dict(head=k, silica_nm=ox, fe_nm=f, known=sigma(w, ox, f, False), free=sigma(w, ox, f, True))
+        for k, w in HEADS.items() for ox in (t.NATIVE_SIO2_NM, OX) for f in (1.0, 4.0, 8.0)]
+full = HEADS["full spectrum, 400 to 1000 nm (iSE class)"]
+bias = [dict(fe_nm=f, oxidized_65_75=alumina_error(full, (65, 75), f, "Fe2O3"),
+             metal_70=alumina_error(full, (70,), f, "Fe")) for f in (1.0, 4.0, 8.0)]
+(HERE / "out/insitu_se.json").write_text(json.dumps(dict(noise=rows, alumina_1nm_error=bias), indent=1) + "\n")
 L = ["# In-chamber ellipsometry of metallic iron on 50 nm alumina (SIMULATED)", "",
-     "Generated by `insitu_se.py`: random error of the final iron thickness (1 sigma, nm).", "",
-     "| Silica under the alumina (nm) | Iron (nm) | Iron's n and k known | n and k fitted from the growing film |",
-     "|---|---|---|---|"]
-L += [f"| {r['silica_nm']:g} | {r['fe_nm']:g} | {r['known']:.4f} | {r['free']:.3f} |" for r in rows]
+     "Generated by `insitu_se.py`: one fixed angle, 70 degrees. Random error of the final iron thickness, 1 sigma, nm.", "",
+     "| Head | Silica under the alumina (nm) | Iron (nm) | Iron's n and k known | n and k fitted from the growing film |",
+     "|---|---|---|---|---|"]
+L += [f"| {r['head']} | {r['silica_nm']:g} | {r['fe_nm']:g} | {r['known']:.4f} | {r['free']:.3f} |" for r in rows]
+L += ["", "Shift in the iron (nm) if the alumina is taken 1 nm too thick, 350 nm silica, full spectrum:", "",
+      "| Iron (nm) | Oxidized film, 65 and 75 degrees | Metal, 70 degrees |", "|---|---|---|"]
+L += [f"| {b['fe_nm']:g} | {b['oxidized_65_75']:+.2f} | {b['metal_70']:+.2f} |" for b in bias]
 (HERE / "out/insitu_se.md").write_text("\n".join(L) + "\n")
 print("\n".join(L))
