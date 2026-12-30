@@ -19,7 +19,8 @@ e-beam design, its CAD and the instrument BOM are unchanged. Nothing here has be
   patterned ones, pattern the alumina, not the iron: iron thickness stays free for every coupon and the iron never sees
   resist.
 
-- **Air-free link to the tube:** not in the base request. It is a later option (section 6).
+- **Dry loading of the tube:** an option at $2,950 to $8,200 that keeps room moisture out (section 6). It is far cheaper than an
+  air-free vacuum link, which stays a later option.
 
 All numbers come from [`build.py`](build.py), written to [`out/results.md`](out/results.md) and [`bom.csv`](bom.csv).
 
@@ -180,17 +181,47 @@ Patterned coupons need a blanket pad larger than the beam spot, or the blanket w
 **One head or two.** The base plan puts the only head in this chamber and gives up the at-line map of finished coupons. A
 second, at-line head would cost about $25,000 to $60,000 more.
 
-## 6. Later option: an air-free link to the tube
+## 6. Loading the tube under argon
 
-Not in the base request. Oxidation may turn out not to matter for growth, and measuring the iron before air does not
-need the link. Costs and pace: [`options.py`](options.py), [`out/options.md`](out/options.md).
+Two aims: keep room moisture out of the growth tube (the main one), and keep the iron from oxidizing. Estimates:
+[`argon_transfer.py`](argon_transfer.py), [`out/argon_transfer.md`](out/argon_transfer.md). Nothing is measured, and no CAD
+has been drawn.
 
-- **Cost and speed:** $42,480 to $62,980, and 10 to 20 min on each run that uses it (27 to 33 runs a day in place of 43).
-- **Without it,** air exposure can still be varied from about 10 min to days, with the iron's thickness known from before.
-- **With it,** growth could also start from iron that has seen no air, or a metered dose. The tube's gas would need
-  purifying too: argon at 1 atm with 1 ppm of oxygen delivers 760 langmuir a second, and 5,000 fully oxidized 0.3 nm of
-  iron (Oida et al. 2011, [doi:10.1063/1.3552306](https://doi.org/10.1063/1.3552306)).
-- **To keep it possible,** leave the port that faces the tube free.
+**Why moisture matters.** Over 280 samples, room humidity was one of the main causes of run-to-run variation (Oliver et al.
+2013, [doi:10.1021/nn400507y](https://doi.org/10.1021/nn400507y)). Li et al. 2016 cut the spread in forest height from 20 %
+to 4 to 6 % by keeping moisture transients away from the sample.
+
+**What each load brings in today.** The robot door opens to room air (about 10,000 ppm of water) on every run. The plan then
+pumps the load lock once to 10 Torr and refills it with argon. That leaves about 140 ppm of water and 0.3 % oxygen in the
+gas, and the damp walls could add 20 to 200 ppm. The recipe doses 0 to 300 ppm on purpose. The lock sits downstream of the
+sample, so the tube's gas flow should carry most of this to the exhaust; how much reaches the sample is not known.
+
+**A moisture sensor is already in the design:** a Vaisala DMT153 on the exhaust cross (G44, $2,767 to $3,500). REQ-305 holds
+each growth until the baseline after loading is below 10 ppm. It reads after the sample, and its accuracy is 2 to 3 C of
+frost point, so 100 ppm reads as about 79 to 126.
+
+| Option | Parts | Added a run | Runs a day, fast tube (now 43) | Keeps room water out | Keeps iron metallic |
+|---|---|---|---|---|---|
+| **Dry loading (proposed):** a second purge cycle to 1 Torr, a trap on the argon, a purged cover over the robot door | $2,950 to $8,200 | 2 to 4 min | 38 to 40 | yes, mostly | no |
+| Dry loading and a lidded argon carrier | $9,650 to $21,400 | 3 to 5 min | 37 to 39 | yes, and the coupon stays dry too | mostly, if the argon is purified |
+| Vacuum link | $42,480 to $62,980 | 10 to 20 min | 27 to 33 | **not by itself:** finished forests still leave through the robot door every run | yes |
+
+- **Start with the purge.** Two cycles to 1 Torr leave about 0.02 ppm of water and 0.4 ppm of oxygen from room air in the lock's
+  gas. The argon itself then sets the level: ultra-high-purity grade allows 1 ppm of each
+  ([Airgas](https://www.airgas.com/p/AR%20UHP300)), and the trap lowers that. Water on the walls remains, and the cover is
+  there to limit it. The hygrometer shows how long the baseline takes to recover with and without the cover.
+- **Iron under argon.** The lidded carrier opens only inside the load locks. In still argon, oxygen has to diffuse to the
+  film: at 1 ppm it takes at least about 20 min to oxidize 1 nm through, at 10 ppm about 2 min, and in an open purged cover
+  (hundreds of ppm) seconds. A closed 40 cm3 carrier holds oxygen for at most 9 % of a 1 nm film per ppm. Water adds to this.
+  Hydrogen reduces the oxide before growth in any case.
+- **Safety.** The flushed cover must not collect hydrogen, so it is vented at the top, and the load lock keeps its inert purge
+  before the door opens (REQ-905). The cover uses roughly 8 m3 of gas a day at full pace, close to one large cylinder, so
+  nitrogen is the cheaper choice there, with argon in the lock. In a closed 126 m3 room that is enough to approach the
+  19.5 % oxygen limit in a day, so the room oxygen monitor (SF16, already planned) should shut it off. The lock needs a
+  relief valve for the refill.
+- **Budget.** None of these is in the base request, whose high end is already $66,910 over $1.4M. Dry loading makes that $75,110,
+  the lidded carrier $88,310 and the vacuum link $129,890. The low ends stay well under $1.4M.
+- **To keep the vacuum link possible,** leave the port that faces the tube free ([`options.py`](options.py)).
 
 ## 7. Compared with depositing iron from solution (ultrasonic spray)
 

@@ -115,7 +115,9 @@ page numbers there).
 7.6e-4 Torr of O2, a dose of 760 langmuirs (1 L = 1e-6 Torr s) a second. Oida et al. 2011 fully oxidized 0.3 nm
 of Fe with 5,000 L (2e-5 Torr of O2 for 250 s), a dose such a box delivers in 7 s. A 1 nm film needs more, and in
 air it takes about 15 min (de los Arcos et al. 2009, as Edison reads it). So nitrogen slows the oxidation but does
-not stop it (our estimate). A glove-box-grade path would also cost far more than the purged hoods costed here:
+not stop it (our estimate). *Correction, 2026-12-30: at 1 atm the oxygen has to diffuse to the
+film, so the 7 s is far too short; at 1 ppm in still gas 1 nm of Fe takes at least about 20 min
+([`../sputter-module/`](../sputter-module/README.md), section 6).* A glove-box-grade path would also cost far more than the purged hoods costed here:
 glove boxes list at about $36,000 to $72,000 each and a UHV suitcase at CHF 54,500 (literature, Q4). In every
 arrangement the growth recipe's hydrogen step, not the transfer, sets the catalyst's starting state.
 
