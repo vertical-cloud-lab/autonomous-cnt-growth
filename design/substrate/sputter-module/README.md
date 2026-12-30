@@ -95,6 +95,7 @@ or an iron wedge, would cover that gap.
 - **Off the pattern:** growth is minimal without alumina (Rob's experience). Published work agrees: Turner's 2008
   [BYU thesis](https://physics.byu.edu/docs/thesis/100) found an 11 um forest on alumina and a sparse, random mat on
   native and thermal oxide with the same 2 nm of iron. Noda et al. found the same contrast with sputtered iron.
+  Their iron stops at 3 nm, so the contrast at the 7 to 8 nm used for patterned growth is untested here (POC-204 covers 7 nm).
 - **Starting pattern set (agent-proposed):**
 
 | Pattern | Question |
