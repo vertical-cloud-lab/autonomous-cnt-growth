@@ -2086,7 +2086,8 @@
 
 - id: REQ-205
   statement: >-
-    Measure every Fe film by ellipsometry inside the deposition chamber, before it is exposed to air, with the
+    Measure the Fe by ellipsometry inside the deposition chamber, before it is exposed to air, on every blanket coupon and,
+    for patterned coupons, on a plain witness in the same batch (REQ-206), with any
     Al2O3 measured at the same spot just before the Fe, for Fe of 0.5 to 10 nm: Fe repeatable to 0.02 nm (1 sigma) and within 0.1 nm or
     10 % of an independent method (whichever is larger), in 1 minute or less added per coupon.
   traces_to: [SQ-02, SQ-04, SQ-08, SQ-72]
@@ -2106,18 +2107,19 @@
 
 - id: REQ-206
   statement: >-
-    Take coupons with lithographic patterns of 3 to 10 um walls and 5 to 200 um openings; deposit Fe that varies by 2 %
-    or less across the 13 mm window; and read it by ellipsometry on flat pads of at least 1.8 x 3.3 mm on the same coupon.
+    Take simple coupons, one lithographic pattern each (3 to 10 um walls, 5 to 200 um openings) with no features added for
+    measurement; deposit Fe that varies by 2 % or less across the 13 mm window; and keep the Fe on the coupon within 2 % of the Fe
+    read on the plain witness coated just before it.
   traces_to: [SQ-02, SQ-04, SQ-08, SQ-72]
   enabling: null
   subsystem: substrate
   source: >-
     Rob: patterned, partly infiltrated forests for optics and chromatography are the main interest and need reproducible
-    geometry and pore structure (2026-12-30). Numbers agent-proposed, from the group's published feature sizes and the
-    Film Sense focused beam (design/substrate/sputter-module/README.md section 4)
+    geometry and pore structure; many samples are needed, so each must be simple (2026-12-30). Numbers agent-proposed, from the group's published feature sizes
+    (design/substrate/sputter-module/README.md section 4)
   standard: null
   verification: test
-  verified_by: "POC-204; five-point Fe map of a blanket coupon at commissioning"
+  verified_by: "POC-204; at commissioning, a five-point Fe map of a blanket coupon, and witness, blanket coupon, witness runs, 10 times"
   result: null
   result_note: null
   evidence: "design/substrate/sputter-module/out/patterned.md"

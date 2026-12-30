@@ -26,13 +26,16 @@ give the numbers missing from Pei et al. 2011 (doi:10.1166/nnl.2011.1195), which
 
 ## Method
 
-1. One mask: grids with 25 and 100 um openings and 4 um walls, 3 um walls with 5 to 6 um channels, a 1 mm pillar, and a flat pad.
+1. One simple pattern: a grid with 25 um openings and 4 um walls over the whole coupon, and nothing else on it.
 2. Make four kinds of coupon on silicon with native oxide and 50 nm of Al2O3: patterned alumina under blanket iron, and blanket alumina
    under patterned iron (the group's lift-off), each with sputtered and with evaporated iron.
-3. First 4 nm of iron, then 7 nm. Add 1 and 2 nm only for patterned alumina. Check every thickness on a witness.
+3. Use 4 nm of iron, then 7 nm. Check every thickness on a plain witness coated at the same time.
 4. Grow the four kinds side by side with BYU's 750 C ethylene recipe, 3 runs at each thickness, random order. Stop some at about 50 um
    and some at about 500 um.
 5. Infiltrate one set at 900 C for 10 min. Measure height, wall width and openings by SEM.
+6. If the grid passes, repeat with one more pattern: 4 um walls with 5 um channels.
+
+That is 24 coupons for the first pattern (4 kinds, 2 thicknesses, 3 runs), plus 4 to infiltrate.
 
 If patterned alumina fails and patterned iron passes, use the fallback in the module's README (resist on the coupon, lift-off after the iron
 has been measured).

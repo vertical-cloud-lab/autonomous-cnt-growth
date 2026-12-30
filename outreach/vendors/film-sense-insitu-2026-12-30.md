@@ -28,8 +28,8 @@ Could you tell us:
 3. Which angles of incidence do you support in situ? We have drawn 70 degrees, because 65 does not fit our 10 in. CF cross.
 4. What is the beam size on the sample, and the longest distance from each head to the sample, with and without the
    focused beam? Our clear window is 13 mm across,
-   and most coupons are patterned with 3 to 200 um features, so we would read flat pads of about 1.8 x 3.3 mm. Does the
-   0.8 x 1.9 mm focused beam work in situ?
+   and most coupons are patterned with 3 to 200 um features, so we would read a plain silicon witness coated just before
+   them. Does the standard beam fit that window at 70 degrees, and does the 0.8 x 1.9 mm focused beam work in situ as an option?
 5. How much sample height and tilt error is acceptable when a robot places each coupon, and can auto-align correct it
    for every coupon?
 6. Does light from the sputtering plasma affect the reading? What do you suggest to keep metal off the windows?

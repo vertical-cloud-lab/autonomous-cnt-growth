@@ -107,7 +107,8 @@ quoted in `decisions/decisions.csv`).
 - **Added the same day:** in-situ ellipsometry and an air-free link as priced add-ons (`options.py`, DEC-206). Then ellipsometry before air became a core requirement (REQ-205, Allen et al. 2026) and the link a later option.
 - **After Rob's comments:** no thick silica layer, one angle, a few wavelengths, Film Sense (FS-8 proposed, 370 nm matters
   most). `insitu_se.py` uses its real wavelengths; a quote request is drafted, not sent.
-- **Patterned, infiltrated forests are the main case** (Rob): REQ-206, two ellipsometer pads a coupon, and POC-204 rewritten as a gate
+- **Patterned, infiltrated forests are the main case** (Rob): REQ-206, one simple pattern a coupon with the iron read on the batch's
+  plain witness (pads on the coupon were tried first and dropped: too complicated for many samples), and POC-204 rewritten as a gate
   (clear openings; sputtered against evaporated iron).
 - **Dry loading of the tube** (DEC-207) is in the base design; a sealed argon carrier is a priced option. The request totals no
   longer count C20, the cold-wall cell's balance, which had made them $12,000 to $45,000 too high.
