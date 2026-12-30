@@ -96,3 +96,11 @@ quoted in `decisions/decisions.csv`).
   the repo's rule on student information).
 - **Next:** Rob's answers (`outreach/substrate/rob-questions-2026-12-12.md`); Sterling's call on DEC-201 to
   DEC-203; vendor drawings for the catalog parts; POC-201 (thickness calibration) and POC-203 (100 flips).
+
+## 2026-12-30: sputter-gun alternative (agent)
+
+- **Did:** drafted `sputter-module/` (concept, 51-line BOM, time per coupon, one-robot schedule), POC-204, a quote
+  request (not sent) and DEC-205. The e-beam design and the instrument BOM are unchanged.
+- **Found:** with a fast load lock, one coupon at a time keeps up with the hot-wall tube (42.6 against 42.8 runs a day).
+- **Unsure:** gun price, load-lock pump time, iron rate at low power; no CAD of the gun's fit.
+- **Next:** Rob's review; then CAD, and REQ-201 changed to iron only if DEC-205 is accepted.

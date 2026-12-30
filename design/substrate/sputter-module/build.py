@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Sputter module (draft): parts list, time per coupon, pace against the hot-wall tube, and geometry.
+
+Agent-proposed. Estimates, not quotes or measurements. Writes bom.csv and out/results.{json,md}.
+
+    python design/substrate/sputter-module/build.py
+"""
+from __future__ import annotations
+
+import csv
+import importlib.util
+import json
+import math
+import statistics
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SUB = HERE.parent
+OUT = HERE / "out"
+
+# --- parts: lines kept from the e-beam module (design/substrate/bom.csv), scaled lines, and new lines -------------
+DROP = {
+    "SB15": "X-ray shield, no e-beam", "SB16": "e-beam gun", "SB17": "10 kV supply", "SB18": "beam sweep",
+    "SB19": "HV feedthroughs", "SB20": "HV cover", "SB21": "replaced by SP06", "SB22": "pocket indexer",
+    "SB24": "e-beam liners", "SB25": "e-beam liners", "SB26": "Fe pellets, replaced by SP03",
+    "SB27": "Al2O3 charge, alumina is made beforehand", "SB50": "face-down carriers", "SB51": "gun pedestal",
+    "SB52": "no flip, coupons stay face up",
+}
+SCALE = {  # share of the e-beam module's line still needed
+    "SB01": (0.5, "one cross, the source cross is gone"),
+    "SB03": (2 / 3, "two multiport flanges: process +y and bottom"),
+}
+NEW = [  # id, item, spec, unit, vendor, pn, link, low, high, basis, note
+    ("SP01", "Magnetron sputter gun, 1.3 in. target, for magnetic targets (MeiVac MAK 1.3 in. class)",
+     "1.3 in. target, 1.00 to 2.54 mm for magnetic metals, 350 W DC max, 0.5 to 600 mTorr, 0.75 in. shaft", "EA",
+     "MeiVac", "MAK 1.3 in. (configuration per quote)",
+     "https://meivac.ferrotec.com/wp-content/uploads/sites/10/MAK-MANUAL-09-11-08-WebSite.pdf", 3000, 10000,
+     "estimate", "No public price for this gun. The low end is MTI's 1 in. gun (HVMSS-SPC-1, $2,998, listed out of "
+     "stock); the high end is the agent's guess"),
+    ("SP02", "DC sputter supply, 500 W (KJLC PD500X1)", "500 W, 0 to 500 V, 0 to 2 A", "EA", "Kurt J. Lesker",
+     "PD500X1", "https://www.lesker.com/newweb/process_instruments/dc_powersupply_kjlc_series.cfm", 6250, 6250,
+     "fetched", "Confirm stable regulation at 20 to 50 W and the mains phase with the vendor"),
+    ("SP03", "Iron targets, 99.95 %, 1.3 in. diameter, 1 mm thick, set of 4", "1.3 in. x 1.0 mm Fe", "set of 4", "",
+     "", "", 400, 1200, "estimate", "Cut to size; thin so the magnets' field gets through"),
+    ("SP04", "Mass flow controller, Ar, 50 sccm (as GW01)", "0.005 to 50 sccm", "EA", "Alicat Scientific",
+     "MC-50SCCM-D kit", "https://store.alicat.com/products/mc-50sccm-d?variant=43584891388089", 2201, 2201,
+     "fetched", "Same part as GW01 in the growth BOM, price read 2026-12-16"),
+    ("SP05", "Capacitance manometer, 0.1 Torr full scale", "reads 1 to 10 mTorr independent of gas", "EA", "", "", "",
+     1000, 2000, "estimate", "Holds the sputter pressure; the PKR 361 covers base pressure"),
+    ("SP06", "Water flow switch, 24 VDC (gun cooling interlock)", "trips the DC supply when water stops", "EA",
+     "Telemark", "271-0831-3", "https://telemark.com/shop/feedthroughs/water/water-flow-switch/", 550, 550,
+     "fetched", "As SB21, price read 2026-12-12; check its set point against the gun's 0.90 gpm minimum"),
+    ("SP07", "Gun mount: 10 in. to 4.5 in. CF reducer, quick coupler and gaskets", "gun through the top port", "EA",
+     "", "", "", 800, 1600, "estimate", "The gun's maximum OD is 59.7 mm; its smallest flange is 4.5 in. CF"),
+    ("SP08", "Argon line: regulator, tubing, filter, shut-off valve", "UHP Ar, 1/4 in. tube", "lot", "", "", "",
+     500, 1200, "estimate", "Shares the growth module's argon cylinder if the plan allows"),
+    ("SP09", "Shutter paddle and chimney shield", "304, on SB23's 90 degree drive", "EA", "", "", "", 300, 600,
+     "estimate", "Shop-made"),
+    ("SP10", "Border masks for face-up coupons, set of 24", "304 or 6061 ring, 13 mm window, sits on the growth carrier",
+     "set", "", "", "", 500, 1200, "estimate", "Shop-made; keeps iron off the carrier and coupon edge"),
+    ("SP11", "Pre-patterned alumina wafers, 100 mm, set of 10, with photomasks",
+     "50 nm sputtered Al2O3, lithographic pattern, 21 coupons of 15 mm a wafer", "set of 10", "", "", "",
+     1000, 4000, "estimate", "Made by people in the BYU cleanroom; rates not public, so this is a guess"),
+]
+
+# --- time ---------------------------------------------------------------------------------------------------------
+# Rate anchor: the MAK manual gives Cu 35 A/s at 200 W, 5 mTorr, one target diameter (1.3 in.) away, and iron's rate
+# as 0.56 of copper's. Scaled here with power and 1/distance^2 (an estimate that ignores gas scattering).
+THROW_MM = 150.0
+RATE_200W = 35 * 0.56 * (33.0 / THROW_MM) ** 2      # A/s at the coupon
+FILMS = {"1 nm Fe at 20 W": (10.0, 20.0), "4 nm Fe at 50 W": (40.0, 50.0)}   # angstrom, W
+STEP_S = 15.0                                         # tray step and settle, as throughput.py
+ROBOT_MIN = 2.0                                       # load and unload a carrier, as throughput.py; no flip
+ROUGH, TRAY, ARGON, PRESPUTTER, VENT = 3.0, 2.0, 1.0, 3.0, 2.0   # min; argon and pre-sputter are assumptions
+PUMP = {"fast load lock": 3.0, "slow load lock": 12.0}   # 12 is the e-beam module's assumption
+
+
+def batch(n_coupons, film, pump):
+    ang, watts = FILMS[film]
+    n = n_coupons + 1                                 # one bare witness for thickness
+    dep = ang / (RATE_200W * watts / 200) / 60
+    fixed = ROUGH + PUMP[pump] + TRAY + ARGON + PRESPUTTER + VENT
+    return dict(dep_min=dep, fixed=fixed, per_carrier=dep + STEP_S / 60,
+                total=fixed + n * (dep + STEP_S / 60 + ROBOT_MIN))
+
+
+def load_schedule():
+    s = importlib.util.spec_from_file_location("sched", SUB / "catalyst-module/schedule/schedule.py")
+    m = importlib.util.module_from_spec(s)
+    import sys
+    sys.modules["sched"] = m
+    s.loader.exec_module(m)
+    return m
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    src = list(csv.DictReader(open(SUB / "bom.csv")))
+    cols = list(src[0])
+    rows, eb = [], [0.0, 0.0]
+    for r in src:
+        lo, hi = float(r["unit_low_usd"]), float(r["unit_high_usd"])
+        eb[0] += lo
+        eb[1] += hi
+        if r["id"] in DROP:
+            continue
+        k, why = SCALE.get(r["id"], (1.0, ""))
+        q = dict(r, unit_low_usd=f"{lo * k:.2f}", unit_high_usd=f"{hi * k:.2f}",
+                 notes=(f"Sputter module draft: {why}. " if why else "") + "Kept from the e-beam module's "
+                 f"{r['id']}. " + r["notes"])
+        if why:
+            q["item"] = r["item"].split(", set of")[0] + (" (one)" if r["id"] == "SB01" else ", set of 2")
+            q["unit"] = "EA" if r["id"] == "SB01" else "set of 2"
+        q["qty"] = "1"
+        rows.append(q)
+    for i, item, spec, unit, ven, pn, link, lo, hi, basis, note in NEW:
+        q = {c: "" for c in cols}
+        q.update(id=i, subsystem="substrate: sputter source", item=item, spec=spec, qty="1", unit=unit, vendor=ven,
+                 vendor_pn=pn, link=link, unit_low_usd=f"{lo:.2f}", unit_high_usd=f"{hi:.2f}", price_basis=basis,
+                 price_date="2026-12-30", status="candidate" if basis == "fetched" else "to-source",
+                 traces_to="REQ-201; REQ-203", notes="Sputter module draft. " + note)
+        if i == "SP04":
+            q["price_date"] = "2026-12-16"
+        if i == "SP06":
+            q["price_date"] = "2026-12-12"
+        if i == "SP11":
+            q["subsystem"] = "substrate: coupons"
+        rows.append(q)
+    with open(HERE / "bom.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, cols, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    tot = [sum(float(r[c]) for r in rows) for c in ("unit_low_usd", "unit_high_usd")]
+    saves = [eb[0] - tot[0], eb[1] - tot[1]]
+    arr = json.load(open(SUB / "catalyst-module/out/arrangements.json"))["options"]["0"]["request_with_option_c"]
+    req = [arr[0] + tot[0], arr[1] + tot[1]]
+
+    m = load_schedule()
+    tube = m.T_RUN
+    times = []
+    for film in FILMS:
+        for pump in PUMP:
+            for n in (1, 2, 7):
+                b = batch(n, film, pump)
+                times.append(dict(film=film, pump=pump, coupons=n, **b, per_coupon=b["total"] / n))
+    m.ROBOT_PER_CARRIER = ROBOT_MIN
+    sims = []
+    for speed, t in tube.items():
+        sims.append(dict(speed=speed, case="cleanroom stock", film="", pump="", coupons=None,
+                         **agg([m.simulate(t, None, 0.0, 14.0, s) for s in range(20)])))
+        for film in FILMS:
+            for pump in PUMP:
+                b = batch(2, film, pump)
+                m.EVAP_FIXED, m.EVAP_PER_CARRIER = b["fixed"], b["per_carrier"]
+                for n in (1, 2):
+                    sims.append(dict(speed=speed, case="sputter", film=film, pump=pump, coupons=n,
+                                     **agg([m.simulate(t, n, 15.0, 14.0, s) for s in range(20)])))
+
+    vol = math.pi * 1.65 ** 2 * 0.1 * 0.2             # cm3: 1.3 in. x 1 mm target, 20 % used (assumption)
+    life = vol / (math.pi * (THROW_MM / 10) ** 2 * 1e-7 * 3)   # 1 nm films, cosine source, 3x overhead
+    ar_sccm = 2e-3 * 260 / 760 * 1000 * 60            # 2 mTorr at the turbo's 260 l/s
+    corner = math.hypot(6.5, 6.5)
+    falloff = 1 - (1 + (corner / THROW_MM) ** 2) ** -2
+    geo = dict(rate_A_s_20W=RATE_200W * 0.1, target_life_1nm_exposures=life, argon_sccm_upper=ar_sccm,
+               corner_falloff_pct=100 * falloff, mask_blur_um_at_0p1mm_gap=0.1 * 20 / THROW_MM * 1000)
+    res = dict(ebeam_usd=eb, sputter_usd=tot, saving_usd=saves, request_with_hot_wall=req,
+               over_line_high=req[1] - 1.4e6, times=times, schedule=sims, geometry=geo)
+    (OUT / "results.json").write_text(json.dumps(res, indent=1) + "\n")
+    L = ["# Sputter module: numbers", "", "Generated by `build.py`. Estimates and simulation, nothing measured.", "",
+         f"Parts ${tot[0]:,.0f} to ${tot[1]:,.0f}, against ${eb[0]:,.0f} to ${eb[1]:,.0f} for the e-beam module "
+         f"(${saves[0]:,.0f} to ${saves[1]:,.0f} less). Request with the hot-wall tube ${req[0]:,.0f} to "
+         f"${req[1]:,.0f} (${req[1] - 1.4e6:,.0f} over $1.4M at the high end; placeholder personnel rates).", "",
+         "## Batch time (one witness in every batch)", "",
+         "| Film | Load lock | Coupons | Iron per coupon (min) | Batch, door to door (min) | Per coupon (min) |",
+         "|---|---|---|---|---|---|"]
+    L += [f"| {t['film']} | {t['pump']} | {t['coupons']} | {t['dep_min']:.1f} | {t['total']:.1f} | "
+          f"{t['per_coupon']:.1f} |" for t in times]
+    L += ["", "## One robot serving the hot-wall tube and the sputter module (SIMULATED, 14 days, 20 seeds)", "",
+          "| Tube run (min) | Supply | Film | Load lock | Coupons a batch | Runs a day | Tube wait a run (min) | "
+          "Worst minutes in air |", "|---|---|---|---|---|---|---|---|"]
+    L += [f"| {tube[s['speed']]} | {s['case']} | {s['film']} | {s['pump']} | {s['coupons'] or ''} | "
+          f"{s['runs_per_day']:.1f} | {s['tube_idle_mean']:.1f} | {s.get('air_max') and round(s['air_max']) or ''} |"
+          for s in sims]
+    L += ["", "## Geometry", ""] + [f"- {k}: {v:.3g}" for k, v in geo.items()]
+    (OUT / "results.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
+def agg(per):
+    return {k: (max if k in ("air_max", "tube_idle_max") else statistics.fmean)([p[k] for p in per]) for k in per[0]}
+
+
+if __name__ == "__main__":
+    main()
