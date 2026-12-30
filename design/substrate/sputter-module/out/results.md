@@ -60,6 +60,8 @@ Parts $104,836 to $145,986, against $136,724 to $181,374 for the e-beam module (
 
 ## Geometry
 
+- spread_pct_by_offset_mm: 0: 0.75, 3: 1.1, 5: 1.5
+- nm_per_s_of_shutter_delay: 1 nm Fe at 20 W: 0.0095, 4 nm Fe at 50 W: 0.024, 8 nm Fe at 100 W: 0.047
 - rate_A_s_20W: 0.0949
 - target_life_1nm_exposures: 807
 - argon_sccm_upper: 41.1

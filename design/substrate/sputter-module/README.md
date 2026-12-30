@@ -59,6 +59,17 @@ the 24 mm opening. The crystal monitor sets the dose. A bare witness in each bat
 0.09 A/s at 20 W, scaled from the MAK manual's copper rate and iron's relative rate. One target lasts roughly 800
 exposures of 1 nm if 20 % of it is used.
 
+**Rate control:** deposition is slow enough to stop on a measurement. The crystal monitor watches the rate, the
+ellipsometer reads the iron on the coupon as it grows (section 5), and the shutter closes at the target. A shutter that
+closes 1 s late adds 0.009 nm at 20 W (1 nm film), 0.024 nm at 50 W (4 nm) and 0.047 nm at 100 W (8 nm), each about 1 % or
+less of the film. Slow drift from target wear is therefore corrected on every coupon and does not build up. Once the
+iron's optical constants are calibrated, the calibration, not the rate, limits the accuracy.
+
+**Uniformity across the coupon:** calculated, not measured. The film varies by 0.7 % over the 13 mm window with the coupon
+centered under the gun, 1.1 % if it sits 3 mm off, and 1.5 % at 5 mm. Gas scattering, a worn target and shadowing by the
+border mask are left out. The ellipsometer reads one spot, so it cannot see this. Commissioning should map one coupon at the
+center and four corners, at 1 and 8 nm, with a new target and again with a worn one.
+
 **No CAD yet.** The gun's fit in the top port, its clearance to the tray and the shutter's swing are not checked.
 
 ## 3. Time per coupon and pace
@@ -181,7 +192,26 @@ need the link. Costs and pace: [`options.py`](options.py), [`out/options.md`](ou
   iron (Oida et al. 2011, [doi:10.1063/1.3552306](https://doi.org/10.1063/1.3552306)).
 - **To keep it possible,** leave the port that faces the tube free.
 
-## 7. Open points
+## 7. Compared with depositing iron from solution (ultrasonic spray)
+
+An ultrasonic nozzle sprays an iron salt solution, which is dried and heated. No source was found that measured the
+uniformity of ultrasonic-sprayed iron for forests, so this compares the methods, not a specific tool.
+
+| | Sputtering (this module) | Ultrasonic spray |
+|---|---|---|
+| Grows forests | yes (section 1) | likely: yes from spray-gun iron chloride on alumina (Gohier et al. 2012, [doi:10.1016/j.apsusc.2012.02.115](https://doi.org/10.1016/j.apsusc.2012.02.115), abstract only) and from iron and aluminum nitrates (Roussey et al. 2019, [open copy](https://hal.archives-ouvertes.fr/hal-02133685/file/S0921510719301229.pdf)) |
+| Metallic iron measured before air (REQ-205) | yes | **no.** The deposit is a salt, then an oxide or hydroxide. Roussey et al. saw no metallic iron after drying (XPS). Metal would appear only on reduction in hot hydrogen, when a film also breaks into particles |
+| Amount of iron | read on each coupon and stopped at the target | set by concentration, flow and passes; needs a separate check such as XRF or RBS |
+| Uniformity | about 1 % calculated | depends on wetting and drying; to be measured |
+| Mixed catalysts (Fe with Ni, Co and others) | one target per composition, or a second gun | **its main advantage:** composition can change from coupon to coupon |
+| Equipment | vacuum module | no vacuum, but solvent vapor, a drying and heating step, and cleaning between solutions |
+| Patterned alumina | works | wetting may differ on and off the pattern |
+
+**Proposal:** keep sputtering for the base module, because spray cannot meet REQ-205. Spray suits a later study of mixed
+catalysts. Coupons sprayed outside the instrument could go straight into the tube, with no change to this module. A first
+test would be sprayed and sputtered iron of equal amount per area, grown side by side.
+
+## 8. Open points
 
 1. Is fixed alumina right for the first build? REQ-201 now asks for both films per coupon, and would change to iron only.
 2. Does scattered iron reach the neighboring coupons in the tray? A witness beside the opening would show it.

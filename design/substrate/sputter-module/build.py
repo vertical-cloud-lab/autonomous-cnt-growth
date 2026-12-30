@@ -170,7 +170,13 @@ def main():
     ar_sccm = 2e-3 * 260 / 760 * 1000 * 60            # 2 mTorr at the turbo's 260 l/s
     corner = math.hypot(6.5, 6.5)
     falloff = 1 - (1 + (corner / THROW_MM) ** 2) ** -2
-    geo = dict(rate_A_s_20W=RATE_200W * 0.1, target_life_1nm_exposures=life, argon_sccm_upper=ar_sccm,
+    shape = lambda r: (1 + (r / THROW_MM) ** 2) ** -2   # noqa: E731  same source model, coupon center off the gun's axis
+    spread = {}
+    for off in (0.0, 3.0, 5.0):
+        v = [shape(math.hypot(x + off, y)) for x in (-6.5, 0, 6.5) for y in (-6.5, 0, 6.5)]
+        spread[f"{off:g}"] = 100 * (max(v) - min(v)) / max(v)
+    late = {k: RATE_200W * w / 200 / 10 for k, (_, w) in FILMS.items()}
+    geo = dict(spread_pct_by_offset_mm=spread, nm_per_s_of_shutter_delay=late, rate_A_s_20W=RATE_200W * 0.1, target_life_1nm_exposures=life, argon_sccm_upper=ar_sccm,
                corner_falloff_pct=100 * falloff, mask_blur_um_at_0p1mm_gap=0.1 * 20 / THROW_MM * 1000)
     res = dict(ebeam_usd=eb, sputter_usd=tot, saving_usd=saves, request_with_hot_wall=req,
                over_line_high=req[1] - 1.4e6, times=times, schedule=sims, geometry=geo)
@@ -190,7 +196,9 @@ def main():
     L += [f"| {tube[s['speed']]} | {s['case']} | {s['film']} | {s['pump']} | {s['coupons'] or ''} | "
           f"{s['runs_per_day']:.1f} | {s['tube_idle_mean']:.1f} | {s.get('air_max') and round(s['air_max']) or ''} |"
           for s in sims]
-    L += ["", "## Geometry", ""] + [f"- {k}: {v:.3g}" for k, v in geo.items()]
+    L += ["", "## Geometry", ""] + [
+        f"- {k}: " + (", ".join(f"{a}: {b:.2g}" for a, b in v.items()) if isinstance(v, dict) else f"{v:.3g}")
+        for k, v in geo.items()]
     (OUT / "results.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

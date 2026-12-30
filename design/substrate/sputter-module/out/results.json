@@ -635,6 +635,16 @@
   }
  ],
  "geometry": {
+  "spread_pct_by_offset_mm": {
+   "0": 0.7469009404729055,
+   "3": 1.0883733162427034,
+   "5": 1.513556986323493
+  },
+  "nm_per_s_of_shutter_delay": {
+   "1 nm Fe at 20 W": 0.0094864,
+   "4 nm Fe at 50 W": 0.023716,
+   "8 nm Fe at 100 W": 0.047432
+  },
   "rate_A_s_20W": 0.094864,
   "target_life_1nm_exposures": 806.6666666666666,
   "argon_sccm_upper": 41.05263157894737,
