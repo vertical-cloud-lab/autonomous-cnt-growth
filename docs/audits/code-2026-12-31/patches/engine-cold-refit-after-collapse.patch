@@ -1,0 +1,64 @@
+# Finding Q (code audit 2026-12-31, issue 116), a proposal for the smallest change that fixes it.
+# simulation/campaign/engine.py, Model.update: every refit is warm-started from the last fit's hyperparameters. A fit
+# on a campaign's first two or three runs can send some lengthscales to 1e-4 (the comment above LS_FLOOR describes it).
+# When K(Z, Z) still factorizes, the issue-72 fix keeps that model as it is. Under such lengthscales the posterior off
+# the inducing points is the prior, so every candidate scores the same and the picks are arbitrary. Warm-started, the
+# gradient with respect to a collapsed lengthscale is about zero, so every later refit keeps it. At the twin's seed 1
+# (sparse_hybrid~s30sweeprp) the model stayed flat through 1,200 readings and 745 runs (606 of 619 decisions scored
+# their whole list as one value), while a cold fit on the same data was sound from 36 readings on
+# (docs/audits/code-2026-12-31/scripts/q_collapse.py, twin_flat_model.py).
+# Change: before a refit, measure the share of the prior variance the last model's features hold at a fixed Sobol set.
+# If it is under 1 %, the fit is collapsed: refit from a cold start and record ("cold", n, smallest lengthscale) in
+# FIX_LOG. A model whose features hold the variance is warm-started exactly as before, and the check draws no random
+# numbers, so rows whose fits never collapsed don't change. (All 16 stand-in seeds start healthy:
+# scripts/standin_first_fit.py.) A lengthscale prior (BoTorch's dim-scaled LogNormal), or no fit before seven runs as
+# in the stand-in, would also prevent the collapse; both are method choices left open.
+# Rows it changes: twin sparse arms at the seeds whose first fit collapses (seeds 1 and 8 of 16 checked, with no
+# decision window); the stand-in's rows don't change.
+# Test: twin/tests/test_audit_2026_12_31.py::test_a_collapsed_first_fit_does_not_persist (expected failure until applied).
+--- a/simulation/campaign/engine.py
++++ b/simulation/campaign/engine.py
+@@ -62,6 +62,10 @@
+ # ran before are unchanged (twin/tests/test_sparse_cholesky.py).
+ LS_FLOOR = 1e-2
+ JITTER_RETRY = (1e-5, 1e-4, 1e-3)
++# Code audit 2026-12-31 (issue 116): a model whose features hold less than this share of the prior variance at a typical
++# new run (``prior_share``) has collapsed; the next refit starts cold instead of from its hyperparameters.
++COLLAPSE_SHARE = 0.01
++_SHARE_REF = {}
+ FIX_LOG = []   # every time the fix acts in this process: ("floor", n readings, smallest lengthscale before) or ("jitter", value)
+ POLICIES = ["sobol", "grid", "qnipv", "qnipv_cost", "ucb", "ei", "hybrid"]
+ SEARCHES = ("optimize", "list")   # acquisition search: each pick optimized (default), or the old fixed list
+@@ -163,6 +167,18 @@
+     noise = model.likelihood.noise.detach().item() * sd.item() ** 2
+     mean = model.mean_module.constant.detach().item() * sd.item() + mu.item()
+     return ls.numpy(), os_, noise, mean
++
++
++def prior_share(gp):
++    """Median over a fixed Sobol set of the unit cube of |phi(u)|^2 / os: the share of the prior variance the inducing
++    features hold at a typical new run. About 1 for a sound fit; about 0 when collapsed lengthscales leave the posterior
++    equal to the prior everywhere off the inducing points. Draws no random numbers."""
++    d = int(gp.Z.shape[1])
++    if d not in _SHARE_REF:
++        _SHARE_REF[d] = qmc.Sobol(d, scramble=True, seed=20261231).random(256)
++    with torch.no_grad():
++        F = gp.feat(torch.as_tensor(_SHARE_REF[d], dtype=gp.Z.dtype))
++        return float(torch.median((F * F).sum(-1)) / gp.os)
+ 
+ 
+ def build_sparse(hyp, Z, X, y, seed):
+@@ -404,7 +420,12 @@
+         if first or sched or due or self.force:
+             t0 = time.time()
+             idx = self._fit_idx(y)
+-            self.hyp = fit_hypers(U[idx], y[idx], self.seed + n, warm=self.hyp)
++            warm = self.hyp
++            if warm is not None and self.gp is not None and prior_share(self.gp) < COLLAPSE_SHARE:
++                # the last fit collapsed: warm-started, its lengthscales would stay collapsed (code audit 2026-12-31)
++                FIX_LOG.append(("cold", int(n), float(np.min(warm[0]))))
++                warm = None
++            self.hyp = fit_hypers(U[idx], y[idx], self.seed + n, warm=warm)
+             if self.inducing == "top":
+                 Z = choose_inducing_top(U, y, self.m, self.rng)
+             else:

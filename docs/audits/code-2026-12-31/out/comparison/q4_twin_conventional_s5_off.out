@@ -1,0 +1,4 @@
+seed 5, fill off, 1 year(s): ready day 84.82, forests grown 378, tested 188, fill runs proposed 0 [3 s]
+  sweeps closed 37; sweeps whose runs were all found by _close_sweep: 1; none found: 1; baseline moved in 2
+  runs found per closed sweep (planned 10): [10, 2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  best tested recipe (truth-judged): 2.1 % of the maximum, last improved on day 89; improvements: [(86, 0.4), (87, 0.6), (87, 0.9), (88, 1.4), (89, 2.1)]

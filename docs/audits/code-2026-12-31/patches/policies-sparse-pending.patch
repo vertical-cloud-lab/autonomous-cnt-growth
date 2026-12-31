@@ -1,0 +1,48 @@
+# Finding O2 (code audit 2026-12-31, issue 116). twin/policies.py, SparseArm: (1) the initial design was indexed by the
+# runs that had landed, so a facility that asks again before the first results are back got the same recipes again
+# (seed 0 of sparse_hybrid~s30sweeprp: 124 requests over the first ten days, 10 distinct recipes). Count the rows
+# handed out instead, then fill with space-filling runs, as GPArm._first does. (2) The arm never read inflight(), so
+# runs asked for and not yet landed were invisible to the next decision: with the facility's queue of two a cell, 66 %
+# of seed 0's EI picks were within 0.01 (unit cube) of a request still open. Condition the search on them as earlier
+# picks of the batch: their stripes shrink the variance and, with ``repel`` (the stall study's rp, s30rp, s30sweeprp),
+# their neighborhood is penalized. GPArm already conditions on its pending runs.
+# Caveat, a method question left open: for plain sparse_ei (no repel) the leftover variance, 99 % of the variance at a
+# log-EI pick, is not reduced by conditioning, so EI can still re-pick an open recipe; repel or leftover=False covers it.
+# The list path (acq_search="list", engine.greedy_batch) is left as it was.
+# Rows it changes: every twin sparse arm (sparse_*) run in the facility. Not run here: no published row was remade.
+# Tests: twin/tests/test_audit_2026_12_31.py::test_sparse_arm_initial_design_is_not_repeated and
+# ::test_sparse_arm_conditions_on_runs_in_flight (expected failures until applied).
+--- a/twin/policies.py
++++ b/twin/policies.py
+@@ -1481,8 +1481,17 @@
+ 
+     def _propose(self, n):
+         if self.data.n_runs < 7 and len(self.data.get("yend")) < 2 * S.N_STRIPES:
+-            return self.init[self.data.n_runs:self.data.n_runs + n], _info(min(n, 7 - self.data.n_runs),
+-                                                                             "common initial design")
++            # the common initial design counted by the rows already handed out, then space-filling while the first
++            # results come back (as GPArm._first does); indexed by the runs that had landed, a facility that asks
++            # again before the first results are back got the same recipes again (code audit 2026-12-31, issue 116)
++            given = getattr(self, "_init_given", 0)
++            U = list(self.init[given:given + n])
++            self._init_given = given + len(U)
++            info = _info(len(U), "common initial design")
++            if len(U) < n:
++                U += list(self.sobol(n - len(U)))
++                info += _info(n - len(info), "space-filling while the first results come back")
++            return np.array(U, float).reshape(-1, D), info
+         self._update()
+         kind = self.kind
+         if kind == "hybrid":
+@@ -1557,6 +1566,11 @@
+         gradients through the inducing-point features."""
+         sc = A.SparseRun(self.model.gp, kind, Uref=self.ref, best=best,
+                          **({} if self.repel is None or kind not in ("ei", "nei") else dict(repel=self.repel)))
++        # runs asked for whose results have not landed: condition on them as earlier picks of this batch (their
++        # stripes shrink the variance and ``repel`` penalizes their neighborhood), as GPArm does with its pending
++        # points; without this the arm re-picked recipes still in flight (code audit 2026-12-31, issue 116)
++        for u_p in self.inflight():
++            sc.add(u_p)
+         lotu = self._lot_units() if self.lots else None
+         picks, vals, recs, v_raws, taken = [], [], [], [], set()
+         for _ in range(min(n, len(Uc))):

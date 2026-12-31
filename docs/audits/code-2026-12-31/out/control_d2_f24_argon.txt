@@ -1,0 +1,7 @@
+[PURGE+30] exit=1 fault=F24 TUBE_PRESSURE_TRIP
+   after the safe stop: purge_open=False  ar MFC setpoint=1000 sccm  ar flow into tube=1000 sccm  sim tube p=6.20 kPa (static)
+   last recorded: ar_sccm=999 tube_p_kPa=6.20 state=SAFE_STOP
+[GROW+30] exit=1 fault=F24 TUBE_PRESSURE_TRIP
+   after the safe stop: purge_open=False  ar MFC setpoint=1000 sccm  ar flow into tube=1000 sccm  sim tube p=6.20 kPa (static)
+   last recorded: ar_sccm=998 tube_p_kPa=6.21 state=SAFE_STOP
+faults.py F24 supervisor action: safe stop (flammable requests off, heater request off, inert purge stopped by the chain while PS-1 is tripped, water line closed, robot and indenter stopped whe

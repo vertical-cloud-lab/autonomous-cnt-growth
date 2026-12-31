@@ -1,0 +1,10 @@
+DEC-629, seed 2, one year: published (c0fa957 = 4f03218's code tree) and with the cold-refit patch only
+  field     fix, published  fix, Q patch   unchanged, pub.  unchanged, Q
+  rec               0.7457        0.7253            0.6735        0.5745
+  tested            0.7693        0.9421            0.6721        0.6354
+  rmse              0.7205        0.8766            0.5262        0.4973
+  cover90           0.5938        0.6523            0.6992        0.7734
+  results             3531          3533              3994          3991
+  fits                5942          5890              7256          7416
+  engine fix log: fix [('cold', 123)], unchanged [('cold', 123)]
+The fix's lead in the recommended recipe: +7.2 points published, +15.1 with the cold-refit patch

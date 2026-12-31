@@ -1,0 +1,6 @@
+byuA-1200sccm-750C-medium            quartz outer at O-ring end   54.5 C, gas bulk  128.8 C; heat into coupling bore (run 2 BC)  3.02 W (+KF gap 0.11 W); gas bulk at tube outlet  42.1 C
+byuA-1200sccm-750C-fine              quartz outer at O-ring end   54.3 C, gas bulk  128.5 C; heat into coupling bore (run 2 BC)  3.02 W (+KF gap 0.12 W); gas bulk at tube outlet  40.7 C
+byuA-1200sccm-1000C-medium           quartz outer at O-ring end   62.1 C, gas bulk  154.3 C; heat into coupling bore (run 2 BC)  3.91 W (+KF gap 0.14 W); gas bulk at tube outlet  43.4 C
+byuA-1200sccm-750C-medium-gcap07     quartz outer at O-ring end   59.6 C, gas bulk  146.0 C; heat into coupling bore (run 2 BC)  3.62 W (+KF gap 0.13 W); gas bulk at tube outlet  43.0 C
+coupled model preheater-on BC: 750 C gas + black 750 C disc at x = -208.6 mm (the O-ring end)
+  black 750 C inlet disc radiates 20.5 W into the bore; gas enthalpy above 42 C: 29.3 W (cp 2700 J/kg K assumed)

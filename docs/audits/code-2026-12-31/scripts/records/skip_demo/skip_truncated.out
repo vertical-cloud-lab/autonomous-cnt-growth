@@ -1,0 +1,2 @@
+run_fix.one -> ('/tmp/audit/records/r2/skip_demo/rows/s30_sweep_rp_y10_s3.json', 'skip')
+summarize exit 1 | json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 62 (char 61)

@@ -1,0 +1,4 @@
+# python scripts/sparse_pending.py  (runner, 2026-12-31): 140 runs on the virtual lab (fast models), then three asks of 2 runs with nothing landing between them
+sparse_qnipv  in flight seen by the arm at the 3rd ask: 6 runs; nearest other pick (Chebyshev, unit cube) per pick: [0.009, 0.288, 0.009, 0.354, 0.076, 0.288]
+sparse_ei     in flight seen by the arm at the 3rd ask: 6 runs; nearest other pick (Chebyshev, unit cube) per pick: [0.0, 0.001, 0.001, 0.001, 0.0, 0.0]
+qnipv         in flight seen by the arm at the 3rd ask: 6 runs; nearest other pick (Chebyshev, unit cube) per pick: [0.708, 0.635, 0.713, 0.687, 0.635, 0.687]

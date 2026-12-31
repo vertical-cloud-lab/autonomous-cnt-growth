@@ -1,0 +1,32 @@
+# Finding O1 (code audit 2026-12-31, issue 116). twin/policies.py, SparseArm._search_sparse: search on the list's values
+# divided by their largest |value|, as simulation/campaign/engine.py search_batch has done since 2026-12-25. qNIPV's
+# variance removed falls under L-BFGS-B's gradient tolerance (1e-5) once the model holds about a thousand runs, and
+# unscaled the optimizer stopped at its starts: at 15,030 readings it ran 0 iterations and the pick was the list's best,
+# while scaled it ran 48 to 62 iterations and found picks worth 1.8 to 3.4 times the list's best
+# (docs/audits/code-2026-12-31/scripts/qnipv_scale.py). The scale doesn't change which run is best. For log EI and UCB
+# (values of order 1 to 700) it changes only where L-BFGS-B stops, as in the engine.
+# Rows it changes: every twin sparse arm in its qNIPV phase (sparse_qnipv, sparse_qnipv_cost, sparse_hybrid before
+# its switch); the picks move from about 1,000 runs on. Not run here: no published row was remade.
+# Test: twin/tests/test_audit_2026_12_31.py::test_sparse_arm_optimizes_tiny_qnipv_values (expected failure until applied).
+--- a/twin/policies.py
++++ b/twin/policies.py
+@@ -1562,7 +1562,18 @@
+         for _ in range(min(n, len(Uc))):
+             with torch.no_grad():
+                 v_raw = sc.score(torch.as_tensor(Uc)).numpy()
+-            u, val, rec = A.optimize_pick(sc.score, Uc, v_raw, self.box, lotu, self.search_cfg, "autograd", taken)
++            # The search runs on the values divided by the list's largest |value| (engine.search_batch does the same):
++            # unscaled, qNIPV's tiny values stopped L-BFGS-B at its starts past about a thousand runs (code audit
++            # 2026-12-31, issue 116). The scale doesn't change which run is best.
++            fin = np.isfinite(v_raw)
++            scale = float(np.max(np.abs(v_raw[fin]))) if fin.any() else 1.0
++            scale = scale if scale > 0 else 1.0
++            u, val, rec = A.optimize_pick(lambda U, s=scale: sc.score(U) / s, Uc, v_raw / scale, self.box, lotu,
++                                          self.search_cfg, "autograd", taken)
++            val *= scale
++            rec.update(value=rec["value"] * scale, raw_best=rec["raw_best"] * scale, scale=scale,
++                       start_values=[None if x is None else x * scale for x in rec["start_values"]],
++                       end_values=[x * scale for x in rec["end_values"]])
+             if rec["src"] == "raw":
+                 taken.add(rec["raw_best_row"])
+             sc.add(u)

@@ -1,0 +1,28 @@
+# Finding N2 (code audit 2026-12-31, issue 116). twin/acqopt.py, SparseRun._nei: the softplus that is meant to keep a
+# gradient where every draw is below the incumbent was taken in linear space and then logged, so it underflowed to the
+# 1e-300 floor (log -690.8, zero gradient) once every draw was about 0.75 (ln units) below the incumbent: 858 to 978 of
+# a 1,024-run Sobol list sat on that one value (docs/audits/code-2026-12-31/scripts/nei_flat.py), while plain log EI
+# told the same runs apart. Take it in log space with BoTorch's log_softplus and logmeanexp (what qLogNEI uses). Where
+# the old value was above the floor the new one is the same to round-off.
+# Rows it changes: the stall study's `nei` variant (4 screened rows; 16 in twin/orc/STALL_PLAN.md), wherever a start
+# or the list sat on the floor. Not run here.
+# Test: twin/tests/test_audit_2026_12_31.py::test_noisy_ei_keeps_a_gradient_far_below_the_incumbent (expected failure).
+--- a/twin/acqopt.py
++++ b/twin/acqopt.py
+@@ -566,10 +566,13 @@
+         m = torch.cat([mu, self.mu_b.expand(b, nb)], 1)                                   # (b, q + nb)
+         f = m[:, None, :] + self.Zmc[None] @ L.transpose(1, 2)                            # (b, S, q + nb)
+         imp = f[..., :q].max(-1).values - f[..., q:].max(-1).values                       # (b, S)
+-        # a softplus with a small temperature keeps a gradient where every draw is below the incumbent (qLogNEI's idea)
++        # a softplus with a small temperature keeps a gradient where every draw is below the incumbent (qLogNEI's
++        # idea), taken in log space with BoTorch's log_softplus and logmeanexp as qLogNEI does: in linear space it fell
++        # to the 1e-300 floor, with no gradient, once every draw was about 0.75 below the incumbent (code audit
++        # 2026-12-31, issue 116). Above that floor the value is the same.
++        from botorch.utils.safe_math import log_softplus, logmeanexp
+         tau = 1e-3
+-        ei = (tau * torch.nn.functional.softplus(imp / tau)).mean(1)
+-        return torch.log(ei.clamp(min=1e-300))
++        return logmeanexp(log_softplus(imp, tau=tau), dim=1)
+ 
+     def add(self, U_pick):
+         """Condition the variance on a picked run's three stripes (the engine's rank-3 update)."""

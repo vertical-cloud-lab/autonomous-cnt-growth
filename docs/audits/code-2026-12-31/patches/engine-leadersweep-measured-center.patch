@@ -1,0 +1,94 @@
+# Finding J (code audit 2026-12-31, issue 116). simulation/campaign/engine.py, LeaderSweep(center="measured"):
+# credit every returned run to the sweep it belongs to and move that sweep's input of the center when all its runs are
+# back. Leader mode hands out the same runs as before (checked: 916 runs over 60 decisions identical), so rows made
+# with center="leader" (s30_sweep_rp, the twin's s30sweeprp) do not change. Rows made with center="measured" do.
+# Test: twin/tests/test_audit_2026_12_31.py::test_measured_sweep_moves_every_input (expected failure until applied).
+--- a/simulation/campaign/engine.py
++++ b/simulation/campaign/engine.py
+@@ -287,10 +287,14 @@
+         self.center_mode, self.first = center, first
+         self.k = 0
+         self.passes = 0
+-        self.queue = []
++        self.queue = []          # (sweep number, recipe) still to hand out
+         self.c = None
+-        self.cur = None          # (input, levels)
+-        self.got = []
++        self.cur = None          # (input, levels) of the sweep being handed out
++        self.got = []            # the open sweeps' readings, kept for the record
++        self.open = {}           # sweep number -> its input, levels, readings and rows not yet back
++        self.out = []            # (sweep number, recipe) of every run handed out and not yet reported, in order
++        self.n_sweeps = 0
++        self.last_take = 0
+ 
+     def _start(self, leader_u):
+         i = self.free[self.k % len(self.free)]
+@@ -304,9 +308,12 @@
+                                             0, 1), 6))
+         U = np.repeat(self.c[None], len(lv), axis=0)
+         U[:, i] = lv
+-        self.queue = list(U)
++        sid = self.n_sweeps
++        self.n_sweeps += 1
++        self.queue = [(sid, u) for u in U]
++        self.open[sid] = dict(i=i, lv=lv, got=[], left=len(lv))
+         self.cur = (i, lv)
+-        self.got = []
++        self.got = self.open[sid]["got"]
+         self.k += 1
+         if self.k % len(self.free) == 0:
+             self.passes += 1
+@@ -316,25 +323,42 @@
+         while len(out) < n:
+             if not self.queue:
+                 self._start(leader_u)
+-            out.append(self.queue.pop(0))
++            sid, u = self.queue.pop(0)
++            self.out.append((sid, u))
++            out.append(u)
++        self.last_take = len(out)
+         return np.array(out)
+ 
+     def update(self, U, y):
+-        """Measured ln(H + 1) of the sweep runs' middle stripes (nan for a lost run); moves the center (measured
+-        mode) once the current input's levels are all back."""
+-        if self.cur is None:
++        """Measured ln(H + 1) of the sweep runs' middle stripes (nan for a lost run): the runs ``take`` handed out,
++        each ``len(U) / n`` times in a row when the caller replicates the ``n`` runs of the last ``take``. Every
++        reading is credited to the sweep its run belongs to (the run is found by its recipe, else taken as the oldest
++        one still out), and a sweep moves its input of the center (measured mode) once all its runs are back.
++        (Before the code audit of 2026-12-31, issue 116, the readings went to whichever sweep ``take`` had reached,
++        and the center moved only when a sweep ended on the last run of a decision: with 14 or 28 sweep runs a
++        decision it never moved.)"""
++        if self.cur is None or not len(U):
+             return
+-        i, lv = self.cur
+-        for u, v in zip(U, y):
+-            self.got.append((float(u[i]), v))
+-        if self.center_mode == "measured" and len(self.got) >= len(lv) and not self.queue:
++        rep = max(1, len(U) // max(1, self.last_take))
++        for a in range(0, len(U), rep):
++            if not self.out:
++                break
++            j = next((j for j, (_, u0) in enumerate(self.out) if np.array_equal(u0, U[a])), 0)
++            s = self.open[self.out.pop(j)[0]]
++            for u, v in zip(U[a:a + rep], y[a:a + rep]):
++                s["got"].append((float(u[s["i"]]), v))
++            s["left"] -= 1
++        for sid in [k for k, s in self.open.items() if s["left"] == 0]:
++            s = self.open.pop(sid)
++            if self.center_mode != "measured":
++                continue
+             best, bv = None, -np.inf
+-            for x in lv:
+-                vals = [v for a, v in self.got if abs(a - x) < 1e-9 and np.isfinite(v)]
++            for x in s["lv"]:
++                vals = [v for a, v in s["got"] if abs(a - x) < 1e-9 and np.isfinite(v)]
+                 if vals and np.mean(vals) > bv:
+                     best, bv = x, float(np.mean(vals))
+             if best is not None:
+-                self.c[i] = best
++                self.c[s["i"]] = best
+ 
+ 
+ # ------------------------------------------------------------------ a model that refits on a schedule

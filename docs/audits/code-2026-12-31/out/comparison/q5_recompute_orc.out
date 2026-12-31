@@ -1,0 +1,124 @@
+seeds per arm: {'cell_new': 16, 'cell_old': 16, 'cell_random': 16, 'cell_sweeps': 16, 'furn': 16, 'furn_w': 16, 'furn_bo_new': 16, 'furn_bo_old': 16}
+horizons: {'cell_new': [3652.5], 'cell_old': [3652.5], 'cell_random': [3652.5], 'cell_sweeps': [1826.25], 'furn': [3652.5], 'furn_w': [3652.5], 'furn_bo_new': [1826.25], 'furn_bo_old': [1826.25]}
+H_max values in the rows: [2531.5288281672583]
+python/numpy/torch/botorch versions in the rows: [('3.14.4', '2.5.5', '2.15.0+cpu', '0.18.1')]
+keys naming a commit or machine in a row: []
+
+== (1) best recipe (recommended), share of the maximum, median (q25 to q75) ==
+year  1 (day 365.25) cell_new     median  82.5  IQR  79.3 to  85.5  mean  81.7  min  71.3 max  88.0
+year  1 (day 365.25) cell_old     median  86.2  IQR  84.3 to  87.2  mean  85.3  min  78.9 max  89.1
+year  1 (day 365.25) cell_random  median  51.7  IQR  41.7 to  60.8  mean  51.3  min  28.8 max  76.8
+year  1 (day 365.25) cell_sweeps  median  86.1  IQR  84.2 to  87.6  mean  86.4  min  78.4 max  96.0
+year  1 (day 365.25) furn         median  14.9  IQR  14.7 to  15.1  mean  14.8  min  13.5 max  15.3
+year  1 (day 365.25) furn_w       median  93.5  IQR  90.0 to  94.7  mean  91.9  min  79.0 max  97.8
+year  5 (day 1826.25) cell_new     median  87.2  IQR  86.0 to  87.8  mean  86.7  min  83.0 max  88.5
+year  5 (day 1826.25) cell_old     median  88.5  IQR  88.0 to  88.8  mean  89.4  min  87.2 max  96.3
+year  5 (day 1826.25) cell_random  median  53.0  IQR  50.0 to  67.5  mean  58.0  min  46.6 max  81.6
+year  5 (day 1826.25) cell_sweeps  median  87.9  IQR  85.0 to  90.6  mean  86.1  min  62.4 max  97.7
+year  5 (day 1826.25) furn         median  15.0  IQR  14.8 to  15.1  mean  14.8  min  12.0 max  15.3
+year  5 (day 1826.25) furn_w       median  96.3  IQR  94.3 to  97.1  mean  95.7  min  90.9 max  98.3
+year 10 (day 3652.50) cell_new     median  87.3  IQR  86.7 to  88.0  mean  86.4  min  74.0 max  89.0
+year 10 (day 3652.50) cell_old     median  88.0  IQR  87.8 to  89.5  mean  89.7  min  85.9 max  98.4
+year 10 (day 3652.50) cell_random  median  52.7  IQR  50.9 to  61.7  mean  56.3  min  31.9 max  81.6
+year 10 (day 3652.50) furn         median  15.1  IQR  14.8 to  15.2  mean  14.9  min  12.7 max  15.4
+year 10 (day 3652.50) furn_w       median  96.4  IQR  94.2 to  97.4  mean  95.5  min  89.9 max  98.8
+paired year 5: cell_new - cell_old: mean -2.7 [-4.5, -1.2] (generator seed 0); [-4.4, -1.2] (another seed); 1 of 16 better
+paired year 5: cell_new - furn_w: mean -9.0 [-10.2, -7.8] (generator seed 0); [-10.2, -7.8] (another seed); 0 of 16 better
+paired year 5: cell_old - furn_w: mean -6.3 [-7.6, -4.9] (generator seed 0); [-7.6, -4.9] (another seed); 0 of 16 better
+paired year 5: cell_new - cell_random: mean +28.7 [+23.8, +33.4] (generator seed 0); [+23.7, +33.5] (another seed); 16 of 16 better
+paired year 10: cell_new - cell_old: mean -3.3 [-5.7, -1.2] (generator seed 0); [-5.8, -1.2] (another seed); 4 of 16 better
+paired year 10: cell_new - furn_w: mean -9.0 [-10.6, -7.6] (generator seed 0); [-10.6, -7.6] (another seed); 0 of 16 better
+paired year 10: cell_old - furn_w: mean -5.7 [-8.0, -3.3] (generator seed 0); [-8.0, -3.2] (another seed); 3 of 16 better
+paired year 10: cell_new - cell_random: mean +30.1 [+24.6, +35.7] (generator seed 0); [+24.5, +35.7] (another seed); 16 of 16 better
+
+== (2) seeds within 5 % of the maximum: first crossing (the published count) against the value held ==
+cell_new     horizon 10.0 y: ever within 5 % (first crossing)  0 of 16; within 5 % at the horizon  0; within 5 % through the whole last year  0; first/last crossing day None/None; median share of the time after its first crossing that a seed stays within 5 %: nan
+cell_old     horizon 10.0 y: ever within 5 % (first crossing)  6 of 16; within 5 % at the horizon  3; within 5 % through the whole last year  2; first/last crossing day 1326.073/2565.629; median share of the time after its first crossing that a seed stays within 5 %: 0.67
+      seed  2: first crossing day   1807.7, value at the horizon  98.4 %, the row's own hits {'5': 1807.683, '2': 2222.788}
+      seed  5: first crossing day   2565.6, value at the horizon  97.3 %, the row's own hits {'5': 2565.629, '2': 2881.589}
+      seed  6: first crossing day   1326.1, value at the horizon  86.1 %, the row's own hits {'5': 1326.073, '2': 2424.052}
+      seed  8: first crossing day   2490.8, value at the horizon  96.4 %, the row's own hits {'5': 2490.82}
+      seed  9: first crossing day   1612.2, value at the horizon  89.8 %, the row's own hits {'5': 1612.201}
+      seed 10: first crossing day   2189.7, value at the horizon  88.0 %, the row's own hits {'5': 2189.745, '2': 2288.463}
+cell_random  horizon 10.0 y: ever within 5 % (first crossing)  0 of 16; within 5 % at the horizon  0; within 5 % through the whole last year  0; first/last crossing day None/None; median share of the time after its first crossing that a seed stays within 5 %: nan
+cell_sweeps  horizon  5.0 y: ever within 5 % (first crossing)  7 of 16; within 5 % at the horizon  3; within 5 % through the whole last year  0; first/last crossing day 194.794/1620.838; median share of the time after its first crossing that a seed stays within 5 %: 0.33
+      seed  1: first crossing day    301.9, value at the horizon  82.5 %, the row's own hits {'5': 301.938}
+      seed  2: first crossing day    878.5, value at the horizon  97.7 %, the row's own hits {'5': 878.45}
+      seed  5: first crossing day   1620.8, value at the horizon  96.4 %, the row's own hits {'5': 1620.838}
+      seed  7: first crossing day    865.3, value at the horizon  62.9 %, the row's own hits {'5': 865.269}
+      seed  9: first crossing day    194.8, value at the horizon  86.7 %, the row's own hits {'5': 194.794, '2': 1380.655}
+      seed 14: first crossing day    613.7, value at the horizon  62.4 %, the row's own hits {'5': 613.724}
+      seed 15: first crossing day   1368.1, value at the horizon  95.4 %, the row's own hits {'5': 1368.14, '2': 1398.687}
+furn         horizon 10.0 y: ever within 5 % (first crossing)  0 of 16; within 5 % at the horizon  0; within 5 % through the whole last year  0; first/last crossing day None/None; median share of the time after its first crossing that a seed stays within 5 %: nan
+furn_w       horizon 10.0 y: ever within 5 % (first crossing) 14 of 16; within 5 % at the horizon 10; within 5 % through the whole last year 10; first/last crossing day 160.0/1570.0; median share of the time after its first crossing that a seed stays within 5 %: 0.75
+      seed  0: first crossing day   1003.0, value at the horizon  96.8 %, the row's own hits {'5': 1003.0}
+      seed  2: first crossing day    364.0, value at the horizon  96.5 %, the row's own hits {'5': 364.0}
+      seed  4: first crossing day    358.0, value at the horizon  97.6 %, the row's own hits {'5': 358.0, '2': 1604.0}
+      seed  5: first crossing day    660.0, value at the horizon  94.7 %, the row's own hits {'5': 660.0}
+      seed  6: first crossing day    196.0, value at the horizon  98.2 %, the row's own hits {'5': 196.0, '2': 1108.0}
+      seed  7: first crossing day    517.0, value at the horizon  95.8 %, the row's own hits {'5': 517.0}
+      seed  8: first crossing day    811.0, value at the horizon  92.6 %, the row's own hits {'5': 811.0}
+      seed  9: first crossing day    588.0, value at the horizon  97.3 %, the row's own hits {'5': 588.0}
+      seed 10: first crossing day   1004.0, value at the horizon  98.8 %, the row's own hits {'5': 1004.0, '2': 3165.0}
+      seed 11: first crossing day    163.0, value at the horizon  91.2 %, the row's own hits {'5': 163.0, '2': 170.0}
+      seed 12: first crossing day   1570.0, value at the horizon  92.2 %, the row's own hits {'5': 1570.0}
+      seed 13: first crossing day    160.0, value at the horizon  96.6 %, the row's own hits {'5': 160.0}
+      seed 14: first crossing day    980.0, value at the horizon  97.9 %, the row's own hits {'5': 980.0, '2': 1380.0}
+      seed 15: first crossing day    415.0, value at the horizon  96.2 %, the row's own hits {'5': 415.0}
+
+== (3) model error on held-out furnace recipes, 100 (exp(RMSE ln(H+1)) - 1), median (q25 to q75) ==
+year  1 cell_new     rmse_logH_furnace  n=16 (missing 0) median of %    68.8 (  60.4 to   76.9); % of the median RMSE    68.8; mean of %     69.8
+year  1 cell_new     rmse_logH          n=16 (missing 0) median of %    60.8 (  59.1 to   64.1); % of the median RMSE    60.8; mean of %     61.8
+year  1 cell_old     rmse_logH_furnace  n=16 (missing 0) median of %    51.3 (  47.8 to   57.5); % of the median RMSE    51.3; mean of %     53.9
+year  1 cell_old     rmse_logH          n=16 (missing 0) median of %    46.4 (  44.9 to   48.7); % of the median RMSE    46.4; mean of %     46.8
+year  1 cell_random  rmse_logH_furnace  n=16 (missing 0) median of %    39.4 (  37.7 to   43.6); % of the median RMSE    39.4; mean of %     40.2
+year  1 cell_random  rmse_logH          n=16 (missing 0) median of %    40.6 (  39.8 to   41.7); % of the median RMSE    40.6; mean of %     40.8
+year  1 furn         rmse_logH_furnace  n=16 (missing 0) median of %   154.8 ( 117.9 to  195.7); % of the median RMSE   154.6; mean of %    165.9
+year  1 furn         rmse_logH          n=16 (missing 0) median of %   328.1 ( 292.7 to  352.1); % of the median RMSE   328.1; mean of %    325.7
+year  1 furn_w       rmse_logH_furnace  n=16 (missing 0) median of %   179.0 ( 118.7 to  223.5); % of the median RMSE   178.8; mean of %    187.4
+year  1 furn_w       rmse_logH          n=16 (missing 0) median of %   378.2 ( 332.7 to  468.4); % of the median RMSE   378.2; mean of %    408.3
+year  1 furn_bo_new  rmse_logH_furnace  n=16 (missing 0) median of %    48.1 (  42.4 to  117.3); % of the median RMSE    48.1; mean of %    122.2
+year  1 furn_bo_new  rmse_logH          n=16 (missing 0) median of %   750.2 ( 618.1 to 1103.0); % of the median RMSE   747.6; mean of %   1325.9
+year  1 furn_bo_old  rmse_logH_furnace  n=16 (missing 0) median of %    35.1 (  33.1 to   39.1); % of the median RMSE    35.1; mean of %     38.6
+year  1 furn_bo_old  rmse_logH          n=16 (missing 0) median of %  1030.9 ( 607.5 to 4617.4); % of the median RMSE  1028.9; mean of % 1981400245863.1
+year  5 cell_new     rmse_logH_furnace  n=16 (missing 0) median of %    82.2 (  68.3 to   94.1); % of the median RMSE    82.2; mean of %     81.2
+year  5 cell_new     rmse_logH          n=16 (missing 0) median of %    69.0 (  66.0 to   73.8); % of the median RMSE    69.0; mean of %     70.0
+year  5 cell_old     rmse_logH_furnace  n=16 (missing 0) median of %    75.7 (  67.8 to   83.3); % of the median RMSE    75.7; mean of %     74.7
+year  5 cell_old     rmse_logH          n=16 (missing 0) median of %    59.5 (  52.3 to   63.7); % of the median RMSE    59.5; mean of %     57.9
+year  5 cell_random  rmse_logH_furnace  n=16 (missing 0) median of %    38.9 (  37.4 to   41.5); % of the median RMSE    38.9; mean of %     39.5
+year  5 cell_random  rmse_logH          n=16 (missing 0) median of %    39.5 (  38.4 to   40.9); % of the median RMSE    39.5; mean of %     39.6
+year  5 furn         rmse_logH_furnace  n=16 (missing 0) median of %   452.6 ( 235.4 to  695.3); % of the median RMSE   446.3; mean of %    518.0
+year  5 furn         rmse_logH          n=16 (missing 0) median of %   770.5 ( 440.9 to 1106.4); % of the median RMSE   770.4; mean of %    788.7
+year  5 furn_w       rmse_logH_furnace  n=16 (missing 0) median of %   319.4 ( 236.1 to  612.3); % of the median RMSE   319.4; mean of %    419.5
+year  5 furn_w       rmse_logH          n=16 (missing 0) median of %   595.2 ( 456.4 to 1444.7); % of the median RMSE   595.2; mean of %    868.7
+year  5 furn_bo_new  rmse_logH_furnace  n=16 (missing 0) median of %    50.5 (  46.9 to  111.7); % of the median RMSE    50.5; mean of %    110.3
+year  5 furn_bo_new  rmse_logH          n=16 (missing 0) median of %   872.7 ( 578.3 to 2529.0); % of the median RMSE   872.7; mean of %   2026.0
+year  5 furn_bo_old  rmse_logH_furnace  n=16 (missing 0) median of %    40.9 (  39.8 to   42.5); % of the median RMSE    40.9; mean of %     42.6
+year  5 furn_bo_old  rmse_logH          n=16 (missing 0) median of %   883.6 ( 591.5 to 1935.7); % of the median RMSE   883.0; mean of % 174005.9
+year 10 cell_new     rmse_logH_furnace  n=16 (missing 0) median of %    72.7 (  66.6 to   85.3); % of the median RMSE    72.6; mean of %     77.9
+year 10 cell_new     rmse_logH          n=16 (missing 0) median of %    76.8 (  71.9 to   82.4); % of the median RMSE    76.8; mean of %     78.7
+year 10 cell_old     rmse_logH_furnace  n=16 (missing 0) median of %    72.5 (  67.6 to   81.6); % of the median RMSE    72.5; mean of %     73.6
+year 10 cell_old     rmse_logH          n=16 (missing 0) median of %    62.7 (  59.3 to   72.8); % of the median RMSE    62.7; mean of %     67.5
+year 10 cell_random  rmse_logH_furnace  n=16 (missing 0) median of %    37.4 (  36.6 to   39.7); % of the median RMSE    37.4; mean of %     38.0
+year 10 cell_random  rmse_logH          n=16 (missing 0) median of %    37.6 (  36.9 to   38.8); % of the median RMSE    37.6; mean of %     38.0
+year 10 furn         rmse_logH_furnace  n=16 (missing 0) median of %   552.0 ( 369.9 to  665.8); % of the median RMSE   551.9; mean of %    629.0
+year 10 furn         rmse_logH          n=16 (missing 0) median of %   852.6 ( 561.4 to 1055.2); % of the median RMSE   851.6; mean of %    929.1
+year 10 furn_w       rmse_logH_furnace  n=16 (missing 0) median of %   390.0 ( 311.2 to  476.2); % of the median RMSE   389.8; mean of %    414.8
+year 10 furn_w       rmse_logH          n=16 (missing 0) median of %  1039.5 ( 575.4 to 1246.9); % of the median RMSE  1030.6; mean of %    981.9
+paired year 1 cell_new - cell_old rmse_logH_furnace: +15.921 [+8.894, +23.609] over 16 seeds
+paired year 1 cell_new - cell_old rmse_logH: +15.036 [+12.679, +17.632] over 16 seeds
+paired year 1 cell_new - cell_old cover90_furnace: -0.048 [-0.087, -0.008] over 16 seeds
+paired year 5 cell_new - cell_old rmse_logH_furnace: +6.512 [-2.480, +16.373] over 16 seeds
+paired year 5 cell_new - cell_old rmse_logH: +12.082 [+7.274, +17.198] over 16 seeds
+paired year 5 cell_new - cell_old cover90_furnace: -0.025 [-0.084, +0.032] over 16 seeds
+paired year 10 cell_new - cell_old rmse_logH_furnace: +4.365 [-6.079, +15.230] over 16 seeds
+paired year 10 cell_new - cell_old rmse_logH: +11.158 [+0.984, +20.271] over 16 seeds
+paired year 10 cell_new - cell_old cover90_furnace: -0.135 [-0.213, -0.063] over 16 seeds
+
+== tested forests in year 2 and year 10 (52-week 'years' of the weekly counters), cell new against old ==
+year 2 cell_new: median tested 3565; the window is days 365 to 729
+year 2 cell_old: median tested 3603; the window is days 365 to 729
+paired year 2: -41 [-46, -35]
+year 10 cell_new: median tested 3572; the window is days 3284 to 3648
+year 10 cell_old: median tested 3612; the window is days 3284 to 3648
+paired year 10: -63 [-109, -23]

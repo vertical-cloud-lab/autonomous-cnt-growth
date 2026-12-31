@@ -1,0 +1,4 @@
+# python scripts/ei_tail_starts.py  (runner, 2026-12-31)
+600 runs, leftover=True: list z < -7.5: 0.56; the 8 starts' z: [2.6, 2.0, 1.4, 1.6, 2.1, 1.2, 0.6, 0.6]
+2000 runs, leftover=True: list z < -7.5: 0.59; the 8 starts' z: [0.3, 0.4, 0.1, 0.2, 0.2, 0.1, 0.1, 0.0]
+2000 runs, leftover=False: list z < -7.5: 0.94; the 8 starts' z: [12.2, 11.3, 11.8, 10.1, 8.0, 6.6, 5.8, 6.5]

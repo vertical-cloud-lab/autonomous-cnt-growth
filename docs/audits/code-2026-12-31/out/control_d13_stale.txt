@@ -1,0 +1,2 @@
+exit=1 fault=F08 TC_DISAGREE: control 49.9 C vs monitor 149.0 C
+robot moves (from, to, true furnace T, age of the control-TC reading in s): [('magazine-in', 'furnace-boat', 22.0, 0.0), ('furnace-boat', 'balance', 149.9, 1.0)]

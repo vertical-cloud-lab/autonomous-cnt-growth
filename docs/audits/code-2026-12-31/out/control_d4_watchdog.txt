@@ -1,0 +1,8 @@
+chain(latched, no reset, watchdog_ok=True) -> heater=True flam=True purge_open=False latched_next=True
+chain(latched, no reset, watchdog_ok=False) -> heater=False flam=False purge_open=True latched_next=True
+chain(latched, no reset, watchdog_ok=True) -> heater=True flam=True purge_open=False latched_next=True
+run: exit=0 status=completed fault=None
+chain output changes during GROW (t, outputs):
+    (3346.5, {'heater_enable': False, 'flammable_enable': False, 'purge_open': True})
+    (3349.5, {'heater_enable': True, 'flammable_enable': True, 'purge_open': False})
+faults stream: []

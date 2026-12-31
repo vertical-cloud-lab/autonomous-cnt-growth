@@ -1,0 +1,5 @@
+(a) chain with heater and gas always on -> single-fault verdicts: {'heat:K1': 'safe-detected', 'heat:K2': 'safe-detected', 'flam:V1': 'safe-detected', 'flam:V2': 'safe-detected'}
+(b) MakerBMfc.read_flow_sccm on a port without .w -> AttributeError 'Port' object has no attribute 'w'
+(c) after stop_now between runs, the next run: exit=0 status=completed fault=None
+(d) steer decisions: [('c2h4_sccm', '150.0', -1000000.0, 'accepted')]
+(e) heater_enable dropped 5.5 s after the last heartbeat (REQ-802: within 5 s; sim watchdog_s=5.0, step 0.5 s)

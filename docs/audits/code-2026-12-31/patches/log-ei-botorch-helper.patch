@@ -1,0 +1,36 @@
+# Finding E (code audit 2026-12-31, issue 116), a proposal: log EI from BoTorch's own helper
+# (botorch.acquisition.analytic._log_ei_helper, what LogExpectedImprovement uses) instead of the logarithm of the
+# plain formula. The plain formula loses the value below z of about -8 in float64 (by 4.6 at z = -10; flat with no
+# gradient below z = -39) and is -inf at z <= -5 in the float32 list scores. Near z = 0 the two agree to round-off,
+# but not bit for bit, so rows of the log-EI phase will not replay exactly: apply it with the next change that remakes
+# rows, not on its own. The helper is private to BoTorch; the environment is pinned (botorch 0.18.1).
+# Test: twin/tests/test_audit_2026_12_31.py::test_log_ei_matches_botorch_far_below_the_incumbent (expected failure).
+--- a/twin/acqopt.py
++++ b/twin/acqopt.py
+@@ -536,9 +536,9 @@
+         sd = torch.sqrt(var.clamp(min=1e-12))
+         if self.kind == "ucb":
+             return (mu + self.beta * sd).max(1).values
++        from botorch.acquisition.analytic import _log_ei_helper
+         z = (mu - self.best) / sd
+-        ei = sd * (z * torch.special.ndtr(z) + torch.exp(-0.5 * z ** 2) / math.sqrt(2 * math.pi))
+-        return torch.log(ei.clamp(min=1e-300)).max(1).values + self._penalty(U)
++        return (_log_ei_helper(z) + torch.log(sd)).max(1).values + self._penalty(U)
+ 
+     def _penalty(self, U):
+         """Local penalization (``repel``): the log of the product over this batch's earlier picks; 0 when off."""
+--- a/simulation/campaign/engine.py
++++ b/simulation/campaign/engine.py
+@@ -477,10 +477,10 @@
+                 score = torch.stack([mu[s] + beta_sqrt * sd[s] for s in range(S)], 1).max(1).values
+             else:   # log EI, kriging believer
+                 vals = []
++                from botorch.acquisition.analytic import _log_ei_helper
+                 for s in range(S):
+                     z = (mu[s] - best) / sd[s]
+-                    ei = sd[s] * (z * torch.special.ndtr(z) + torch.exp(-0.5 * z ** 2) / math.sqrt(2 * math.pi))
+-                    vals.append(torch.log(ei.clamp(min=1e-300)))
++                    vals.append(_log_ei_helper(z) + torch.log(sd[s]))
+                 score = torch.stack(vals, 1).max(1).values
+         score = torch.where(avail, score, torch.full_like(score, -float("inf")))
+         j = int(torch.argmax(score))

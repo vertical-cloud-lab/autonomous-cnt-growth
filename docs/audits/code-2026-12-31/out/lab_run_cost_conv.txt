@@ -1,0 +1,6 @@
+autonomous: runs 5736.3, forests 5652.5, tested 5645.1, steady-year total $185,796, cell minutes a run 67.9; core-facility fees inside the 'fixed' time cost $0
+  runs x run_cost(indent) $185,765 vs steady year $185,796: -0.02 %
+conventional: runs 648.6, forests 629.2, tested 314.6, steady-year total $78,726, cell minutes a run 120.0; core-facility fees inside the 'fixed' time cost $16,516
+  run_cost(final) $128.91 (measurement $7.50), run_cost(indent) $166.41 (measurement $45.00)
+  forests x run_cost at the year's mix $92,901 vs the steady year $78,726: +18.0 % (the core fees $16,516 are 21.0 % of the year)
+  the ECON.md example (68 min): final $80.52, indent $118.02

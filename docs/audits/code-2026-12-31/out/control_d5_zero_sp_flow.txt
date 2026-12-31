@@ -1,0 +1,5 @@
+(a) exit=0 status=completed fault=None
+    during COOL_PURGE: c2h4_sp_sccm=0.0, c2h4_sccm readback=98.7
+    robot moves (from, to, c2h4 flow sccm at the move, furnace T): [('magazine-in', 'furnace-boat', 0.0, 22.0), ('furnace-boat', 'balance', 100.0, 50.3), ('balance', 'indenter', 100.0, 49.3), ('indenter', 'magazine-out', 100.0, 40.5)]
+(b) exit=0 status=completed fault=None; REDUCE records with c2h4_sp=0 and readback>30 sccm: 291 of 291
+    final height 188.939468 um (ethylene during reduction went unflagged)

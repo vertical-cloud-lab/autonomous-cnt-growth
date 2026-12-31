@@ -1,0 +1,7 @@
+365.25 arms: 18 with paired_vs_base: 0 | arms with n seeds: [16]
+730.5 arms: 10 with paired_vs_base: 0 | arms with n seeds: [16]
+1826.25 arms: 10 with paired_vs_base: 0 | arms with n seeds: [16]
+3652.5 arms: 9 with paired_vs_base: 0 | arms with n seeds: [16]
+plan arm names: ['default', 'ind_top', 'nei', 'ofat', 'repel', 's30_sweep', 's30_sweep_m_fit', 's30_sweep_rl', 's30_sweep_rp', 's30_sweep_rp_rlk', 'sweep', 'sweep_m', 'switch30', 'tr']
+--base default, day 365.25: paired_vs_base on 17 arms
+folders A (10 y, from day 0) then B (1 y, replayed): day 3652.5 has base? False | day 365.25 base rec: [0.5]

@@ -1,0 +1,9 @@
+# python scripts/qnipv_scale.py  (runner, 2026-12-31; the 1,500-run case from the first pass, the others from the second)
+   588 readings | unscaled (twin SparseArm)    | list max 3.45e-03 | joint L-BFGS-B iterations [19, 30, 24, 29] | pick value / list best [1.194, 1.27, 1.244, 1.177]
+   588 readings | scaled (engine.search_batch) | list max 3.45e-03 | joint L-BFGS-B iterations [27, 48, 37, 40] | pick value / list best [1.194, 1.27, 1.244, 1.178]
+  1491 readings | unscaled (twin SparseArm)    | list max 6.64e-04 | joint L-BFGS-B iterations [23, 22, 18, 17] | pick value / list best [1.156, 1.391, 1.274, 1.41]
+  1491 readings | scaled (engine.search_batch) | list max 6.63e-04 | joint L-BFGS-B iterations [37, 37, 45, 39] | pick value / list best [1.156, 1.391, 1.274, 1.41]
+  4374 readings | unscaled (twin SparseArm)    | list max 1.05e-04 | joint L-BFGS-B iterations [37, 37, 14, 21] | pick value / list best [1.184, 1.148, 1.644, 1.582]
+  4374 readings | scaled (engine.search_batch) | list max 1.05e-04 | joint L-BFGS-B iterations [80, 80, 80, 59] | pick value / list best [1.184, 1.149, 1.645, 1.585]
+ 15030 readings | unscaled (twin SparseArm)    | list max 1.64e-07 | joint L-BFGS-B iterations [0, 0, 0, 0]     | pick value / list best [1.0, 1.0, 1.0, 1.0]
+ 15030 readings | scaled (engine.search_batch) | list max 1.83e-07 | joint L-BFGS-B iterations [48, 50, 48, 62] | pick value / list best [3.016, 3.362, 2.835, 1.829]

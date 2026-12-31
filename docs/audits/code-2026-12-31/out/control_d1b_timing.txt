@@ -1,0 +1,1 @@
+fault F04 OVERTEMP_TRIP; furnace above 850 C for 150 s before the hardware relay tripped; software faults before the trip: []
