@@ -4,8 +4,8 @@ Pinned to `main` at `c0fa957`. Every line number below is at that commit. Everyt
 run on hardware or on ORC, and no published row was replaced. Two runs did the work. The first attempt (on fable,
 commits `0adbe63` to `fb9a7da`, draft PR 117) checked the sparse GP against BoTorch and wrote the first 10 tests and
 7 patches. This run (the retry, on Opus) carried on from there. Each confirmed finding was then handed to a second
-agent, with the code and scripts, to try to disprove; its verdict is in the table. Of the 57 findings it checked, it
-confirmed 42, called 13 overstated (corrected below) and 2 already documented, and refuted none.
+agent, with the code and scripts, to try to disprove; its verdict is in the table. Of the 58 findings it checked, it
+confirmed 43, called 13 overstated (corrected below) and 2 already documented, and refuted none.
 
 ## 1. Does any conclusion change?
 
@@ -121,7 +121,7 @@ trying to disprove it (section 4 has the details).
 | Q | Twin sparse model collapses on its first fit; warm-started refits keep it flat (the scores carry no information about height) | `simulation/campaign/engine.py:396-430`, `:132-165`, `:57-62` | C | confirmed under the pin (details corrected); reaches the 1-year ORC rows at seeds 4 and 8 | STALL_PLAN twin part; DEC-626; the 1-year tier-2 `proposed+sparse_hybrid` rows at seeds 4 and 8; twin sparse rows without the window |
 | O2 | Twin sparse arm ignores runs in flight; its initial design is indexed by landed runs | `twin/policies.py:1482-1485`, `:1554-1570` | C | confirmed | STALL_PLAN twin part; DEC-629 (seeds 0 and 2); every twin sparse row |
 | L-A | Conventional cost per tested forest computed with every forest tested ($204.98; about $251 with half) | `twin/econ_campaign.py:40` | C | confirmed ($252.29 on 3 seeds; also in the v4 and v5 video scripts) | `twin/econ_out/facility_cost_by_year.*`; worklog.md:1184 |
-| W | Twin conventional arm stops learning in the decade rows: once the baseline film runs out, the exact-recipe match finds none of a sweep's runs | `twin/policies.py:1368-1388` (`_close_sweep`); `:448` (`snap`); fill runs (`fill_idle="auto"`) | C | pending | the twin report's planned decade comparison (`conventional+conventional`, `full_twin`, 16 seeds); its 1-year column (documented) |
+| W | Twin conventional arm stops learning in the decade rows: once the baseline film runs out, the exact-recipe match finds none of a sweep's runs | `twin/policies.py:1368-1388` (`_close_sweep`); `:448` (`snap`); fill runs (`fill_idle="auto"`) | C | confirmed (mechanism restated: fill runs act by using up the baseline film; median 11.8 %) | the twin report's planned decade comparison (`conventional+conventional`, `full_twin`, 16 seeds); its 1-year column (documented) |
 | B | `--declog -` turns model options and local recommendation on from the first decision, not at the switch | `twin/report/standin.py:497`, `:506-514`, `:570-574`, `:708`; `stall/run_fix.py:11-14` | C | confirmed (latent; no published row) | STALL_PLAN `ind_top`, `s30_sweep_m_fit`, `s30_sweep_rl`, `s30_sweep_rp_rlk`; DEC-627, DEC-628 |
 | R3 | DONE.json written before the row exists; a failed scoring step loses the row and the chain calls it done | `twin/checkpoint.py:622`; `twin/bench.py:584-588`; `twin/orc/twin_orc.py:375`, `:426-427`, `:501` | C | overstated (the row shows as left; deleting DONE.json or `CHAIN=0` remakes it) | chained ORC plans (DEC-691, DEC-692) |
 | R2 | Rows aren't tied to the code that made them; tools take the first or the last row of a name | `standin.py:741-768`; `run_fix.py:89-91`; `summarize.py:173-176`; `twin/repro.py:296-299`; `twin/bench.py:723` | C | overstated (the 12 duplicate bench rows are identical in their results; the tr pair is documented) | all stall rows; 12 bench run ids with two different rows |
@@ -308,7 +308,9 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   - The second agent, with its own harness (which reproduces the decade rows' year-one curves at 16 of 16 seeds):
     matching sweep runs by tag lifts the median best tested recipe at one year from 11.8 % to 30.3 % (22.6 to 43.6 %),
     with fill runs on. Every seed improves; the lowest tagged seed beats the highest coded one. Without fill runs, the
-    one-year report's setting, tagging gives 37.3 % against 30.1 %.
+    one-year report's setting, tagging gives 37.3 % against 30.1 %. Even with tagging, the decade arm nearly stops
+    after year 1 or 2 (seeds 0 to 3 at 25.7, 31.1, 49.1 and 34.6 % at year 10), since the sweep ranges shrink and the
+    film is lost; the freeze at about 12 % is the bug's.
   - [`scripts/comparison/q4_twin_conventional_wafers.py`](scripts/comparison/q4_twin_conventional_wafers.py) (one
     year; [`out/comparison/q4_twin_conventional_wafers_0_5.out`](out/comparison/q4_twin_conventional_wafers_0_5.out)):
     keeping the baseline film in stock lifts seeds 0 to 2 from 30.2, 29.1 and 30.7 % to 38.9, 38.0 and 45.0 % (no fill
@@ -316,8 +318,10 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
 - **What it touches.** The twin report's one-year conventional column (rows made at `db56787`, before the fill code)
   already carries the documented sweep bug (30 % as run, 37 % fixed; `twin/report/README.md:284-300`). The decade
   comparison the report plans (`compare.py --bench full_twin*`, README:484-492) would take `conventional+conventional`
-  as the conventional lab, and there it would be a lab that stops learning in its fourth month. No decade summary is
-  committed yet, so nothing published changes.
+  as the conventional lab, and there it would be a lab that stops learning in its fourth month. So would any one-year
+  row made at today's code: the committed one-year seed-0 row in `twin/out/bench/runs/initial_twin.jsonl` (`3e989d2`)
+  already reads 12.1 %. No decade summary is committed yet, and the second agent found no published number, decision
+  or script that uses these rows.
 - **Fix (a proposal; `policies.py` is frozen for issue 72).** Match sweep runs by tag, as `diag_sweeps.py` does, and
   restock or wait for the baseline film. Then remake the conventional decade rows.
 
