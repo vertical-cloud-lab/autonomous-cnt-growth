@@ -1,0 +1,16 @@
+(1) SparseGP.predict vs GPyTorch SGPR with the diagonal correction: max|mean diff| 9.2e-01, max|var diff| 3.0e-02 (var median 0.132, leftover median 0.125)
+(2) log EI at sd = 1:   z      ours (float64)   BoTorch _log_ei_helper   ours in float32 (engine.greedy_batch)
+                        -1.0        -2.4851 (grad       1.9)        -2.4851   -2.485121011734009
+                        -5.0       -16.7443 (grad      5.36)       -16.7443   -inf
+                       -10.0       -50.9189 (grad  7.28e-14)       -55.5531   -50.91893768310547
+                       -14.0       -98.9189 (grad  1.78e-15)      -104.2121   -98.9222183227539
+                       -20.0      -200.9189 (grad  5.68e-13)      -206.9178   -inf
+                       -30.0      -450.9189 (grad  1.71e-12)      -457.7247   -inf
+                       -37.0      -685.4189 (grad  4.21e-12)      -692.6430   -inf
+                       -39.0      -690.7755 (grad         0)      -768.7480   -inf
+                       -50.0      -690.7755 (grad         0)     -1258.7442   -inf
+                      -200.0      -690.7755 (grad         0)    -20011.5156   -inf
+(6) share_runs_forest as coded 0.242; share of stripes whose final reading is over 50 um 0.283; runs with any reading under 1 min (dropped, which shifts the 3::4 stride): 144 of 392
+(7) noisy EI with one stripe raises: RuntimeError Expected size for first two dimensions of batch2 tensor to be: [4, 11] but got: [4, 9].
+(12) mean_end (float32 features) vs float64: max|diff| 6.4e-06 ln units; same argmax: True; gap between the two highest means 2.9e-01
+exit 0
