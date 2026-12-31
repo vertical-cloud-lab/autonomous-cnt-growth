@@ -489,6 +489,7 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
     ofat = OFAT(free, pol_rng) if pol == "ofat" else None
     fx = dict(stall or {})
     diag = stall is not None or replay is not None
+    n_fix0 = len(E.FIX_LOG)        # the Cholesky fix's actions during this row (engine.FIX_LOG, per process)
     until_k = int(replay["until_k"]) if replay is not None else 0
     branched = until_k == 0
     switch_days = float(fx.get("switch_days", SWITCH_DAYS))
@@ -590,7 +591,7 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                         if sweep is None:
                             sweep = LeaderSweep(free, **sw)
                         n_sw = int(round(share * Bd))
-                    if fx.get("tr"):
+                    if fx.get("tr") is not None:          # {} is the default trust region
                         if tr is None:
                             tr = TrustRegion(**fx["tr"])
                         lo_, hi_ = tr.box(leader_run(model, ds))
@@ -601,6 +602,8 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                         scorer = dict(incumbents=top_stripes(model, ds, int(fx.get("n_inc", 32))))
                     if fx.get("leftover") is False:
                         scorer = dict(scorer or {}, leftover=False)
+                    if fx.get("repel"):
+                        scorer = dict(scorer or {}, repel=float(fx["repel"]))
                 if not branched:
                     z_ = np.load(Path(replay["dir"]) / f"d{n_bo:06d}.npz", allow_pickle=False)
                     Ub, recs_ = np.array(z_["U_picks"], float), None
@@ -776,7 +779,8 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                    tag=tag, best_tested_curve=best_tested_curve, ei_picks=pick_log,
                    tr_final=(None if tr is None else dict(L=tr.L)),
                    sweep_state=(None if sweep is None else dict(passes=sweep.passes, k=sweep.k)),
-                   rec_local=(None if loc_rec is None else dict(calls=loc_rec.calls, fit_s=round(loc_rec.fit_s, 1))))
+                   rec_local=(None if loc_rec is None else dict(calls=loc_rec.calls, fit_s=round(loc_rec.fit_s, 1))),
+                   cholesky_fix_log=[list(x) for x in E.FIX_LOG[n_fix0:]])
     (out_dir / f"{tag or arm}_y{years:g}_s{seed}.json").write_text(json.dumps(row))
     return row
 

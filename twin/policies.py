@@ -1450,12 +1450,21 @@ class SparseArm(Policy):
     fit runs inside fork_rng (the engine seeds torch globally; the wrapper keeps that from leaking)."""
     family = "sparse"
 
-    def __init__(self, seed=0, name=None, kind="qnipv", fast=False, **kw):
+    def __init__(self, seed=0, name=None, kind="qnipv", fast=False, switch_runs=None, sweep=None, repel=None, **kw):
         super().__init__(seed, name, fast, **kw)
         self.kind = kind
         self.model = S.ENG.Model(self.seed, m=128 if fast else S.ENG.M_IND)
         self.ref = qmc.Sobol(D, scramble=True, seed=4242 + self.seed).random(1024)
         self.init = qmc.Sobol(D, scramble=True, seed=99_000 + self.seed).random(8)[:7]
+        # issue 72, 2026-12-31 (the stall study, twin/report/out_stall): "hybrid" switches to EI after
+        # ``switch_runs`` runs (default the engine's HYBRID_SWITCH_RUNS), and ``sweep`` (a dict: ``share`` of the EI
+        # runs, plus simulation/campaign/engine.py LeaderSweep's options) runs one factor at a time around the leader
+        # beside EI, in the cell's sweep order; ``repel`` (a radius in the unit cube) penalizes each pick of a greedy
+        # batch by the batch's earlier picks (twin/acqopt.py SparseRun). All off by default: the arm is unchanged.
+        self.repel = None if repel is None else float(repel)
+        self.switch_runs = None if switch_runs is None else int(switch_runs)   # None: the engine's switch, read when used
+        self.sweep_cfg = dict(sweep) if sweep else None
+        self._sweep, self._sw_credit, self._sw_out = None, 0.0, []
 
     def _update(self):
         with torch.random.fork_rng():
@@ -1477,7 +1486,13 @@ class SparseArm(Policy):
         self._update()
         kind = self.kind
         if kind == "hybrid":
-            kind = "qnipv" if self.data.n_runs < S.ENG.HYBRID_SWITCH_RUNS else "ei"
+            sw = S.ENG.HYBRID_SWITCH_RUNS if self.switch_runs is None else self.switch_runs
+            kind = "qnipv" if self.data.n_runs < sw else "ei"
+        if self.sweep_cfg and kind == "ei":
+            return self._propose_with_sweep(n)
+        return self._propose_kind(kind, n)
+
+    def _propose_kind(self, kind, n):
         Uc = self.sobol(S.ENG.n_candidates(n))
         best = None
         if kind in ("ucb", "ei"):
@@ -1494,11 +1509,54 @@ class SparseArm(Policy):
             idx = S.ENG.greedy_batch(self.model.gp, Uc, n, kind, Uref=self.ref, cost=cost, best=best)
         return Uc[idx], _info(len(idx), f"campaign engine {kind} (sparse GP)")
 
+    SWEEP_ORDER = ("T_s", "Fe", "x_C2H4", "s_H2", "t_g", "Q", "AlOx", "water", "f_He", "T_p")   # the cell's sweeps
+
+    def _sweep_feedback(self):
+        """The sweep's runs that have come back: their middle stripe's final ln(H + 1) (nan when lost)."""
+        if not self._sw_out:
+            return
+        U, y = self.data.get("Uend"), self.data.get("yend")
+        if U is None or not len(U):
+            return
+        U, y = U[-5000:], y[-5000:]
+        back, keep = [], []
+        for u in self._sw_out:
+            # the run as grown (films snapped to a lot, set points as measured): the latest stripe within 0.05 of
+            # the request on every unit input
+            d = np.abs(U - u[None]).max(1)
+            j = np.flatnonzero(d < 0.05)
+            (back if len(j) else keep).append((u, float(y[j[np.argmin(d[j])]]) if len(j) else np.nan))
+        self._sw_out = [u for u, _ in keep][-4 * self._sweep.levels:]
+        if back:
+            self._sweep.update(np.array([u for u, _ in back]), np.array([v for _, v in back]))
+
+    def _propose_with_sweep(self, n):
+        cfg = dict(self.sweep_cfg)
+        share = float(cfg.pop("share", 0.25))
+        if self._sweep is None:
+            self._sweep = S.ENG.LeaderSweep([NAMES.index(k) for k in self.SWEEP_ORDER], **cfg)
+        self._sweep_feedback()
+        self._sw_credit += share * n
+        n_sw = min(n, int(self._sw_credit))
+        self._sw_credit -= n_sw
+        parts, info = [], []
+        if n - n_sw > 0:
+            U, inf = self._propose_kind("ei", n - n_sw)
+            parts.append(np.asarray(U, float)), info.extend(inf)
+        if n_sw:
+            mu = self.model.mean_end()
+            leader = self.data.get("Uend")[int(torch.argmax(mu))]
+            Us = self.snap(self.in_box(self._sweep.take(n_sw, leader)))
+            self._sw_out.extend(list(Us))
+            parts.append(Us), info.extend(_info(n_sw, "one factor at a time around the leader (sweep beside EI)"))
+        return np.vstack(parts), info
+
     def _search_sparse(self, kind, Uc, n, best):
         """The engine's greedy batch with every pick optimized (twin/acqopt.py, SparseRun): the raw list (snapped to
         the lots in stock, so every start carries a film that can grow) starts multi-start L-BFGS-B with autograd
         gradients through the inducing-point features."""
-        sc = A.SparseRun(self.model.gp, kind, Uref=self.ref, best=best)
+        sc = A.SparseRun(self.model.gp, kind, Uref=self.ref, best=best,
+                         **({} if self.repel is None or kind not in ("ei", "nei") else dict(repel=self.repel)))
         lotu = self._lot_units() if self.lots else None
         picks, vals, recs, v_raws, taken = [], [], [], [], set()
         for _ in range(min(n, len(Uc))):
@@ -1550,6 +1608,14 @@ POLICIES = {
 # acquisition optimized). "~old": both old paths, the code as it was on main at ade0b72.
 MODE_TAGS = {"": {}, "list": dict(acq_search="list"), "recipe": dict(pending_match="recipe"),
              "old": dict(acq_search="list", pending_match="recipe")}
+# The stall study's fixes on the sparse arm (issue 72, 2026-12-31; twin/report/out_stall): "rp" penalizes each pick of
+# a greedy batch by the batch's earlier picks (radius 0.1), "s30" switches to EI after 440 runs (the stand-in cell's
+# runs by day 30 of operation) instead of HYBRID_SWITCH_RUNS, "s30rp" does both, and "s30sweeprp" adds the sweep beside
+# EI (one factor at a time around the leader, a quarter of the EI runs). Same seeds and streams as the arm.
+STALL_TAGS = {"rp": dict(repel=0.1), "s30": dict(switch_runs=440), "s30rp": dict(switch_runs=440, repel=0.1),
+              "s30sweeprp": dict(switch_runs=440, repel=0.1, sweep=dict(share=0.25, levels=11, span=0.25, shrink=0.6,
+                                                                         center="leader", first="full"))}
+MODE_TAGS.update(STALL_TAGS)
 
 
 def split_tag(name):

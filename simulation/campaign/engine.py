@@ -54,14 +54,15 @@ N_CAND = 1024        # candidate runs per decision (global) ...
 N_LOCAL = 256        # ... plus local candidates around the best recipes (ucb, ei, hybrid)
 BETA_SQRT = 2.0
 HYBRID_SWITCH_RUNS = 2000
-# Issue 72, 2026-12-31: a fit on a campaign's first few recipes can send some lengthscales to 1e-7 to 1e-4 (each run's
-# stripes then look identical and K(Z, Z) falls below its jitter: the Cholesky failure of four tier-2 twin rows). Only
-# when a fit ends below LS_FLOOR (unit cube) is it redone from a cold start with that floor; only when the factorization
-# of K(Z, Z) fails is it retried with 10, 100 and 1000 times the jitter. Fits and models that never hit either are
-# unchanged, bit for bit (twin/tests/test_sparse_cholesky.py).
+# Issue 72, 2026-12-31: a fit on a campaign's first few recipes can send some lengthscales to 1e-7 to 1e-4 alongside
+# very long ones (each run's stripes then look identical and K(Z, Z) can't be factorized: the Cholesky failure of four
+# tier-2 twin rows). Only when that factorization fails, where the old code raised, is the fit redone from a cold start
+# with every lengthscale at least LS_FLOOR (unit cube), and only if K(Z, Z) still fails is the jitter raised 10, 100 and
+# 1000 times. A model whose K(Z, Z) factorizes, collapsed lengthscales or not, is the old one bit for bit, so rows that
+# ran before are unchanged (twin/tests/test_sparse_cholesky.py).
 LS_FLOOR = 1e-2
 JITTER_RETRY = (1e-5, 1e-4, 1e-3)
-FIX_LOG = []   # every time either acts in this process: ("floor", n readings, smallest lengthscale) or ("jitter", value)
+FIX_LOG = []   # every time the fix acts in this process: ("floor", n readings, smallest lengthscale before) or ("jitter", value)
 POLICIES = ["sobol", "grid", "qnipv", "qnipv_cost", "ucb", "ei", "hybrid"]
 SEARCHES = ("optimize", "list")   # acquisition search: each pick optimized (default), or the old fixed list
 SEARCH = "optimize"
@@ -77,29 +78,21 @@ def matern52(X1, X2, ls, os_):
 class SparseGP:
     """Bayesian linear model on Nystrom features of a Matern-5/2 ARD kernel (unit-cube inputs)."""
 
-    def __init__(self, ls, os_, noise, mean, Z):
+    def __init__(self, ls, os_, noise, mean, Z, jitters=(1e-6,)):
         self.ls = torch.as_tensor(ls)
         self.os = float(os_)
         self.noise = float(noise)
         self.mean = float(mean)
         self.Z = torch.as_tensor(Z)
         K0 = matern52(self.Z, self.Z, self.ls, self.os)
-        self.jitter = 1e-6
-        try:
-            self.L = torch.linalg.cholesky(K0 + 1e-6 * self.os * torch.eye(len(self.Z)))
-        except RuntimeError as e:
-            if "positive-definite" not in str(e):
-                raise
-            for jit in JITTER_RETRY:
-                try:
-                    self.L = torch.linalg.cholesky(K0 + jit * self.os * torch.eye(len(self.Z)))
-                    self.jitter = jit
-                    FIX_LOG.append(("jitter", jit))
-                    break
-                except RuntimeError:
-                    continue
-            else:
-                raise
+        for i, jit in enumerate(jitters):     # the first is the old 1e-6; more only from build_sparse's last resort
+            try:
+                self.L = torch.linalg.cholesky(K0 + jit * self.os * torch.eye(len(self.Z)))
+                self.jitter = jit
+                break
+            except RuntimeError as e:
+                if "positive-definite" not in str(e) or i == len(jitters) - 1:
+                    raise
         M = len(self.Z)
         self.A = torch.eye(M)
         self.b = torch.zeros(M)
@@ -136,9 +129,10 @@ class SparseGP:
         return mu, var
 
 
-def fit_hypers(X, y, seed, warm=None):
+def fit_hypers(X, y, seed, warm=None, floor=None):
     """Exact BoTorch GP (Matern-5/2 ARD, constant mean, Gaussian noise) on (X, y); returns
-    (lengthscales, outputscale, noise, mean) in the original y units."""
+    (lengthscales, outputscale, noise, mean) in the original y units. ``floor``: every lengthscale at least this
+    (build_sparse's refit after a failed factorization; None, the default, is the old fit)."""
     from botorch.fit import fit_gpytorch_mll
     from botorch.models import SingleTaskGP
     from gpytorch.constraints import GreaterThan
@@ -150,36 +144,42 @@ def fit_hypers(X, y, seed, warm=None):
     yt = torch.as_tensor(y)[:, None]
     mu, sd = yt.mean(), yt.std().clamp(min=1e-6)
     ys = (yt - mu) / sd
-
-    def fit(floor=None, warm_=None):
-        kern = (MaternKernel(nu=2.5, ard_num_dims=Xt.shape[1]) if floor is None else
-                MaternKernel(nu=2.5, ard_num_dims=Xt.shape[1], lengthscale_constraint=GreaterThan(floor)))
-        model = SingleTaskGP(Xt, ys, covar_module=ScaleKernel(kern), outcome_transform=None)
-        if warm_ is not None:
-            model.covar_module.base_kernel.lengthscale = torch.as_tensor(warm_[0])
-            model.covar_module.outputscale = torch.as_tensor(warm_[1] / sd.item() ** 2)
-            model.likelihood.noise = torch.as_tensor([max(warm_[2] / sd.item() ** 2, 1.1e-4)])
-        mll = ExactMarginalLogLikelihood(model.likelihood, model)
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            try:
-                fit_gpytorch_mll(mll, optimizer_kwargs={"options": {"maxiter": 100}})
-            except Exception:
-                pass
-        return model
-
-    model = fit(None, warm)
+    kern = (MaternKernel(nu=2.5, ard_num_dims=Xt.shape[1]) if floor is None else
+            MaternKernel(nu=2.5, ard_num_dims=Xt.shape[1], lengthscale_constraint=GreaterThan(floor)))
+    model = SingleTaskGP(Xt, ys, covar_module=ScaleKernel(kern), outcome_transform=None)
+    if warm is not None:
+        model.covar_module.base_kernel.lengthscale = torch.as_tensor(warm[0])
+        model.covar_module.outputscale = torch.as_tensor(warm[1] / sd.item() ** 2)
+        model.likelihood.noise = torch.as_tensor([max(warm[2] / sd.item() ** 2, 1.1e-4)])
+    mll = ExactMarginalLogLikelihood(model.likelihood, model)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        try:
+            fit_gpytorch_mll(mll, optimizer_kwargs={"options": {"maxiter": 100}})
+        except Exception:
+            pass
     ls = model.covar_module.base_kernel.lengthscale.detach().reshape(-1).clone()
-    if bool((ls < LS_FLOOR).any()):
-        # a collapsed fit (see LS_FLOOR): redo it from a cold start with the floor, the same torch seed
-        FIX_LOG.append(("floor", int(len(y)), float(ls.min())))
-        torch.manual_seed(seed)
-        model = fit(LS_FLOOR, None)
-        ls = model.covar_module.base_kernel.lengthscale.detach().reshape(-1).clone()
     os_ = model.covar_module.outputscale.detach().item() * sd.item() ** 2
     noise = model.likelihood.noise.detach().item() * sd.item() ** 2
     mean = model.mean_module.constant.detach().item() * sd.item() + mu.item()
     return ls.numpy(), os_, noise, mean
+
+
+def build_sparse(hyp, Z, X, y, seed):
+    """The SparseGP of the fitted ``hyp`` on inducing points ``Z``, and the hyperparameters it uses. Only when K(Z, Z)
+    can't be factorized (where the old code raised) is the fit on (X, y) redone from a cold start with LS_FLOOR, the
+    same torch seed, and only if that still fails is the jitter raised (JITTER_RETRY); FIX_LOG records each."""
+    try:
+        return hyp, SparseGP(*hyp, Z=Z)
+    except RuntimeError as e:
+        if "positive-definite" not in str(e):
+            raise
+    FIX_LOG.append(("floor", int(len(y)), float(np.min(hyp[0]))))
+    hyp = fit_hypers(X, y, seed, warm=None, floor=LS_FLOOR)
+    gp = SparseGP(*hyp, Z=Z, jitters=(1e-6,) + tuple(JITTER_RETRY))
+    if gp.jitter != 1e-6:
+        FIX_LOG.append(("jitter", gp.jitter))
+    return hyp, gp
 
 
 def choose_inducing(Xobs, m, rng):
@@ -409,7 +409,7 @@ class Model:
                 Z = choose_inducing_top(U, y, self.m, self.rng)
             else:
                 Z = choose_inducing(U, self.m, self.rng)
-            self.gp = SparseGP(*self.hyp, Z=Z)
+            self.hyp, self.gp = build_sparse(self.hyp, Z, U[idx], y[idx], self.seed + n)
             for a in range(0, n, 50000):
                 self.gp.add(U[a:a + 50000], y[a:a + 50000])
             self.n_added = n

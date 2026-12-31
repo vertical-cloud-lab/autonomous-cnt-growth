@@ -54,6 +54,13 @@ VARIANTS["s30_sweep_m_fit"] = {**VARIANTS["switch30"], **VARIANTS["sweep_m"], **
 VARIANTS["rec_local"] = {"rec_local": dict(k=32, n=300, every=4)}
 VARIANTS["s30_sweep_rl"] = {**VARIANTS["s30_sweep"], **VARIANTS["rec_local"]}
 VARIANTS["s30_sweep_m_rl"] = {**VARIANTS["s30_sweep_m"], **VARIANTS["rec_local"]}
+# local penalization of each EI pick by the batch's earlier picks (radius 0.1 of the unit cube): the greedy batch
+# otherwise picks the same recipe over and over (acqopt.SparseRun ``repel``)
+VARIANTS["repel"] = {"repel": 0.1}
+VARIANTS["s30_repel"] = {**VARIANTS["switch30"], **VARIANTS["repel"]}
+# the combination taken to the confirmation seeds (chosen at 01:55 UTC from the tuning seeds: the earlier switch, the
+# sweep beside EI and the penalized batch; the local recommendation left out, as it found and then lost the peak)
+VARIANTS["s30_sweep_rp"] = {**VARIANTS["s30_sweep"], **VARIANTS["repel"]}
 SCRATCH = {"list": "auto~list", "ofat": "auto_ofat", "random": "auto_random", "default": "auto"}
 # arms run from day 0 with a fix that is not about the search: one factor at a time with the local recommendation
 SCRATCH_FIX = {"ofat_rl": ("auto_ofat", "rec_local"), "random_rl": ("auto_random", "rec_local")}
