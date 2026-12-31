@@ -31,7 +31,7 @@ through two MTI furnaces, with flat windows fused into its sides for side-view h
 growth, loaded by the robot through a load lock (DEC-340 and DEC-390, agent-proposed). The cold-wall cell
 (DEC-301) stays open for Rob and Sterling, and the BOM and most renders still show it. Around the reactor:
 an in-situ probe, a custom at-line indentation station (DEC-524), Raman after growth, a UR12e arm on a
-MiR250 mobile base (DEC-711), an open control stack that runs end to end on simulated devices, a digital
+MiR250 mobile base (DEC-711; the mobile manipulator is settled, DEC-717), an open control stack that runs end to end on simulated devices, a digital
 twin of the lab, and the gas safety and facility plan. Start with
 **[`docs/overview.md`](docs/overview.md)**: what it is, the eight driving questions, one render per subsystem, cost, the schedule against BYU's Kuali and NSF's dates, the national-priorities
 fit, and every open question for Rob and Brian.

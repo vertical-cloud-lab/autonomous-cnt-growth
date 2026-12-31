@@ -262,10 +262,11 @@ reconstruction against its maker's geometry is [`out/fidelity.md`](out/fidelity.
 These are for Rob and Sterling; vendor questions are in the
 [quote draft](../../outreach/robotics/mir-ur-mobile-cobot-quote-request.txt).
 
-1. **Rob:** do SQ-71 to SQ-73 match what you want to learn? Which of them, if any, is worth
-   carrying the robot's cost in the proposal?
-2. **Decided (Sterling, 2026-12-12, DEC-711): a mobile base, not a fixed arm,** with an auto-charging
-   parking spot. The cell built on it (consumables, collision checks, MuJoCo runs) is [`cell/`](cell/README.md).
+1. **Rob:** do SQ-71 to SQ-73 match what you want to learn, and which should the proposal lead
+   with? Whether to carry a robot at all is settled: Rob and Sterling are aligned on a mobile
+   manipulator (Sterling, 2026-12-31, DEC-717).
+2. **Decided (Sterling, 2026-12-12, DEC-711; reaffirmed 2026-12-31, DEC-717): a mobile base, not a
+   fixed arm,** with an auto-charging parking spot. The UR12e-1300 and the MiR250 stay agent-proposed. The cell built on it (consumables, collision checks, MuJoCo runs) is [`cell/`](cell/README.md).
 3. **Rob:** how big are the substrates (the model assumes 25 mm squares on a 60 x 30 mm carrier),
    and can a quartz carrier go into the hot zone, or must the substrate go in alone?
 4. **Rob:** how many forests a week does the science need? That sets the transfer rate and whether
