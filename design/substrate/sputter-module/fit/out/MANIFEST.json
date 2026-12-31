@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-31T20:36:38Z",
-  "git_commit": "46869663e9abc6161adcdaaeaa8a5a1c85113836",
-  "git_dirty": true,
+  "generated_utc": "2026-12-31T20:36:50Z",
+  "git_commit": "6f7a9a5cef75f0201f2c36c9ba0b1f132f5f41b8",
+  "git_dirty": false,
   "sources": [
     "design/substrate/sputter-module/fit/fit.py",
     "design/substrate/sputter-module/fit/render_lab.py",

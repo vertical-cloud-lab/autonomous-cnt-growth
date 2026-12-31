@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-31T20:29:04Z",
-  "git_commit": "46869663e9abc6161adcdaaeaa8a5a1c85113836",
+  "generated_utc": "2026-12-31T20:39:42Z",
+  "git_commit": "93b0450f363c737e1c1d64bbaccddf30186b8ffc",
   "git_dirty": false,
   "sources": [
     "design/substrate/sputter-module/build.py",
@@ -8,13 +8,24 @@
     "design/substrate/sputter-module/insitu_se.py",
     "design/substrate/sputter-module/argon_transfer.py",
     "design/substrate/sputter-module/patterned.py",
-    "design/substrate/sputter-module/uniformity.py"
+    "design/substrate/sputter-module/uniformity.py",
+    "design/substrate/sputter-module/alumina_supply.py"
   ],
-  "command": "build.py, options.py, insitu_se.py, argon_transfer.py, patterned.py and uniformity.py in design/substrate/sputter-module/",
+  "command": "build.py, options.py, insitu_se.py, argon_transfer.py, patterned.py, uniformity.py and alumina_supply.py in design/substrate/sputter-module/",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {},
   "files": [
+    {
+      "path": "alumina_supply.json",
+      "bytes": 2570,
+      "sha256": "007340d0fab56c9de8ec753450de66dc3e62909b13c82a220f59d9a0fc0f71af"
+    },
+    {
+      "path": "alumina_supply.md",
+      "bytes": 3034,
+      "sha256": "cf1ee630337752a024fec39eca7ed45f465ef82dac8b7c1aeed6131e9edbd691"
+    },
     {
       "path": "argon_transfer.json",
       "bytes": 1644,
