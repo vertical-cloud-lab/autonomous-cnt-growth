@@ -1,0 +1,129 @@
+{
+ "runs_per_day": [
+  24.9,
+  40.2
+ ],
+ "inputs": {
+  "coupons_per_wafer": [
+   21,
+   "15 x 15 mm squares on a 100 mm wafer (operations/data/params.yaml, coupon_routes; IF-01). A patterned square is cut in two along the gas flow: the patterned sample and its plain twin (REQ-206), so one square is one run either way"
+  ],
+  "wafers_per_lot": [
+   4,
+   "assumption: one deposition run of the cleanroom's Al2O3 tool, as the operations model's batch"
+  ],
+  "uptime": [
+   0.8,
+   "assumption: share of the simulated pace kept over a week (maintenance, restocking, failed runs)"
+  ],
+  "stock_weeks": [
+   2,
+   "operations/data/params.yaml: target_stock 240 coupons, about two weeks"
+  ],
+  "shelf_weeks": [
+   4,
+   "agent-proposed: use a lot within 4 weeks of its deposition and log each coupon's lot age, until a test shows how storage changes growth (RISK-211)"
+  ],
+  "person_min": {
+   "blanket": [
+    150,
+    "operations/data/params.yaml: 150 person-min a 4-wafer batch for deposition, scribing and boxing (DEC-304's route, which also deposited the iron)"
+   ],
+   "patterned": [
+    330,
+    "assumption: plus 3 h of lithography a batch (resist, exposure, develop, lift-off) for 4 wafers"
+   ]
+  },
+  "tool_hours": [
+   3.0,
+   "operations/data/params.yaml coupons_cost: 3 h of cleanroom tool time a batch"
+  ],
+  "litho_hours": [
+   3.0,
+   "assumption: 3 h of aligner, spinner and wet bench a patterned batch, at the tool rate"
+  ],
+  "wafer_usd": [
+   23.0,
+   23.0,
+   "design/substrate/throughput.py: RVM W100S-1, $23 a wafer in a lot of 25"
+  ],
+  "cutting_usd": [
+   0.0,
+   2.49,
+   "design/substrate/throughput.py: Utah Nanofab saw at $104.72 an hour, 20 to 30 min a wafer of 21 coupons"
+  ],
+  "tool_rate_usd_h": [
+   30.0,
+   80.0,
+   "assumption: internal cleanroom rates not found; placeholder until the substrate run (design/substrate/) lands"
+  ]
+ },
+ "per_week": {
+  "7 days a week": {
+   "coupons": [
+    139,
+    225
+   ],
+   "wafers": [
+    6.6,
+    10.7
+   ],
+   "lots": [
+    1.66,
+    2.68
+   ],
+   "person_h": {
+    "blanket": [
+     4.2,
+     6.7
+    ],
+    "patterned": [
+     9.1,
+     14.7
+    ]
+   }
+  },
+  "5 days a week": {
+   "coupons": [
+    100,
+    161
+   ],
+   "wafers": [
+    4.7,
+    7.7
+   ],
+   "lots": [
+    1.19,
+    1.91
+   ],
+   "person_h": {
+    "blanket": [
+     3.0,
+     4.8
+    ],
+    "patterned": [
+     6.5,
+     10.5
+    ]
+   }
+  }
+ },
+ "usd_per_coupon": {
+  "blanket": [
+   2.17,
+   6.44
+  ],
+  "patterned": [
+   3.24,
+   9.3
+  ]
+ },
+ "stock_coupons": [
+  278,
+  450
+ ],
+ "stock_wafers": [
+  13,
+  21
+ ]
+}

@@ -151,21 +151,25 @@ the row is instrument data only. Any other entry is a fact from the repo, with i
 | Signs | NFPA 704 placard and hazard signs on the door (REQ-930) | To check | Facilities to supply |
 | Eyewash and safety shower | No corrosive liquids at the instrument (isopropanol only, for optics; [`maintenance.csv`](../../tools/maintenance.csv)), so the repo sets no need; EHS decides | Nearest of each and walking distance: to measure | Facilities to supply |
 
-## 11. Only if the catalyst evaporator is funded (DEC-204, agent-proposed)
+## 11. The sputter module for the iron (DEC-210, agreed 2026-12-31)
 
-Added 2026-12-29 (issue 84) from the fit check in
-[`design/substrate/catalyst-module/fit/`](../substrate/catalyst-module/fit/README.md), which puts option C's hot-wall
-module (DEC-340) and the robot-served e-beam evaporator (`design/substrate/`) into this plan. Nothing here is in the
-baseline; the rows above stay as they are until Sterling and Rob decide.
+Rewritten 2026-12-31 (issue 119). Rob and Sterling replaced the e-beam evaporator with a small sputter gun that adds
+only the iron to Al2O3 made beforehand in the cleanroom (DEC-210). The fit check in
+[`design/substrate/sputter-module/fit/`](../substrate/sputter-module/fit/out/fit.md) puts option C's hot-wall module
+(DEC-340) and the robot-served sputter module into this plan; the layout and the numbers below are agent-proposed.
+The e-beam version of this section (208 V three-phase, X-ray survey) is in this file's history at commit 1479a6e.
 
 | Item | Instrument needs (source) | Rob's lab | Tidy room |
 |---|---|---|---|
-| Floor plan | About 8.4 × 5.1 m (42.7 m²) for option C and the evaporator; about 6.0 × 5.1 m for option C alone (RISK-343) | Facilities to supply | Facilities to supply |
-| 208 V three-phase | One circuit for the e-beam supply (Telemark ST-6, SB17): 198 to 220 V AC three-phase, 23 A, at the evaporator's rack; Facilities sizes the breaker | Is three-phase power in the room? Facilities to supply | Facilities to supply |
-| 120 V | Two more 20 A circuits at the evaporator (its chiller alone on one; the scroll pump, turbo controller, sweep, gauges and crystal monitor on the other) | Facilities to supply | Facilities to supply |
-| Floor load | About 306 kg on the evaporator's 0.61 m² frame (5.0 kPa), the rack about 150 kg; a typical lab floor is rated near 4.8 kPa (an assumption), so a spreader plate or the room's rating decides | Rated live load: Facilities to supply | Facilities to supply |
-| Nitrogen and compressed air | Dry nitrogen to vent the load lock and chamber; compressed air for the gate valve, lid and shutter (SB33, SB44, SB48, SB23) | House nitrogen or air at the instrument? (question 12) | Facilities to supply |
-| X-rays | A 10 kV e-beam gun (RISK-201, RISK-205): a dose survey at first power-up with BYU Radiation Safety | none needed | none needed |
+| Floor plan | About 8.3 × 5.1 m (42.3 m²) for option C and the sputter module (the e-beam needed 8.4 × 5.1 m); about 6.0 × 5.1 m for option C alone (RISK-343) | Facilities to supply | Facilities to supply |
+| Ceiling | 2.1 m clear over the module for a target change: the gun lifts 0.29 m out of its nipple and its top reaches 2.08 m (sputter-module/cad/out/report.md) | to measure | to measure |
+| 208 V three-phase | Not needed: it was for the e-beam supply, which is gone | none needed | none needed |
+| 120 V | Two 20 A circuits at the module: the chiller alone on one; the DC sputter supply (PD500X2, 1 kW out), turbo controller, scroll pump, gauges, crystal monitor and argon flow controller on the other. The supply's input rating is not yet read from Lesker's sheet | Facilities to supply | Facilities to supply |
+| Cooling water | None from the building: the chiller (SB45, 1.4 kW) cools the gun (about 200 W at the highest film power), the turbo and the crystal monitor; the gun's minimum flow is not published (the vendor draft asks) | none needed | none needed |
+| Argon | One UHP argon cylinder for the gun (SP04, SP08): at most about 41 sccm while sputtering (2 mTorr at the turbo's 260 l/s; sputter-module/out/results.md); separate from the growth gases or shared, as Facilities and EHS prefer | Cylinder spot: to check | Facilities to supply |
+| Floor load | Less than the evaporator's 306 kg (one 10 in. cross instead of two, no source cross); the rack is smaller (about 110 kg, an assumption) | Rated live load: Facilities to supply | Facilities to supply |
+| Nitrogen and compressed air | Dry nitrogen to vent the load lock and chamber; compressed air for the gate valve, lid and shutter (SB33, SB44, SB48, SP17) | House nitrogen or air at the instrument? (question 12) | Facilities to supply |
+| Electrical safety | Up to 1,000 V DC at the gun's connector (RISK-208): a covered connector and an interlock chain that cuts the supply on water, vacuum and cover (SB54, SP06). No X-rays, so no dose survey | none needed | none needed |
 
 ## Questions for Facilities
 
@@ -181,8 +185,8 @@ For Rob's lab and for any room Facilities can suggest for the instrument alone:
    four 1/2 in. anchors? Are pumps, elevators or air handlers nearby?
 5. Electrical: how much spare capacity does the room's panel have? Can it take seven dedicated 20 A circuits (six
    at 120 V, and one at 208 V for the robot's charger) and a lockable disconnect near the instrument? Which
-   receptacle types are there now? If the catalyst evaporator is funded (section 11): is 208 V three-phase
-   available for a 23 A load, and two more 120 V circuits?
+   receptacle types are there now? For the sputter module (section 11): two more 120 V 20 A circuits (no
+   three-phase is needed now that the e-beam evaporator is dropped).
 6. Is the building on emergency or standby power, and are the lab exhaust fans on it?
 7. Cooling: is there process cooling water in or near the room (supply temperature, pressure difference between
    supply and return, pipe size, a drain)? If not, can the room's air conditioning take a small chiller's heat?
