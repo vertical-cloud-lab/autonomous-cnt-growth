@@ -114,3 +114,4 @@ quoted in `decisions/decisions.csv`).
   longer count C20, the cold-wall cell's balance, which had made them $12,000 to $45,000 too high.
 - **Patterned alumina test is optional before the deadline** (Rob, 2026-12-30): listed in `proposal/optional-experiments.md`; the design does not assume
   its result.
+- **Sputtering is the choice for iron** (Rob, 2026-12-30: "Sputtering is better I think"); the comparison with evaporated iron is optional too.

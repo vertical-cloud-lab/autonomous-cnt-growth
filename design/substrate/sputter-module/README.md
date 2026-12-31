@@ -213,7 +213,8 @@ slower growth on sputtered iron and better adhesion, without side-by-side number
 - **Tall forests do grow on sputtered iron:** 2.5 mm (Noda et al. 2007), and over 400 um in 10 min in work Rob co-authored
   (Chen et al. 2016, [doi:10.1039/c5nr05537g](https://doi.org/10.1039/c5nr05537g)), which found that particle size and spacing matter,
   not how the iron was made. Those were mostly thinner iron grown with water, not BYU's recipe.
-- **What it means:** the choice of sputtering stands, but recipes will not carry over from evaporated iron, and growth has to be
+- **What it means:** sputtering is the choice (Rob, 2026-12-30), and a side-by-side comparison is
+  [optional](../../../proposal/optional-experiments.md). Recipes will not carry over from evaporated iron, and growth has to be
   mapped again. If growth were half as fast, a 10 min growth becomes 20 min and the tube drops from about 42 to 32 runs a day
   at the fast end, or 25 to 22 at the slow end. The sputter module would still keep up.
 
