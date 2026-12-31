@@ -255,6 +255,9 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--seeds", default="4-15")
     ap.add_argument("--arms", default="")
+    ap.add_argument("--vs", default="ofat,random", help="arms every arm is paired against, besides s30_sweep_rp")
+    ap.add_argument("--kept-base", action="store_true", help="the fix as kept (ORC's or the runner's committed rows, "
+                    "with the rebuilt rec_track) as s30_sweep_rp even when this runner has rows of it")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -280,6 +283,8 @@ def main():
     seeds = set(SS.parse_seeds(a.seeds))
     rows = load_rows(Path(a.rows), seeds)
     arms = {k: v for k, v in rows.items() if not a.arms or k in a.arms.split(",")}
+    if a.kept_base:
+        arms.pop("s30_sweep_rp", None)
     if "s30_sweep_rp" not in arms or set(arms["s30_sweep_rp"]) != seeds:
         kept = {s: r for s, r in kept_rows().items() if s in seeds}
         reb = load_rows(Path(a.rebuilt), seeds).get("s30_sweep_rp_rebuilt", {})
@@ -287,9 +292,10 @@ def main():
             if s in reb:
                 r = dict(r, rec_track=reb[s].get("rec_track"))
             arms.setdefault("s30_sweep_rp", {})[s] = r
-    res = online(arms)
+    vs = tuple(x for x in a.vs.split(",") if x)
+    res = online(arms, vs=vs)
     (out / f"online_s{a.seeds}.json").write_text(json.dumps(res, indent=1) + "\n")
-    (out / f"online_s{a.seeds}.md").write_text(SS.md(res, base="s30_sweep_rp", vs=("ofat", "random")) + "\n")
+    (out / f"online_s{a.seeds}.md").write_text(SS.md(res, base="s30_sweep_rp", vs=vs) + "\n")
     print((out / f"online_s{a.seeds}.md").read_text()[:3000])
 
 

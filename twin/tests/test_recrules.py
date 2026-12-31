@@ -139,17 +139,26 @@ def test_capped_full_log_round_trip(tmp_path, monkeypatch):
     assert np.allclose(M[keep], mu[keep], atol=1e-5) and np.all(M[np.setdiff1d(np.arange(n), keep)] == -1e9)
 
 
-def _twin_campaign(**kw):
+def _twin_campaign(film_sd=0.0, **kw):
+    """The stub loop; with ``film_sd`` each entry carries the run's film as if measured (unit-cube noise on Fe and
+    Al2O3, as surrogates.entry reads the metrology station's film in the twin) beside the request it answers."""
     from twin import policies as P
     from twin import policy_loop as L
+    from twin import surrogates as S
     pol = P.make("sparse_hybrid", 0, fast=True, switch_runs=12, **kw)
     lab = L.LABS["stub"](0)
+    rng = np.random.default_rng(5)
     hist, props_all = [], []
     for _ in range(12):
         props = pol.propose(hist, dict(n=4, fidelities=["insitu", "indent"]))
         recs = lab.run(np.array([p["recipe"] for p in props]), indent=np.array([p["indent"] for p in props]))
         for p, r in zip(props, recs):
-            hist.append(dict(u=p["u"], rec=r, req_id=p.get("req_id")))
+            if film_sd:
+                u = p["u"].copy()
+                u[[S.I_FE, S.I_AL]] = np.clip(u[[S.I_FE, S.I_AL]] + film_sd * rng.standard_normal(2), 0.0, 1.0)
+                hist.append(dict(u=u, rec=r, req_id=p.get("req_id"), request=dict(req_id=p.get("req_id"), u=p["u"])))
+            else:
+                hist.append(dict(u=p["u"], rec=r, req_id=p.get("req_id")))
         props_all.append(props)
     return pol, hist, props_all
 
@@ -168,6 +177,23 @@ def test_twin_sparse_arm_confirmation_runs():
     assert counts.max() >= 2
     for j, lead in pol._cf_grp.items():
         assert inv[j] == inv[lead] and lead < j
+
+
+def test_twin_confirmation_matched_when_the_film_is_measured():
+    """In the twin each run's film is the measured one, so two runs of the same request differ in Fe and Al2O3; the
+    repeats must still join their leader (they did not before the request carried its leader: 0 of 364 matched)."""
+    sweep = dict(share=0.25, levels=5, span=0.25, shrink=0.6, center="leader", first="full")
+    pol, hist, props = _twin_campaign(film_sd=0.01, sweep=sweep, rec="corr_lcb", rec_opts=dict(kappa=1.0, sig2="pool"),
+                                      confirm=dict(share=0.5, k=3, alloc="top2", sig2="pool"))
+    conf = [p for b in props for p in b if p["why"].startswith(pol.CONF_WHY)]
+    pol.recommend(hist)
+    landed = sum(1 for e in hist if e["req_id"] in {p["req_id"] for p in conf} and e["rec"] is not None)
+    assert landed > 0 and pol.n_confirm_matched == landed
+    inv, counts, _ = pol._groups()
+    assert counts.max() >= 2
+    for p in conf:                                  # each repeats its leader run's requested design exactly
+        j, _pos = p["cf"]
+        assert np.allclose(p["u"], pol._stripe_req[j])
 
 
 def test_twin_sparse_arm_unchanged_when_off():

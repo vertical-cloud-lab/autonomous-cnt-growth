@@ -333,7 +333,7 @@ class Policy:
             why = inf.get("why", "")
             out.append(dict(recipe=[float(v) for v in x], fidelity="indent" if any(ind) else "insitu",
                             tag=why[:60], priority=inf.get("acq"), u=u, x=S.as_recipe(u), indent=ind, why=why,
-                            policy=self.name, decision=self.k))
+                            policy=self.name, decision=self.k, **({"cf": inf["cf"]} if "cf" in inf else {})))
         self.k += 1
         if windowed:
             out, self._plan = out[:n_ask], out[n_ask:]
@@ -1470,16 +1470,18 @@ class SparseArm(Policy):
         # ``rec_opts`` kappa and sig2) recommends from each recipe's own repeats (twin/report/recrules.py: the
         # leftover variance conditioned on the recipe's readings), and the sweep follows that recommendation;
         # ``confirm`` (a dict: ``share`` of each EI decision's runs, plus recrules.confirm_picks' options) repeats the
-        # runs of the leading recipes. A repeat is matched to its leader by request id (the twin's recipes are the
-        # lots' films, so a repeat of an outer stripe is a repeat of its run). Both off by default.
+        # runs of the leading recipes. A repeat is matched to its leader by request id: the request carries its
+        # leader (``cf``), and the run repeats the leader run's requested design. Recipes can't be matched by value,
+        # because the policy learns each run's film as the metrology station measured it (surrogates.entry), which
+        # differs between two runs of the same lot. Both off by default.
         self.rec_rule = rec
         self.rec_opts = dict(rec_opts or {})
         self.conf_cfg = dict(confirm) if confirm else None
         self._cf_credit = 0.0
-        self._cf_key = {}          # rounded run design -> [(leader stripe, its position in the run)] being issued
         self._cf_req = {}          # req_id -> (leader stripe, position) of a confirmation run in flight
         self._cf_grp = {}          # stripe index -> leader stripe (a confirmation run's repeat)
         self._scan_n, self._stripe_run = 0, []     # history entries scanned; per stripe (run design, position)
+        self._stripe_req = []                      # per stripe, its run's requested design (None if unknown)
         self._sw_req, self._sw_stripes = set(), []   # sweep requests in flight; stripes of sweep runs (``watch``)
         self.n_confirm, self.n_confirm_matched = 0, 0
         self._cf_rng = np.random.default_rng(90_000 + self.seed)
@@ -1522,11 +1524,14 @@ class SparseArm(Policy):
             return
         for e in history[self._scan_n:]:
             u, rec = S.entry(e)
-            rid = None
+            rid, u_req = None, None
             if isinstance(e, dict):
                 rid = e.get("req_id")
-                if rid is None and isinstance(e.get("request"), dict):
-                    rid = e["request"].get("req_id")
+                if isinstance(e.get("request"), dict):
+                    rid = e["request"].get("req_id") if rid is None else rid
+                    u_req = e["request"].get("u")
+                elif e.get("u") is not None:
+                    u_req = e["u"]
             lead = self._cf_req.pop(rid, None) if rid is not None else None
             is_sw = rid is not None and rid in self._sw_req
             self._sw_req.discard(rid)
@@ -1542,6 +1547,7 @@ class SparseArm(Policy):
                     if is_sw:
                         self._sw_stripes.append(len(self._stripe_run))
                     self._stripe_run.append((None if u is None else np.asarray(u, float), s_))
+                    self._stripe_req.append(None if u_req is None else np.asarray(u_req, float))
         self._scan_n = len(history)
         if len(self._stripe_run) != len(self.data.get("Uend")):
             raise RuntimeError(f"repeat tracking out of step: {len(self._stripe_run)} stripes, "
@@ -1582,13 +1588,15 @@ class SparseArm(Policy):
         cfg = {k: v for k, v in self.conf_cfg.items() if k not in ("share", "watch", "watch_last")}
         _, leads, _ = RR.confirm_picks(self.model, self.data.get("Uend"), self.data.get("yend"), n_cf, self._cf_rng,
                                        grp=self._groups(), extra=self._watch(), **cfg)
-        U = []
+        U, cf = [], []
         for j in leads:
             u, pos = self._stripe_run[j]
+            if self._stripe_req[j] is not None:   # the design the leader's run was asked for (its lot's film)
+                u = self._stripe_req[j]
             U.append(u)
-            self._cf_key.setdefault(tuple(np.round(u, 6)), []).append((int(j), int(pos)))
+            cf.append((int(j), int(pos)))
         self.n_confirm += len(U)
-        return np.array(U, float).reshape(-1, D)
+        return np.array(U, float).reshape(-1, D), cf
 
     SWEEP_WHY = "one factor at a time around the leader (sweep beside EI)"
 
@@ -1597,10 +1605,8 @@ class SparseArm(Policy):
         if self.conf_cfg:
             for r in res:
                 why = str(r.get("why", ""))
-                if why.startswith(self.CONF_WHY) and "req_id" in r:
-                    q = self._cf_key.get(tuple(np.round(np.asarray(r["u"], float), 6)))
-                    if q:
-                        self._cf_req[r["req_id"]] = q.pop(0)
+                if why.startswith(self.CONF_WHY) and "req_id" in r and r.get("cf") is not None:
+                    self._cf_req[r["req_id"]] = tuple(r["cf"])
                 elif why.startswith(self.SWEEP_WHY) and "req_id" in r and self.conf_cfg.get("watch"):
                     self._sw_req.add(r["req_id"])
         return res
@@ -1675,8 +1681,8 @@ class SparseArm(Policy):
             U, inf = self._propose_kind("ei", n - n_sw - n_cf)
             parts.append(np.asarray(U, float)), info.extend(inf)
         if n_cf:
-            Uc = self._confirm_runs(n_cf)
-            parts.append(Uc), info.extend(_info(len(Uc), self.CONF_WHY))
+            Uc, cf = self._confirm_runs(n_cf)
+            parts.append(Uc), info.extend(dict(i_, cf=c_) for i_, c_ in zip(_info(len(Uc), self.CONF_WHY), cf))
         if n_sw:
             if self.rec_rule:            # the sweep follows the rule's leader
                 leader = self.data.get("Uend")[self._rec_index()]

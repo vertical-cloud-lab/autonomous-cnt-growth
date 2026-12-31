@@ -117,7 +117,7 @@
    "se": 0.27,
    "repeats_needed_each": 224
   },
-  "n_near": 358,
+  "n_near": 359,
   "near": [
    {
     "group": 6010,
@@ -955,8 +955,39 @@
    "se": 0.3223,
    "repeats_needed_each": 14
   },
-  "n_near": 0,
-  "near": []
+  "n_near": 1,
+  "near": [
+   {
+    "group": 3438,
+    "frac": 0.95,
+    "n": 1,
+    "readings_um": [
+     2282.9
+    ],
+    "ybar": 7.7336,
+    "mu": 7.4382,
+    "sd": 0.2028,
+    "leftover_share": 0.998,
+    "corr_mean": 7.5686,
+    "corr_sd": 0.1517,
+    "Ey": 7.7626,
+    "Esd": 0.1297,
+    "rank_mu": 4350,
+    "rank_ybar": 633,
+    "rank_corr": 2094,
+    "roles": [
+     3
+    ],
+    "first_day": 194.7,
+    "verdict": "repeats",
+    "z": 0.38,
+    "d_ybar": 0.1212,
+    "d_mu": -0.3089,
+    "d_Ey": 0.092,
+    "se": 0.3223,
+    "repeats_needed_each": 15
+   }
+  ]
  },
  {
   "path": "s30_sweep_rp_rebuilt_y1_s14.npz",

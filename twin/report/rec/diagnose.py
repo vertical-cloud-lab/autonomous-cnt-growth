@@ -141,7 +141,8 @@ def diagnose(path, n_mc=400, n_top=40, near=0.05):
                     d_mu=round(float(mu_g[c] - mu_g[r]), 4), d_Ey=round(dE, 4), se=round(se, 4),
                     repeats_needed_each=need)
 
-    nearg = [int(g) for g in np.argsort(-frac_g, kind="stable") if frac_g[g] >= 1.0 - near]
+    nearg = [int(g) for g in np.argsort(-frac_g, kind="stable")      # to 5 decimals, as the rows report heights
+             if round(float(frac_g[g]), 5) >= 1.0 - near - 1e-12]
     out = dict(path=Path(path).name, seed=seed, day=round(float(d["d_day"][k]), 3), n_stripes=n, n_recipes=int(G),
                sig2_pool=round(s2, 5), sig2_pool_dof=dof, sig2_model=round(s2_model, 5),
                sd_reading_mc=round(sig_read, 4), max_repeats=int(counts.max()),
