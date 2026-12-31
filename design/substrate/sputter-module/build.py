@@ -29,19 +29,45 @@ DROP = {
     "SB24": "e-beam liners", "SB25": "e-beam liners", "SB26": "Fe pellets, replaced by SP03",
     "SB27": "Al2O3 charge, alumina is made beforehand", "SB50": "face-down carriers", "SB51": "gun pedestal",
     "SB52": "no flip, coupons stay face up",
+    "SB04": "no blank flange: the cross's six ports carry the gun, turbo, gate valve, multiport and two ellipsometer "
+            "flanges (cad/model.py, issue 119)",
+    "SB06": "the source cross and its 2.75 in. ports are gone (issue 119)",
+    "SB23": "replaced by SP17: a rotary shutter's swing hits the chimney or the sled (cad/model.py, issue 119)",
 }
 SCALE = {  # share of the e-beam module's line still needed
     "SB01": (0.5, "one cross, the source cross is gone"),
-    "SB03": (2 / 3, "two multiport flanges: process +y and bottom"),
+    "SB03": (1 / 3, "one multiport flange on the -x arm: shutter drive, crystal monitor, gauge, capacitance "
+                    "manometer, argon (cad/model.py, issue 119)"),
 }
 ONE = {  # item and spec for a tray of one carrier (README section 2, floor space); price ranges kept until quoted
     "SB32": ("Motorized magnetically coupled linear transfer arm, 457 mm stroke, 2.75 in. CF (UHV Design LPP40)",
              "linear, 457 mm (18 in.) stroke, stepper with gearbox, 2.75 in. CF (CF40); pushes the one-carrier tray"),
     "SB47": ("Load lock body, 6061, with rails and a 6 in. CF stainless flange insert",
-             "120 x 110 x 40 mm cavity, 16 mm walls, O-ring lid groove, KF ports, rails for the tray"),
-    "SB49": ("Tray, rails and aperture plate",
-             "6061 tray for 1 carrier turned 90 degrees, PEEK pads, two stainless rails, 304 aperture plate with a 24 mm opening"),
+             "232 x 110 x 40 mm cavity, 16 mm walls, O-ring lid groove, KF ports, two rails from the gate valve's face "
+             "(cad/model.py)"),
+    "SB49": ("Sled and rails",
+             "6061 sled 200 x 60 x 8 mm with a pocket for 1 carrier turned 90 degrees and finger reliefs, PEEK pads; two "
+             "stainless rails in the cross that run on through the reducer and the spool to the gate valve (cad/model.py)"),
 }
+RENAME = {  # e-beam lines kept under a new name (issue 119)
+    "SB53": ("Frame for the cross and the load lock",
+             "T-slot aluminum table holding the cross axis 1000 mm above the floor, a hole for the turbo, leveling feet"),
+    "SB54": ("Sputter interlocks and I/O",
+             "interlock chain for the DC supply (gun cooling water, vacuum, gun connector cover, enclosure panels), "
+             "solenoid drivers, gauge and QCM inputs to the control computer; no high-voltage X-ray interlock needed"),
+    "SB55": ("Si wafers, 100 mm prime, P/B (100), 525 um, lot of 25 (RVM W100S-1)", None),
+}
+CAD = {  # model part names (cad/model.py) per BOM line, for bom_check --model-parts
+    "SB01": "cross", "SB03": "end_flange_nx", "SB05": "gv_reducer; turbo_reducer", "SB07": "gv_spool",
+    "SB30": "qcm_head", "SB32": "transfer_arm; push_rod", "SB33": "gate_valve", "SB34": "turbo", "SB40": "gauge_pkr",
+    "SB44": "vent_valve", "SB47": "load_lock; rail_ll_n; rail_ll_s", "SB48": "ll_lid", "SB49": "sled; rail_n; rail_s",
+    "SB53": "frame", "SB14": "", "SB55": "",
+    "SP01": "gun", "SP03": "target", "SP05": "capman", "SP07": "gun_reducer; gun_nipple; gun_mount",
+    "SP08": "argon_inlet", "SP09": "chimney; shutter", "SP10": "mask", "SP11": "piece_sample; piece_twin",
+    "SP12": "end_flange_ny; end_flange_py", "SP13": "se_window_ny; se_window_py", "SP14": "se_snout_ny; se_snout_py",
+    "SP15": "aperture_plate", "SP17": "shutter_drive", "SP18": "se_head_ny; se_head_py", "SP19": "carrier",
+}
+ELSEWHERE = {"SP18", "SP19"}   # qty 0 here, counted in another BOM (bom/rollup.py's "Integration (issue 9" rule)
 NEW = [  # id, item, spec, unit, vendor, pn, link, low, high, basis, note
     ("SP01", "Magnetron sputter gun, 3 in. target, magnets for iron, axial mount, no shutter (KJLC TORUS Mag Keeper 3)",
      "3 in. target; iron up to 0.100 in. thick; 0.5 to 50 mTorr; 3.35 in. body, 3.53 in. over its pins, fits a 4 in. tube", "EA",
@@ -66,10 +92,13 @@ NEW = [  # id, item, spec, unit, vendor, pn, link, low, high, basis, note
      "Reducer $586 and nipple $396 are list prices; the flange with coupler and the gaskets are a guess"),
     ("SP08", "Argon line: regulator, tubing, filter, shut-off valve", "UHP Ar, 1/4 in. tube", "lot", "", "", "",
      500, 1200, "estimate", "Shares the growth module's argon cylinder if the plan allows"),
-    ("SP09", "Shutter paddle and chimney shield", "50 mm disk 40 mm above the coupon, 304, on SB23's 90 degree drive", "EA", "", "", "", 300, 600,
-     "estimate", "Shop-made"),
-    ("SP10", "Border masks for face-up coupons, set of 24", "0.1 mm sheet on a stiff ring; two 6 x 13 mm openings with a 2 mm strip over the twins' gap, or one 13 mm window",
-     "set", "", "", "", 500, 1200, "estimate", "Shop-made; keeps iron off the carrier and coupon edge"),
+    ("SP09", "Shutter disk and chimney shield", "50 mm 304 disk 40 mm above the coupon on SP17's rod; 89 mm 304 chimney clamped on the gun, "
+     "ending 102 mm below the target", "EA", "", "", "", 300, 600, "estimate", "Shop-made; the chimney keeps the target out of the windows' "
+     "and the gate valve's sight (cad/model.py)"),
+    ("SP10", "Border masks for face-up coupons, set of 24", "0.1 mm 304 sheet hung 0.3 mm above the coupon under the aperture plate; two 6 x 14 mm openings "
+     "with a 2 mm strip over the twins' gap, or one 13 mm window", "set", "", "", "", 500, 1200, "estimate",
+     "Shop-made; keeps iron off the carrier and coupon edge. 14 mm, not 13, along the beam so the mask does not cut the "
+     "ellipsometer's 11 mm spot (cad/model.py); spares so a coated mask can be swapped"),
     ("SP11", "Pre-patterned alumina wafers, 100 mm, set of 10, with photomasks",
      "native oxide only, 50 nm sputtered Al2O3, blanket or lithographic pattern, 21 coupons of 15 mm a wafer", "set of 10", "", "", "",
      1000, 4000, "estimate", "Made by people in the BYU cleanroom; rates not public, so this is a guess"),
@@ -80,8 +109,15 @@ NEW = [  # id, item, spec, unit, vendor, pn, link, low, high, basis, note
      1000, 3000, "estimate", "In-chamber ellipsometry (REQ-205)"),
     ("SP14", "Window shields or shutters", "keep iron off the windows", "set of 2", "", "", "", 500, 1500, "estimate",
      "In-chamber ellipsometry (REQ-205)"),
-    ("SP15", "Slotted aperture plate, and turbo moved to the bottom port", "clears the ellipsometer beam", "EA", "", "", "",
-     500, 1500, "estimate", "In-chamber ellipsometry (REQ-205)"),
+    ("SP15", "Aperture plate, and turbo moved to the bottom port", "304, 1 mm, 2.5 mm above the coupon, 24 x 36 mm opening, flats for the snouts; "
+     "clears the ellipsometer beam by 1 mm", "EA", "", "", "", 500, 1500, "estimate", "In-chamber ellipsometry (REQ-205)"),
+    ("SP17", "Shutter drive: pneumatic linear motion feedthrough, 80 mm stroke, 2.75 in. CF", "welded bellows, 3.5 in. stroke, "
+     "double-acting cylinder, position switches, 24 VDC solenoid valve", "EA", "", "", "", 1500, 3000, "estimate",
+     "Replaces SB23's rotary drive; the disk slides along -x from under the gun (cad/model.py)"),
+    ("SP18", "Ellipsometer heads, Film Sense FS-8 (MTR1)", "source and detector heads on SP13's adapters, 70 degrees", "EA",
+     "Film Sense", "FS-8", "", 0, 0, "estimate", "counted in metrology/bom.csv as MTR1 (DEC-211); drawn here for the fit"),
+    ("SP19", "Growth carrier, fused quartz (G30)", "44 x 32 x 1.6 mm, turned 90 degrees in the sled", "EA", "", "", "", 0, 0,
+     "estimate", "counted in design/growth/bom.csv as G30; drawn here for the fit"),
     ("SP16", "Power cable, HN to N, 3 ft (KJLC EJCBL3HN)", "supply to gun", "EA", "Kurt J. Lesker", "EJCBL3HN", "https://www.lesker.com/newweb/deposition_sources/torus_sputtercathodes_circularmagkeeper.cfm", 284, 284,
      "fetched", "Read 2026-12-31; confirm the length"),
 ]
@@ -131,13 +167,18 @@ def main():
                  notes=(f"Sputter module draft: {why}. " if why else "") + "Kept from the e-beam module's "
                  f"{r['id']}. " + r["notes"])
         if why:
-            q["item"] = r["item"].split(", set of")[0] + (" (one)" if r["id"] == "SB01" else ", set of 2")
-            q["unit"] = "EA" if r["id"] == "SB01" else "set of 2"
+            q["item"] = r["item"].split(", set of")[0] + " (one)"
+            q["unit"] = "EA"
         if r["id"] in ONE:
             q["item"], q["spec"] = ONE[r["id"]]
             q["notes"] = "Sputter module draft: made smaller, for one carrier; price kept from the larger part. " + q["notes"]
             if r["id"] == "SB32":
                 q["vendor_pn"] = "LPP40 (457 mm stroke, stepper; per quote)"
+        if r["id"] in RENAME:
+            item, spec = RENAME[r["id"]]
+            q["item"] = item
+            if spec:
+                q["spec"] = spec
         q["qty"] = "1"
         rows.append(q)
     for i, item, spec, unit, ven, pn, link, lo, hi, basis, note in NEW:
@@ -152,7 +193,16 @@ def main():
             q["price_date"] = "2026-12-12"
         if i == "SP11":
             q["subsystem"] = "substrate: coupons"
+        if i in ELSEWHERE:
+            q.update(qty="0", status="candidate", traces_to="REQ-205" if i == "SP18" else "REQ-203",
+                     notes="Integration (issue 9 rule): " + note)
         rows.append(q)
+    for q in rows:
+        if q["id"] in CAD:
+            q["cad_part"] = CAD[q["id"]]
+        elif q["id"].startswith("SB"):
+            q["cad_part"] = ""                       # the e-beam model's names do not apply
+    rows.sort(key=lambda q: (q["id"][:2], int(q["id"][2:])))
     with open(HERE / "bom.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, cols, lineterminator="\n")
         w.writeheader()
