@@ -41,6 +41,8 @@ confirmed 43, called 14 overstated (corrected below) and 2 already documented, a
      by 5 to 15 points. The check still shows no large break on child 2's truth, but it no longer shows the fix
      ahead on both seeds. Either patch alone moves DEC-629's rows by 2 to 17 points, more than the 7 to 8 points the
      check reports, so its two seeds can't size the fix's effect; the plan's 16 seeds, run with both patches, can.
+     With both patches applied, the fix leads by 9.9 and 3.0 points
+     ([`out/dec629_variants.txt`](out/dec629_variants.txt)).
    - **O1: qNIPV stops being optimized** past about 1,000 runs, because the arm doesn't scale the values the way the
      engine does.
 
@@ -251,6 +253,10 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
     year at seed 8, though, the patched row ends lower: best tested 0.613 and recommended 0.614 of the tallest,
     against the published 0.750 and 0.755 (still inside the other seeds' 0.50 to 0.75). A change in the path moves a
     seed's year-end by this much either way, so one seed's difference doesn't say which code is better.
+  - Collapses also happen late. With both this patch and O2's, DEC-629's seed 2 collapses in both arms at about 7,690
+    readings (about 850 runs; smallest lengthscale 1.4e-6), and the patch refits it cold (`out/qo2_rows/*_s2.json`,
+    `rerun.fix_log`).
+    A collapse late in a run without the window can't be ruled out from rows that don't log their hyperparameters.
   - DEC-626's choice to leave factorizable collapsed models alone.
   - Any twin sparse row run without the decision window. Those include the twin-fix-chain reruns of the four
     Cholesky-failure rows (`stall_plan.py:45`: `proposed+sparse_hybrid` s1 and s15, `conventional+sparse_hybrid` s4
@@ -302,6 +308,11 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
     comes from the rounded shares; unrounded it is 7.2.)
   - Control: the fix arm at seed 0 rerun at c0fa957 without the patch, on this runner, equals the published row
     field by field (best curve, reports, counts, fits), so the changes above are the patch's.
+  - With both this patch and the cold-refit one (Q), the four rows read 0.765 / 0.666 at seed 0 (the same as with O2
+    alone; the cold refit never acts there) and 0.764 / 0.735 at seed 2. The fix leads by 9.9 and 3.0 points
+    ([`scripts/dec629_variants.py`](scripts/dec629_variants.py), [`out/dec629_variants.txt`](out/dec629_variants.txt),
+    rows in [`out/qo2_rows/`](out/qo2_rows/)). The plan's twin part, with both patches, is the configuration these
+    two seeds preview.
 - **Fix (patch).** [`policies-sparse-pending.patch`](patches/policies-sparse-pending.patch).
   - Caveat: for plain `sparse_ei` without repulsion, conditioning alone barely lowers EI at an open recipe. The
     leftover variance is 98 to 100 % of the variance at a log-EI pick, and the update can't reduce it. So `rp` or
@@ -863,8 +874,8 @@ So nobody has to repeat these:
   - `twin/seeding.py` was read (section 6) but its seed designs (`designs`, `imse_picks`) weren't tested.
   - The engine's scaling of log EI by the list's largest |value| is harmless at today's floor; not studied further.
 - **Twin.**
-  - O2's effect was measured on DEC-629's two seeds only (section 4), not on the plan's 16 or on the published
-    10-year grid.
+  - O2's and Q's effects were measured on DEC-629's two seeds (each patch and both together) and Q's on the two
+    published rows it reaches, not on the plan's 16 seeds or on the published 10-year grid.
   - Q at 10 years without the window wasn't checked. The published `-w24` rows were checked only to 450 runs at
     seeds 0, 1, 2, 4, 8, 14 and 15 (the rows don't record their hyperparameters).
 - **Truth.** `calibrate_truth.py` stage B, literature constants against their papers, campaign reruns for T1 and T2,
