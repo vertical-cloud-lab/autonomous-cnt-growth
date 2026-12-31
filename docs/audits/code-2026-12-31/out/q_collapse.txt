@@ -1,0 +1,11 @@
+Model(1) on the first 18 readings: lengthscales [0.0003, 123.2622, 0.6738, 0.0001, 0.0721, 0.0001, 0.0105, 0.5065, 0.4826, 1.2224]; features hold 0 of the prior variance
+  as the code refits (warm-started),    36 readings: smallest lengthscales [0.0001, 0.0001, 0.0003], features hold 0
+  as the code refits (warm-started),    72 readings: smallest lengthscales [0.0001, 0.0001, 0.0003], features hold 0
+  as the code refits (warm-started),   144 readings: smallest lengthscales [0.0001, 0.0001, 0.0003], features hold 0
+  as the code refits (warm-started),   288 readings: smallest lengthscales [0.0001, 0.0001, 0.0003], features hold 0
+  as the code refits (warm-started),   576 readings: smallest lengthscales [0.0001, 0.0001, 0.0003], features hold 0
+  as the code refits (warm-started),  1200 readings: smallest lengthscales [0.0001, 0.0001, 0.0003], features hold 0
+  a cold fit on the first    18 readings: smallest lengthscales [0.0001, 0.0001, 0.0003], features hold 0
+  a cold fit on the first    36 readings: smallest lengthscales [0.2875, 0.8562, 28.4903], features hold 1
+  a cold fit on the first    72 readings: smallest lengthscales [1.3842, 1.5198, 1.6625], features hold 0.996
+  a cold fit on the first  1200 readings: smallest lengthscales [0.9019, 0.9793, 1.1439], features hold 0.97

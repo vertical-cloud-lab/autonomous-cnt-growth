@@ -151,3 +151,145 @@ def test_exact_gp_reports_its_lengthscales():
     gp = SU.ExactGP().fit(X, np.sin(3.0 * X.sum(1)), seed=1)
     ls = gp.lengthscales()
     assert ls.shape == (SU.D,) and bool((ls > 0).all())
+
+
+# ------------------------------------------------------------------ findings O1, O2, N2 and Q (the retry on issue 116)
+def _bare_sparse_arm(gp, seed=0):
+    """A twin SparseArm around a given engine SparseGP, without a campaign: only what ``_search_sparse`` reads."""
+    from types import SimpleNamespace
+    from scipy.stats import qmc
+    from twin import policies as P
+    arm = object.__new__(P.SparseArm)
+    arm.model = SimpleNamespace(gp=gp)
+    arm.ref = qmc.Sobol(D, scramble=True, seed=4242 + seed).random(256)
+    arm.repel, arm.lots, arm.box = None, None, None
+    arm.search_cfg = dict(P.A.SEARCH_DEFAULTS)
+    arm._req_open, arm.pending_match = {}, "id"
+    recs = []
+    arm._record_search = lambda kind, Uc, v_raws, rs, picks, **k: recs.extend(rs)
+    return arm, recs
+
+
+@pytest.mark.xfail(strict=True, reason="finding O1: the twin's sparse arm searches qNIPV unscaled, so once the values "
+                                       "fall under L-BFGS-B's gradient tolerance it stops at its starts; " + PATCHES +
+                                       "policies-sparse-qnipv-scale.patch")
+def test_sparse_arm_optimizes_tiny_qnipv_values():
+    """A model whose prior variance is 1e-8 (as qNIPV's variance removed becomes once the model holds thousands of
+    readings): the search must still move from its starts, as engine.search_batch's does."""
+    from scipy.stats import qmc
+    rng = np.random.default_rng(0)
+    Z = qmc.Sobol(D, scramble=True, seed=3).random(64)
+    gp = E.SparseGP(np.full(D, 0.8), 1e-8, 5e-10, 0.0, Z)
+    X = rng.random((30, D))
+    gp.add(X, 1e-4 * np.sin(3.0 * X.sum(1)))
+    arm, recs = _bare_sparse_arm(gp)
+    Uc = qmc.Sobol(D, scramble=True, seed=4).random(64)
+    arm._search_sparse("qnipv", Uc, 1, None)
+    assert recs and recs[0]["nit"] > 0, (recs[0]["nit"], recs[0]["src"])
+
+
+@pytest.mark.xfail(strict=True, reason="finding O2: the twin's sparse arm indexes its initial design by the runs that "
+                                       "have landed, so asks made before any result is back get the same recipes; " +
+                                       PATCHES + "policies-sparse-pending.patch")
+def test_sparse_arm_initial_design_is_not_repeated():
+    from twin import policies as P
+    pol = P.make("sparse_qnipv", 0, fast=True)
+    U = np.array([p["u"] for i in range(3) for p in pol.propose([], dict(n=2, t_now_h=10.0 + i))])
+    assert len(U) == 6
+    d = np.abs(U[:, None, :] - U[None, :, :]).max(-1) + 9.0 * np.eye(len(U))
+    assert d.min() > 1e-6, np.round(d.min(1), 4).tolist()
+
+
+@pytest.mark.xfail(strict=True, reason="finding O2: the twin's sparse arm never reads inflight(), so a pick can land on a "
+                                       "run still in flight; " + PATCHES + "policies-sparse-pending.patch")
+def test_sparse_arm_conditions_on_runs_in_flight():
+    """Three asks of two runs with nothing landing in between (the facility's queue of two a cell). With the stall
+    study's repulsion (radius 0.1, ``~rp``), no pick may sit within 0.02 (unit cube, largest coordinate) of a run
+    asked for earlier and still open."""
+    from twin import policies as P, policy_loop as PL, surrogates as SU
+    lab = PL.LABS["virtual"](0)
+    pol = P.make("sparse_ei~rp", 0, fast=True)
+    hist = []
+    while len(hist) < 35:
+        props = pol.propose(hist, 14 if len(hist) >= 7 else 7)
+        recs = lab.run(np.array([SU.from_unit(p["u"][None])[0] for p in props]),
+                       indent=np.array([p["indent"] for p in props]))
+        for p, r in zip(props, recs):
+            hist.append(dict(u=p["u"], rec=r, decision=p["decision"], policy=p["policy"],
+                             **({"req_id": p["req_id"]} if "req_id" in p else {})))
+    asks = [np.array([p["u"] for p in pol.propose(hist, dict(n=2, t_now_h=1000.0 + i))]) for i in range(3)]
+    for k in (1, 2):
+        earlier = np.vstack(asks[:k])
+        d = np.abs(asks[k][:, None, :] - earlier[None, :, :]).max(-1)
+        assert d.min() > 0.02, (k, np.round(d, 4).tolist())
+
+
+@pytest.mark.xfail(strict=True, reason="finding N2: noisy log EI takes its softplus in linear space, so far below the "
+                                       "incumbent it sits on the 1e-300 floor with no gradient; " + PATCHES +
+                                       "acqopt-nei-log-space.patch")
+def test_noisy_ei_keeps_a_gradient_far_below_the_incumbent():
+    """Four tested runs stand about 6 prior standard deviations above the rest (as the leader stands above most of the
+    space late in a campaign): every run of a Sobol list must still get its own score and a gradient."""
+    from scipy.stats import qmc
+    A = E.acqopt()
+    rng = np.random.default_rng(0)
+    X = rng.random((20, D))
+    y = np.sin(3.0 * X.sum(1))
+    top = np.argsort(-y)[:4]
+    y[top] += 6.0
+    gp = E.SparseGP(np.full(D, 0.8), 1.0, 0.05, 0.0, np.vstack([X, qmc.Sobol(D, scramble=True, seed=8).random(64)]))
+    gp.add(X, y)
+    sc = A.SparseRun(gp, "nei", incumbents=X[top])
+    Uc = torch.as_tensor(qmc.Sobol(D, scramble=True, seed=7).random(256))
+    with torch.no_grad():
+        v = sc.score(Uc)
+    assert bool(torch.isfinite(v).all())
+    assert len(torch.unique(v)) == len(v), f"{int((v == v.min()).sum())} of {len(v)} runs share the lowest score"
+    u = Uc[int(torch.argmin(v))][None].clone().requires_grad_(True)
+    sc.score(u).sum().backward()
+    assert float(u.grad.abs().max()) > 0.0
+
+
+# the first 18 readings (two runs, three stripes each, in-situ heights as ln(H + 1)) the twin's sparse arm fitted at
+# seed 1 (sparse_hybrid~s30sweeprp, child 1's facility, child 2's truth; docs/audits/code-2026-12-31/scripts/q_collapse.py)
+_S1_U = np.array([
+    [0.0991020631, 0.02757485201, 0.4147988854, 0.07043589186, 0.9104937455, 0.1212350028, 0.6581495767, 0.4587108698, 0.3984317258, 0.08157719266],
+    [0.0991020631, 0.02757485201, 0.4147988854, 0.07043589186, 0.9104937455, 0.1212350028, 0.6581495767, 0.4587108698, 0.3984317258, 0.1571504995],
+    [0.0991020631, 0.1629224302, 0.4147988854, 0.07043589186, 0.9104937455, 0.1212350028, 0.6581495767, 0.4587108698, 0.3984317258, 0.08157719266],
+    [0.0991020631, 0.1629224302, 0.4147988854, 0.07043589186, 0.9104937455, 0.1212350028, 0.6581495767, 0.4587108698, 0.3984317258, 0.1571504995],
+    [0.0991020631, 0.2982700084, 0.4147988854, 0.07043589186, 0.9104937455, 0.1212350028, 0.6581495767, 0.4587108698, 0.3984317258, 0.08157719266],
+    [0.0991020631, 0.2982700084, 0.4147988854, 0.07043589186, 0.9104937455, 0.1212350028, 0.6581495767, 0.4587108698, 0.3984317258, 0.1571504995],
+    [0.8966302695, 0.4831863138, 0.4732615059, 0.9081452172, 0.4406011859, 0.9819229841, 0.04295688309, 0.6490851697, 0.602301049, 0.274573059],
+    [0.8966302695, 0.4831863138, 0.4732615059, 0.9081452172, 0.4406011859, 0.9819229841, 0.04295688309, 0.6490851697, 0.602301049, 0.4566609595],
+    [0.8966302695, 0.4831863138, 0.4732615059, 0.9081452172, 0.4406011859, 0.9819229841, 0.04295688309, 0.6490851697, 0.602301049, 0.5631755531],
+    [0.8966302695, 0.4831863138, 0.4732615059, 0.9081452172, 0.4406011859, 0.9819229841, 0.04295688309, 0.6490851697, 0.602301049, 0.63874886],
+    [0.8966302695, 0.618533892, 0.4732615059, 0.9081452172, 0.4406011859, 0.9819229841, 0.04295688309, 0.6490851697, 0.602301049, 0.274573059],
+    [0.8966302695, 0.618533892, 0.4732615059, 0.9081452172, 0.4406011859, 0.9819229841, 0.04295688309, 0.6490851697, 0.602301049, 0.4566609595],
+    [0.8966302695, 0.618533892, 0.4732615059, 0.9081452172, 0.4406011859, 0.9819229841, 0.04295688309, 0.6490851697, 0.602301049, 0.5631755531],
+    [0.8966302695, 0.618533892, 0.4732615059, 0.9081452172, 0.4406011859, 0.9819229841, 0.04295688309, 0.6490851697, 0.602301049, 0.63874886],
+    [0.8966302695, 0.7538814701, 0.4732615059, 0.9081452172, 0.4406011859, 0.9819229841, 0.04295688309, 0.6490851697, 0.602301049, 0.274573059],
+    [0.8966302695, 0.7538814701, 0.4732615059, 0.9081452172, 0.4406011859, 0.9819229841, 0.04295688309, 0.6490851697, 0.602301049, 0.4566609595],
+    [0.8966302695, 0.7538814701, 0.4732615059, 0.9081452172, 0.4406011859, 0.9819229841, 0.04295688309, 0.6490851697, 0.602301049, 0.5631755531],
+    [0.8966302695, 0.7538814701, 0.4732615059, 0.9081452172, 0.4406011859, 0.9819229841, 0.04295688309, 0.6490851697, 0.602301049, 0.63874886],
+])
+_S1_Y = np.array([0.02533231966, 0, 1.070258648, 0, 0.04432448398, 0, 5.125687088, 5.802420902, 6.16684851, 6.16550921, 5.075210189, 5.788588685, 6.163965761, 6.401831725, 5.06113791, 5.759083458, 6.150243993, 6.436172155])
+
+
+@pytest.mark.xfail(strict=True, reason="finding Q: a model whose first fit collapsed (lengthscales of 1e-4) keeps the "
+                                       "collapse through every warm-started refit, so its posterior stays the prior; " +
+                                       PATCHES + "engine-cold-refit-after-collapse.patch")
+def test_a_collapsed_first_fit_does_not_persist():
+    from scipy.stats import qmc
+    ref = torch.as_tensor(qmc.Sobol(D, scramble=True, seed=5).random(256))
+
+    def share(gp):                       # the prior variance the features hold at a typical new run
+        with torch.no_grad():
+            F = gp.feat(ref)
+        return float(torch.median((F * F).sum(-1)) / gp.os)
+    m = E.Model(1, m=128)
+    m.update(_S1_U, _S1_Y)
+    assert share(m.gp) < 1e-3            # the collapse itself (the trigger, unchanged by the fix)
+    X = qmc.Sobol(D, scramble=True, seed=11).random(128)
+    f = 6.0 * np.exp(-3.0 * ((X - 0.6) ** 2).sum(1)) + 0.05 * np.random.default_rng(0).standard_normal(len(X))
+    m.update(np.vstack([_S1_U, X]), np.concatenate([_S1_Y, f]))     # past the next scheduled refit (60 readings)
+    assert share(m.gp) > 0.05, (share(m.gp), np.round(np.sort(m.hyp[0])[:3], 5).tolist())
