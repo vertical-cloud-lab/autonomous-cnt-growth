@@ -322,68 +322,14 @@ def slice_grid():
 
 
 # ------------------------------------------------------------------ fixes for the stall (issue 72, 2026-12-31)
-class LeaderSweep:
-    """One factor at a time around the leader, run beside the optimizer: a share of every log-EI decision's runs sweeps
-    one input across ``levels`` values with the others at the leader (the tested recipe with the highest posterior
-    mean, as the campaign recommends), cycling through the free inputs; the first pass spans each input's whole range,
-    later passes ``span`` either side of the leader, narrowed by ``shrink`` after each pass. ``center="measured"``
-    moves each input of the sweep's own center to its tallest measured level (as ``OFAT`` does) instead of re-reading
-    the leader. Why: the stand-in's tallest forests sit on a preheat peak about 0.1 of the range wide beside the tar
-    cliff, which the sparse GP smooths away, so log EI never tests it (twin/report/out_stall/README.md)."""
+class LeaderSweep(E.LeaderSweep):
+    """The campaign engine's sweep beside the optimizer (simulation/campaign/engine.py ``LeaderSweep``), cycling
+    through the free inputs in the cell's one-factor-at-a-time order (``OFAT_ORDER``). Why: the stand-in's tallest
+    forests sit on a preheat peak about 0.1 of the range wide beside the tar cliff, which the sparse GP smooths away,
+    so log EI never tests it (twin/report/out_stall/README.md)."""
 
-    def __init__(self, free, levels=11, span=0.25, shrink=0.6, span_min=0.04, center="leader", first="full"):
-        self.free = [i for i in (V.NAMES.index(n) for n in OFAT_ORDER) if i in free]
-        self.levels, self.span, self.shrink, self.span_min = int(levels), float(span), float(shrink), float(span_min)
-        self.center_mode, self.first = center, first
-        self.k = 0
-        self.passes = 0
-        self.queue = []
-        self.c = None
-        self.cur = None          # (input, levels, runs still out)
-        self.got = []
-
-    def _start(self, leader_u):
-        i = self.free[self.k % len(self.free)]
-        if self.center_mode == "leader" or self.c is None:
-            self.c = np.array(leader_u, float).copy()
-        if self.passes == 0 and self.first == "full":
-            lv = np.linspace(0.0, 1.0, self.levels)
-        else:
-            sp = self.span * self.shrink ** max(0, self.passes - (1 if self.first == "full" else 0))
-            lv = np.unique(np.round(np.clip(self.c[i] + max(self.span_min, sp) * np.linspace(-1, 1, self.levels),
-                                            0, 1), 6))
-        U = np.repeat(self.c[None], len(lv), axis=0)
-        U[:, i] = lv
-        self.queue = list(U)
-        self.cur = (i, lv)
-        self.got = []
-        self.k += 1
-        if self.k % len(self.free) == 0:
-            self.passes += 1
-
-    def take(self, n, leader_u):
-        out = []
-        while len(out) < n:
-            if not self.queue:
-                self._start(leader_u)
-            out.append(self.queue.pop(0))
-        return np.array(out)
-
-    def update(self, U, y):
-        """Measured ln(H + 1) of the sweep runs' middle stripes (nan for a lost run); moves the center (measured mode)."""
-        if self.cur is None:
-            return
-        i, lv = self.cur
-        for u, v in zip(U, y):
-            self.got.append((float(u[i]), v))
-        if self.center_mode == "measured" and len(self.got) >= len(lv) and not self.queue:
-            best, bv = None, -np.inf
-            for x in lv:
-                vals = [v for a, v in self.got if abs(a - x) < 1e-9 and np.isfinite(v)]
-                if vals and np.mean(vals) > bv:
-                    best, bv = x, float(np.mean(vals))
-            if best is not None:
-                self.c[i] = best
+    def __init__(self, free, **kw):
+        super().__init__([i for i in (V.NAMES.index(n) for n in OFAT_ORDER) if i in free], **kw)
 
 
 class TrustRegion:
@@ -430,6 +376,59 @@ def top_stripes(model, ds, n):
     mu = model.mean_end()
     order = torch.argsort(mu, descending=True)[:n].numpy()
     return np.array(Ue[order], float)
+
+
+class LocalRecommend:
+    """The recommendation re-read by an exact GP on the readings around the leaders (issue 72, 2026-12-31). The
+    candidates are the ``k`` tested stripes with the highest sparse-GP mean and the stripes of the ``k`` tallest
+    height readings; an exact GP (BoTorch ``SingleTaskGP``, its own hyperparameters, refitted each time) is fitted to
+    the ``n`` readings nearest them, and the candidate with its highest posterior mean is recommended. Why: the
+    sparse GP's mean lies in the span of its 384 inducing features, which miss the stand-in's narrow preheat peak
+    (over 99 % of its variance there is the leftover), so even when the search tests tall forests there, the sparse
+    mean stays on the plateau (twin/report/out_stall/README.md)."""
+
+    def __init__(self, k=64, n=600, every=1):
+        self.k, self.n, self.every = int(k), int(n), int(every)
+        self.calls, self.last = 0, None
+        self.fit_s = 0.0
+
+    def pick(self, model, ds, seed):
+        Ue = ds.get("Uend")
+        mu = model.mean_end().numpy()
+        if len(Ue) < 4 * V.N_STRIPES:
+            return int(np.argmax(mu))
+        self.calls += 1
+        if self.last is not None and (self.calls - 1) % self.every:
+            return self.last if self.last < len(Ue) else int(np.argmax(mu))
+        t0 = time.time()
+        U, y = ds.arrays("H")
+        top_mu = np.argsort(-mu, kind="stable")[:self.k]
+        top_y = np.argsort(-y, kind="stable")[:self.k]
+        # each tall reading's stripe: the tested stripe nearest it (its final reading is the stripe itself)
+        near = [int(np.argmin(np.abs(Ue - U[i][None]).max(1))) for i in top_y]
+        cand = np.unique(np.concatenate([top_mu, near]))
+        C_ = Ue[cand]
+        d = np.min(np.abs(U[:, None, :] - C_[None, :, :]).max(2), axis=1)
+        idx = np.argsort(d, kind="stable")[:self.n]
+        import gpytorch
+        from botorch.fit import fit_gpytorch_mll
+        from botorch.models import SingleTaskGP
+        from gpytorch.mlls import ExactMarginalLogLikelihood
+        with torch.random.fork_rng():
+            torch.manual_seed(seed)
+            X = torch.as_tensor(U[idx], dtype=torch.float64)
+            Y = torch.as_tensor(y[idx], dtype=torch.float64)[:, None]
+            gp = SingleTaskGP(X, Y)
+            try:
+                fit_gpytorch_mll(ExactMarginalLogLikelihood(gp.likelihood, gp))
+            except Exception:       # a fit that fails keeps its starting hyperparameters
+                pass
+            gp.eval()
+            with torch.no_grad(), gpytorch.settings.fast_pred_var():
+                m = gp.posterior(torch.as_tensor(C_, dtype=torch.float64)).mean.squeeze(-1).numpy()
+        self.last = int(cand[int(np.argmax(m))])
+        self.fit_s += time.time() - t0
+        return self.last
 
 
 # ------------------------------------------------------------------ one campaign
@@ -495,15 +494,17 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
     switch_days = float(fx.get("switch_days", SWITCH_DAYS))
     sweep = None
     tr = None
+    loc_rec = LocalRecommend(**fx["rec_local"]) if fx.get("rec_local") is not None else None
     n_bo = 0
     best_tested, best_tested_curve, pick_log = 0.0, [], []
     sweep_rows = 0
 
     def _branch():
         # the fix's model options start here (the replayed part keeps the logged campaign's model)
-        if fx.get("inducing") or fx.get("refit_obs"):
+        if fx.get("inducing") or fx.get("refit_obs") or fx.get("fit_subset"):
             model.inducing = fx.get("inducing", "default")
             model.refit_obs = fx.get("refit_obs")
+            model.fit_subset = fx.get("fit_subset", "random")
         if fx.get("refit_at_branch") and model.gp is not None:
             model.force = True
             model.update(*ds.arrays("H"), Uend=ds.get("Uend"))
@@ -525,7 +526,7 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
     frac_prev = 0.0
     anim = seed in (ANIM_SEEDS if anim_seeds is None else anim_seeds)
     tie_t = furnace_tie_t(fixed) if conv else None
-    dlog = E.DecisionLog(f"standin_{arm}_y{years:g}_s{seed}")
+    dlog = E.DecisionLog(f"standin_{tag or arm}_y{years:g}_s{seed}")   # a fix's tag keeps its log apart
     n_picks_opt, n_picks_raw = 0, 0
     if anim:
         Us, _ = slice_grid()
@@ -610,7 +611,9 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                                              meta=dict(arm=arm, seed=seed, day=round(op_days, 3), n_runs=ds.n_runs,
                                                        n_obs=int(len(ds.get("yH")))))
                     if n_sw > 0:
-                        Ub = np.vstack([Ub, sweep.take(n_sw, leader_run(model, ds))])
+                        lead = (np.array(ds.get("Uend")[loc_rec.last], float)
+                                if loc_rec is not None and loc_rec.last is not None else leader_run(model, ds))
+                        Ub = np.vstack([Ub, sweep.take(n_sw, lead)])
                     sweep_rows = n_sw
                     if diag and kind == "ei":
                         pick_log.append((round(op_days, 2), len(Ub), round(float(np.median(Ub[:, V.NAMES.index("T_p")])), 3),
@@ -696,7 +699,11 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                         best_tested_curve.append((round(t_end, 3), round(best_tested, 5)))
             sweep_rows = 0
             model.update(*ds.arrays("H"), Uend=ds.get("Uend"))
-            frac, _ = C.recommend(model, ds, truth, Hmax)
+            if loc_rec is not None and branched and len(ds.get("Uend")):
+                j_rec = loc_rec.pick(model, ds, seed=10_000 * s + n_dec)
+                frac = float(truth.targets(V.from_unit(ds.get("Uend")[j_rec][None]))["H"][0]) / Hmax
+            else:
+                frac, _ = C.recommend(model, ds, truth, Hmax)
             frac_prev = float(frac)
             if t_end <= horizon:
                 best_curve.append((round(t_end, 3), round(float(frac), 5)))
@@ -768,7 +775,8 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
         row.update(stall=stall, replay=(None if replay is None else dict(dir=Path(replay["dir"]).name, until_k=until_k)),
                    tag=tag, best_tested_curve=best_tested_curve, ei_picks=pick_log,
                    tr_final=(None if tr is None else dict(L=tr.L)),
-                   sweep_state=(None if sweep is None else dict(passes=sweep.passes, k=sweep.k)))
+                   sweep_state=(None if sweep is None else dict(passes=sweep.passes, k=sweep.k)),
+                   rec_local=(None if loc_rec is None else dict(calls=loc_rec.calls, fit_s=round(loc_rec.fit_s, 1))))
     (out_dir / f"{tag or arm}_y{years:g}_s{seed}.json").write_text(json.dumps(row))
     return row
 

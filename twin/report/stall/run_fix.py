@@ -9,7 +9,10 @@ pre-release ``engine-search-decision-logs-2026-12-25``): the first BO decisions 
 fix's branch point (the switch to log EI, or the earlier switch the fix asks for), so every fix and the unchanged
 baseline (``base``) start the log-EI phase from the same state, and only that phase is simulated again. Arms that
 don't branch (``--scratch``: the old list, one factor at a time, random search) run from day 0 with
-``standin.run_arm``. Every row is written as ``<variant>_y<years>_s<seed>.json``.
+``standin.run_arm``. With ``--declog -`` every fix runs from day 0 instead (the ORC plan, twin/orc/STALL_PLAN.md: on the
+logged campaign's CPU the replayed decisions are the logged ones, so both ways give the same rows there). Every row is
+written as ``<variant>_y<years>_s<seed>.json``, and with ``CAMPAIGN_DECISION_LOG`` set its decisions go to
+``standin_<variant>_y<years>_s<seed>/``.
 """
 from __future__ import annotations
 
@@ -40,7 +43,20 @@ VARIANTS = {
 # combinations: the earlier switch with the leader sweep, and with the top-weighted inducing points as well
 VARIANTS["s30_sweep"] = {**VARIANTS["switch30"], **VARIANTS["sweep"]}
 VARIANTS["s30_sweep_top"] = {**VARIANTS["switch30"], **VARIANTS["sweep"], **VARIANTS["ind_top"]}
+VARIANTS["s30_sweep_m"] = {**VARIANTS["switch30"], **VARIANTS["sweep_m"]}
+# the hyperparameters fitted on a subset weighted to the tallest readings (half of the 400 from the top 10 %), with
+# the top-weighted inducing points, refitted at the branch and every 3,000 readings after it
+VARIANTS["fit_top"] = {"inducing": "top", "fit_subset": "top", "refit_obs": 3000, "refit_at_branch": True}
+# the earlier switch, the sweep with the measured center, and the model refitted around the tallest readings
+VARIANTS["s30_sweep_m_fit"] = {**VARIANTS["switch30"], **VARIANTS["sweep_m"], **VARIANTS["fit_top"]}
+# the recommendation re-read by an exact GP on the 300 readings nearest the leaders, every fourth decision
+# (standin.LocalRecommend)
+VARIANTS["rec_local"] = {"rec_local": dict(k=32, n=300, every=4)}
+VARIANTS["s30_sweep_rl"] = {**VARIANTS["s30_sweep"], **VARIANTS["rec_local"]}
+VARIANTS["s30_sweep_m_rl"] = {**VARIANTS["s30_sweep_m"], **VARIANTS["rec_local"]}
 SCRATCH = {"list": "auto~list", "ofat": "auto_ofat", "random": "auto_random", "default": "auto"}
+# arms run from day 0 with a fix that is not about the search: one factor at a time with the local recommendation
+SCRATCH_FIX = {"ofat_rl": ("auto_ofat", "rec_local"), "random_rl": ("auto_random", "rec_local")}
 
 
 def branch_k(declog: Path, seed: int, switch_days: float | None) -> int:
@@ -63,6 +79,11 @@ def one(task):
     t, c = time.time(), time.process_time()
     if name in SCRATCH:
         S.run_arm(SCRATCH[name], seed, years, Path(out), anim_seeds=set(), stall={}, tag=name)
+    elif name in SCRATCH_FIX:
+        arm, fix = SCRATCH_FIX[name]
+        S.run_arm(arm, seed, years, Path(out), anim_seeds=set(), stall=VARIANTS[fix], tag=name)
+    elif declog in (None, "-"):           # the fix on from day 0 (ORC: same CPU as the logged campaign, same rows)
+        S.run_arm("auto", seed, years, Path(out), anim_seeds=set(), stall=VARIANTS[name], tag=name)
     else:
         fix = VARIANTS[name]
         k = branch_k(Path(declog), seed, fix.get("switch_days"))
@@ -87,7 +108,8 @@ if __name__ == "__main__":
     ap.add_argument("--variants", default="base")
     ap.add_argument("--seeds", default="0-3")
     ap.add_argument("--years", type=float, default=1.5)
-    ap.add_argument("--declog", required=True)
+    ap.add_argument("--declog", required=True, help="folder of the logged campaigns to branch from, or - to run "
+                                                     "each fix from day 0")
     ap.add_argument("--out", default=str(HERE.parent / "out_stall" / "rows"))
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()

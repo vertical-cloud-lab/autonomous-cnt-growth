@@ -61,6 +61,7 @@ HYBRID_SWITCH_RUNS = 2000
 # unchanged, bit for bit (twin/tests/test_sparse_cholesky.py).
 LS_FLOOR = 1e-2
 JITTER_RETRY = (1e-5, 1e-4, 1e-3)
+FIX_LOG = []   # every time either acts in this process: ("floor", n readings, smallest lengthscale) or ("jitter", value)
 POLICIES = ["sobol", "grid", "qnipv", "qnipv_cost", "ucb", "ei", "hybrid"]
 SEARCHES = ("optimize", "list")   # acquisition search: each pick optimized (default), or the old fixed list
 SEARCH = "optimize"
@@ -93,6 +94,7 @@ class SparseGP:
                 try:
                     self.L = torch.linalg.cholesky(K0 + jit * self.os * torch.eye(len(self.Z)))
                     self.jitter = jit
+                    FIX_LOG.append(("jitter", jit))
                     break
                 except RuntimeError:
                     continue
@@ -170,6 +172,7 @@ def fit_hypers(X, y, seed, warm=None):
     ls = model.covar_module.base_kernel.lengthscale.detach().reshape(-1).clone()
     if bool((ls < LS_FLOOR).any()):
         # a collapsed fit (see LS_FLOOR): redo it from a cold start with the floor, the same torch seed
+        FIX_LOG.append(("floor", int(len(y)), float(ls.min())))
         torch.manual_seed(seed)
         model = fit(LS_FLOOR, None)
         ls = model.covar_module.base_kernel.lengthscale.detach().reshape(-1).clone()
@@ -269,6 +272,71 @@ class Dataset:
         return self.get("Urho"), self.get("yrho")
 
 
+# ------------------------------------------------------------------ one factor at a time beside the optimizer
+class LeaderSweep:
+    """One factor at a time around the leader, run beside the optimizer (issue 72, 2026-12-31): a share of every
+    log-EI decision's runs sweeps one input across ``levels`` values with the others at the leader (the tested stripe
+    with the highest posterior mean, as the campaign recommends), cycling through ``order`` (input indices); the
+    first pass spans each input's whole range, later passes ``span`` either side of the center, narrowed by
+    ``shrink`` after each pass. ``center="measured"`` moves each input of the sweep's own center to its tallest
+    measured level (as one factor at a time does) instead of re-reading the leader."""
+
+    def __init__(self, order, levels=11, span=0.25, shrink=0.6, span_min=0.04, center="leader", first="full"):
+        self.free = list(order)
+        self.levels, self.span, self.shrink, self.span_min = int(levels), float(span), float(shrink), float(span_min)
+        self.center_mode, self.first = center, first
+        self.k = 0
+        self.passes = 0
+        self.queue = []
+        self.c = None
+        self.cur = None          # (input, levels)
+        self.got = []
+
+    def _start(self, leader_u):
+        i = self.free[self.k % len(self.free)]
+        if self.center_mode == "leader" or self.c is None:
+            self.c = np.array(leader_u, float).copy()
+        if self.passes == 0 and self.first == "full":
+            lv = np.linspace(0.0, 1.0, self.levels)
+        else:
+            sp = self.span * self.shrink ** max(0, self.passes - (1 if self.first == "full" else 0))
+            lv = np.unique(np.round(np.clip(self.c[i] + max(self.span_min, sp) * np.linspace(-1, 1, self.levels),
+                                            0, 1), 6))
+        U = np.repeat(self.c[None], len(lv), axis=0)
+        U[:, i] = lv
+        self.queue = list(U)
+        self.cur = (i, lv)
+        self.got = []
+        self.k += 1
+        if self.k % len(self.free) == 0:
+            self.passes += 1
+
+    def take(self, n, leader_u):
+        out = []
+        while len(out) < n:
+            if not self.queue:
+                self._start(leader_u)
+            out.append(self.queue.pop(0))
+        return np.array(out)
+
+    def update(self, U, y):
+        """Measured ln(H + 1) of the sweep runs' middle stripes (nan for a lost run); moves the center (measured
+        mode) once the current input's levels are all back."""
+        if self.cur is None:
+            return
+        i, lv = self.cur
+        for u, v in zip(U, y):
+            self.got.append((float(u[i]), v))
+        if self.center_mode == "measured" and len(self.got) >= len(lv) and not self.queue:
+            best, bv = None, -np.inf
+            for x in lv:
+                vals = [v for a, v in self.got if abs(a - x) < 1e-9 and np.isfinite(v)]
+                if vals and np.mean(vals) > bv:
+                    best, bv = x, float(np.mean(vals))
+            if best is not None:
+                self.c[i] = best
+
+
 # ------------------------------------------------------------------ a model that refits on a schedule
 def choose_inducing_top(Xobs, yobs, m, rng, top=0.10):
     """Inducing points placed where the optimizer works (issue 72, 2026-12-31): half k-means++-style picks from the
@@ -298,7 +366,7 @@ class Model:
     this many new readings as well as on the doubling schedule (the doubling schedule alone leaves the inducing points
     and hyperparameters fixed for years once a campaign holds 100,000 readings)."""
 
-    def __init__(self, seed, m=M_IND, inducing="default", refit_obs=None):
+    def __init__(self, seed, m=M_IND, inducing="default", refit_obs=None, fit_subset="random"):
         self.rng = np.random.default_rng(seed + 9173)
         self.seed = seed
         self.m = m
@@ -313,6 +381,17 @@ class Model:
         self.refit_obs = refit_obs
         self.n_fit = 0
         self.force = False
+        self.fit_subset = fit_subset   # "random": N_FIT readings at random; "top": half of them from the top 10 %
+
+    def _fit_idx(self, y):
+        n = len(y)
+        if self.fit_subset != "top" or n <= N_FIT:
+            return self.rng.choice(n, size=min(n, N_FIT), replace=False)
+        k = N_FIT // 2
+        top = np.argsort(-np.asarray(y), kind="stable")[:max(k, n // 10)]
+        a = self.rng.choice(top, size=k, replace=False)
+        b = self.rng.choice(np.setdiff1d(np.arange(n), a), size=N_FIT - k, replace=False)
+        return np.concatenate([a, b])
 
     def update(self, U, y, Uend=None):
         """Bring the model up to date with all observations (U, y) (the dataset's full arrays)."""
@@ -324,7 +403,7 @@ class Model:
         due = self.refit_obs is not None and not first and n >= self.n_fit + self.refit_obs
         if first or sched or due or self.force:
             t0 = time.time()
-            idx = self.rng.choice(n, size=min(n, N_FIT), replace=False)
+            idx = self._fit_idx(y)
             self.hyp = fit_hypers(U[idx], y[idx], self.seed + n, warm=self.hyp)
             if self.inducing == "top":
                 Z = choose_inducing_top(U, y, self.m, self.rng)
