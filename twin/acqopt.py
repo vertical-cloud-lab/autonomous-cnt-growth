@@ -461,8 +461,23 @@ class SparseRun:
     the model's before this decision's picks (kriging believer), the variance shrinks with each pick, as in
     ``engine.greedy_batch``."""
 
-    def __init__(self, gp, kind, Uref=None, best=None, beta_sqrt=2.0, stripes=None):
+    def __init__(self, gp, kind, Uref=None, best=None, beta_sqrt=2.0, stripes=None, leftover=True, incumbents=None,
+                 n_mc=128, repel=None):
+        """``leftover``: add the inducing-point approximation's leftover variance ``os - |phi|^2`` (the engine's FITC-style
+        diagonal correction, the default) to the variance the score uses; False scores with the part of the variance that
+        data and picks can reduce (issue 72, 2026-12-31: at the cell's log-EI picks the leftover was 99 % of the
+        variance). ``kind="nei"``: noisy log EI (the greedy form of qLogNEI on this model): the improvement of the run's
+        best stripe over the best of ``incumbents`` ((nb, D) unit stripe inputs, the top tested stripes by posterior
+        mean), averaged over ``n_mc`` fixed quasi-random draws of their joint posterior, so the incumbent's own
+        uncertainty counts instead of a plug-in best. ``repel``: a radius r (unit cube) for local penalization of the
+        log scores (``ei``, ``nei``; Gonzalez et al. 2016): each earlier pick of the batch multiplies a run's EI by
+        1 - exp(-d^2 / 2 r^2), d its distance to that pick. Why (issue 72, 2026-12-31): with the leftover 99 % of the
+        variance at a pick, conditioning on the pick barely lowers EI there, so the greedy batch picked the same
+        recipe again and again (median distance to the nearest other pick about 1e-4)."""
         self.gp, self.kind, self.best, self.beta = gp, kind, best, float(beta_sqrt)
+        self.leftover = bool(leftover)
+        self.repel = None if repel is None else float(repel)
+        self.picks = []
         # ``stripes``: (b, D) runs -> (b, q, D) stripe inputs, differentiable; default the twin's three-stripe wedge
         # (``stripes_t``). The campaign engine passes its own so a one-stripe lab (the stand-in furnace) is scored too.
         self.stripes = stripes_t if stripes is None else stripes
@@ -478,6 +493,16 @@ class SparseRun:
             with torch.no_grad():
                 Fr = self.feat(torch.as_tensor(Uref, dtype=torch.float64))
                 self.SR = Fr.T @ Fr / len(Fr)
+        self.Fb = None
+        if kind == "nei":
+            with torch.no_grad():
+                self.Fb = self.feat(torch.as_tensor(incumbents, dtype=torch.float64))            # (nb, M)
+                self.mu_b = self.gp.mean + self.Fb @ self.w_mu
+                self.left_b = (self.os - (self.Fb * self.Fb).sum(-1)).clamp(min=0.0) if self.leftover else 0.0 * self.mu_b
+            from scipy.stats import qmc, norm
+            q = 3 + len(self.Fb)
+            u = qmc.Sobol(q, scramble=True, seed=12345).random(int(n_mc))
+            self.Zmc = torch.as_tensor(norm.ppf(np.clip(u, 1e-6, 1 - 1e-6)), dtype=torch.float64)   # (S, 3 + nb)
 
     def feat(self, X):
         """Nystrom features (n, M) of unit inputs X; the engine's ``SparseGP.feat`` with a distance that has a
@@ -505,16 +530,50 @@ class SparseRun:
                 sc = sc / cycle_min_t(U)
             return sc
         mu = self.gp.mean + F @ self.w_mu
-        var = (V * F).sum(-1) + (self.os - (F * F).sum(-1)).clamp(min=0.0)
+        if self.kind == "nei":
+            return self._nei(F, V, mu) + self._penalty(U)
+        var = (V * F).sum(-1) + ((self.os - (F * F).sum(-1)).clamp(min=0.0) if self.leftover else 0.0)
         sd = torch.sqrt(var.clamp(min=1e-12))
         if self.kind == "ucb":
             return (mu + self.beta * sd).max(1).values
         z = (mu - self.best) / sd
         ei = sd * (z * torch.special.ndtr(z) + torch.exp(-0.5 * z ** 2) / math.sqrt(2 * math.pi))
-        return torch.log(ei.clamp(min=1e-300)).max(1).values
+        return torch.log(ei.clamp(min=1e-300)).max(1).values + self._penalty(U)
+
+    def _penalty(self, U):
+        """Local penalization (``repel``): the log of the product over this batch's earlier picks; 0 when off."""
+        if self.repel is None or not self.picks:
+            return 0.0
+        Pk = torch.as_tensor(np.array(self.picks), dtype=torch.float64)
+        d2 = ((U[:, None, :] - Pk[None, :, :]) ** 2).sum(-1)
+        return torch.log((1.0 - torch.exp(-d2 / (2.0 * self.repel ** 2))).clamp(min=1e-12)).sum(-1)
+
+    def _nei(self, F, V, mu):
+        """Noisy log EI of each run (b,): log E[max(0, max_s f(x_s) - max_j f(b_j))] over the joint posterior of the run's
+        stripes and the incumbents, with fixed quasi-random draws (reparameterized, so it has gradients)."""
+        b, q, _ = F.shape
+        Fb = self.Fb
+        Vb = Fb @ self.P                                                                  # (nb, M)
+        Cxx = V @ F.transpose(1, 2)                                                       # (b, q, q)
+        if self.leftover:
+            Cxx = Cxx + torch.diag_embed((self.os - (F * F).sum(-1)).clamp(min=0.0))
+        Cxb = V @ Fb.T                                                                    # (b, q, nb)
+        Cbb = Vb @ Fb.T + torch.diag(self.left_b if self.leftover else 0.0 * self.mu_b)   # (nb, nb)
+        nb = Fb.shape[0]
+        C = torch.cat([torch.cat([Cxx, Cxb], 2), torch.cat([Cxb.transpose(1, 2), Cbb.expand(b, nb, nb)], 2)], 1)
+        C = C + 1e-9 * torch.eye(q + nb, dtype=C.dtype)
+        L = torch.linalg.cholesky(C)                                                      # (b, q + nb, q + nb)
+        m = torch.cat([mu, self.mu_b.expand(b, nb)], 1)                                   # (b, q + nb)
+        f = m[:, None, :] + self.Zmc[None] @ L.transpose(1, 2)                            # (b, S, q + nb)
+        imp = f[..., :q].max(-1).values - f[..., q:].max(-1).values                       # (b, S)
+        # a softplus with a small temperature keeps a gradient where every draw is below the incumbent (qLogNEI's idea)
+        tau = 1e-3
+        ei = (tau * torch.nn.functional.softplus(imp / tau)).mean(1)
+        return torch.log(ei.clamp(min=1e-300))
 
     def add(self, U_pick):
         """Condition the variance on a picked run's three stripes (the engine's rank-3 update)."""
+        self.picks.append(np.asarray(U_pick, float).reshape(-1))
         with torch.no_grad():
             Fj = self.feat(self.stripes(torch.as_tensor(U_pick, dtype=torch.float64)[None]).reshape(-1, D))  # (3, M)
             U_ = self.P @ Fj.T

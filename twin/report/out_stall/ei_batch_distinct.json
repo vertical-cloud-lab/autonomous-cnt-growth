@@ -1,0 +1,165 @@
+{
+ "tol": 0.01,
+ "rows": [
+  {
+   "folder": "standin_auto_y1_s0",
+   "ei_decisions": 24,
+   "picks": 1728,
+   "distinct": 15,
+   "median_distinct_per_decision": 1.0,
+   "median_distinct_share": 0.008928571428571428,
+   "median_batch": 112.0,
+   "max_spread_median": 3.987617890105488e-05
+  },
+  {
+   "folder": "standin_auto_y1_s1",
+   "ei_decisions": 15,
+   "picks": 1488,
+   "distinct": 15,
+   "median_distinct_per_decision": 1.0,
+   "median_distinct_share": 0.008928571428571428,
+   "median_batch": 112.0,
+   "max_spread_median": 0.00012560919902271372
+  },
+  {
+   "folder": "standin_auto_y1_s2",
+   "ei_decisions": 15,
+   "picks": 1584,
+   "distinct": 13,
+   "median_distinct_per_decision": 1.0,
+   "median_distinct_share": 0.008928571428571428,
+   "median_batch": 112.0,
+   "max_spread_median": 9.481350979279046e-05
+  },
+  {
+   "folder": "standin_auto_y1_s3",
+   "ei_decisions": 17,
+   "picks": 1712,
+   "distinct": 14,
+   "median_distinct_per_decision": 1.0,
+   "median_distinct_share": 0.008928571428571428,
+   "median_batch": 112.0,
+   "max_spread_median": 2.8616714201068483e-05
+  },
+  {
+   "folder": "standin_auto_y1_s4",
+   "ei_decisions": 18,
+   "picks": 1440,
+   "distinct": 17,
+   "median_distinct_per_decision": 1.0,
+   "median_distinct_share": 0.008928571428571428,
+   "median_batch": 112.0,
+   "max_spread_median": 1.88993080902089e-05
+  },
+  {
+   "folder": "standin_auto_y1_s5",
+   "ei_decisions": 29,
+   "picks": 1424,
+   "distinct": 13,
+   "median_distinct_per_decision": 1.0,
+   "median_distinct_share": 0.0625,
+   "median_batch": 16.0,
+   "max_spread_median": 2.0519853432265922e-05
+  },
+  {
+   "folder": "standin_auto_y1_s6",
+   "ei_decisions": 26,
+   "picks": 1664,
+   "distinct": 17,
+   "median_distinct_per_decision": 1.0,
+   "median_distinct_share": 0.040178571428571425,
+   "median_batch": 64.0,
+   "max_spread_median": 3.829516075137818e-06
+  },
+  {
+   "folder": "standin_auto_y1_s7",
+   "ei_decisions": 23,
+   "picks": 1328,
+   "distinct": 13,
+   "median_distinct_per_decision": 1.0,
+   "median_distinct_share": 0.0625,
+   "median_batch": 16.0,
+   "max_spread_median": 1.5386255305727126e-05
+  },
+  {
+   "folder": "standin_auto_y1_s8",
+   "ei_decisions": 15,
+   "picks": 1680,
+   "distinct": 14,
+   "median_distinct_per_decision": 1.0,
+   "median_distinct_share": 0.008928571428571428,
+   "median_batch": 112.0,
+   "max_spread_median": 2.8596689778948026e-05
+  },
+  {
+   "folder": "standin_auto_y1_s9",
+   "ei_decisions": 26,
+   "picks": 1664,
+   "distinct": 19,
+   "median_distinct_per_decision": 1.0,
+   "median_distinct_share": 0.03571428571428571,
+   "median_batch": 64.0,
+   "max_spread_median": 3.993160389070827e-05
+  },
+  {
+   "folder": "standin_auto_y1_s10",
+   "ei_decisions": 31,
+   "picks": 1456,
+   "distinct": 19,
+   "median_distinct_per_decision": 1.0,
+   "median_distinct_share": 0.0625,
+   "median_batch": 16.0,
+   "max_spread_median": 1.2605028053669365e-05
+  },
+  {
+   "folder": "standin_auto_y1_s11",
+   "ei_decisions": 30,
+   "picks": 1536,
+   "distinct": 16,
+   "median_distinct_per_decision": 1.0,
+   "median_distinct_share": 0.0625,
+   "median_batch": 16.0,
+   "max_spread_median": 3.6469195723309866e-06
+  },
+  {
+   "folder": "standin_auto_y1_s12",
+   "ei_decisions": 31,
+   "picks": 1648,
+   "distinct": 28,
+   "median_distinct_per_decision": 1.0,
+   "median_distinct_share": 0.0625,
+   "median_batch": 16.0,
+   "max_spread_median": 2.3079449185114953e-05
+  },
+  {
+   "folder": "standin_auto_y1_s13",
+   "ei_decisions": 16,
+   "picks": 1600,
+   "distinct": 12,
+   "median_distinct_per_decision": 1.0,
+   "median_distinct_share": 0.008928571428571428,
+   "median_batch": 112.0,
+   "max_spread_median": 4.4927206028638755e-06
+  },
+  {
+   "folder": "standin_auto_y1_s14",
+   "ei_decisions": 17,
+   "picks": 1712,
+   "distinct": 13,
+   "median_distinct_per_decision": 1.0,
+   "median_distinct_share": 0.008928571428571428,
+   "median_batch": 112.0,
+   "max_spread_median": 9.991401616166184e-05
+  },
+  {
+   "folder": "standin_auto_y1_s15",
+   "ei_decisions": 22,
+   "picks": 1696,
+   "distinct": 20,
+   "median_distinct_per_decision": 1.0,
+   "median_distinct_share": 0.008928571428571428,
+   "median_batch": 112.0,
+   "max_spread_median": 1.4402875504970769e-05
+  }
+ ]
+}

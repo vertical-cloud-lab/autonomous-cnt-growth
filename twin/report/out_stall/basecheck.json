@@ -1,0 +1,50 @@
+{
+ "what": "The unchanged arm (run_fix.py base) on tuning seeds 0 to 3, rerun at 9c92f49 (engine code of 4f03218, which logs the Cholesky fix), against the rows made before the fix log existed (rows/screen/base_y1.25_s*.json, made while the first, broader fix was in the code). Compared through day 365.25: the recommended recipe's curve, the model quality checkpoints, the best-tested curve and the year-one counts.",
+ "command": "CAMPAIGN_DECISION_LOG=<folder> python twin/report/stall/run_fix.py --variants base --seeds 0-3 --years 1 --declog <engine-search-decision-logs-2026-12-25/declog> --out rows/basecheck --workers 4",
+ "rows": [
+  {
+   "seed": 0,
+   "best_curve_equal": true,
+   "n_points": 183,
+   "quality_equal": true,
+   "best_tested_equal": true,
+   "by_year1_equal": true,
+   "rec_y1_old": 0.88701,
+   "rec_y1_new": 0.88701,
+   "fix_log_new": []
+  },
+  {
+   "seed": 1,
+   "best_curve_equal": true,
+   "n_points": 182,
+   "quality_equal": true,
+   "best_tested_equal": true,
+   "by_year1_equal": true,
+   "rec_y1_old": 0.79769,
+   "rec_y1_new": 0.79769,
+   "fix_log_new": []
+  },
+  {
+   "seed": 2,
+   "best_curve_equal": true,
+   "n_points": 183,
+   "quality_equal": true,
+   "best_tested_equal": true,
+   "by_year1_equal": true,
+   "rec_y1_old": 0.83889,
+   "rec_y1_new": 0.83889,
+   "fix_log_new": []
+  },
+  {
+   "seed": 3,
+   "best_curve_equal": true,
+   "n_points": 184,
+   "quality_equal": true,
+   "best_tested_equal": true,
+   "by_year1_equal": true,
+   "rec_y1_old": 0.77231,
+   "rec_y1_new": 0.77231,
+   "fix_log_new": []
+  }
+ ]
+}

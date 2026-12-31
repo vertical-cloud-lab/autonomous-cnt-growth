@@ -4,6 +4,71 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-31: agent run, issue 72, why the growth cell's optimizer stalls on the stand-ins, and fixes tested ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/52866241466))
+
+- **Asked for:** Sterling, on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72): find
+  out why the cell's optimizer, with each pick optimized, does worse on the stand-ins than on the old candidate list
+  (PR 111's ORC rows), from the kept decision logs and models first; test fixes one at a time, then the best
+  combination, at least 12 paired seeds an arm beside one factor at a time and random search, tuned on some seeds and
+  confirmed on others, and the winner on child 2's truth; fix the sparse GP's Cholesky failure in four tier-2 rows with
+  a test that fails before the fix, and check that working rows don't change; say what a winning rule would change on
+  card `twin_2`; leave `FIX_PLAN.md` and its worktrees alone and put what's too big for the runner in a new ORC plan,
+  not submitted; keep full decision logs out of git; don't re-render or upload any video. A background watcher checked
+  the issue every 2 minutes for follow-ups (none came).
+- **Changed:**
+  - `simulation/campaign/engine.py`: `build_sparse` (the fit redone with `LS_FLOOR` only where K(Z, Z) fails to
+    factorize, then a larger jitter; `FIX_LOG`), `fit_hypers(floor=)`, `SparseGP(jitters=)`; `LeaderSweep`;
+    `choose_inducing_top`; `Model(inducing=, refit_obs=, fit_subset=)`; `search_batch(scorer=)`.
+  - `twin/acqopt.py` `SparseRun`: `leftover`, `incumbents`/`kind="nei"` (noisy log EI), `repel` (local penalization
+    of the batch). `twin/policies.py` `SparseArm`: `switch_runs`, `sweep`, `repel`, and the tags `rp`, `s30`,
+    `s30rp`, `s30sweeprp`. Every default path is the old one.
+  - `twin/report/standin.py`: the fix options of `run_arm(stall=, replay=, tag=)` (switch, trust region, sweep,
+    local recommendation with `keep_last`, inducing and fit options), the best-tested curve and fix logs in rows.
+  - New `twin/report/stall/`: `diag_logs.py`, `tp_slice.py`, `batch_distinct.py`, `run_fix.py`, `summarize.py`,
+    `figures.py`, `rerun_twin.py`, `dump_cholesky.py`. New `twin/tests/test_sparse_cholesky.py` with four fixtures.
+  - New `twin/report/out_stall/`: README (the report), diagnosis JSON, `screen.md`, `confirm.md`, `all16.md`,
+    `child2.json`, `twin_reruns.json`, `fix_batch_distinct.json`, two figures, and every runner row (`rows/`).
+  - New ORC plan `twin/orc/STALL_PLAN.md` with `stall_plan.py`, `stall_standin.sbatch`,
+    `twin/out/bench/plans/stall-standin.json` and `stall-twin.json` (cut at 9e1d271; not submitted).
+  - Decision logs of every runner fix row: pre-release `stall-decision-logs-2026-12-31` (not in git).
+  - Re-stamped without regenerating (their sources changed only by options that default to the old operations):
+    the manifests of `twin/out/policies`, `twin/report/out_engine_fix` and
+    `design/substrate/catalyst-module/twin-lots/out`; every file hash is unchanged.
+- **Found:** (details and sources in `twin/report/out_stall/README.md`)
+  - Why it stalls: every log-EI batch is one recipe repeated (25,360 EI picks on 16 seeds hold 258 distinct recipes);
+    at a pick 98 to 100 % of the sparse GP's variance is its leftover, which conditioning can't reduce. The peak is
+    narrow (preheat 815 to 910 °C; every seed's year-one best below 620 °C) and the sparse GP reads it 1.4 ln units
+    low. Edges, the count column (one year, not cumulative) and reachability are ruled out.
+  - Tuning seeds 0 to 3, year one: the earlier switch +4.9 points, repulsion +2.6 (batches go from 1 to 112 distinct
+    recipes), NEI +3.0, trust region +0.2, top-weighted inducing points +5.8, the combination of the earlier switch,
+    the sweep beside EI and repulsion +6.6 (4 of 4 better).
+  - Confirmation seeds 4 to 15, year one: the combination recommends 87.1 % against the unchanged cell's 82.5 %
+    (+5.4, 95 % interval +1.7 to +9.2), the old list's 86.7 % and one factor at a time's 86.3 % (+0.3, -2.0 to
+    +2.5). No fix beats one factor at a time. Its search tests a recipe within 5 % on 7 of 12 seeds, but the
+    recommendation stays on the plateau (0 of 12 within 5 %): the recommendation is now the limit.
+  - Child 2's truth (proposed cell, seeds 0 and 2): +8.4 and +7.3 points recommended over ORC's rows; worse model;
+    12 % fewer forests tested.
+  - Cholesky: the first version (f2ed628) changed a working row (conventional s15); the narrowed fix gives ORC's row
+    to its sha256, the failed conventional rows s4 and s13 finish, and the test fails 3 of 5 on main's engine.
+  - Repulsion alone on the confirmation seeds: 85.1 %, +2.5 over the unchanged cell (-1.4 to +6.5) and -2.6
+    against one factor at a time (-4.5 to -0.9). Its EI picks are 98.4 % distinct recipes (1.0 % unchanged), but
+    it tests nothing within 5 % on any of the 12 seeds.
+- **Checked:** `check_all.py` at 04:14 UTC (ae27748's tree): 102 pass, 8 skipped (no CadQuery environment for the
+  CAD and interface checks, and the control tests), 1 fails: `simulation/power-utilities/out`'s manifest, stale on
+  `main` too (`bom/bom.csv` changed since a950d07). `pytest` on `test_sparse_cholesky.py`,
+  `test_engine_search.py`, `test_acqopt.py` and `test_policies.py`: 72 passed. The decision-log bundle's sha256 on
+  the release matches the local one. The unchanged arm rerun on seeds 0 to 3 with the final code gives the same rows
+  through day 365 as the rows made while the first, broader Cholesky fix was in the code (`basecheck.json`).
+- **Decided (working):** stopped the repulsion-only confirmation's extra pool tasks and the sticky local
+  recommendation on seeds 1 and 3 to free the runner; ORC's own rows of the unchanged cell serve as the base on the
+  confirmation seeds (DEC-627); four decisions recorded (DEC-626 to DEC-629).
+- **Unsure / blocked:** years 5 and 10, which the request's headline counts, need the ORC plan; the first tuning
+  batch's decision logs overwrote one another (their rows are fine); proposed s15's fixture doesn't reproduce its
+  failure on main; the runner's stand-in rows drift from ORC's in the last bits (no lean on seeds 0 to 3).
+- **Next:** Sterling submits `STALL_PLAN.md` from an approval-gated ORC session; then a recommendation rule that
+  follows the search (the gap is 7 points at year one).
+- **Time:** agent about 5.5 h on diagnosis, fixes, runner rows, the Cholesky fix and the report; person hands-on 0 h.
+
 ## 2026-12-29: agent run, issue 84, Rob's call of 2026-12-28: cold-wall experience and the e-beam catalyst module ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/52423130610), PR 110)
 
 - **Asked for:** Sterling, on [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84):

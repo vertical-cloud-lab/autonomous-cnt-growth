@@ -1,0 +1,110 @@
+{
+ "note": "Twin bench rows rerun on the GitHub runner under the portable pin (twin/report/stall/rerun_twin.py), issue 72, 2026-12-31: the summary each run printed (fix_log: every time engine.build_sparse acted; matches_ref: field by field against ORC's committed row). The rows are in rows/twin/.",
+ "runs": [
+  {
+   "run_id": "twin_conventional+sparse_hybrid_s15_1y",
+   "wall_s": 1448.4,
+   "best_end": [
+    248.688,
+    0.123208
+   ],
+   "fix_log": [
+    "no FIX_LOG: old engine"
+   ],
+   "code": "main 72e24a1 (old engine)"
+  },
+  {
+   "run_id": "twin_conventional+sparse_hybrid_s15_1y",
+   "wall_s": 1713.5,
+   "best_end": [
+    122.688,
+    0.195608
+   ],
+   "matches_ref": {
+    "best_curve": false,
+    "within_years": true,
+    "H_max_um": true,
+    "result.best_so_far_H_um": false,
+    "result.counts": false,
+    "result.utilization": false,
+    "reports": false,
+    "n_fits": true,
+    "n_decisions": true
+   },
+   "code": "first fix f2ed628"
+  },
+  {
+   "run_id": "twin_conventional+sparse_hybrid_s15_1y",
+   "wall_s": 836.3,
+   "best_end": [
+    248.688,
+    0.123208
+   ],
+   "fix_log": [],
+   "matches_ref": {
+    "best_curve": true,
+    "within_years": true,
+    "H_max_um": true,
+    "result.best_so_far_H_um": true,
+    "result.counts": true,
+    "result.utilization": true,
+    "reports": true,
+    "n_fits": true,
+    "n_decisions": true
+   },
+   "code": "narrowed fix 4f03218"
+  },
+  {
+   "run_id": "twin_conventional+sparse_hybrid_s4_1y",
+   "wall_s": 1078.2,
+   "best_end": [
+    115.688,
+    0.272968
+   ],
+   "fix_log": [
+    [
+     "floor",
+     21,
+     8.120522722526618e-07
+    ]
+   ],
+   "code": "narrowed fix 4f03218"
+  },
+  {
+   "run_id": "twin_conventional+sparse_hybrid_s13_1y",
+   "wall_s": 1030.0,
+   "best_end": [
+    108.688,
+    0.417957
+   ],
+   "fix_log": [
+    [
+     "floor",
+     12,
+     1.468972234376186e-07
+    ]
+   ],
+   "code": "narrowed fix 4f03218"
+  },
+  {
+   "run_id": "twin_proposed+sparse_hybrid~s30sweeprp_s0_1y",
+   "wall_s": 4844.3,
+   "best_end": [
+    345.869,
+    0.656333
+   ],
+   "fix_log": [],
+   "code": "narrowed fix 4f03218"
+  },
+  {
+   "run_id": "twin_proposed+sparse_hybrid~s30sweeprp_s2_1y",
+   "wall_s": 6298.3,
+   "best_end": [
+    284.96,
+    0.769303
+   ],
+   "fix_log": [],
+   "code": "narrowed fix 4f03218"
+  }
+ ]
+}

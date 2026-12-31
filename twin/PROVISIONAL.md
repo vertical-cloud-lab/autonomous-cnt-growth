@@ -96,7 +96,9 @@ are not affected.
 The exact cards and spoken lines that would change, with old and new numbers (the first year redone on the runner,
 the decade and the `c70` year on ORC): [`twin/report/out_engine_fix/videos.md`](report/out_engine_fix/videos.md).
 Card `twin_2` changes in three places: "the cell 6" becomes none (0 of 16), "88 %" becomes 87 %, and "96 %" and
-"157 %" become 86 % and 287 %.
+"157 %" become 86 % and 287 %. The stall study of 2026-12-31 ([`twin/report/out_stall/README.md`](report/out_stall/README.md))
+found no rule that beats one factor at a time at year one, so it adds no change to the card. The cell's five- and
+ten-year numbers with its fixes await [`twin/orc/STALL_PLAN.md`](orc/STALL_PLAN.md).
 
 ## Proposal numbers
 
