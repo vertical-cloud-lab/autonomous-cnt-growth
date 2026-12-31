@@ -1,8 +1,8 @@
 {
  "name": "stall-standin",
- "made_utc": "2026-12-31T19:39:27Z",
+ "made_utc": "2026-12-31T19:46:38Z",
  "code_tree": "d1744d5b9c1531a4",
- "commit": "4579f9a39e5995b31cf8f615b09b80aa3790f01b",
+ "commit": "c042be319bc29fef6d451ef2a7353d7000a7c624",
  "script": "twin/orc/stall_standin.sbatch",
  "rows_out": "twin/report/out_stall/rows_orc",
  "est": {
