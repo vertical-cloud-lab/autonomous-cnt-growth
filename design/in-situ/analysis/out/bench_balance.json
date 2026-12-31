@@ -1,0 +1,268 @@
+{
+ "carrier": {
+  "carrier_g": 4.732182400000001,
+  "pieces_g": 0.25677225000000004,
+  "volume_cm3": 2.261242
+ },
+ "window_cm2": 0.78,
+ "samples": [
+  {
+   "name": "chromatography lines, 50 um tall",
+   "height_um": 50.0,
+   "density": 0.03,
+   "fill": 0.444,
+   "mass_mg": 0.052
+  },
+  {
+   "name": "chromatography as a square grid, 50 um tall",
+   "height_um": 50.0,
+   "density": 0.03,
+   "fill": 0.691,
+   "mass_mg": 0.0809
+  },
+  {
+   "name": "collimator grid, 500 um tall",
+   "height_um": 500.0,
+   "density": 0.03,
+   "fill": 0.257,
+   "mass_mg": 0.3005
+  },
+  {
+   "name": "plain twin, 50 um tall",
+   "height_um": 50.0,
+   "density": 0.03,
+   "fill": 1.0,
+   "mass_mg": 0.117
+  },
+  {
+   "name": "plain twin, 500 um tall",
+   "height_um": 500.0,
+   "density": 0.03,
+   "fill": 1.0,
+   "mass_mg": 1.17
+  }
+ ],
+ "errors": [
+  {
+   "balance": "the digital twin's assumption (on the difference)",
+   "sigma_diff_mg": [
+    0.02,
+    0.02
+   ],
+   "pct": {
+    "chromatography lines, 50 um tall": [
+     38.5,
+     38.5
+    ],
+    "chromatography as a square grid, 50 um tall": [
+     24.7,
+     24.7
+    ],
+    "collimator grid, 500 um tall": [
+     6.7,
+     6.7
+    ],
+    "plain twin, 50 um tall": [
+     17.1,
+     17.1
+    ],
+    "plain twin, 500 um tall": [
+     1.7,
+     1.7
+    ]
+   }
+  },
+  {
+   "balance": "Ohaus Explorer Plus EXP225/AD (C74)",
+   "sigma_diff_mg": [
+    0.0141,
+    0.0141
+   ],
+   "pct": {
+    "chromatography lines, 50 um tall": [
+     27.2,
+     27.2
+    ],
+    "chromatography as a square grid, 50 um tall": [
+     17.5,
+     17.5
+    ],
+    "collimator grid, 500 um tall": [
+     4.7,
+     4.7
+    ],
+    "plain twin, 50 um tall": [
+     12.1,
+     12.1
+    ],
+    "plain twin, 500 um tall": [
+     1.2,
+     1.2
+    ]
+   }
+  },
+  {
+   "balance": "Mettler Toledo XPR225DR (C73)",
+   "sigma_diff_mg": [
+    0.0099,
+    0.0212
+   ],
+   "pct": {
+    "chromatography lines, 50 um tall": [
+     19.0,
+     40.8
+    ],
+    "chromatography as a square grid, 50 um tall": [
+     12.2,
+     26.2
+    ],
+    "collimator grid, 500 um tall": [
+     3.3,
+     7.1
+    ],
+    "plain twin, 50 um tall": [
+     8.5,
+     18.1
+    ],
+    "plain twin, 500 um tall": [
+     0.8,
+     1.8
+    ]
+   }
+  },
+  {
+   "balance": "Mettler Toledo XPR106DUH (C72, proposed)",
+   "sigma_diff_mg": [
+    0.0042,
+    0.0071
+   ],
+   "pct": {
+    "chromatography lines, 50 um tall": [
+     8.2,
+     13.6
+    ],
+    "chromatography as a square grid, 50 um tall": [
+     5.2,
+     8.7
+    ],
+    "collimator grid, 500 um tall": [
+     1.4,
+     2.4
+    ],
+    "plain twin, 50 um tall": [
+     3.6,
+     6.0
+    ],
+    "plain twin, 500 um tall": [
+     0.4,
+     0.6
+    ]
+   }
+  },
+  {
+   "balance": "Mettler Toledo XPR36 (C75)",
+   "sigma_diff_mg": [
+    0.001,
+    0.0021
+   ],
+   "pct": {
+    "chromatography lines, 50 um tall": [
+     1.9,
+     4.1
+    ],
+    "chromatography as a square grid, 50 um tall": [
+     1.2,
+     2.6
+    ],
+    "collimator grid, 500 um tall": [
+     0.3,
+     0.7
+    ],
+    "plain twin, 50 um tall": [
+     0.8,
+     1.8
+    ],
+    "plain twin, 500 um tall": [
+     0.1,
+     0.2
+    ]
+   }
+  }
+ ],
+ "buoyancy_mg": 1.967,
+ "buoyancy_shift_mg": {
+  "0.1 % change in air density": 0.002,
+  "0.3 % change in air density": 0.0059,
+  "1 % change in air density": 0.0197
+ },
+ "balances": [
+  {
+   "name": "Ohaus Explorer Plus EXP225/AD (C74)",
+   "cls": "semi-micro",
+   "model": "Ohaus Explorer Plus EXP225/AD (31059172)",
+   "readability": "0.01 mg",
+   "sigma": [
+    0.01,
+    0.01
+   ],
+   "capacity": "220 g",
+   "chamber": "not published",
+   "doors": "motorized; serial door command not confirmed",
+   "interface": "Ethernet, RS-232, USB",
+   "price": 11891.5,
+   "source_name": "ScalesPlus",
+   "url": "https://www.scalesplus.com/ohaus-explorer-plus-exp225-ad-semi-microbalance"
+  },
+  {
+   "name": "Mettler Toledo XPR225DR (C73)",
+   "cls": "semi-micro",
+   "model": "Mettler Toledo XPR225DR (30594483)",
+   "readability": "0.01 mg",
+   "sigma": [
+    0.007,
+    0.015
+   ],
+   "capacity": "220 g",
+   "chamber": "160 x 137 x 235 mm, pan 78 x 73 mm",
+   "doors": "motorized; MT-SICS WS opens and closes them",
+   "interface": "LAN, USB",
+   "price": 27050.0,
+   "source_name": "Government Scientific Source",
+   "url": "https://www.govsci.com/product-detail/Mettler--Toledo/30594483/EA/"
+  },
+  {
+   "name": "Mettler Toledo XPR106DUH (C72, proposed)",
+   "cls": "semi-micro, high resolution",
+   "model": "Mettler Toledo XPR106DUH (30532226)",
+   "readability": "0.002 mg",
+   "sigma": [
+    0.003,
+    0.005
+   ],
+   "capacity": "41 g fine, 120 g",
+   "chamber": "160 x 137 x 159 mm, pan 64 x 56 mm",
+   "doors": "motorized; MT-SICS WS",
+   "interface": "LAN, USB",
+   "price": 36350.0,
+   "source_name": "Government Scientific Source",
+   "url": "https://www.govsci.com/product-detail/Mettler--Toledo/30532226/EA/"
+  },
+  {
+   "name": "Mettler Toledo XPR36 (C75)",
+   "cls": "microbalance",
+   "model": "Mettler Toledo XPR36 (30594493)",
+   "readability": "0.001 mg",
+   "sigma": [
+    0.0007,
+    0.0015
+   ],
+   "capacity": "32 g",
+   "chamber": "83 x 83 x 115 mm, pan 40 x 40 mm",
+   "doors": "motorized; MT-SICS WS",
+   "interface": "LAN, USB",
+   "price": 55100.0,
+   "source_name": "Government Scientific Source",
+   "url": "https://www.govsci.com/product-detail/Mettler--Toledo/30594493/EA/"
+  }
+ ]
+}

@@ -24,8 +24,9 @@ own CAD files (section 2).
   every part, after the load lock was made 6 mm lower and the sled's finger slots wider (section 8).
 - **Cost:** parts of **$104,937 to $146,137**, dry loading included, which is $31,788 to $35,238 less than the e-beam
   module. This counts the ports and windows; the ellipsometer head is the one the instrument already planned to buy (MTR1),
-  moved into this chamber, and the rest of the at-line station becomes an option (DEC-211). With the hot-wall tube, the
-  request is **$950,760 to $1,410,067**, so its high end is $10,067 over $1.4M (placeholder personnel rates; section 6).
+  moved into this chamber, and the rest of the at-line station becomes an option (DEC-211). With the hot-wall tube and the bench balance the
+  robot loads (added on Sterling's follow-up), the request is **$993,072 to $1,454,029**, so its high end is $54,029 over
+  $1.4M (placeholder personnel rates; section 6). Without the balance it was $10,067 over.
 - **Alumina comes from the BYU cleanroom** (section 9): 140 to 225 coupons a week at full pace, which is 7 to 11 wafers,
   at about $2 to $9 a coupon before people's time. The optimizer picks among a few premade thicknesses instead of setting
   one per coupon (DEC-212).
@@ -441,9 +442,11 @@ metallic. The options add to it:
   nitrogen is the cheaper choice there, with argon in the lock. In a closed 126 m3 room that is enough to approach the
   19.5 % oxygen limit in a day, so the room oxygen monitor (SF16, already planned) should shut it off. The lock needs a
   relief valve for the refill.
-- **Budget.** With dry loading and the hot-wall tube, the request is $950,760 to $1,410,067, so its high end is $10,067 over
-  $1.4M ([`bom/cost.md`](../../../bom/cost.md)). The sealed carrier would make that $23,267 and the vacuum link $73,047. These
-  totals leave out the in-situ balance (C20), which fits only the cold-wall cell. PR 114 estimated $22,554 over, before the
+- **Budget.** With dry loading and the hot-wall tube, the request is $993,072 to $1,454,029, so its high end is $54,029 over
+  $1.4M ([`bom/cost.md`](../../../bom/cost.md)). The sealed carrier would make that $67,229 and the vacuum link $117,009. These
+  totals include the bench balance the robot loads (C72 and C76 to C78, $42,312 to $43,962; Sterling's follow-up of
+  2026-12-31, [`bench_balance.md`](../../in-situ/analysis/out/bench_balance.md)), which no BOM had before; without it the
+  high end was $10,067 over. They leave out the in-situ balance (C20), which fits only the cold-wall cell. PR 114 estimated $22,554 over, before the
   at-line station became an option (DEC-211, $6,347 to $7,232 less in parts) and before the module's lines were revised with
   the CAD and the lab fit: the DC cable grew from 3 to 15 ft to reach the gun from its rack (SP16), and the rack itself,
   drawn in both modules' lab fits but priced in neither, became a line (SP24). The request now comes from the instrument's roll-up ([`bom/rollup.py`](../../../bom/rollup.py)), which this
@@ -459,10 +462,10 @@ The sputter module's own load lock, lid and arm go.
 
 | | Parts against A | High end over $1.4M | Runs a day, fast tube | Robot moves a run | Iron metallic | What it costs instead |
 |---|---|---|---|---|---|---|
-| **A, as drawn** (dry loading) | $0 | $10,067 | 40 | 4, at 2 docks | no | room air between the modules |
-| A + sealed argon carrier | $6,700 to $13,200 | $23,267 | 39 | 4 | mostly | lid lifters in both locks |
-| **B, one shared lock** | $5,716 to $8,916 less | $4,351 | 34 to 38 | 2, at 1 dock | yes | the tube's gas, soot and forests one gate from the sputter chamber; the two modules tied together |
-| C, vacuum link | $42,480 to $62,980 | $73,047 | 26 to 31 | 2, at 2 docks | yes | a third turbo-pumped chamber |
+| **A, as drawn** (dry loading) | $0 | $54,029 | 40 | 4, at 2 docks | no | room air between the modules |
+| A + sealed argon carrier | $6,700 to $13,200 | $67,229 | 39 | 4 | mostly | lid lifters in both locks |
+| **B, one shared lock** | $5,716 to $8,916 less | $48,313 | 34 to 38 | 2, at 1 dock | yes | the tube's gas, soot and forests one gate from the sputter chamber; the two modules tied together |
+| C, vacuum link | $42,480 to $62,980 | $117,009 | 26 to 31 | 2, at 2 docks | yes | a third turbo-pumped chamber |
 
 - **B's price depends on one arm.** If no magnetically coupled arm has about 1.4 m of stroke, B keeps the sputter arm and
   adds a hand-off in the lock: $1,084 to $12,284 more than A, about the cost of the sealed carrier.

@@ -98,7 +98,7 @@ Reading: a few hundred watts at infiltration temperature, most of it lost to the
 | 1000 | 1.00 mg (1.0 %) | 3.00 mg (0.3 %) | 10.00 mg (0.1 %) |
 | 2000 | 2.00 mg (0.5 %) | 6.00 mg (0.2 %) | 20.00 mg (0.1 %) |
 
-Reading: weighing before and after growth resolves density to a few percent for forests taller than about 0.5 mm on 1 cm2, and is marginal below 100 um. The carrier is fused quartz (about 3.6 g) so a semi-micro balance can weigh carrier, substrate and forest together. An in-situ mass signal is the in-situ characterization task's choice (issue 20).
+Reading: weighing before and after growth resolves density to a few percent for forests taller than about 0.5 mm on 1 cm2, and is marginal below 100 um. The carrier is fused quartz (4.7 g, 5.0 g with its two pieces; design/in-situ/analysis/out/bench_balance.md, which also chooses the bench balance), so a semi-micro balance or a microbalance that takes 6 g or more can weigh carrier, pieces and forest together. An in-situ mass signal is the in-situ characterization task's choice (issue 20).
 
 ## S8. Runs per day
 

@@ -168,32 +168,41 @@ subsystem BOMs, after removing parts two BOMs both counted):
 
 | Scenario | Parts | Request |
 |---|---|---|
-| Baseline (today's cold-wall cell) | $457,566 to $709,569 | $934,191 to $1,371,557 |
-| Science case: adds in-situ mass (C20) | $469,566 to $754,569 | $946,191 to $1,416,557 |
-| Science case plus in-situ Raman (C22) | $484,566 to $789,569 | $961,191 to $1,451,557 |
-| Commercial indenter route (adds C20, C22 and M90) | $669,566 to $1,244,569 | $1,146,191 to $1,906,557 |
-| **Hot-wall tube (option C), the proposed reactor** | $474,135 to $748,079 | **$950,760 to $1,410,067** |
+| Baseline (today's cold-wall cell) | $499,878 to $753,531 | $976,503 to $1,415,519 |
+| Science case: adds in-situ mass (C20) | $511,878 to $798,531 | $988,503 to $1,460,519 |
+| Science case plus in-situ Raman (C22) | $526,878 to $833,531 | $1,003,503 to $1,495,519 |
+| Commercial indenter route (adds C20, C22 and M90) | $711,878 to $1,288,531 | $1,188,503 to $1,950,519 |
+| **Hot-wall tube (option C), the proposed reactor** | $516,447 to $792,041 | **$993,072 to $1,454,029** |
 
 Every scenario includes the catalyst module (DEC-210, proposed by Rob and agreed by Sterling on 2026-12-31): a
 small sputter gun adds the iron to alumina coupons made in BYU's cleanroom, with dry loading of the tube, for
 $104,937 to $146,137 in parts ([`design/substrate/sputter-module/`](../design/substrate/sputter-module/README.md)).
 The e-beam evaporator it replaces was an add-on scenario at $136,724 to $181,374 in parts. The at-line
 ellipsometer station becomes an option, because its one head moves into the sputter chamber (DEC-211). Option C
-has no C20: its hang-down balance belongs to the cold-wall cell.
+has no C20: its hang-down balance belongs to the cold-wall cell. Every scenario also includes the bench balance the
+robot loads, which no BOM had (Sterling's follow-up, 2026-12-31): a Mettler Toledo XPR106DUH with an ionizer, a
+stone slab and a carrier nest, $42,312 to $43,962 (C72, C76 to C78;
+[`bench_balance.md`](../design/in-situ/analysis/out/bench_balance.md)).
 
 Since PR 94, C22 (the spectrometer) is in the baseline for the at-line Raman station, but
 [`bom/budget.yaml`](../bom/budget.yaml) still adds it in the two scenarios that name it, so those count it
 twice ($15,000 to $35,000). What the Raman scenario should add is for Rob.
 
 NSF 27-500 allows $100,000 to $4,000,000; above $1.4 million the proposal must also show regional or
-national impact and concrete plans for outside users. The baseline stays under that line at the high end; the
-science case, the Raman scenario and option C straddle it, option C by $10,067. The simplest ways to close that
-gap, smallest effort first: a Film Sense quote for the FS-8 head (MTR1, now a $25,000 to $60,000 placeholder);
-quotes for the module's estimated lines (transfer arm SB32 at $9,000 to $16,000, the custom ellipsometer flanges
-SP12 at $4,000 to $8,000, the load lock SB47 at $3,000 to $6,000); a smaller chiller, since the gun needs about
-200 W against SB45's 1.4 kW; and leaving the purged cover (SP21, $1,500 to $4,000) for later. The personnel
-rates are placeholders, not BYU's, and the real ones will move the total more than any part; SPO sets the rates
-and the base, and Rob decides the request. Voluntary committed cost sharing is prohibited.
+national impact and concrete plans for outside users. With the bench balance, every scenario straddles that line
+at the high end: option C by $54,029 (by $10,067 without the balance) and the baseline by $15,519. The simplest
+ways to close that gap, smallest effort first:
+
+1. A suitable balance BYU already has (a question for Rob). Failing that, the 0.01 mg Ohaus EXP225/AD (C74) costs
+   $24,459 less but gives up the smallest patterned samples (27 % error on a 0.05 mg window instead of 8 %).
+2. A Film Sense quote for the FS-8 head (MTR1, now a $25,000 to $60,000 placeholder).
+3. Quotes for the module's estimated lines: the transfer arm SB32 at $9,000 to $16,000, the custom ellipsometer
+   flanges SP12 at $4,000 to $8,000 and the load lock SB47 at $3,000 to $6,000.
+4. A smaller chiller, since the gun needs about 200 W against SB45's 1.4 kW.
+5. Leaving the purged cover (SP21, $1,500 to $4,000) for later.
+
+The personnel rates are placeholders, not BYU's, and the real ones will move the total more than any part; SPO
+sets the rates and the base, and Rob decides the request. Voluntary committed cost sharing is prohibited.
 
 ## 5. Schedule
 
@@ -584,7 +593,7 @@ Needed first, by the dates in [`proposal/timeline.md`](../proposal/timeline.md):
 
 ### Budget and proposal
 
-33. Should the request be above or below $1.4 million (DEC-955)? The request comes to $934,191 to $1,371,557 at baseline, $946,191 to $1,416,557 with in-situ mass (the science case) and $950,760 to $1,410,067 with the hot-wall tube (option C), all with the sputter module for the iron (roll-up of 2026-12-31, issue 119); the science case, option C (by $10,067) and the commercial indenter route ($1,146,191 to $1,906,557) can cross the line. Personnel rates are placeholders. **Rob.** Sources: [`proposal/solicitation.md:322`](../proposal/solicitation.md), [`bom/cost.md:216`](../bom/cost.md), [`bom/cost.md:217`](../bom/cost.md)
+33. Should the request be above or below $1.4 million (DEC-955)? The request comes to $976,503 to $1,415,519 at baseline, $988,503 to $1,460,519 with in-situ mass (the science case) and $993,072 to $1,454,029 with the hot-wall tube (option C), all with the sputter module for the iron and the bench balance (roll-up of 2026-12-31, issue 119); every scenario can cross the line at the high end, option C by $54,029 and the commercial indenter route ($1,188,503 to $1,950,519) by the most. Personnel rates are placeholders. **Rob.** Sources: [`proposal/solicitation.md:322`](../proposal/solicitation.md), [`bom/cost.md:216`](../bom/cost.md), [`bom/cost.md:217`](../bom/cost.md)
 34. Go or no-go for the January window on Fri Dec 18 (its conditions are in section 5), with Oct 18 to Nov 19, 2027 as the fallback? **Rob.** Sources: [`proposal/timeline.md:131`](../proposal/timeline.md), [`decisions/decisions.csv:13`](../decisions/decisions.csv)
 35. Which managing unit or units in Research.gov: Materials Research (MPS), Civil, Mechanical and Manufacturing Innovation (ENG), or both? **Rob.** Source: [`proposal/solicitation.md:324`](../proposal/solicitation.md)
 36. What cost target should each subsystem get from the MRI budget (none is set; baseline parts total $246,472 to $367,625)? **Rob and Sterling.** Sources: [`design/growth/dfx-review.md:119`](../design/growth/dfx-review.md), [`design/mechanical/dfx-review.md:109`](../design/mechanical/dfx-review.md), [`bom/cost.md:7`](../bom/cost.md)
@@ -875,8 +884,8 @@ and stays as a record. Rob's own choices are quoted in DEC-205 to DEC-209; every
   three-phase circuit, no 10 kV supply, no X-ray shielding or survey; a shock interlock for up to 1,000 V DC
   (RISK-208).
 - **Cost:** $104,937 to $146,137 in parts with dry loading, $31,788 to $35,238 less than the e-beam module. With
-  option C the request is $950,760 to $1,410,067, $10,067 over $1.4M at the high end (it was $102,298 over with the
-  e-beam module); section 4 lists the simplest ways to close it.
+  option C and the bench balance the request is $993,072 to $1,454,029, $54,029 over $1.4M at the high end ($10,067
+  without the balance; $102,298 with the e-beam module and no balance); section 4 lists the simplest ways to close it.
 - **The at-line ellipsometer station becomes an option** (DEC-211): its one head moves into the sputter chamber.
   Each wafer lot's Al2O3 is mapped in the cleanroom (REQ-251) and each coupon's is read again in the chamber.
 - **Alumina coupons:** Rob's group makes them in 4-wafer lots, 140 to 225 a week at full pace (7 to 11 wafers), at
@@ -890,4 +899,11 @@ and stays as a record. Rob's own choices are quoted in DEC-205 to DEC-209; every
   link (C) adds $42,480 to $62,980. A stays the drawn baseline, because B brings the tube's gas, soot and forests one gate
   from the sputter chamber and ties the two modules together
   ([comparison](../design/substrate/sputter-module/out/load_lock_options.md)).
-- **Rob:** the eight short questions in the module's README, section 11.
+- **Bench balance** (Sterling's follow-up, 2026-12-31): the robot's path, the control simulator and bench S1 had a
+  balance that no BOM bought. Chosen from the samples: a 50 um chromatography pattern on one 6 x 13 mm window holds
+  about 0.05 mg of forest, which a 0.01 mg balance weighs to 19 to 27 % and a Mettler Toledo XPR106DUH (0.002 mg,
+  motorized doors on a documented command) to about 8 %. With an ionizer, a stone slab and a carrier nest it adds
+  $42,312 to $43,962 (C72, C76 to C78, REQ-424). The carrier weighs 5.0 g with its pieces, which settles the 3.6 g in
+  `sizing.md` S7 against `docs/interfaces.md`'s 5 g ([`bench_balance.md`](../design/in-situ/analysis/out/bench_balance.md)).
+- **Rob:** the eight short questions in the module's README, section 11, and two on the balance (in-situ
+  `options.md`, section 9: a balance BYU already has, and whether density runs leave the twin piece off).

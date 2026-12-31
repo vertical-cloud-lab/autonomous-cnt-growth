@@ -329,6 +329,21 @@ merged into the instrument's single `bom/bom.csv`.
   4 x 4 in version, #73-837, was in stock at $900 but needs a bigger bracket). Nothing else in the
   channel is over 8 weeks.
 
+**The bench balance (Sterling's follow-up on issue 119, 2026-12-31).** The robot's path, the control simulator and
+bench S1 all had a balance for weighing each forest before and after growth, but no BOM line bought one.
+[`analysis/bench_balance.py`](analysis/bench_balance.py) picks it from the samples
+([output](analysis/out/bench_balance.md)). On one 6 x 13 mm window at 0.03 g/cm3, a 50 um chromatography pattern
+holds about 0.05 mg of forest and a 500 um collimator grid about 0.3 mg. A forest's mass is the difference of
+two weighings, so a 0.01 mg balance gives 19 to 27 % on the smaller one, and the digital twin's 0.02 mg gives
+38 %. The proposed balance is a Mettler Toledo XPR106DUH (C72, $36,350 at a GSA reseller): 0.002 mg readability,
+0.003 mg typical repeatability at the carrier's 5.0 g (about 8 % on the 0.05 mg window), and motorized doors
+opened by a documented command (MT-SICS). With an ionizer (C76), a stone slab on bench S1 (C77) and a carrier nest
+on the pan (C78), it adds $42,312 to $43,962 to every scenario (REQ-424). The 1 ug class gives about 2 %, but its
+motorized models cost $55,100 or more and their 83 mm chambers take neither the robot's hand nor the 44 mm
+carrier (C75). Two things limit any balance: air buoyancy, which a reference carrier weighed alongside cancels,
+and the twin piece, whose forest is weighed with the sample's. Not checked yet: the robot's reach through the
+XPR's doors.
+
 ## 8. Requirements and risks proposed for the shared register
 
 Agent-proposed numbers for Rob and Sterling to set; to move into `requirements/requirements.yaml` and
@@ -365,7 +380,11 @@ Agent-proposed numbers for Rob and Sterling to set; to move into `requirements/r
 5. Would you trade some of the reactor's temperature uniformity for a viewing slot, if the growth
    reactor turns out hot-wall?
 6. Is there a TGA or a hang-down microbalance at BYU that POC-IS-02 could borrow?
-7. Does your current CVD setup have, or could it take, a side window level with the substrate? If so,
+7. Is there a balance at BYU the instrument could use instead of buying C72: 0.002 mg readability or finer,
+   motorized doors and a computer interface?
+8. Weighing a carrier gives the sample's and its plain twin's forests together, and at 50 um the twin holds
+   more forest than a patterned window (0.12 against 0.05 mg). On density runs, should the twin be left off?
+9. Does your current CVD setup have, or could it take, a side window level with the substrate? If so,
    stage B of POC-IS-01 can run there before the instrument's reactor exists.
 
 **For Sterling:**

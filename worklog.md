@@ -13,7 +13,10 @@ release notes).
   services and safety; cost and the request range against $1.4M; the alumina supply; a fair comparison with ultrasonic
   spray; text and outreach; a list of what still says e-beam; the twin's needs as a follow-up (`twin/*.py`,
   `twin/report/`, `twin/orc/` and `simulation/campaign/` off limits). A background watcher checked issue 119 and PR 114
-  every 2 minutes for follow-ups and for new commits on PR 114 (none came).
+  every 2 minutes for follow-ups and for new commits on PR 114. PR 114 got no new commits; Sterling posted two
+  follow-ups on issue 119 (22:34 and 22:38): the mobile manipulator is settled; compare Rob's load lock between
+  growth and sputtering (one shared lock) with the two drawn locks and the vacuum link; and add a robot-loadable
+  bench balance to the BOM and the request.
 - **Changed:**
   - Merged PR 114 (07e4b53); `decisions.csv` keeps every row from both sides, no duplicate ids.
   - DEC-210 (sputtered Fe on cleanroom Al2O3, Rob and Sterling), DEC-211 (the FS-8 head into the chamber, the at-line
@@ -25,6 +28,9 @@ release notes).
   - Cost: `bom/rollup.py` takes the sputter BOM in place of the e-beam one and prices option C line by line
     (`option_delta`, `scenario_totals`); `bom/budget.yaml`'s scenario is now "Hot-wall tube (option C)"; the sputter
     BOM gained a 15 ft DC cable and the equipment rack the lab fit draws; MTR2 to MTR13 at qty 0.
+  - Follow-ups: DEC-717 (the mobile manipulator is settled, Sterling's words; overview questions 11 and 29 and the
+    robotics README updated); `load_lock_options.py` with a block layout, README section 6, DEC-214 and a question
+    for Rob.
   - Text: root README, `docs/overview.md`, IF-01 in `docs/interfaces.md`, `design/lab-layout/site-requirements.md`
     section 11, banners on the e-beam READMEs and the metrology README; the Telemark and evaporator-chamber drafts
     marked no longer needed, the at-line Film Sense draft superseded, Rob's cold-wall draft partly outdated. The two
@@ -34,7 +40,7 @@ release notes).
     the beam clear with 1.0 mm a side; two first-layout failures fixed (the plate 1.5 mm from the twin's piece, the
     180 mm sled tipping across the gate valve). The lab with option C: 8.300 x 5.100 m, 43 of 43 rules.
   - Parts $104,937 to $146,137 ($31,788 to $35,238 less than the e-beam module); with option C the request is
-    $950,760 to $1,410,067, $10,067 over $1.4M at the high end.
+    $950,760 to $1,410,067, $10,067 over $1.4M at the high end, before the bench balance (below).
   - Checking the BOM against the lab fit found the listed 3 ft DC cable could not reach the gun and that neither
     module's BOM priced its equipment rack.
   - Robot reach (`fit/reach.py`, ping A's UR12e model placing one carrier in the sled): failed as first drawn (the
@@ -48,7 +54,16 @@ release notes).
     require every part to be a valid solid (the old code fails), and a 23rd check slides the plate and mask, then the
     multiport with the shutter and monitor, in along +x (a planted fault, the monitor's head on the plate, fails).
   - Alumina: 140 to 225 coupons a week at full pace (7 to 11 wafers), $2.17 to $9.30 a coupon before people's time.
-- **Checked:** see the next bullet's results.
+  - Rob's shared load lock (`load_lock_options.py`, concept level): one lock for both the tube and the sputter chamber
+    (B) costs $5,716 to $8,916 less than the two drawn locks (A) in parts if one long arm moves the sled through both
+    chambers ($1,084 to $12,284 more with two arms and a hand-off), keeps the iron metallic and makes 34 to 38 runs a
+    day against 40; the vacuum link (C) adds $42,480 to $62,980 and makes 26 to 31. A stays the baseline: B puts the
+    tube's gas, soot and forests one gate from the sputter chamber and the gun inside the growth enclosure (DEC-214, open).
+- **Checked:** `check_all.py` on the tree after the merge of `main` (21:34 to 22:37 UTC): 112 of 116 pass, none skipped.
+  The 4 failures are stale manifests, each expected: `design/integrated/out` (the assembly video's captions read
+  `bom/bom.csv` and `bom/cost.md`; this run may not re-render videos), `design/substrate/catalyst-module/out` (the
+  e-beam record), `simulation/power-utilities/out` (already stale on `main` since a950d07) and `twin/econ_out` (reads
+  the BOM and the budget; `twin/` is off limits here). After the follow-ups: @@FOLLOWCHECKS@@
 - **Next:** Rob's seven questions (README section 11); quotes for the FS-8 head and the module's estimated lines; the
   twin's and the operations model's `sputter` route; the plate's supports and wrench access in CAD.
 - **Time:** agent about 6 h; person hands-on 0 h.

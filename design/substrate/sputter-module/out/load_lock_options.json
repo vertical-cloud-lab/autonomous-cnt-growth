@@ -1,9 +1,9 @@
 {
  "base_request": [
-  950760.05,
-  1410066.8900000001
+  993072.05,
+  1454028.8900000001
  ],
- "over_line_high_a": 10066.89000000013,
+ "over_line_high_a": 54028.89000000013,
  "dry_loading_minutes": [
   2.093590352627442,
   3.893590352627443
@@ -242,10 +242,10 @@
    "one_down": "the other runs on: the tube from a stock of coated coupons (40 runs a day from stock), the sputter module coats for stock",
    "design": "drawn and checked (23 CAD checks)",
    "request": [
-    950760.05,
-    1410066.89
+    993072.05,
+    1454028.89
    ],
-   "over_line_high": 10066.89
+   "over_line_high": 54028.89
   },
   "A + sealed argon carrier": {
    "parts": [
@@ -276,10 +276,10 @@
    "one_down": "as A",
    "design": "not drawn: carriers, lid lifters and the argon vent",
    "request": [
-    957460.05,
-    1423266.89
+    999772.05,
+    1467228.89
    ],
-   "over_line_high": 23266.89
+   "over_line_high": 67228.89
   },
   "B, one shared load lock": {
    "parts": [
@@ -338,15 +338,15 @@
    "one_down": "the sputter chamber vents for a target change behind its closed gate while the tube runs on stock coupons through the shared lock; a fault in the shared lock or the long arm stops both",
    "design": "new: a long arm through the sputter chamber (or a hand-off in the lock), and the mask for the carrier not turned",
    "request": [
-    941844.15,
-    1404350.99
+    984156.15,
+    1448312.99
    ],
-   "over_line_high": 4350.99,
+   "over_line_high": 48312.99,
    "request_two_arms": [
-    951844.15,
-    1422350.99
+    994156.15,
+    1466312.99
    ],
-   "over_line_high_two_arms": 22350.99
+   "over_line_high_two_arms": 66312.99
   },
   "C, vacuum link (PR 114)": {
    "parts": [
@@ -377,10 +377,10 @@
    "one_down": "each module keeps its own lock; if the link fails, the robot carries coupons through air as in A",
    "design": "priced in PR 114, not drawn",
    "request": [
-    993239.72,
-    1473046.56
+    1035551.72,
+    1517008.56
    ],
-   "over_line_high": 73046.56
+   "over_line_high": 117008.56
   }
  },
  "assumptions": {
