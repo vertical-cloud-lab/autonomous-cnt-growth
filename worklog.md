@@ -34,8 +34,14 @@ release notes).
     fresh seeds 16 to 23, pooled) and child-2 tables, three figures, every row (`rows/`).
   - Manifests re-stamped without regenerating, with spot checks in their commands: `twin/out/policies`,
     `design/substrate/catalyst-module/twin-lots/out`, `twin/report/out_engine_fix`.
-  - ORC plan re-cut: `twin/orc/STALL_PLAN.md`, `stall-standin.json`, `stall-twin.json` (generator `stall_plan.py`;
-    `stall_standin.sbatch` writes capped full logs). `twin/PROVISIONAL.md`: no card change.
+  - ORC plan: re-cut at `c042be3` (commit `ae97246`, 131 m12 core-hours), then put back to main's version after the
+    follow-up (below). Kept: `stall_plan.py` text and `stall_standin.sbatch` writing capped full logs.
+    `twin/PROVISIONAL.md`: no card change.
+  - Follow-up (Sterling, 19:47 UTC): merged main (the code audit, PR 118); this branch's DEC-631 and DEC-632 clashed
+    with the twin economics' and became DEC-638 and DEC-639. Reviewed the audit's two patches (agree with both, not
+    applied: each changes committed twin rows), did not re-cut the plan, and listed the nine steps left in
+    `twin/report/out_rec/README.md` section 6. Section 5's child-2 rows marked provisional (O2 changes all six, Q the
+    three at seed 2).
   - Full data logs and decision logs: pre-release `rec-logs-2026-12-31` (not in git).
 - **Found:** no rule beats one factor at a time or closes any of the gap. Seeds 4 to 15: the rule (top-two
   confirmation, 1 run in 8, corrected mean − 1 sd) 85.9 % against one factor at a time's 86.3 % (−0.8, −4.5 to +2.9)
@@ -56,18 +62,21 @@ release notes).
   child-2 rows match the earlier fixed reruns field for field apart from one more model fit; the three re-stamped
   manifests pass; seed 18's duplicated decision log lines removed and every `.npz` of it checked; both log bundles
   checked with `zstd -t` and their sizes after upload.
-- **Decided (working):** the rule for confirmation (DEC-630), the default pick stays (DEC-638), the ORC re-cut
-  (DEC-639); the kept rows serve as the base on seeds 4 to 15 (they and the rule's rows replay the same first 30
+- **Decided (working):** the rule for confirmation (DEC-630), the default pick stays (DEC-638), the ORC plan left
+  as main's until the audit's fixes are in (DEC-639), the audit's patches reviewed but not applied (DEC-640); the kept rows serve as the base on seeds 4 to 15 (they and the rule's rows replay the same first 30
   days); two near-diverged rebuilds (seeds 11 and 15) kept as hybrids, said so.
 - **Unsure / blocked:** `twin/tests/test_sparse_cholesky.py::test_failing_fit_completes[proposed_s1]` fails on this
   Intel runner at c0fa957 too (its fixture factorizes here without the fix), so the stall study's test is
   CPU-dependent. `check_all.py`: 102 pass, 8 skipped, 1 fail (`simulation/power-utilities/out`, stale on main too;
   before the three manifests were re-stamped, 99 pass and 4 fail). Seeds 4 to 15 had confirmed the search fixes before;
   8 fresh seeds were added. Two child-2 seeds can't separate a few points; ORC's 16 can. The twin has no full data
-  log yet, so rules can't be replayed on its rows.
+  log yet, so rules can't be replayed on its rows. After merging main, the audit's tests give 15 expected failures and
+  1 failure: `test_sparse_arm_conditions_on_runs_in_flight` passes unexpectedly on this Intel runner, at main as well
+  (CPU-dependent, like the Cholesky case). `check_all.py` after the merge: the same 102 pass, 8 skipped, 1 fail.
 - **Next:** a model that can represent the preheat cliff (warped preheat, inducing points along the cliff, or a
-  kernel whose length scale changes across it), then the same comparison; Sterling submits the re-cut
-  `STALL_PLAN.md` from an approval-gated ORC session.
+  kernel whose length scale changes across it), then the same comparison. A later run applies the audit's
+  two patches, reruns the six child-2 rows, fixes B, J, R4, R5, R6, R8 and R2, removes the fixed tests' markers and
+  re-cuts the plan (README section 6); then Sterling submits it from an approval-gated ORC session.
 - **Time:** agent about 6 h on the diagnosis, rules, runner rows, the twin port and the report; person hands-on 0 h.
 
 ## 2026-12-31: agent run, issue 72, why the growth cell's optimizer stalls on the stand-ins, and fixes tested ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/52866241466))

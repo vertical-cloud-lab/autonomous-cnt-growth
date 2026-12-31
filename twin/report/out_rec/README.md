@@ -67,13 +67,17 @@ seeds, against 7 for the fix on both.
 2. The data it collects give the twin bench's own pick 66.0 % and 71.0 %, against 63.5 % and 74.6 % for the fix
 alone. Two things had to be fixed first: the twin port never matched a repeat to its leader (the twin learns each
 run's film as measured), and the bench never scored a policy's own pick, only an exact GP it refits on each arm's
-data.
+data. These twin rows ran with two bugs the code audit found later (section 6: the twin's sparse arm ignores the
+runs still in flight, and on seed 2 a collapsed fit stays flat), so all six change once its patches are in; treat
+them as provisional until they're rerun.
 
-**ORC.** The plan ([`twin/orc/STALL_PLAN.md`](../../orc/STALL_PLAN.md)) now runs the rule (`rp_c8_top2`) for ten
-years on 16 seeds, beside the fix as kept, the unchanged cell, and one factor at a time and random search with the
-same rule, plus the rule and the fix alone on child 2's truth for a year: 131 m12 core-hours, down from 207. Every
-stand-in row writes its full data log, so any rule can be replayed on the ten-year rows afterward; the twin rows
-don't write one yet. Not submitted.
+**ORC: the plan is not re-cut.** The code audit merged from main found that
+[`twin/orc/STALL_PLAN.md`](../../orc/STALL_PLAN.md) isn't safe to run as written, and there wasn't time to apply its
+fixes and rerun the rows they change. So the plan files are main's again and nothing was submitted. Section 6 gives
+what the re-cut should run (the rule for ten years on 16 seeds beside the fix as kept, the unchanged cell, and one
+factor at a time and random search with the rule, plus the rule and the fix alone on child 2's truth: 131 m12
+core-hours as estimated at `c042be3`), my review of the audit's two patches (I agree with both), and the nine steps
+left before the plan can be re-cut.
 
 ![The gap per seed](fig/gap.png)
 
@@ -310,6 +314,12 @@ The rule and confirmation runs, ported to the twin's sparse arm (`twin/policies.
 `s30sweeprpc8`), on the proposed cell, a year, seeds 0 and 2, beside the stall study's rows of the fix alone and ORC's
 tier-2 rows of the unchanged arm (the twin rows reproduce across machines, so these are exact pairs).
 
+**These rows are provisional.** They ran before the code audit's two patches (section 6). Under
+`policies-sparse-pending.patch` the twin's sparse arm conditions on the runs still in flight, so all six rows below
+change. Under `engine-cold-refit-after-collapse.patch` seed 2 refits cold once at 123 readings, so its three rows
+change for that reason as well. The audit's rerun of the stall study's seed-2 rows with that patch alone moved the
+fix alone from 74.6 % to 72.5 % and the unchanged arm from 67.3 % to 57.5 %.
+
 Two things about the twin matter here. First, the bench never scored a policy's own recommendation: its "recommended
 recipe" is the pick of an exact GP it refits on each arm's data (`twin/bench.py` `_score_twin`), the same for every
 arm, so it judges the data an arm collected, not the arm's rule. Rows with the rule on now also carry the policy's
@@ -341,50 +351,95 @@ near the leaders that the rule never saw as repeats, gave the bench 80.7 % and 7
 differences of a few points on child 2: the same arm differs by 5 to 12 points between the two seeds, and the first
 port's seed-0 row by 15 points from the fixed one. ORC's 16 seeds can (section 6).
 
-## 6. The ORC plan
+## 6. The ORC plan: not re-cut, waiting on the code audit's fixes
 
-Re-cut at commit `c042be3` (code tree `d1744d5b9c1531a4`); nothing was submitted, and `FIX_PLAN.md`, its plan file and the
-rows running from it were left alone. Plan files: `twin/out/bench/plans/stall-standin.json` (96 stand-in rows,
-`--array=0-95`) and `twin/out/bench/plans/stall-twin.json` (36 twin rows).
+The code audit merged from main ([PR 118](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/118),
+`docs/audits/code-2026-12-31/README.md`) found that `twin/orc/STALL_PLAN.md` isn't safe to run as written. Its
+follow-up asked for the audit's two patches to be reviewed and applied, the plan's own findings (B, R4, R5, R6 and J)
+fixed and the plan re-cut, or, if there wasn't time to do that safely, for the plan to be left alone. There wasn't:
+either patch changes committed twin rows (all six rows in section 5 among them), and those would have to be rerun
+before the manifests could be honestly re-stamped. So `STALL_PLAN.md` and its two plan files are main's again (the
+stall study's cut), nothing was submitted, and `FIX_PLAN.md`, its plan file and the rows running from it were left
+alone. The re-cut made earlier on this branch (commit `ae97246`: 131 m12 core-hours at code commit `c042be3`) is
+where the next run starts.
 
-| Part | What | Rows | Estimated m12 core-hours | Longest row (m12 h) |
-|---|---|---|---|---|
-| stand-in | `rp_c8_top2`, 10 years, seeds 0 to 15 | 16 | 33.8 | 2.11 |
-| stand-in | `s30_sweep_rp`, 10 years, seeds 0 to 15 | 16 | 33.8 | 2.11 |
-| stand-in | `default`, 10 years, seeds 0 to 15 | 16 | 22.6 | 1.41 |
-| stand-in | `ofat`, 10 years, seeds 0 to 15 | 16 | 2.1 | 0.13 |
-| stand-in | `ofat_c8_top2`, 10 years, seeds 0 to 15 | 16 | 4.3 | 0.27 |
-| stand-in | `random_c8_top2`, 10 years, seeds 0 to 15 | 16 | 1.4 | 0.09 |
-| twin | the four tier-2 rows that failed (Cholesky), a year | 4 | 2.1 | 0.77 |
-| twin | `proposed+sparse_hybrid~s30sweeprpc8` on child 2's truth, a year, seeds 0 to 15 | 16 | 15.4 | 0.96 |
-| twin | `proposed+sparse_hybrid~s30sweeprp` on child 2's truth, a year, seeds 0 to 15 | 16 | 15.4 | 0.96 |
+What the re-cut should run, once the fixes below are in:
 
-Total: 131 m12 core-hours (stand-in 97.9, twin 32.8), against 207 in the stall study's cut.
+| Part | What | Rows | m12 core-hours, as estimated at `c042be3` |
+|---|---|---|---|
+| stand-in | `rp_c8_top2` (the rule), `s30_sweep_rp` (the fix as kept) and `default` (unchanged), 10 years, seeds 0 to 15 | 48 | 90.2 |
+| stand-in | `ofat`, `ofat_c8_top2` and `random_c8_top2`, 10 years, seeds 0 to 15 | 48 | 7.8 |
+| twin | `proposed+sparse_hybrid~s30sweeprpc8` (the rule) and `~s30sweeprp` (the fix alone) on child 2's truth, a year, seeds 0 to 15 | 32 | 30.8 |
+| twin | the four tier-2 rows that failed (Cholesky), a year | 4 | 2.1 |
 
-Kept, and the question each answers:
+Total 131 m12 core-hours, against 207 in the stall study's cut. The twin part's cost has to be measured again with
+the patches in. That cut came from `python3 -P twin/orc/stall_plan.py --variants
+rp_c8_top2,s30_sweep_rp,default,ofat,ofat_c8_top2,random_c8_top2 --twin-tags s30sweeprpc8,s30sweeprp --cost-ratio
+'{"rp_c8_top2": 1.5, "s30_sweep_rp": 1.5, "ofat_c8_top2": 2.0, "random_c8_top2": 1.2}'` plus a `--dropped` list
+giving each dropped arm's reason (the text is in `git show ae97246:twin/orc/STALL_PLAN.md`). The questions: does choosing from repeats still pay at ten years, once the cell has tested far more
+recipes (the rule beside the fix as kept, and the unchanged cell, which must match ORC's own `auto` rows before
+anything else is compared)? Does the rule still help one factor at a time and random search (ORC's own ten-year
+random rows are the comparison without it), and does either then pass the cell? And on child 2's truth, the rule
+beside the fix alone on 16 seeds instead of 2. Dropped, as in that cut: `switch30`, `repel`, `ind_top` and the eight
+one-year screening arms (`nei`, `tr`, `sweep`, `sweep_m`, `s30_sweep`, `s30_sweep_rl`, `s30_sweep_m_fit`,
+`s30_sweep_rp_rlk`). That also removes every arm findings B and J touch. Each stand-in row writes its full data log
+(`STANDIN_FULL_LOG`, capped at 2,048 recipes a decision, about 100 MB a ten-year row; `twin/orc/stall_standin.sbatch`
+on this branch), enough to replay rules afterward.
 
-- **The rule, ten years** (`rp_c8_top2`, 16 seeds): does choosing from repeats pay off once the cell has tested far
-  more recipes than in year one? Beside it, **the fix as kept** (`s30_sweep_rp`) for the paired change, and
-  **the unchanged cell** (`default`), which must match ORC's own `auto` rows bit for bit before anything else is
-  compared.
-- **One factor at a time, with and without the rule** (`ofat`, `ofat_c8_top2`), and **random search with the rule**
-  (`random_c8_top2`; ORC's own ten-year random rows are the comparison without it): the rule helped both at year
-  one, and this checks whether it still does at ten years, and whether either then passes the cell.
-- **Child 2's truth, a year, 16 seeds**: the rule (`s30sweeprpc8`) beside the fix alone (`s30sweeprp`), which the
-  runner could only check on seeds 0 and 2. The four tier-2 rows that failed (Cholesky) stay, as before.
+### The audit's two patches
 
-Dropped: `switch30`, `repel` and `ind_top` (one part of the fix each; the combination is now the base of every arm,
-so splitting its gain into parts at ten years changes no choice) and the eight one-year screening arms (`nei`, `tr`,
-`sweep`, `sweep_m`, `s30_sweep`, `s30_sweep_rl`, `s30_sweep_m_fit`, `s30_sweep_rp_rlk`), whose questions the runner
-answered in the stall study.
+I agree with both and would apply both. Neither was applied here, because each changes committed twin rows. Both
+apply cleanly to this branch (`git apply --check`; the second with line offsets).
 
-Each stand-in row writes its decision log and its full data log (`STANDIN_FULL_LOG`, capped at each decision to the
-2,048 tested recipes with the highest mean + 2 sd and the 512 with the highest mean; about 100 MB a ten-year row),
-which is what `twin/report/rec/replay.py` and `diagnose.py` read. The twin rows with the rule also carry the policy's own final pick scored on the truth (`policy_extra["final"]`), which the bench's own pick doesn't measure; otherwise they keep the twin's usual record:
-replaying other rules on them would need a full data log for the twin's sparse arm, which isn't written yet. The
-costs scale ORC's own rows by ratios measured on this runner and rounded up (the rule 1.5 times the unchanged cell, as
-the fix; one factor at a time with the rule 2.0 times one factor at a time; random search with the rule 1.2 times
-random search).
+- **`engine-cold-refit-after-collapse.patch` (finding Q).** Before each refit it measures how much of the prior
+  variance the last model's inducing features hold at a fixed Sobol set, and refits from a cold start when that share
+  is under 1 %. It draws no random numbers, and a fit that never collapsed is warm-started exactly as before, so
+  those rows don't change. The cause is real: a collapsed lengthscale has a gradient of about zero, so a warm start
+  keeps it (the twin's seed 1 stayed flat through 745 runs). Rows that change: twin sparse rows whose fits collapse
+  (in the plan's twin part, seeds 1, 4 and 8 from the first fit and seed 14 at a later refit), the published tier-2
+  `proposed+sparse_hybrid` rows at seeds 4 and 8, and DEC-629's seed-2 rows (one cold refit at 123 readings; the
+  audit's rerun moves the fix arm's pick from 74.6 % to 72.5 % of the tallest and the unchanged arm's from 67.3 % to
+  57.5 %). This branch's three seed-2 rows in section 5 share that early history, so they change too. The stand-in's
+  rows shouldn't change, but the audit checked only that all 16 stand-in seeds start healthy, not every later refit.
+  Before relying on that, rerun one stand-in row per arm with the patch and compare it field by field (only `timing`
+  may differ).
+- **`policies-sparse-pending.patch` (finding O2).** Two changes to the twin's `SparseArm`. The initial design is
+  counted by the rows handed out (then space-filling while the first results come back, as `GPArm._first` does)
+  instead of by the runs that have landed, and the search treats the runs still in flight as earlier picks of the
+  batch. Both are right, and the second matters most: at seed 0 the audit found 66 % of EI picks within 0.01 of a
+  request still open. As the patch itself notes, plain `sparse_ei` without `repel` can still re-pick an open recipe.
+  This branch's confirmation runs are made outside the search (`SparseArm._confirm_runs`), so the patch shouldn't
+  stop them repeating leaders, but the patched rule rows should be checked for that (matched confirmation runs).
+  Rows that change: every twin sparse row (`sparse_*`), which includes all six rows of section 5 (the rule, the fix
+  alone and the unchanged arm at seeds 0 and 2) and the plan's twin part. The stand-in doesn't use `SparseArm`, so
+  its rows don't change.
+
+### What's left before the plan can be re-cut
+
+1. Apply the two patches above. Rerun section 5's six child-2 rows and the published twin rows they change, then
+   re-stamp the twin manifests. Section 5's numbers don't count until then.
+2. Finding B: run from day 0 (`--declog -`), the four arms with model options or a local recommendation turn them on
+   from the first decision instead of at the switch. They're dropped from the re-cut. `run_fix.py:11-14` still says
+   both ways give the same rows, which needs correcting, and the audit's `standin-branch-by-day.patch` no longer
+   applies to `twin/report/standin.py` on this branch (it has to be redone by hand if those arms come back). By
+   reading the code, B doesn't reach the rule arm: before the switch its rule only records its pick, and its sweep
+   center and confirmation runs act only after the switch. One seed run both ways on ORC would confirm that.
+3. Finding J: `sweep_m` and `s30_sweep_m_fit` (the "measured" sweep center) are dropped from the re-cut;
+   `engine-leadersweep-measured-center.patch` applies cleanly if they come back.
+4. Finding R4: the summarize step needs `--base default` (with `--base base` it prints no paired changes).
+5. Finding R5: add `--constraint=zen3` to `twin/orc/stall_standin.sbatch`, so `default` can match ORC's `auto` rows
+   bit for bit and no comparison crosses CPUs.
+6. Finding R6: cut the plan at a commit that holds the plan files and pass the branch to `orc.sh submit`. Every re-cut
+   on this branch pinned the previous code commit, so it had the same problem.
+7. Smaller: `CPUS=1` for the twin part (R8; `orc.sh` defaults to 4), and a field-by-field check that `default`
+   matches `auto` (R2; `default` rows carry 9 extra keys).
+8. As each fix lands, remove the strict expected-failure marker from its test in `twin/tests/test_audit_2026_12_31.py`
+   (Q: `test_a_collapsed_first_fit_does_not_persist`; O2: `test_sparse_arm_initial_design_is_not_repeated` and
+   `test_sparse_arm_conditions_on_runs_in_flight`; B: `test_a_fix_run_from_day_0_leaves_the_model_alone_before_its_switch`;
+   J: `test_measured_sweep_moves_every_input`). On this runner's Intel CPU,
+   `test_sparse_arm_conditions_on_runs_in_flight` already passes even at main, so pytest reports it as an unexpected
+   pass (a failure). The test needs a case that shows the bug on every CPU.
+9. A full data log for the twin's sparse arm, so rules can be replayed on the twin rows too (not written yet).
 
 ## Reproduce
 
