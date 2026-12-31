@@ -1,0 +1,20 @@
+# Finding D (code audit 2026-12-31, issue 116). simulation/campaign/engine.py, fit_hypers: a hyperparameter fit that
+# raises was swallowed with no trace, and the model went on with the warm-start (or default) hyperparameters BoTorch
+# rolls back to. Record each one in FIX_LOG, which stand-in rows already write out as ``cholesky_fix_log`` (rows where
+# no fit fails are unchanged; none failed in the 30 Sobol fits and the one-year rows of this audit). The same silent
+# ``except`` is in twin/report/standin.py LocalRecommend.pick and twin/surrogates.py TwoOutput.fit, and
+# twin/surrogates.py ExactGP counts ``fit_failed`` without any row writer reading it.
+# Test: twin/tests/test_audit_2026_12_31.py::test_a_failed_fit_leaves_a_record (expected failure until applied).
+--- a/simulation/campaign/engine.py
++++ b/simulation/campaign/engine.py
+@@ -156,8 +156,8 @@
+         warnings.simplefilter("ignore")
+         try:
+             fit_gpytorch_mll(mll, optimizer_kwargs={"options": {"maxiter": 100}})
+-        except Exception:
+-            pass
++        except Exception as e:   # BoTorch has rolled the model back: the fit returns its starting hyperparameters
++            FIX_LOG.append(("fit_failed", int(len(y)), type(e).__name__))
+     ls = model.covar_module.base_kernel.lengthscale.detach().reshape(-1).clone()
+     os_ = model.covar_module.outputscale.detach().item() * sd.item() ** 2
+     noise = model.likelihood.noise.detach().item() * sd.item() ** 2
