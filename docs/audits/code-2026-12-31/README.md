@@ -85,7 +85,8 @@ confirmed 43, called 13 overstated (corrected below) and 2 already documented, a
 1. **The twin part (16 rows of `proposed+sparse_hybrid~s30sweeprp`) would measure a broken arm at some seeds.**
    - At seeds 1, 4, 8 and 14 the model is flat for hundreds of runs (Q); at seed 1 for 2,857 runs.
    - At seeds 0 and 2, about two thirds of the EI picks repeat a recipe still in flight, so repulsion, one of the
-     three fixes being tested, can't act across the facility's asks (O2).
+     three fixes being tested, can't act across the facility's asks (O2). How the arm handles runs in flight moves
+     DEC-629's rows by 5 to 15 points, more than the effect the plan sets out to measure.
 
    Apply `engine-cold-refit-after-collapse.patch` and `policies-sparse-pending.patch` (or equivalent), then remake
    the twin part. O1 doesn't touch this arm, which switches to EI at 440 runs, but it does touch every other twin
@@ -122,7 +123,7 @@ trying to disprove it (section 4 has the details).
 | | Finding | Where (c0fa957) | | Challenged | Touches |
 |---|---|---|---|---|---|
 | Q | Twin sparse model collapses on its first fit; warm-started refits keep it flat (the scores carry no information about height) | `simulation/campaign/engine.py:396-430`, `:132-165`, `:57-62` | C | confirmed under the pin (details corrected); reaches the 1-year ORC rows at seeds 4 and 8 | STALL_PLAN twin part; DEC-626; the 1-year tier-2 `proposed+sparse_hybrid` rows at seeds 4 and 8; twin sparse rows without the window |
-| O2 | Twin sparse arm ignores runs in flight; its initial design is indexed by landed runs | `twin/policies.py:1482-1485`, `:1554-1570` | C | confirmed | STALL_PLAN twin part; DEC-629 (seeds 0 and 2); every twin sparse row |
+| O2 | Twin sparse arm ignores runs in flight; its initial design is indexed by landed runs | `twin/policies.py:1482-1485`, `:1554-1570` | C | confirmed | STALL_PLAN twin part; DEC-629 (fix's lead +8.4 and +7.2 points becomes +9.9 and −2.4 with the patch); every twin sparse row |
 | L-A | Conventional cost per tested forest computed with every forest tested ($204.98; about $251 with half) | `twin/econ_campaign.py:40` | C | confirmed ($252.29 on 3 seeds) | `twin/econ_out/facility_cost_by_year.*`; worklog.md:1184; card `twin_3` of the v4 and v5 videos |
 | W | Twin conventional arm stops learning in the decade rows: once the baseline film runs out, the exact-recipe match finds none of a sweep's runs | `twin/policies.py:1368-1388` (`_close_sweep`); `:448` (`snap`); fill runs (`fill_idle="auto"`) | C | confirmed (mechanism restated: fill runs act by using up the baseline film; median 11.8 %) | the twin report's planned decade comparison (`conventional+conventional`, `full_twin`, 16 seeds); its 1-year column (documented) |
 | B | `--declog -` turns model options and local recommendation on from the first decision, not at the switch | `twin/report/standin.py:497`, `:506-514`, `:570-574`, `:708`; `stall/run_fix.py:11-14` | C | confirmed (latent; no published row) | STALL_PLAN `ind_top`, `s30_sweep_m_fit`, `s30_sweep_rl`, `s30_sweep_rp_rlk`; DEC-627, DEC-628 |
@@ -786,6 +787,12 @@ So nobody has to repeat these:
   - Per-coupon costs and capital ($67,877) reproduce, and stock never goes negative (16 seeds × 5 years).
   - The cycle time is 65.28 min against the operations model's 65.29.
   - The random streams are independent per mode and cell.
+  - `report/compare.py` `_econ_c3` (lines 380-401) scales the conventional lab's by-hand tests with runs rather than
+    tested forests, but the published rows test a share of their runs (0.49) close to the default activity's
+    (0.485). The labor moves by 1 to 4.5 hours a year, under 0.7 % of it
+    ([`scripts/lab/econ_c3_test_labor.py`](scripts/lab/econ_c3_test_labor.py),
+    [`out/lab_econ_c3_test_labor.txt`](out/lab_econ_c3_test_labor.txt)). It would matter for a row that tests a
+    very different share, such as one with the weekly indenter cap binding.
 - **Records.**
   - A resumed twin row equals the uninterrupted one (`proposed+qnipv~recipe-w24`, stopped at calls 60, 140 and 200;
     row hash `079a544a` matches).
@@ -815,9 +822,7 @@ So nobody has to repeat these:
     seeds 0, 1, 2, 4, 8, 14 and 15 (the rows don't record their hyperparameters).
 - **Truth.** `calibrate_truth.py` stage B, literature constants against their papers, campaign reruns for T1 and T2,
   and the figure scripts.
-- **Lab.**
-  - `report/compare.py` `_econ_c3` (the conventional arm's by-hand test labor scales with runs; suspected).
-  - `twin/sizing.py` (skimmed), `battery.py`, `records.py`, the econ sensitivity and discounted capital.
+- **Lab.** `twin/sizing.py` (skimmed), `battery.py`, `records.py`, the econ sensitivity and discounted capital.
 - **Records.** A UCB resume test (too slow), 10-year horizons, `twin_slices.sbatch`, `brief.py`, `split_plan.py`,
   `engine_plan.py` and `fix_plan.py` in depth.
 - **Control.** Visualization, `analysis.py` and `raman.py` numerics, `dataio`, CI.
