@@ -30,14 +30,17 @@ confirmed 43, called 14 overstated (corrected below) and 2 already documented, a
      The second agent reproduced Q under the portable pin and found two published rows on this path: the one-year ORC
      rows of `proposed+sparse_hybrid` at seeds 4 and 8 were flat for their first few hundred runs. They end the year
      inside the other seeds' range (0.64 and 0.75 of the tallest, against 0.50 to 0.75), since the flat stretch fell
-     in the mapping phase, where arbitrary picks cost little.
+     in the mapping phase, where arbitrary picks cost little. With the cold-refit patch, their best recipe tested by
+     mid-year rises from 0.337 to 0.413 and from 0.296 to 0.420. The patch also acts once at DEC-629's seed 2, where
+     it moves the fix's lead from +7.2 to +15.1 points.
    - **O2: EI re-picks runs still in flight.** The arm ignores runs it has asked for that haven't landed, and its
      repulsion acts only within one call. In the facility, which asks for one or two runs at a time, 66 % and 68 % of
      the EI picks at seeds 0 and 2 landed within 0.01 of a run still in flight. DEC-629's twin check of the chosen
      fix (seeds 0 and 2, +8.4 and +7.3 points) ran this way. Rerun with the patch on both arms, under the same pin
      and seeds, the fix leads by 9.9 points at seed 0 and trails by 2.4 at seed 2, and each of the four rows moves
      by 5 to 15 points. The check still shows no large break on child 2's truth, but it no longer shows the fix
-     ahead on both seeds.
+     ahead on both seeds. Either patch alone moves DEC-629's rows by 2 to 17 points, more than the 7 to 8 points the
+     check reports, so its two seeds can't size the fix's effect; the plan's 16 seeds, run with both patches, can.
    - **O1: qNIPV stops being optimized** past about 1,000 runs, because the arm doesn't scale the values the way the
      engine does.
 
@@ -87,8 +90,8 @@ confirmed 43, called 14 overstated (corrected below) and 2 already documented, a
 1. **The twin part (16 rows of `proposed+sparse_hybrid~s30sweeprp`) would measure a broken arm at some seeds.**
    - At seeds 1, 4, 8 and 14 the model is flat for hundreds of runs (Q); at seed 1 for 2,857 runs.
    - At seeds 0 and 2, about two thirds of the EI picks repeat a recipe still in flight, so repulsion, one of the
-     three fixes being tested, can't act across the facility's asks (O2). How the arm handles runs in flight moves
-     DEC-629's rows by 5 to 15 points, more than the effect the plan sets out to measure.
+     three fixes being tested, can't act across the facility's asks (O2).
+   - Either patch alone moves DEC-629's rows by 2 to 17 points, more than the effect the plan sets out to measure.
 
    Apply `engine-cold-refit-after-collapse.patch` and `policies-sparse-pending.patch` (or equivalent), then remake
    the twin part. O1 doesn't touch this arm, which switches to EI at 440 runs, but it does touch every other twin
@@ -228,7 +231,11 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   - At DEC-629's seeds, under the pin ([`out/twin_first_fit_patched_pin.txt`](out/twin_first_fit_patched_pin.txt)):
     at seed 0 the patch never acts in the first 450 runs, so those rows are unchanged. At seed 2 it refits cold once,
     at 123 readings, after a refit whose features held a median 0.04 % of the prior variance. So DEC-629's seed-2 rows
-    (both arms, which are the same policy before 440 runs) would change; they weren't rerun.
+    (both arms, which are the same policy before 440 runs) change. Rerun for a year with this patch alone
+    ([`scripts/q_dec629_s2.py`](scripts/q_dec629_s2.py), [`out/q_dec629_s2.txt`](out/q_dec629_s2.txt)): the fix arm
+    recommends 0.725 of the tallest (published 0.746) and the unchanged arm 0.575 (published 0.673), so the fix's lead
+    at seed 2 goes from +7.2 to +15.1 points. The fix arm's best recipe tested rises from 0.769 to 0.942, while its
+    recommendation stays near 0.73.
 - **What it touches.**
   - The STALL_PLAN twin part (seeds 1, 4, 8 and 14 of its 16; it runs without the window).
   - Published: the one-year tier-2 `proposed+sparse_hybrid` rows (`fix_child6`, ORC, `5efdedb`) at seeds 4 and 8. A
@@ -731,7 +738,7 @@ changes, and which rows it would change.
 
 | Patch | Finding | Changes published rows? |
 |---|---|---|
-| `engine-cold-refit-after-collapse.patch` | Q | No stand-in row; the 1-year ORC rows at seeds 4 and 8 (best tested by day 182.6: 0.337 → 0.413 and 0.296 → 0.420) and any twin sparse row at a collapsed seed; DEC-629's seed-2 rows (one cold refit at 123 readings), not its seed-0 rows |
+| `engine-cold-refit-after-collapse.patch` | Q | No stand-in row; the 1-year ORC rows at seeds 4 and 8 (best tested by day 182.6: 0.337 → 0.413 and 0.296 → 0.420) and any twin sparse row at a collapsed seed; DEC-629's seed-2 rows (one cold refit at 123 readings; the fix's lead +7.2 → +15.1 points), not its seed-0 rows |
 | `policies-sparse-pending.patch` | O2 | Every twin sparse row in the facility. DEC-629's four rows move by 5 to 15 points; the fix's lead goes from +8.4 and +7.2 to +9.9 and −2.4 points (`out/o2_dec629.txt`) |
 | `policies-sparse-qnipv-scale.patch` | O1 | Twin sparse rows past about 1,000 runs in the qNIPV phase |
 | `standin-branch-by-day.patch` | B | None (published rows are replayed) |
