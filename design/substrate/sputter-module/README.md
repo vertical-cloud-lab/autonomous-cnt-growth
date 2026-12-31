@@ -39,7 +39,8 @@ own CAD files (section 2).
   argon carrier for the iron is a priced option, and an air-free vacuum link stays a later one.
 
 All numbers come from [`build.py`](build.py), written to [`out/results.md`](out/results.md) and [`bom.csv`](bom.csv); the CAD
-checks from [`cad/model.py`](cad/model.py), written to [`cad/out/report.md`](cad/out/report.md).
+checks from [`cad/model.py`](cad/model.py), written to [`cad/out/report.md`](cad/out/report.md). The design-for-X review (custom parts,
+assembly paths, service, hazards, what was not checked) is [`dfx-review.md`](dfx-review.md).
 
 ## 1. Why sputtering is enough once alumina is made beforehand
 
