@@ -162,7 +162,7 @@ The e-beam version of this section (208 V three-phase, X-ray survey) is in this 
 | Item | Instrument needs (source) | Rob's lab | Tidy room |
 |---|---|---|---|
 | Floor plan | About 8.3 × 5.1 m (42.3 m²) for option C and the sputter module (the e-beam needed 8.4 × 5.1 m); about 6.0 × 5.1 m for option C alone (RISK-343) | Facilities to supply | Facilities to supply |
-| Ceiling | 2.1 m clear over the module for a target change: the gun lifts 0.29 m out of its nipple and its top reaches 2.08 m (sputter-module/cad/out/report.md) | to measure | to measure |
+| Ceiling | About 2.25 m clear over the module for a target change: the gun lifts 0.29 m out of its nipple, its top reaches 2.08 m, and 0.15 m is kept for hands; about 1.96 m if the nipple comes off with the gun (top at 1.81 m) (sputter-module/cad/out/report.md) | to measure | to measure |
 | 208 V three-phase | Not needed: it was for the e-beam supply, which is gone | none needed | none needed |
 | 120 V | Two 20 A circuits at the module: the chiller alone on one; the DC sputter supply (PD500X2, 1 kW out), turbo controller, scroll pump, gauges, crystal monitor and argon flow controller on the other. The supply's input rating is not yet read from Lesker's sheet | Facilities to supply | Facilities to supply |
 | Cooling water | None from the building: the chiller (SB45, 1.4 kW) cools the gun (about 200 W at the highest film power), the turbo and the crystal monitor; the gun's minimum flow is not published (the vendor draft asks) | none needed | none needed |

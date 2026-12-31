@@ -1,7 +1,12 @@
-# Small sputter gun for iron, on pre-patterned alumina coupons (draft)
+# Small sputter gun for iron, on alumina coupons made in the cleanroom
 
-2026-12-30. Agent-proposed, for Rob to review and change. It is an alternative to the e-beam source of DEC-203; the
-e-beam design, its CAD and the instrument BOM are unchanged. Nothing here has been built, measured or quoted.
+2026-12-31. **This is the instrument's catalyst module** (DEC-210). Rob proposed it in PR 114 on 2026-12-30 and Sterling
+agreed on 2026-12-31. It replaces the e-beam module of DEC-203 and DEC-204, which stays in
+[`../catalyst-module/`](../catalyst-module/README.md) as a record. Rob's own choices are quoted in DEC-205 to DEC-209:
+sputtered iron on alumina made beforehand, ellipsometry of the iron in the chamber before air, a 3 in. Lesker gun, plain
+twins, and an argon transfer to keep moisture out. Everything else is agent-proposed, for Rob to review and change. Nothing
+has been built, measured or quoted. The layout is modeled in CAD from the makers' drawings and checked against Lesker's
+own CAD files (section 2).
 
 **In short**
 
@@ -12,9 +17,17 @@ e-beam design, its CAD and the instrument BOM are unchanged. Nothing here has be
   simulation with one robot, the tube makes 40 or more runs a day, against 40.3 with a ready stock of cleanroom coupons.
 - **Ellipsometry in the chamber is a core requirement** (REQ-205): iron is measured as metal, before it sees
   air, on every blanket coupon and on the plain twin of every patterned sample (sections 4 and 5). It is in the parts, the times and the layout below.
-- **Cost:** parts of **$105,280 to $138,430**, which is $31,444 to $42,944 less than the e-beam module. This counts the
-  ports and windows; the ellipsometer head is the one the instrument already plans to buy (MTR1), moved into this chamber.
-  With the hot-wall tube, the request's high end is $22,554 over $1.4M (placeholder personnel rates).
+- **It fits.** All 22 checks of the CAD model pass (section 2): the gun goes through the 6 in. CF nipple with 3.86 mm
+  around it, lifts out for a target change with its top at 2.08 m, and the ellipsometer beam at 70 degrees reaches the
+  twin with 1.0 mm to spare. Beside the hot-wall tube, the lab needs 8.300 x 5.100 m, with all 43 layout rules passing
+  (section 8); the e-beam module needed 8.375 x 5.100 m.
+- **Cost:** parts of **$104,321 to $144,221**, dry loading included, which is $32,404 to $37,154 less than the e-beam
+  module. This counts the ports and windows; the ellipsometer head is the one the instrument already planned to buy (MTR1),
+  moved into this chamber, and the rest of the at-line station becomes an option (DEC-211). With the hot-wall tube, the
+  request is **$950,144 to $1,408,151**, so its high end is $8,151 over $1.4M (placeholder personnel rates; section 6).
+- **Alumina comes from the BYU cleanroom** (section 9): 140 to 225 coupons a week at full pace, which is 7 to 11 wafers,
+  at about $2 to $9 a coupon before people's time. The optimizer picks among a few premade thicknesses instead of setting
+  one per coupon (DEC-212).
 - **Patterned coupons are the main case** (section 4). Walls of 3 to 4 um need lithography. Each run pairs a sample, with
   one pattern and nothing else, with a plain twin on which the iron is read. Whether the openings stay clear of nanotubes is
   untested; resist and lift-off is the fallback.
@@ -25,7 +38,8 @@ e-beam design, its CAD and the instrument BOM are unchanged. Nothing here has be
 - **Dry loading of the tube is in the base design:** $2,950 to $8,200 keeps room moisture out at each load (section 6). A sealed
   argon carrier for the iron is a priced option, and an air-free vacuum link stays a later one.
 
-All numbers come from [`build.py`](build.py), written to [`out/results.md`](out/results.md) and [`bom.csv`](bom.csv).
+All numbers come from [`build.py`](build.py), written to [`out/results.md`](out/results.md) and [`bom.csv`](bom.csv); the CAD
+checks from [`cad/model.py`](cad/model.py), written to [`cad/out/report.md`](cad/out/report.md).
 
 ## 1. Why sputtering is enough once alumina is made beforehand
 
@@ -45,7 +59,8 @@ DEC-203 chose e-beam because one gun makes both films in one pump-down. With alu
 
 ## 2. The module
 
-It reuses the e-beam module's process cross, load lock, tray, transfer arm, gate valve, pumps and crystal monitor.
+It reuses the e-beam module's 10 in. process cross, gate valve, pumps and crystal monitor. The load lock, the tray (now a
+sled on rails) and the transfer arm are cut down to one carrier.
 
 | Changed | From | To |
 |---|---|---|
@@ -137,7 +152,43 @@ iron's optical constants are calibrated, the calibration, not the rate, limits t
 The ellipsometer reads one spot, so it cannot see any of this. Commissioning should map a pair of plain twins, at 1 and 8 nm, with a new target and
 again with a worn one.
 
-**No CAD yet.** The gun's fit in the top port, its clearance to the tray and the shutter's swing are not checked.
+### The CAD model and its checks
+
+[`cad/model.py`](cad/model.py) draws the module in CadQuery: gun, mount and chimney, cross, shutter, crystal monitor,
+ellipsometer ports and heads, aperture plate and mask, sled and rails, gate valve, load lock, transfer arm, turbo and
+frame. Catalog parts are drawn from their makers' drawings and pages, each dimension with its source in
+[`cad/out/report.md`](cad/out/report.md); a number scaled from a drawing or assumed is marked ESTIMATE or INFERRED there.
+Lesker's VacuCAD files for the nipple, the reducer and the cross went into the lab's private vendor-CAD cache and are used
+only to measure their bores. They are not committed, drawn or rendered here. The gun's and the gate valve's
+own CAD files are not in the cache, so they are drawn from Lesker's dimensioned drawings. All 22 checks pass:
+
+| Fit that PR 114 calculated by hand | In CAD | Margin |
+|---|---|---|
+| Gun in the 6 in. CF nipple, "about 4 mm" | the gun's pins (3.53 in.) in the nipple's bore, 97.38 mm on Lesker's file | 3.86 mm a side; 5.97 mm in the reducer |
+| Gun at 150, 200 and 250 mm | the stem slides in its coupler | at 150 mm the chimney ends 6.5 mm above the closed shutter |
+| Lifting the gun out for a target change | straight up 293 mm, guided by the nipple | 3.86 mm all the way; the gun's top reaches 2.08 m above the floor (1.81 m if the nipple comes off with it), under a 2.44 m ceiling |
+| Shutter's swing | a rotary flip (SB23) hits the chimney or the sled, so the 50 mm disk slides 80 mm on a pneumatic linear drive instead (SP17, DEC-213) | closed, it hides 100 % of the target from both openings; open, it hides none; 6.5 mm from every part along its stroke |
+| Tray and load lock for one carrier | a 200 x 60 mm sled on rails that run through the gate valve's spool; a 232 x 110 x 40 mm load lock | 2.5 mm from every fixed part at 36 positions; its corner 32.0 mm from the axis against 45.7 mm; 413 mm of travel on a 457 mm arm |
+| Ellipsometer heads and beam at 70 degrees | 90 rays from head to twin to head | all clear; the spot sits inside the mask opening with 1.0 mm a side and 1.5 mm at each end |
+| Carrier turned 90 degrees | the robot's blades in the open load lock | 41 mm from the end walls, 43 mm from the sides |
+| 0.1 mm mask | fixed 0.3 mm above the coupon, under the aperture plate | the coupon passes with 0.30 mm; the beam's outer ray clears the sheet by 0.15 mm with 14 mm openings (13 mm would cut it) |
+| Pocket rib | 1 mm rib between two 7 x 15 mm pieces | 0.30 mm of slack a piece; at the worst placement, 0.20 mm of piece outside the mask opening |
+| Windows and gate valve | lines of sight from the target | none of 450 lines to the windows and none of 725 to the valve are open, at all three gun settings |
+
+Two checks failed on the first layout and changed it (DEC-213). With the aperture plate 1.5 mm above the coupon, the
+twin's piece passed it with only 1.5 mm, so the plate went up to 2.5 mm, with a 24 x 36 mm opening to keep the beam clear.
+A 180 mm sled tipped across the 147 mm gap at the gate valve, so the rails now run through the spool and the sled is
+200 mm long. Measured on the model, the module is 1.69 m long and 0.85 m wide at the ellipsometer arms, against 1.4 m and
+about 1.0 m in the hand table above: the gauges and shutter drive on the far flange add 0.21 m, and the load lock is
+0.26 m long with its walls.
+
+Renders from the model (nothing built; no vendor CAD in them), made by [`cad/render.py`](cad/render.py):
+
+| | |
+|---|---|
+| ![Outside view of the sputter module](cad/out/stills/01_outside.png) | ![Cut through the cross, gun and load lock](cad/out/stills/02_cut.png) |
+| ![Mask, aperture plate and beam over the coupon](cad/out/stills/03_mask.png) | ![Gun lifted out for a target change](cad/out/stills/04_target_change.png) |
+| ![Load lock open for the robot](cad/out/stills/05_loading.png) | |
 
 ## 3. Time per coupon and pace
 
@@ -343,8 +394,8 @@ second, at-line head would cost about $25,000 to $60,000 more.
 ## 6. Loading the tube under argon
 
 Two aims: keep room moisture out of the growth tube (the main one), and keep the iron from oxidizing. Estimates:
-[`argon_transfer.py`](argon_transfer.py), [`out/argon_transfer.md`](out/argon_transfer.md). Nothing is measured, and no CAD
-has been drawn.
+[`argon_transfer.py`](argon_transfer.py), [`out/argon_transfer.md`](out/argon_transfer.md). Nothing is measured, and the
+cover, the trap and the lidded carrier are not drawn in CAD yet.
 
 **Why moisture matters.** Over 280 samples, room humidity was one of the main causes of run-to-run variation (Oliver et al.
 2013, [doi:10.1021/nn400507y](https://doi.org/10.1021/nn400507y)). Li et al. 2016 cut the spread in forest height from 20 %
@@ -382,9 +433,12 @@ metallic. The options add to it:
   nitrogen is the cheaper choice there, with argon in the lock. In a closed 126 m3 room that is enough to approach the
   19.5 % oxygen limit in a day, so the room oxygen monitor (SF16, already planned) should shut it off. The lock needs a
   relief valve for the refill.
-- **Budget.** With dry loading, the request is $955,706 to $1,422,554, so its high end is $22,554 over $1.4M. The sealed carrier
-  would make that $35,754 and the vacuum link $85,534. These totals leave out the in-situ balance (C20), which fits only the
-  cold-wall cell; earlier versions counted it and read $45,000 too high.
+- **Budget.** With dry loading and the hot-wall tube, the request is $950,144 to $1,408,151, so its high end is $8,151 over
+  $1.4M ([`bom/cost.md`](../../../bom/cost.md)). The sealed carrier would make that $21,351 and the vacuum link $71,131. These
+  totals leave out the in-situ balance (C20), which fits only the cold-wall cell. PR 114 estimated $22,554 over, before the
+  at-line station became an option (DEC-211, $6,347 to $7,232 less in parts) and before the module's lines were revised with
+  the CAD. The request now comes from the instrument's roll-up ([`bom/rollup.py`](../../../bom/rollup.py)), not from this
+  module's script.
 - **To keep the vacuum link possible,** leave the port that faces the tube free ([`options.py`](options.py)).
 
 ## 7. Compared with depositing iron from solution (ultrasonic spray)
@@ -406,14 +460,155 @@ uniformity of ultrasonic-sprayed iron for forests, so this compares the methods,
 catalysts. Coupons sprayed outside the instrument could go straight into the tube, with no change to this module. A first
 test would be sprayed and sputtered iron of equal amount per area, grown side by side.
 
-## 8. Open points
+**Is spray worth adding later, for catalysts of more than one metal?** Probably yes, as a separate station after the
+instrument runs, not in the first build. Sterling's lab already deposits solution precursors by ultrasonic spray, and an
+outside collaborator is interested, so the first test needs no purchase. In its favor:
 
-1. Is fixed alumina right for the first build? REQ-201 now asks for both films per coupon, and would change to iron only.
-2. How small can the load lock and transfer arm be? The one-carrier version needs a drawing and a quote for a 457 mm arm.
-3. Pump-down time, rate at 20 to 100 W, target drift and the match between a twin and its sample need the real gun.
-4. Nineteen of the 55 prices are estimates. The gun, supply, cable and targets are list prices; a request for a formal quote is
-   drafted in [`outreach/vendors/kurt-j-lesker-sputter-2026-12-31.md`](../../../outreach/vendors/kurt-j-lesker-sputter-2026-12-31.md).
-5. Whether openings of 5 to 200 um stay clear: POC-204.
-6. Film Sense's price, in situ angle, beam size and working distance: a request is drafted in
+- **Composition is free.** Each coupon can get its own mix of Fe, Co, Ni or Mo salts, or a gradient across one coupon,
+  from a few stock solutions. The vacuum route gives one composition per target: a second gun (and a second tilted port,
+  not checked in CAD) for one more metal, or alloy targets bought one composition at a time.
+- **No vacuum and few moving parts.** It needs a fume hood or exhaust for the solvent, a hot plate or oven to dry and
+  calcine, and cleaning between solutions.
+- **It uses the same coupons.** The cleanroom alumina, blanket or patterned, works for both, and a sprayed coupon enters the
+  tube the same way as a sputtered one.
+
+Against it, and why it stays an add-on:
+
+- **Its iron cannot be measured as metal before air** (PR 114's finding, REQ-205). What lands is a salt that dries to an oxide
+  or hydroxide; Roussey et al. saw no metallic iron after drying. The amount would be checked off-line on witness coupons (XRF,
+  RBS or the ellipsometer on the calcined oxide against a calibration), so sprayed runs carry a larger, less direct
+  uncertainty on the catalyst and belong in their own data class in the optimizer.
+- **Uniformity, wetting on patterned alumina, and leftover anions** (nitrate, chloride) are untested for forests here.
+- **It adds a station the robot must serve,** with solvent vapor near the hydrogen system: one more design and safety review.
+
+A fair first comparison, before any spray hardware is bought for the instrument: Sterling's lab sprays iron nitrate on
+cleanroom coupons at two or three amounts per area, the sputter module coats twins at the matching amounts, and the tube
+grows both side by side. If the sprayed forests match and the off-line amount check holds to about 10 % (an agent-proposed bar), a spray station
+for mixed catalysts becomes a candidate upgrade, with its own budget.
+
+## 8. In the lab: layout, robot, services and safety
+
+**Layout** ([`fit/fit.py`](fit/fit.py), [`fit/out/fit.md`](fit/out/fit.md)). The module takes the e-beam module's place on
+the south wall between benches S1 and S2. The robot docks with its axis 700 mm out from the load lock's face (the e-beam
+dock was 500 mm; at 500 the robot's lane runs into the ellipsometer arms, which stand 355 mm proud of the load lock), and
+bench S2 and the door move east to clear the docking marker's zone. With the hot-wall tube (option C), the smallest room is
+**8.300 x 5.100 m, with all 43 plan rules passing**: the robot's corridors and turns, the docking zones, the hood's face
+zone, the gas cabinet's keep-out, the panel's working space, the chiller's air space, and the gun's 15 ft DC cable (3.4 m
+used). The e-beam module needed 8.375 x 5.100 m and a keep-out around its 10 kV hardware. Today's 6.000 x 4.650 m room
+still holds neither (23 of 49 rules pass with the module). The module's footprint, frame and both ellipsometer arms
+included, is 1,734 x 935 mm. The lab render places the module and option C from their CAD; the other fixtures are boxes.
+
+| | |
+|---|---|
+| ![Lab with option C and the sputter module](fit/out/lab_render.png) | ![Plan of the lab with the sputter module](fit/out/plan_fit.png) |
+
+<!-- reach -->
+
+**Hand-offs.** The growth carrier now goes from the hotel to the sputter load lock and on to the tube without a change of
+carrier: there is no deposition carrier and no flip, so the e-beam module's swap step is gone. The tube's shelf hand-off
+is the one already checked for option C ([`design/growth/options/`](../../growth/options/)).
+
+**Services** (details in [`design/lab-layout/site-requirements.md`](../../lab-layout/site-requirements.md), section 11):
+
+| Service | E-beam module | Sputter module |
+|---|---|---|
+| Power | 208 V three-phase feed for a 10 kV, 6 kW supply | none at 208 V; two 120 V 20 A circuits (chiller; DC supply, pumps, gauges and controllers). The PD500X2's input rating is still to be read |
+| Cooling water | the same chiller, for the e-beam source | the same chiller (SB45, 1.4 kW) for the gun (about 200 W at the highest power), turbo and crystal monitor; nothing from the building |
+| Argon | none | UHP argon, at most about 41 sccm while sputtering (SP04, SP08) |
+| Vacuum | two 10 in. crosses, turbo, scroll pump | one 10 in. cross with the turbo (HiPace 300) on its bottom port; the scroll pump backs the turbo and roughs the load lock through its own valve (SB39, SB42) |
+| Dry gas and air | vent and valves | dry nitrogen to vent; compressed air for the gate valve, lid and shutter |
+| Ceiling | no lift-out from above | about 2.25 m clear over the module for a target change (top of the gun at 2.08 m, plus 0.15 m for hands) |
+
+**Safety.** No X-rays, so no shielding, dose survey or keep-out zone. The DC supply reaches 1,000 V at the gun (RISK-208):
+a covered connector at the gun and an interlock chain that cuts the supply on low water flow (SP06), loss of vacuum and an open
+cover (SB54) are in the parts. Argon in the room is small next to the purged cover's gas (section 6), which the room's
+oxygen monitor (SF16) already covers.
+
+## 9. What replaces in-house alumina
+
+Estimates: [`alumina_supply.py`](alumina_supply.py), [`out/alumina_supply.md`](out/alumina_supply.md). Agent-proposed
+except where Rob is quoted.
+
+**Who makes it.** Rob's group, in the BYU cleanroom (Rob's idea, DEC-205; agreed in DEC-210): Al2O3 on 100 mm wafers in
+lots of four, blanket or patterned by lithography (section 4). Each lot is mapped on the cleanroom's ellipsometer before
+dicing and recorded with the lot (REQ-251, DEC-211), then diced into 21 squares a wafer. A patterned square is cut in two
+along the gas flow into the patterned sample and its plain twin (REQ-206), so one square is one run either way.
+
+**How many.** At 80 % of the simulated pace (40.2 runs a day with the fast tube, 24.9 with the slow one):
+
+| Schedule | Coupons a week | Wafers a week | 4-wafer lots a week | People's hours a week, blanket | Patterned |
+|---|---|---|---|---|---|
+| 7 days a week | 139 to 225 | 6.6 to 10.7 | 1.7 to 2.7 | 4.2 to 6.7 | 9.1 to 14.7 |
+| 5 days a week | 100 to 161 | 4.7 to 7.7 | 1.2 to 1.9 | 3.0 to 4.8 | 6.5 to 10.5 |
+
+**Storage.** Two weeks of stock, 278 to 450 coupons (13 to 21 wafers), in a dry nitrogen cabinet, each wafer in its own
+labeled carrier with its lot map. Use a lot within 4 weeks of its deposition and log each coupon's lot age, until a test
+shows how storage changes growth (RISK-211).
+
+**Cost.** Wafer, dicing and cleanroom time (at a placeholder $30 to $80 an hour, until BYU's internal rates are known):
+$2.17 to $6.44 a blanket coupon and $3.24 to $9.30 a patterned one, or $302 to $2,092 a week at full pace. People's time is
+on top. These are operating costs, outside the MRI request.
+
+**Alumina measurement after the cleanroom.** The lot map gives each coupon's Al2O3 thickness. The FS-8 head in the chamber
+reads the coupon again at the iron's spot just before the iron goes on (REQ-205), so a coupon whose alumina differs from
+its lot map is caught before growth. What the instrument no longer has is the at-line station's scans: maps of finished
+coupons and of thickness wedges (REQ-202). The station stays in [`metrology/bom.csv`](../../../metrology/bom.csv) as an option
+(DEC-211).
+
+**What changes for the optimizer** (DEC-212). It treated Al2O3 thickness as a recipe input, set per coupon. With cleanroom
+alumina it becomes a choice among the lots in stock, with each lot's measured thickness as the value, while the iron stays
+continuous per coupon (0.3 to 10 nm). Proposed: two or three thicknesses at a time, for example 5, 10 and 30 nm, set by Rob.
+PR 110 found that ten premade films of both layers did nearly as well as a film per coupon: after 140 runs, the forest each search recommended reached 69 % and 72 % of the tallest the
+twin's landscape allows, a difference within the noise. Here only the alumina is premade and the iron stays free, so the loss should be no larger,
+but the digital twin has not run this case yet (section 10). If the optimizer later asks for a thickness between the lots, the
+cleanroom adds a lot at that thickness; it arrives a week or two later, so the search should plan its lots ahead.
+
+## 10. What the digital twin needs (follow-up, not done here)
+
+The twin (`twin/`) is being changed by other runs, so this run did not edit it. It models two coupon routes: `cleanroom`
+(both films made in the cleanroom in lots, DEC-304) and `evaporator` (both films made per coupon in the instrument). The
+sputter module is a third route, between the two:
+
+1. **Coupon route `sputter`:** Al2O3 pinned to a lot in stock (two or three thicknesses at a time, DEC-212), Fe free per
+   coupon. In `acqopt.py`, pin only the Al2O3 coordinate to the lot, and keep the 0.05 exclusion for new lots in that
+   coordinate alone.
+2. **Station times:** one carrier a batch; 18.1 to 18.9 min door to door with a fast load lock, 27.1 to 27.9 min with a slow
+   one, iron 1.5 to 2.4 min of it ([`out/results.md`](out/results.md)); dry loading adds 2.1 to 3.9 min to every tube run
+   (section 6); robot minutes for one load and one unload at the sputter load lock.
+3. **Downtime:** a target change about every 1,800 runs at 4 nm (vent, change, pump down, condition: assume half a day until
+   measured), and the load lock's pump-down if it turns out slower than assumed.
+4. **Costs a run:** cleanroom alumina at $2.17 to $9.30 a coupon (section 9), iron targets ($135 for about 1,800 runs at
+   4 nm), argon, and the gun's power; drop the evaporator's source and crucible costs.
+5. **Yields:** a patterned square gives one sample and one twin; budget failed depositions and a shelf life of 4 weeks for
+   each lot (RISK-211), and lots lost to it.
+6. **Measurement noise:** the Fe thickness comes from the in-chamber reading of metal before air, not from the at-line
+   reading of oxidized iron (whose assumed oxide biases it by 0.14 to 0.85 nm, DEC-211); the Al2O3 comes from each lot's map,
+   checked at the spot.
+7. **Re-run PR 110's lots study** with only the alumina premade, to test DEC-212's expectation that two or three lots lose
+   little against a film per coupon.
+8. **Battery and economics:** replace the `evaporator` case in `battery.py` and `campaign.py` with `sputter`, and the
+   evaporator's lines in `econ.py` with the module's.
+
+## 11. Open questions
+
+**Only Rob can answer these** (shortest first):
+
+1. Which alumina thicknesses first? (DEC-212 proposes 5, 10 and 30 nm.)
+2. Who in your group makes the coupons each week? (7 to 11 wafers at full pace.)
+3. May coupons wait up to 4 weeks after the alumina? (RISK-211.)
+4. Which patterns come first, and at what sizes? (Section 4; POC-204.)
+5. Can the cleanroom's ellipsometer map every lot before dicing? (REQ-251.)
+6. Is a fixed 0.1 mm mask, 0.3 mm above the coupon, acceptable? (DEC-213.)
+7. Can the at-line ellipsometer station become an option? It loses maps of finished coupons and wedges (DEC-211).
+
+**For the vendors and the build:**
+
+1. How small can the load lock and transfer arm be? The one-carrier layout is now drawn and checked; it needs a quote for
+   the 232 x 110 x 40 mm load lock and a 457 mm arm.
+2. Pump-down time, rate at 20 to 100 W, target drift and the match between a twin and its sample need the real gun.
+3. Twenty-four of the 57 lines with a quantity are priced by estimate. The gun, supply, cable and targets are list prices; a
+   request for a formal quote is drafted in [`outreach/vendors/kurt-j-lesker-sputter-2026-12-31.md`](../../../outreach/vendors/kurt-j-lesker-sputter-2026-12-31.md).
+4. Whether openings of 5 to 200 um stay clear: POC-204.
+5. Film Sense's price, in situ angle, beam size and working distance: a request is drafted in
    [`outreach/vendors/film-sense-insitu-2026-12-30.md`](../../../outreach/vendors/film-sense-insitu-2026-12-30.md).
-7. The turned carrier: robot reach and grip at the load lock, the tray, and the rib in the growth carrier's pocket.
+6. The PD500X2's input power and plug, and the gun's minimum cooling water flow (the Lesker draft asks).

@@ -11,6 +11,7 @@ import csv
 import importlib.util
 import json
 import math
+import re
 import statistics
 import sys
 from pathlib import Path
@@ -151,6 +152,11 @@ def load_schedule():
     return m
 
 
+def drop_option_note(note):
+    """The e-beam BOM marks these lines as its budget option (qty 0 there); in this module they are in the base."""
+    return re.sub(r"\s*Evaporator option \([^)]*\): qty 0, counted at one set in the '[^']*' scenario\.", "", note).strip()
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     src = list(csv.DictReader(open(SUB / "bom.csv")))
@@ -165,7 +171,7 @@ def main():
         k, why = SCALE.get(r["id"], (1.0, ""))
         q = dict(r, unit_low_usd=f"{lo * k:.2f}", unit_high_usd=f"{hi * k:.2f}",
                  notes=(f"Sputter module draft: {why}. " if why else "") + "Kept from the e-beam module's "
-                 f"{r['id']}. " + r["notes"])
+                 f"{r['id']}. " + drop_option_note(r["notes"]))
         if why:
             q["item"] = r["item"].split(", set of")[0] + " (one)"
             q["unit"] = "EA"
