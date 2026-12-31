@@ -23,4 +23,4 @@ The fix's lead over the unchanged arm (points of the tallest):
   seed 0: recommended +8.4 published -> +9.9 with O2;   best tested +11.9 -> +8.7
   seed 2: recommended +7.2 published -> -2.4 with O2;   best tested +9.7 -> -2.7
 
-Control rerun (unpatched fix arm, seed 0) not present.
+Control: the fix arm at seed 0 rerun at c0fa957 without the patch (dirty=False): recommended 0.634578, best tested 0.656333; equal to the published row field by field: {'best_curve': True, 'reports': True, 'within_years': True, 'H_max_um': True, 'n_fits': True}

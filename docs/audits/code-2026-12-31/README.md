@@ -291,6 +291,8 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
     The rows move by 5 to 15 points from a change in how the arm handles runs in flight, so two seeds can't resolve
     an 8-point effect. The plan's 16 seeds are the real test, and they should run with the patch. (The report's 7.3
     comes from the rounded shares; unrounded it is 7.2.)
+  - Control: the fix arm at seed 0 rerun at c0fa957 without the patch, on this runner, equals the published row
+    field by field (best curve, reports, counts, fits), so the changes above are the patch's.
 - **Fix (patch).** [`policies-sparse-pending.patch`](patches/policies-sparse-pending.patch).
   - Caveat: for plain `sparse_ei` without repulsion, conditioning alone barely lowers EI at an open recipe. The
     leftover variance is 98 to 100 % of the variance at a log-EI pick, and the update can't reduce it. So `rp` or
@@ -876,10 +878,12 @@ python nei_flat.py                        # N2
 python lab/conv_policy.py                 # L-A
 python comparison/q4_twin_conventional.py 0 auto   # W, about 10 s
 python o2_dec629.py                       # O2 on DEC-629's rows (reads out/o2_rows/)
+python q_rows_s4_s8.py                    # Q on the published seed-4 and seed-8 rows (reads out/q_rows/)
+python physics/ph9_lu2012.py              # Ph9, from the committed curves
 ```
 
-The rows in `out/o2_rows/` come from the stall study's own rerun script, in a worktree at c0fa957 with the O2 patch
-applied, 35 to 40 minutes a row with four at once:
+The rows in `out/o2_rows/` and `out/q_rows/` come from the stall study's own rerun script, in a worktree at c0fa957
+with the O2 (or Q) patch applied, 35 to 40 minutes a one-year row with four at once:
 
 ```bash
 git worktree add --detach /tmp/wto2 c0fa957 && cd /tmp/wto2
