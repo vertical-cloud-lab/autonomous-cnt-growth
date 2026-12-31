@@ -387,8 +387,10 @@ class LocalRecommend:
     (over 99 % of its variance there is the leftover), so even when the search tests tall forests there, the sparse
     mean stays on the plateau (twin/report/out_stall/README.md)."""
 
-    def __init__(self, k=64, n=600, every=1):
+    def __init__(self, k=64, n=600, every=1, keep_last=False):
         self.k, self.n, self.every = int(k), int(n), int(every)
+        self.keep_last = bool(keep_last)   # the last recommendation stays a candidate (it can drop out of the k
+                                           # tallest readings as noisy plateau readings pile up, and is lost)
         self.calls, self.last = 0, None
         self.fit_s = 0.0
 
@@ -406,7 +408,8 @@ class LocalRecommend:
         top_y = np.argsort(-y, kind="stable")[:self.k]
         # each tall reading's stripe: the tested stripe nearest it (its final reading is the stripe itself)
         near = [int(np.argmin(np.abs(Ue - U[i][None]).max(1))) for i in top_y]
-        cand = np.unique(np.concatenate([top_mu, near]))
+        cand = np.unique(np.concatenate([top_mu, near] + ([[self.last]] if self.keep_last and self.last is not None
+                                                           and self.last < len(Ue) else [])))
         C_ = Ue[cand]
         d = np.min(np.abs(U[:, None, :] - C_[None, :, :]).max(2), axis=1)
         idx = np.argsort(d, kind="stable")[:self.n]

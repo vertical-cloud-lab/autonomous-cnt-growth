@@ -7,8 +7,8 @@
 ``twin/bench.py`` ``simulate`` (engine "twin", one year unless ``--years``), the row written as JSON. With ``--ref``
 (a committed slice file holding the same run id) it also says whether the row matches the committed one: the best
 recipe tested along the year, the run counts and the number of model fits, field by field. Used to check that the
-sparse GP's Cholesky fix (simulation/campaign/engine.py ``LS_FLOOR``, ``JITTER_RETRY``) leaves rows that never
-failed as they were, and to finish the four tier-2 rows that failed.
+sparse GP's Cholesky fix (simulation/campaign/engine.py ``build_sparse``) leaves rows that never failed as they were,
+and to finish the four tier-2 rows that failed. The row's ``fix_log`` lists every time the fix acted (``engine.FIX_LOG``).
 """
 from __future__ import annotations
 

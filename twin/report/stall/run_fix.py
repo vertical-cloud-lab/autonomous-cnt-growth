@@ -61,6 +61,12 @@ VARIANTS["s30_repel"] = {**VARIANTS["switch30"], **VARIANTS["repel"]}
 # the combination taken to the confirmation seeds (chosen at 01:55 UTC from the tuning seeds: the earlier switch, the
 # sweep beside EI and the penalized batch; the local recommendation left out, as it found and then lost the peak)
 VARIANTS["s30_sweep_rp"] = {**VARIANTS["s30_sweep"], **VARIANTS["repel"]}
+# with the combination the search tests recipes within 5 % but the sparse GP's recommendation stays on the plateau
+# (02:45 UTC, the first confirmation seeds): the combination with the local recommendation, two tuning seeds
+VARIANTS["s30_sweep_rp_rl"] = {**VARIANTS["s30_sweep_rp"], **VARIANTS["rec_local"]}
+# ... with the last local recommendation kept among the candidates (s30_sweep_rl seed 0 found the peak, recommended
+# it from day 150 to 270, then lost it when it fell out of the 32 tallest readings); tuning seeds 0 and 2
+VARIANTS["s30_sweep_rp_rlk"] = {**VARIANTS["s30_sweep_rp"], "rec_local": dict(k=32, n=300, every=4, keep_last=True)}
 SCRATCH = {"list": "auto~list", "ofat": "auto_ofat", "random": "auto_random", "default": "auto"}
 # arms run from day 0 with a fix that is not about the search: one factor at a time with the local recommendation
 SCRATCH_FIX = {"ofat_rl": ("auto_ofat", "rec_local"), "random_rl": ("auto_random", "rec_local")}

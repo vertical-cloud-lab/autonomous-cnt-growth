@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Cut the ORC plan for what the stall study (issue 72, 2026-12-31) left undone on the runner. Nothing is submitted.
 
-    python twin/orc/stall_plan.py --variants s30_sweep_rl,s30_sweep --twin-tag s30sweeprl [--name stall]
+    python twin/orc/stall_plan.py --variants s30_sweep_rp,switch30,repel --twin-tag s30sweeprp \
+        --screen-variants nei,tr,ind_top,sweep,sweep_m,s30_sweep,s30_sweep_rl [--name stall]
 
 Two parts:
 
@@ -9,11 +10,13 @@ Two parts:
    the fix on (``run_fix.py --declog -``), 16 seeds to ten years: each chosen fix, the unchanged cell on the new code
    (``default``: it should give ORC's committed ``auto`` rows exactly; a check that the Cholesky fix leaves the arm
    alone) and one factor at a time to ten years (``ofat``: ORC ran it to five only), plus one factor at a time with
-   the local recommendation when a chosen fix uses it (``ofat_rl``), so the comparison stays fair. A Slurm array,
-   one row a task (twin/orc/stall_standin.sbatch): ``<name>-standin.json``.
+   the local recommendation when a chosen fix uses it (``ofat_rl``), so the comparison stays fair; and, for a year
+   only (``--screen-variants``), each single fix the runner screened on four seeds, so every arm gets 16 paired
+   seeds. A Slurm array, one row a task (twin/orc/stall_standin.sbatch): ``<name>-standin.json``.
 2. Twin bench rows for twin/orc/orc.sh (``<name>-twin.json``): the four tier-2 rows that failed at the sparse GP's
    Cholesky (``twin_proposed+sparse_hybrid`` s1 and s15, ``twin_conventional+sparse_hybrid`` s4 and s13), now
-   finishing with ``engine.LS_FLOOR`` and ``engine.JITTER_RETRY``, and the chosen fix ported to the twin's sparse arm
+   finishing through ``engine.build_sparse`` (the fit redone with ``LS_FLOOR`` only where the factorization fails),
+   and the chosen fix ported to the twin's sparse arm
    on child 2's truth (``proposed+sparse_hybrid~<tag>``, twin/policies.py MODE_TAGS), 16 seeds, a year, beside
    tier 2's rows of the unchanged arm.
 
@@ -68,6 +71,9 @@ def main(argv=None):
     ap.add_argument("--cost-ratio", default="{}", help='JSON {variant: runner seconds over the unchanged arm\'s}')
     ap.add_argument("--twin-tag", default=None, help="twin/policies.py MODE_TAGS tag of the fix on child 2's truth")
     ap.add_argument("--years", type=float, default=10.0)
+    ap.add_argument("--screen-variants", default="", help="run_fix.py VARIANTS to run for a year only (16 seeds each): "
+                                                          "the single fixes the runner screened on 4 seeds")
+    ap.add_argument("--screen-years", type=float, default=1.0)
     a = ap.parse_args(argv)
     made = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     tree, commit = R.code_tree(), R.code()["commit"]
@@ -86,6 +92,13 @@ def main(argv=None):
     for v, h, basis in rows:
         for s in range(16):
             tasks.append(dict(task=len(tasks), variant=v, seed=s, years=a.years, est_m12_h=round(h, 2), basis=basis))
+    base_1y = orc_hours("auto", a.screen_years)
+    for v in [x for x in a.screen_variants.split(",") if x]:
+        h = base_1y * float(ratio.get(v, 1.5))
+        basis = (f"ORC's auto rows ({base_1y:.2f} h at {a.screen_years:g} year) x {float(ratio.get(v, 1.5)):.2f}")
+        for s in range(16):
+            tasks.append(dict(task=len(tasks), variant=v, seed=s, years=a.screen_years, est_m12_h=round(h, 2),
+                              basis=basis))
     sp = dict(name=f"{a.name}-standin", made_utc=made, code_tree=tree, commit=commit,
               script="twin/orc/stall_standin.sbatch", rows_out="twin/report/out_stall/rows_orc",
               est=dict(m12_hours=round(sum(t["est_m12_h"] for t in tasks), 1), orc_factor=1.73,
@@ -122,9 +135,9 @@ def main(argv=None):
          "What the runner did, and why these rows are left: [`twin/report/out_stall/README.md`]"
          "(../report/out_stall/README.md).", "",
          "| Part | What | Rows | Estimated m12 core-hours | Longest row (m12 h) |", "|---|---|---|---|---|"]
-    for v in dict.fromkeys(t["variant"] for t in tasks):
-        tt = [t for t in tasks if t["variant"] == v]
-        L.append(f"| stand-in | `{v}`, {a.years:g} years, seeds 0 to 15 | {len(tt)} | "
+    for v, y in dict.fromkeys((t["variant"], t["years"]) for t in tasks):
+        tt = [t for t in tasks if t["variant"] == v and t["years"] == y]
+        L.append(f"| stand-in | `{v}`, {y:g} year{'s' if y != 1 else ''}, seeds 0 to 15 | {len(tt)} | "
                  f"{sum(t['est_m12_h'] for t in tt):.1f} | {max(t['est_m12_h'] for t in tt):.2f} |")
     L.append(f"| twin | the four tier-2 rows that failed (Cholesky), a year | 4 | "
              f"{sum(j['est_core_h'] for j in jobs[:4]):.1f} | {max(j['est_core_h'] for j in jobs[:4]):.2f} |")
