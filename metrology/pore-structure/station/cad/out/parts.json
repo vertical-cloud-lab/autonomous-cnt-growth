@@ -1,0 +1,152 @@
+[
+ {
+  "name": "breadboard",
+  "bom": "PS-board",
+  "note": "",
+  "group": "fixed"
+ },
+ {
+  "name": "nest",
+  "bom": "PS-nest",
+  "note": "6061 block; carrier located by three pins and a plunger",
+  "group": "fixed"
+ },
+ {
+  "name": "carrier",
+  "bom": "IF-01 carrier",
+  "note": "two 1.8 mm holes under the twin: a change to IF-01",
+  "group": "carrier"
+ },
+ {
+  "name": "sample",
+  "bom": "",
+  "note": "patterned sample; stays in the carrier",
+  "group": "carrier"
+ },
+ {
+  "name": "sample_forest",
+  "bom": "",
+  "note": "",
+  "group": "carrier"
+ },
+ {
+  "name": "pin_s",
+  "bom": "PS-pins",
+  "note": "pins on a small solenoid or cam under the board",
+  "group": "pins"
+ },
+ {
+  "name": "pin_n",
+  "bom": "PS-pins",
+  "note": "pins on a small solenoid or cam under the board",
+  "group": "pins"
+ },
+ {
+  "name": "fork",
+  "bom": "PS-fork",
+  "note": "0.3 mm 316 sheet tines on an aluminum arm",
+  "group": "fork"
+ },
+ {
+  "name": "fork_stage",
+  "bom": "PS-stage-y",
+  "note": "envelope of a Zaber X-LSM200A class stage (200 mm travel); agent-proposed",
+  "group": "fixed"
+ },
+ {
+  "name": "twin",
+  "bom": "",
+  "note": "plain twin, 7 x 15 x 0.5 mm Si",
+  "group": "twin"
+ },
+ {
+  "name": "twin_forest",
+  "bom": "",
+  "note": "",
+  "group": "twin"
+ },
+ {
+  "name": "waste_box",
+  "bom": "PS-waste",
+  "note": "glass dish in an aluminum cup; a person empties it",
+  "group": "fixed"
+ },
+ {
+  "name": "comb",
+  "bom": "PS-comb",
+  "note": "stands between the tines; holds the twin back",
+  "group": "fixed"
+ },
+ {
+  "name": "needle",
+  "bom": "PS13",
+  "note": "32 G blunt, FEP line to the pump",
+  "group": "needle"
+ },
+ {
+  "name": "needle_holder",
+  "bom": "PS-holder",
+  "note": "",
+  "group": "needle"
+ },
+ {
+  "name": "needle_zstage",
+  "bom": "MTR3 class",
+  "note": "envelope of a Zaber X-VSR20A class lift (MTR3); agent-proposed",
+  "group": "fixed"
+ },
+ {
+  "name": "zstage_post",
+  "bom": "PS-post",
+  "note": "",
+  "group": "fixed"
+ },
+ {
+  "name": "syringe_pump",
+  "bom": "PS-pump",
+  "note": "syringe pump, 10 uL glass syringe",
+  "group": "fixed"
+ },
+ {
+  "name": "side_camera",
+  "bom": "PS-cam-side",
+  "note": "envelopes of the surveyed parts (station/survey.md): Alvium 1800 U-319m cameras, a 1X CompactTL telecentric lens (110 mm working distance), a 25 mm lens; lengths agent-proposed",
+  "group": "fixed"
+ },
+ {
+  "name": "side_cam_post",
+  "bom": "PS-post",
+  "note": "",
+  "group": "fixed"
+ },
+ {
+  "name": "backlight",
+  "bom": "PS-backlight",
+  "note": "",
+  "group": "fixed"
+ },
+ {
+  "name": "backlight_post",
+  "bom": "PS-post",
+  "note": "",
+  "group": "fixed"
+ },
+ {
+  "name": "top_camera",
+  "bom": "PS-cam-top",
+  "note": "envelopes of the surveyed parts (station/survey.md): Alvium 1800 U-319m cameras, a 1X CompactTL telecentric lens (110 mm working distance), a 25 mm lens; lengths agent-proposed",
+  "group": "fixed"
+ },
+ {
+  "name": "top_cam_arm",
+  "bom": "PS-post",
+  "note": "",
+  "group": "fixed"
+ },
+ {
+  "name": "enclosure",
+  "bom": "PS-encl",
+  "note": "polycarbonate; 50 mm port to the exhaust; the fork's opening lets air in",
+  "group": "fixed"
+ }
+]

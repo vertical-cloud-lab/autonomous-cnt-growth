@@ -1,0 +1,100 @@
+{
+  "fetched_at": "2026-12-31T23:24:44Z",
+  "tasks": [
+    {
+      "label": "q1-droplet-on-cnt-forests",
+      "task_id": "5d7acd96-5901-44fa-92df-13a67a76e0b6",
+      "dir": "q1-droplet-on-cnt-forests-5d7acd96-5901-44fa-92df-13a67a76e0b6",
+      "files": [
+        "answer.md",
+        "task.json",
+        "response.json",
+        "response.agent_state.json",
+        "agent_state_history.json",
+        "files.json",
+        "files/tmpzvf2ggf2.pkl",
+        "files/Measured_CNT_Droplet_Behavior",
+        "references.json",
+        "redactions.json"
+      ],
+      "status": "success",
+      "has_successful_answer": true,
+      "history_states": 64,
+      "data_entries": 2,
+      "docs_found": 136,
+      "docs_cited": 10,
+      "redactions": 274
+    },
+    {
+      "label": "q2-byu-reproducibility",
+      "task_id": "5c5bff6c-c916-4c73-addf-59434912d848",
+      "dir": "q2-byu-reproducibility-5c5bff6c-c916-4c73-addf-59434912d848",
+      "files": [
+        "answer.md",
+        "task.json",
+        "response.json",
+        "response.agent_state.json",
+        "agent_state_history.json",
+        "files.json",
+        "files/tmpgdxib5b8.pkl",
+        "files/Verified_CNT_Reproducibility_Metrics",
+        "references.json",
+        "redactions.json"
+      ],
+      "status": "success",
+      "has_successful_answer": true,
+      "history_states": 52,
+      "data_entries": 2,
+      "docs_found": 66,
+      "docs_cited": 11,
+      "redactions": 6
+    },
+    {
+      "label": "q3-pore-size-methods",
+      "task_id": "6182a1d2-c40d-4e27-ba0c-08bf00cbcdcb",
+      "dir": "q3-pore-size-methods-6182a1d2-c40d-4e27-ba0c-08bf00cbcdcb",
+      "files": [
+        "answer.md",
+        "task.json",
+        "response.json",
+        "response.agent_state.json",
+        "agent_state_history.json",
+        "files.json",
+        "files/tmpnb4bfmjh.pkl",
+        "files/Quantitative_CNT_Porosity_Benchmarks",
+        "references.json",
+        "redactions.json"
+      ],
+      "status": "success",
+      "has_successful_answer": true,
+      "history_states": 54,
+      "data_entries": 2,
+      "docs_found": 138,
+      "docs_cited": 15,
+      "redactions": 50
+    },
+    {
+      "label": "q4-wicking-pore-size",
+      "task_id": "7cfa81e0-fa56-4511-b5f3-8f49196ce8f2",
+      "dir": "q4-wicking-pore-size-7cfa81e0-fa56-4511-b5f3-8f49196ce8f2",
+      "files": [
+        "answer.md",
+        "task.json",
+        "response.json",
+        "agent_state_history.json",
+        "files.json",
+        "files/tmp7mbvv7kh.pkl",
+        "files/Wicking_Constants_and_Precision",
+        "references.json",
+        "redactions.json"
+      ],
+      "status": "success",
+      "has_successful_answer": true,
+      "history_states": 40,
+      "data_entries": 2,
+      "docs_found": 64,
+      "docs_cited": 14,
+      "redactions": 90
+    }
+  ]
+}
