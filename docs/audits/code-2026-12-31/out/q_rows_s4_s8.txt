@@ -1,0 +1,10 @@
+seed 4: published fix_child6.slice-twin-fix-chain-37.jsonl (commit 5efdedb); year-end best tested 0.641, recommended 0.631
+  best tested by day       30      60      90     120     150   182.6   engine fix log (kind, readings)
+  published             0.000   0.000   0.000   0.121   0.337   0.337
+  c0fa957, unchanged    0.000   0.000   0.000   0.121   0.337   0.337   []   (equal to published)
+  c0fa957 + Q patch     0.000   0.000   0.000   0.180   0.413   0.413   [('cold', 84), ('floor', 84), ('cold', 156)]
+seed 8: published fix_child6.slice-twin-fix-chain-45.jsonl (commit 5efdedb); year-end best tested 0.750, recommended 0.755
+  best tested by day       30      60      90     120     150   182.6   engine fix log (kind, readings)
+  published             0.000   0.000   0.000   0.202   0.296   0.296
+  c0fa957, unchanged    0.000   0.000   0.000   0.202   0.296   0.296   []   (equal to published)
+  c0fa957 + Q patch     0.000   0.000   0.000   0.409   0.409   0.420   [('cold', 66)]

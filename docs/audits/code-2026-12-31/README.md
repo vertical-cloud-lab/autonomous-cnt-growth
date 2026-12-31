@@ -221,7 +221,8 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
     literally tied: argmax takes the run nearest an inducing point in the collapsed inputs, which says nothing about
     height, and 13 of 269 batches at seed 1 repeat a recipe.
   - With the patch below applied alone to `c0fa957`: at seeds 1, 4 and 8 only the first fit is flat, and the next
-    refit is sound ([`out/twin_first_fit_patched.txt`](out/twin_first_fit_patched.txt)). At seed 14 the refit at 106
+    refit is sound ([`out/twin_first_fit_patched.txt`](out/twin_first_fit_patched.txt), without the pin). Under the
+    pin, at seed 4 the first cold refit collapses again and a second one holds (below). At seed 14 the refit at 106
     runs goes cold, and no decision over 0.45 years scores its list as one value, against 698 of 1,104 without it
     ([`out/twin_flat_model_s14_patched.txt`](out/twin_flat_model_s14_patched.txt)).
   - At DEC-629's seeds, under the pin ([`out/twin_first_fit_patched_pin.txt`](out/twin_first_fit_patched_pin.txt)):
@@ -234,6 +235,13 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
     pinned rerun matches seed 8's published best curve digit for digit through day 98.8, with the model flat from day
     94.85. Their year-end best tested recipes (0.64 and 0.75 of the tallest) are inside the other seeds' 0.50 to 0.75.
     The published `s30sweeprp` rows of DEC-629 (seeds 0 and 2) aren't flat.
+  - **How much, on those two rows** ([`scripts/q_rows_s4_s8.py`](scripts/q_rows_s4_s8.py),
+    [`out/q_rows_s4_s8.txt`](out/q_rows_s4_s8.txt), rows in [`out/q_rows/`](out/q_rows/)). Rerun for half a year at
+    c0fa957 under the pin, the unchanged code gives the published best curves exactly at seeds 4 and 8. With the
+    patch, the best recipe tested by day 182.6 goes from 0.337 to 0.413 of the tallest at seed 4 and from 0.296 to
+    0.420 at seed 8. At seed 8 one cold refit (66 readings) is enough. At seed 4 the first cold refit (84 readings)
+    collapses again and the floor acts; the second (156 readings) holds for the rest of the half year. The year-end
+    values with the patch weren't measured.
   - DEC-626's choice to leave factorizable collapsed models alone.
   - Any twin sparse row run without the decision window. Those include the twin-fix-chain reruns of the four
     Cholesky-failure rows (`stall_plan.py:45`: `proposed+sparse_hybrid` s1 and s15, `conventional+sparse_hybrid` s4
@@ -721,7 +729,7 @@ changes, and which rows it would change.
 
 | Patch | Finding | Changes published rows? |
 |---|---|---|
-| `engine-cold-refit-after-collapse.patch` | Q | No stand-in row; the 1-year ORC rows at seeds 4 and 8 and any twin sparse row at a collapsed seed; DEC-629's seed-2 rows (one cold refit at 123 readings), not its seed-0 rows |
+| `engine-cold-refit-after-collapse.patch` | Q | No stand-in row; the 1-year ORC rows at seeds 4 and 8 (best tested by day 182.6: 0.337 → 0.413 and 0.296 → 0.420) and any twin sparse row at a collapsed seed; DEC-629's seed-2 rows (one cold refit at 123 readings), not its seed-0 rows |
 | `policies-sparse-pending.patch` | O2 | Every twin sparse row in the facility. DEC-629's four rows move by 5 to 15 points; the fix's lead goes from +8.4 and +7.2 to +9.9 and −2.4 points (`out/o2_dec629.txt`) |
 | `policies-sparse-qnipv-scale.patch` | O1 | Twin sparse rows past about 1,000 runs in the qNIPV phase |
 | `standin-branch-by-day.patch` | B | None (published rows are replayed) |
