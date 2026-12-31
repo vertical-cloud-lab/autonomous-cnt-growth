@@ -10,6 +10,9 @@ import os, sys, time, warnings
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[4]))
+if os.environ.get("AUDIT_PIN") == "1":   # the portable pin the bench and ORC rows ran under (twin/repro.py)
+    from twin import repro as _RP
+    _RP.apply()
 import numpy as np
 import torch
 from twin import campaign as TC, policies as P, acqopt as A

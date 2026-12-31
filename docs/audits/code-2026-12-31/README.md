@@ -165,6 +165,10 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   inputs. Under those, the inducing features hold none of the prior variance at any new run: the posterior mean is the
   constant and the variance is the prior's, so every candidate scores the same.
   - The gradient with respect to a collapsed lengthscale is about zero, so the warm-started refits never leave.
+  - The root: `fit_hypers` passes a bare `ScaleKernel(MaternKernel)` (147-149), which drops the dimension-scaled
+    LogNormal lengthscale prior BoTorch 0.18 puts on `SingleTaskGP`'s default covariance. With that prior on the same
+    Matern kernel, seed 1's first fit holds 0.58 of the prior variance (smallest lengthscale 0.53) and stays sound
+    through 1,200 readings (0.95) ([`scripts/q_prior.py`](scripts/q_prior.py), [`out/q_prior.txt`](out/q_prior.txt)).
   - Issue 72's fix (DEC-626, comment at `engine.py:57-62`, `build_sparse` 168-182) refits with a floor of 0.01 only
     when K(Z, Z) fails to factorize. It deliberately keeps "a model whose K(Z, Z) factorizes, collapsed lengthscales
     or not". A floor of 0.01 in the unit cube is still flat: seeds 4 and 8 got it and stayed flat.
@@ -183,8 +187,10 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   - [`scripts/twin_first_fit.py`](scripts/twin_first_fit.py), all 16 seeds to 450 runs
     ([`out/twin_first_fit.txt`](out/twin_first_fit.txt)):
     - flat at seeds 1, 4 and 8 from the first fit (the last fit checked, at 401, 358 and 391 runs, still flat);
-    - at seed 14 the first fit is sound (0.987), but a later warm-started refit collapses, and 4 of 8 fits are flat,
-      the last at 390 runs;
+    - at seed 14 the first fit is sound (0.987), but each warm-started refit shrinks two lengthscales further (0.067,
+      0.030, 0.0008, 0.0004, ... 0.0001), and 4 of 8 fits are flat, the last at 390 runs. Over 0.45 years, 698 of
+      1,104 decisions scored their list as one value, from 113 to 1,376 runs
+      ([`out/twin_flat_model_s14.txt`](out/twin_flat_model_s14.txt));
     - seed 15's first fit collapses and its next refit recovers (2 runs); seed 2 is partly flat until 14 runs;
     - sound at the other 10.
   - Seed 1 over a full year ([`out/twin_flat_model_s1_1y.txt`](out/twin_flat_model_s1_1y.txt)): 1,435 of 2,882
@@ -206,9 +212,9 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
 - **Fix (a patch, since `engine.py` is frozen for issue 72).**
   [`engine-cold-refit-after-collapse.patch`](patches/engine-cold-refit-after-collapse.patch): before a refit, measure
   the share of the prior variance the last model's features hold at a fixed Sobol set. Under 1 %, refit cold and log
-  it. Fits that never collapsed are warm-started exactly as before; the check draws no random numbers. A lengthscale
-  prior (BoTorch's dim-scaled LogNormal), or no fit before seven runs as in the stand-in, would also work; those are
-  method choices.
+  it. Fits that never collapsed are warm-started exactly as before; the check draws no random numbers. The lengthscale
+  prior treats the cause rather than the symptom, but it changes every fit, so it is a method choice; so is waiting for
+  seven runs before the first fit, as the stand-in does.
 
 ### O2. The twin's sparse arm ignores runs in flight (confirmed)
 
@@ -619,6 +625,19 @@ changes, and which rows it would change.
 - With the four new patches applied (Q, O1, O2, N2), their five tests pass with `--runxfail`, and the two
   `policies.py` patches apply one after the other.
 
+### Where a library built-in would be safer
+
+| Our code | Built-in | Why |
+|---|---|---|
+| `fit_hypers` passes a bare `ScaleKernel(MaternKernel)`, with no lengthscale or outputscale prior (`engine.py:147-149`) | The dimension-scaled LogNormal lengthscale prior of `SingleTaskGP`'s default covariance (BoTorch 0.18.1: RBF, loc sqrt(2) + ln(d)/2, scale sqrt(3)), put on the Matern kernel | Without a prior, two runs can drive lengthscales to 1e-4: the root of Q. With it, seed 1's fits are sound from the first (`q_prior.py`). The floor and the cold refit treat the symptom. |
+| `except Exception: pass` around `fit_gpytorch_mll` (`engine.py:157-160`) | `fit_gpytorch_mll`'s own retries and rollback | They already handle optimizer warnings; swallowing the final error hides a failed fit (D). |
+| Log EI as `log(sd (z Phi(z) + phi(z)))` (`acqopt.py:539-541`, `engine.py:481-483`) | `botorch.acquisition.analytic.log_ei` | Accurate and differentiable in the far tail (E). |
+| Noisy EI's softplus in linear space (`acqopt.py:569-572`) | `botorch.utils.safe_math.log_softplus` and `logmeanexp`, as in `qLogNoisyExpectedImprovement` | No flat floor (N2). |
+| `SparseArm` ignores pending runs (`policies.py:1554-1570`) | `X_pending` in BoTorch's acquisitions (the exact-GP `GPArm` passes it) | The sparse path has no equivalent; `SparseRun.add` is the analog, and the O2 patch uses it. |
+
+Our own sparse GP, qNIPV, greedy conditioning and repulsion checked out (section 6) and have no BoTorch equivalent at
+this speed (local penalization isn't in BoTorch), so they can stay.
+
 No code under `twin/` or `simulation/campaign/` is changed in this PR. Every change there alters the code tree that
 plans and checkpoints are tied to (`twin/repro.py:291-299`), and ORC rows and the issue-72 run depend on it.
 
@@ -635,6 +654,15 @@ So nobody has to repeat these:
   - autograd gradients of all five scores against central differences to 1e-9;
   - the torch stripe maps to 3e-16.
 - **The engine's sparse GP is textbook DTC** to 5e-8 in the mean (`scripts/dtc_fitc.py`).
+- **Repulsion does what its docstring says** ([`scripts/repel_check.py`](scripts/repel_check.py),
+  [`out/repel_check.txt`](out/repel_check.txt)). The penalty equals the sum over earlier picks of
+  log(1 - exp(-d^2 / 2r^2)) to 4e-16, and its gradient matches central differences to 4e-9. With r = 0.1, a greedy
+  batch of four log-EI picks stays apart (smallest distance 0.56), where without it two of the four coincide. Its
+  penalizer is a fixed-radius Gaussian hole, not Gonzalez et al.'s Lipschitz-based one, whose reach shrinks around a
+  pick the model already knows is poor: a method choice, stated in the docstring.
+- **Output and input scaling.** Heights enter as ln(H + 1), `fit_hypers` standardizes them for the fit and returns the
+  hyperparameters in the original units, and log EI's incumbent is the best posterior mean at the tested stripes, on
+  the same scale as the scores.
 - **qNIPV's greedy update without the leftover in K_c** is the right DTC update, since the training model is
   y = φᵀw + ε.
 - **The twin's exact-GP path equals BoTorch's** (`scripts/exact_path.py`): `Table`, `cached_gp`, qLogNEI, qUCB,
@@ -690,8 +718,8 @@ So nobody has to repeat these:
   - The engine's scaling of log EI by the list's largest |value| is harmless at today's floor; not studied further.
 - **Twin.**
   - O2's effect on DEC-629's rows wasn't measured by rerunning them.
-  - Q at 10 years without the window wasn't checked, nor whether the published `-w24` rows' fits collapsed at any
-    seed (the rows don't record their hyperparameters).
+  - Q at 10 years without the window wasn't checked. The published `-w24` rows were checked only to 450 runs at
+    seeds 0, 1, 4, 8 and 14 (the rows don't record their hyperparameters).
 - **Truth.** `calibrate_truth.py` stage B, literature constants against their papers, campaign reruns for T1 and T2,
   and the figure scripts.
 - **Lab.**
@@ -717,5 +745,8 @@ python lab/conv_policy.py                 # L-A
 python comparison/q4_twin_conventional.py 0 auto   # W, about 10 s
 ```
 
-Each script's docstring says what it shows and how long it takes. The control demos copy `control/` to
+Each script's docstring says what it shows and how long it takes. The twin scripts (`twin_*.py`) run without the
+portable pin by default, as the committed outputs did; `AUDIT_PIN=1` applies `twin.repro.apply()`, as the bench and ORC
+rows do. The second agent reproduced Q under the pin at seeds 1, 4 and 8, with different lengthscales (at seed 1 the
+first fit failed to factorize and the 0.01 floor refit, still flat). The control demos copy `control/` to
 `$AUDIT_SCRATCH` (default `/tmp/audit-control`) before running.
