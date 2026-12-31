@@ -2,6 +2,76 @@
  {
   "seed": 0,
   "rule": {
+   "rec": 0.659856,
+   "tested": 0.646217,
+   "rmse": 0.782298,
+   "cover90": 0.765625,
+   "results": 3107,
+   "within": {
+    "1pct": null,
+    "2pct": null,
+    "5pct": null
+   },
+   "fits": 4740,
+   "cpu_s": 1807.49,
+   "policy_extra": {
+    "rec": "corr_lcb",
+    "rec_opts": {
+     "kappa": 1.0,
+     "sig2": "pool"
+    },
+    "confirm": {
+     "share": 0.125,
+     "k": 6,
+     "alloc": "top2",
+     "sig2": "pool",
+     "pool_by": "ucb",
+     "kappa": 1.0
+    },
+    "n_confirm": 333,
+    "n_confirm_matched": 323,
+    "n_repeat_groups": 262,
+    "final": {
+     "rule": "corr_lcb",
+     "n_stripes": 9099,
+     "j_rec": 6297,
+     "j_def": 6297,
+     "rec_reads": 5,
+     "def_reads": 5,
+     "rec_u": [
+      1.0,
+      0.7666886295597762,
+      0.9274682332260789,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "def_u": [
+      1.0,
+      0.7666886295597762,
+      0.9274682332260789,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "rec_H_um": 6791.1723,
+     "rec_frac": 0.629513,
+     "def_H_um": 6791.1723,
+     "def_frac": 0.629513
+    }
+   },
+   "code": "e5b46d2",
+   "dirty": false
+  },
+  "first_port": {
    "rec": 0.80694,
    "tested": 0.812763,
    "rmse": 0.857274,
@@ -53,6 +123,76 @@
  {
   "seed": 2,
   "rule": {
+   "rec": 0.710371,
+   "tested": 0.730081,
+   "rmse": 0.850232,
+   "cover90": 0.78125,
+   "results": 3590,
+   "within": {
+    "1pct": null,
+    "2pct": null,
+    "5pct": null
+   },
+   "fits": 5523,
+   "cpu_s": 2107.18,
+   "policy_extra": {
+    "rec": "corr_lcb",
+    "rec_opts": {
+     "kappa": 1.0,
+     "sig2": "pool"
+    },
+    "confirm": {
+     "share": 0.125,
+     "k": 6,
+     "alloc": "top2",
+     "sig2": "pool",
+     "pool_by": "ucb",
+     "kappa": 1.0
+    },
+    "n_confirm": 393,
+    "n_confirm_matched": 387,
+    "n_repeat_groups": 268,
+    "final": {
+     "rule": "corr_lcb",
+     "n_stripes": 10608,
+     "j_rec": 9450,
+     "j_def": 8167,
+     "rec_reads": 7,
+     "def_reads": 3,
+     "rec_u": [
+      1.0,
+      0.6269430931524121,
+      0.8951598702742184,
+      1.0,
+      1.0,
+      0.0,
+      0.8619864100040965,
+      1.0,
+      0.483731248128984,
+      0.9928062028046543
+     ],
+     "def_u": [
+      1.0,
+      0.6370734159931541,
+      0.8995380563692378,
+      1.0,
+      1.0,
+      0.0007217160472733984,
+      0.8775771139088175,
+      1.0,
+      0.485707221846352,
+      0.9867666499201143
+     ],
+     "rec_H_um": 7214.7559,
+     "rec_frac": 0.707724,
+     "def_H_um": 7268.4471,
+     "def_frac": 0.71299
+    }
+   },
+   "code": "e5b46d2",
+   "dirty": false
+  },
+  "first_port": {
    "rec": 0.716381,
    "tested": 0.857886,
    "rmse": 0.732742,

@@ -48,10 +48,11 @@ def main():
     Path(a.out).write_text(json.dumps(res, indent=1) + "\n")
     L = ["| Child 2's truth, proposed cell, year one | " + " | ".join(
         f"Seed {e['seed']}: rule / fix alone / unchanged" for e in res) + " |", "|---|" + "---|" * len(res)]
-    rows = [("Recommended recipe, share of the tallest", "rec", lambda v: f"{100 * v:.1f} %"),
+    rows = [("The bench's pick (an exact GP refitted on the data), share of the tallest", "rec",
+             lambda v: f"{100 * v:.1f} %"),
             ("Best recipe tested", "tested", lambda v: f"{100 * v:.1f} %"),
-            ("Model RMSE, ln height", "rmse", lambda v: f"{v:.2f}"),
-            ("90 % interval coverage", "cover90", lambda v: f"{v:.2f}"),
+            ("The bench's exact GP: error, ln height (RMSE)", "rmse", lambda v: f"{v:.2f}"),
+            ("The bench's exact GP: 90 % interval coverage", "cover90", lambda v: f"{v:.2f}"),
             ("Forests tested in the year", "results", lambda v: f"{v:,}")]
     for lab, k, fmt in rows:
         L.append(f"| {lab} | " + " | ".join(
@@ -60,8 +61,15 @@ def main():
     L.append("| Confirmation runs (matched to a leader) | " + " | ".join(
         f"{(e['rule']['policy_extra'] or {}).get('n_confirm', '-')} ({(e['rule']['policy_extra'] or {}).get('n_confirm_matched', '-')})"
         " / 0 / 0" for e in res) + " |")
+    if any((e["rule"]["policy_extra"] or {}).get("final") for e in res):
+        # the policy's own pick (twin/bench.py policy_extra["final"]); the rows above are the bench's scorer's pick
+        def own(e, k):
+            fin = (e["rule"]["policy_extra"] or {}).get("final")
+            return f"{100 * fin[k + '_frac']:.1f} % ({fin[k + '_reads']} readings) / - / -" if fin else "- / - / -"
+        L.append("| The rule's own pick, scored on the truth | " + " | ".join(own(e, "rec") for e in res) + " |")
+        L.append("| The highest sparse-GP mean on the same data | " + " | ".join(own(e, "def") for e in res) + " |")
     if any(e["first_port"] for e in res):
-        L.append("| Recommended recipe, the first port (no repeat matched) | " + " | ".join(
+        L.append("| The bench's pick, the first port (no repeat matched) | " + " | ".join(
             (f"{100 * e['first_port']['rec']:.1f} % ({(e['first_port']['policy_extra'] or {}).get('n_confirm', '-')} "
              f"confirmation runs, 0 matched)") if e["first_port"] else "-" for e in res) + " |")
     Path(a.out).with_suffix(".md").write_text("\n".join(L) + "\n")
