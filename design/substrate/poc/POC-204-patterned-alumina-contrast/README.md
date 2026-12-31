@@ -3,13 +3,14 @@
 | | |
 |---|---|
 | Subsystem | substrate |
-| Status | planned; needs no new equipment if a sputter tool with an iron target is available at BYU |
+| Status | optional before the January 29, 2027 deadline ([list](../../../../proposal/optional-experiments.md)); needs no new equipment if a sputter tool with an iron target is available at BYU |
 | Owner | to be named; plan drafted by Claude (agent), 2026-12-30 |
 | Traces to | REQ-201, REQ-202, REQ-206, DEC-205 |
 
 ## Decision this supports
 
-**A gate for DEC-205.** The module puts blanket iron over patterned alumina, while the group's collimators and chromatography
+**A gate for DEC-205, after the proposal.** It has to be answered before the module's design is fixed, not before the proposal goes in.
+The proposal must not assume a result. The module puts blanket iron over patterned alumina, while the group's collimators and chromatography
 plates use patterned iron. Patterned, infiltrated forests are the main use, so the openings must stay clear at the iron
 thicknesses and feature sizes those devices use. Turner 2008 saw a sparse mat on oxide with 2 nm of iron, and the published contrast
 for sputtered iron stops at 3 nm (Noda et al. 2007, arXiv:0704.0915), below the 4 to 8 nm the devices use. The same samples also

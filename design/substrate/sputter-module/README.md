@@ -16,7 +16,8 @@ e-beam design, its CAD and the instrument BOM are unchanged. Nothing here has be
   ports and windows; the ellipsometer head is the one the instrument already plans to buy (MTR1), moved into this chamber.
   With the hot-wall tube, the request's high end is $30,110 over $1.4M (placeholder personnel rates).
 - **Patterned coupons are the main case** (section 4). Walls of 3 to 4 um need lithography. Each run pairs a sample, with
-  one pattern and nothing else, with a plain twin on which the iron is read. A test must first show that the openings stay clear of nanotubes.
+  one pattern and nothing else, with a plain twin on which the iron is read. Whether the openings stay clear of nanotubes is
+  untested; resist and lift-off is the fallback.
 - **Patterned and unpatterned growth, with the same module:** blanket and patterned alumina coupons run the same way. For
   patterned ones, pattern the alumina, not the iron: iron thickness stays free for every coupon and the iron never sees
   resist.
@@ -130,7 +131,8 @@ chromatography. They need the same geometry and pore structure every time. Numbe
   experience), but Turner's 2008 [BYU thesis](https://physics.byu.edu/docs/thesis/100) saw a sparse mat on oxide with 2 nm
   of iron, and even a sparse mat could block or scatter light in a 25 um opening or slow flow in a 5 um channel. Published
   contrast with sputtered iron stops at 3 nm (Noda et al. 2007). [POC-204](../poc/POC-204-patterned-alumina-contrast/README.md)
-  is therefore a gate for this concept.
+  is therefore a gate before this module's design is fixed. It is optional before the proposal deadline
+  ([list](../../../proposal/optional-experiments.md)), so nothing here assumes its result.
 - **Fallback if the openings are not clean:** bring coupons in with a resist pattern on blanket alumina, sputter over it, read the
   iron on the plain twin before air, and lift off the resist afterwards, outside the instrument. The iron's thickness is still known
   from before air. It adds a wet step by hand for every coupon, the iron then meets solvent and air, and resist outgassing must be checked.

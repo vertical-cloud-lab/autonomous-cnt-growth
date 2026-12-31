@@ -112,3 +112,5 @@ quoted in `decisions/decisions.csv`).
   (clear openings; sputtered against evaporated iron).
 - **Dry loading of the tube** (DEC-207) is in the base design; a sealed argon carrier is a priced option. The request totals no
   longer count C20, the cold-wall cell's balance, which had made them $12,000 to $45,000 too high.
+- **Patterned alumina test is optional before the deadline** (Rob, 2026-12-30): listed in `proposal/optional-experiments.md`; the design does not assume
+  its result.
