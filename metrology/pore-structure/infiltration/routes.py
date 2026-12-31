@@ -81,7 +81,7 @@ ROUTES = [
          next_growth="The growth tube never sees infiltration; only the forest's minutes in air between the tubes "
                      "are new (untested, POC item).",
          windows="Unaffected.",
-         risk="A second point of flammable-gas use: gas lines, detection, interlocks, room space (RISK-343)."),
+         risk="A second point of flammable-gas use: gas lines, detection, interlocks, room space (RISK-264)."),
 ]
 
 

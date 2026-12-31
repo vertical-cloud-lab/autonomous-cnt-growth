@@ -1,6 +1,6 @@
 # Pore structure on every run, and how repeatable forests are from run to run (issue 122)
 
-**Status (2026-12-31, agent-proposed).** A design study, not a design freeze. Every number is agent-proposed until Rob
+**Status (2026-12-31, agent-proposed).** A design study ahead of any design freeze. Every number is agent-proposed until Rob
 sets it, and every error estimate is SIMULATED: no drop has touched one of these forests yet. Nothing was bought, quoted
 or sent, and no vendor or person was contacted. Rob's group's unpublished results are not used.
 
@@ -79,8 +79,8 @@ between runs. Sources and tags are in [`literature/spreads-and-sem.md`](literatu
 - **Repeatability:** the same recipe, run after run, in one campaign. REQ-262 sets this.
 - **Intermediate precision:** the same recipe across the things that change between campaigns: a new tube, a new
   catalyst lot, after maintenance, a different week. The study's deliberate changes measure this (section 7).
-- **Reproducibility:** between instruments or labs. Out of scope for the build; the open data format (REQ-102) is what
-  makes it possible later.
+- **Reproducibility:** between instruments or labs. Out of scope for the build; the open data format (REQ-102) makes it
+  possible later.
 
 The run-to-run spread published so far is for height and density. For pore structure, patterned geometry and
 infiltrated carbon mass, nothing between runs is published; Rob's group's own records may hold it (section 12).
@@ -103,8 +103,8 @@ in full the papers it relies on and tags the rest.
 The soak-in speed depends mainly on the post radius and only weakly on the spacing (Ishino et al. 2007 found the same
 for tall pillars). That is why the drop must be read together with weighing: the balance gives the solid fraction, the
 drop gives the radius of the flowing structure, and the two give the spacing. What the drop adds over weighing and a
-TEM tube diameter is the structure that flow actually sees, bundles and waviness included, which is what matters for
-chromatography and for gas reaching the inside of a forest during infiltration.
+TEM tube diameter is the structure that flow actually sees, bundles and waviness included; chromatography and the gas
+reaching the inside of a forest during infiltration both depend on it.
 
 ### 2.2 Liquid and drop volume
 
@@ -292,8 +292,8 @@ revised to match in [`requirements/questions.yaml`](../../requirements/questions
 - **The study:** 30 repeat runs of one recipe over two weeks (three a day, so day-to-day drift shows); then one
   deliberate change at a time, 10 runs each (humidity, tube history, catalyst lot, preheat temperature, position in the
   tube, minutes in air), each against the 30-run baseline, which detects a shift of about one run-to-run standard
-  deviation with 80 % power; then 20 runs with the closed loop correcting and 20 without. About 140 runs, a month or two
-  of instrument time shared with other work.
+  deviation with 80 % power; then 20 runs with the closed loop correcting and 20 without. About 130 runs, spread over six to eight
+  weeks so drift shows, between other work.
 
 ## 8. Optimizer option (item 6)
 
