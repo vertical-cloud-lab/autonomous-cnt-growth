@@ -1,0 +1,35 @@
+arm                year | within 5 %: ever / at the day | within 2 %: ever / at the day | median share at the day
+auto_ofat_y5          1 |  2 of 16 /  1 of 16            |  0 of 16 /  0 of 16            | 86.1 %
+auto_ofat_y5          2 |  3 of 16 /  2 of 16            |  0 of 16 /  0 of 16            | 88.1 %
+auto_ofat_y5          5 |  7 of 16 /  3 of 16            |  2 of 16 /  0 of 16            | 87.9 %
+auto_random_y10       1 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 51.7 %
+auto_random_y10       2 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 56.8 %
+auto_random_y10       5 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 53.0 %
+auto_random_y10      10 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 52.7 %
+auto_y10              1 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 82.5 %
+auto_y10              2 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 86.0 %
+auto_y10              5 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 87.2 %
+auto_y10             10 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 87.3 %
+auto~list_y10         1 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 86.2 %
+auto~list_y10         2 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 87.7 %
+auto~list_y10         5 |  3 of 16 /  2 of 16            |  0 of 16 /  0 of 16            | 88.5 %
+auto~list_y10        10 |  6 of 16 /  3 of 16            |  4 of 16 /  1 of 16            | 88.0 %
+conv_bo_y5            1 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 12.8 %
+conv_bo_y5            2 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 14.1 %
+conv_bo_y5            5 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 14.9 %
+conv_bo~list_y5       1 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 14.7 %
+conv_bo~list_y5       2 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 14.7 %
+conv_bo~list_y5       5 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 15.2 %
+conv_w_y10            1 |  5 of 16 /  4 of 16            |  1 of 16 /  0 of 16            | 93.5 %
+conv_w_y10            2 |  9 of 16 /  7 of 16            |  1 of 16 /  0 of 16            | 94.2 %
+conv_w_y10            5 | 14 of 16 / 10 of 16            |  4 of 16 /  1 of 16            | 96.3 %
+conv_w_y10           10 | 14 of 16 / 10 of 16            |  5 of 16 /  2 of 16            | 96.4 %
+conv_y10              1 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 14.9 %
+conv_y10              2 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 14.9 %
+conv_y10              5 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 15.0 %
+conv_y10             10 |  0 of 16 /  0 of 16            |  0 of 16 /  0 of 16            | 15.1 %
+
+largest fall after the first crossing of 95 % (percentage points of the maximum), by arm: median over the seeds that crossed, and the worst seed
+  auto_ofat_y5       seeds that crossed  7: median fall below 95 %  32.1 points, worst  52.7; seeds that never fell back under 95 %: 0
+  auto~list_y10      seeds that crossed  6: median fall below 95 %   6.6 points, worst  65.4; seeds that never fell back under 95 %: 1
+  conv_w_y10         seeds that crossed 14: median fall below 95 %   1.9 points, worst   5.1; seeds that never fell back under 95 %: 1

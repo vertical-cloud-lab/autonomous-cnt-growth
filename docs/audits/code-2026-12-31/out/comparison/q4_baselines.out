@@ -1,0 +1,28 @@
+(a) arm: seeds, median ready day, median runs by the end, decisions; median recommendation (% of the global maximum) at year 0.25, 0.5, 1, 2, 3, 5, 10
+  auto_ofat_y5       n=16 ready  79.4 runs   18456 lost   238 decisions  1940 | y0.25: 47.1  y0.5: 84.1  y1: 86.1  y2: 88.1  y3: 87.8  y5: 87.9
+      median runs by day: {365: 3059, 730: 6899, 1826: 18446}
+  auto_random_y10    n=16 ready  79.4 runs   53408 lost   692 decisions   443 | y0.25: 34.6  y0.5: 46.5  y1: 51.7  y2: 56.8  y3: 59.4  y5: 53.0  y10: 52.7
+      median runs by day: {365: 4184, 730: 9728, 1826: 26080, 3652: 53184}
+  auto_y10           n=16 ready  79.4 runs   36272 lost   470 decisions   366 | y0.25: 35.5  y0.5: 44.5  y1: 82.5  y2: 86.0  y3: 84.4  y5: 87.2  y10: 87.3
+      median runs by day: {365: 3344, 730: 7040, 1826: 17904, 3652: 36048}
+  auto~list_y10      n=16 ready  79.4 runs   36496 lost   472 decisions   368 | y0.25: 28.8  y0.5: 63.5  y1: 86.2  y2: 87.7  y3: 87.0  y5: 88.5  y10: 88.0
+      median runs by day: {365: 3344, 730: 7040, 1826: 18016, 3652: 36272}
+  conv_bo_y5         n=16 ready  79.4 runs    2535 lost    30 decisions   254 | y0.25: 9.3  y0.5: 11.7  y1: 12.8  y2: 14.1  y3: 14.7  y5: 14.9
+      median runs by day: {365: 500, 730: 1020, 1826: 2525}
+  conv_bo~list_y5    n=16 ready  79.4 runs    2535 lost    30 decisions   254 | y0.25: 9.8  y0.5: 13.2  y1: 14.7  y2: 14.7  y3: 15.0  y5: 15.2
+      median runs by day: {365: 500, 730: 1020, 1826: 2525}
+  conv_w_y10         n=16 ready  79.4 runs    5034 lost    68 decisions   530 | y0.25: 31.0  y0.5: 83.2  y1: 93.5  y2: 94.2  y3: 95.1  y5: 96.3  y10: 96.4
+      median runs by day: {365: 501, 730: 1009, 1826: 2512, 3652: 5024}
+  conv_y10           n=16 ready  79.4 runs    5037 lost    68 decisions   520 | y0.25: 14.5  y0.5: 14.8  y1: 14.9  y2: 14.9  y3: 14.9  y5: 15.0  y10: 15.1
+      median runs by day: {365: 499, 730: 1010, 1826: 2513, 3652: 5029}
+
+(b) BYU baseline recipe: true height 75.3 um = 3.0 % of the global maximum 2531.5 um
+    its three stripes in the cell (Fe / 1.5, Fe, Fe x 1.5): ['3.0 %', '3.0 %', '2.2 %']
+    16,384 scrambled-Sobol recipes over the cell's box: median 0.68 %, 90th pct 5.7 %, 99th 21.9 %, best 70.7 %; share of random recipes taller than the baseline: 19.42 %
+    the optimizer arms' first batch (7 Sobol recipes, seed 99,000 + s; best true stripe): median 8.8 % (min 4.4, max 40.9); seeds whose first batch holds a stripe taller than the baseline: 16 of 16
+
+(c) first day the recommendation passes the BYU baseline's true height, and days after the lab's ready day:
+  auto_y10           median day    79.9 (   0.5 days after ready); never: 0 of 16; first curve point (median): 8.8 % at day 79.9
+  auto~list_y10      median day    79.9 (   0.5 days after ready); never: 0 of 16; first curve point (median): 8.8 % at day 79.9
+  auto_random_y10    median day    79.9 (   0.5 days after ready); never: 0 of 16; first curve point (median): 6.5 % at day 79.9
+  auto_ofat_y5       median day    80.0 (   0.6 days after ready); never: 0 of 16; first curve point (median): 6.6 % at day 80.0

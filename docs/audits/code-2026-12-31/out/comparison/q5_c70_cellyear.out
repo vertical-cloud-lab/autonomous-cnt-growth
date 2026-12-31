@@ -1,0 +1,16 @@
+(1) ORC reruns equal to the runner rows (reports, kept curve, within_years): 12 of 12; runner commit ['901fc19', 'a9a0c14'], ORC commit ['a65aaad']
+    engine_opt_1y duplicates (runner and ORC rows of the same id): {('ei~opt', 1): [0.824033195067403, 0.824033195067403], ('ei~opt', 3): [0.8443753851523491, 0.8443753851523491], ('ei~opt', 0): [0.8860776475439733, 0.8860776475439733]}
+
+(2) at 5,854 runs (published) against at 1.0 year of cell time (the engine's own clock):
+  ei      best recipe %: at 5,854 runs 96 (88 to 97); at 1.0 cell-year 94 (88 to 96) (median 3680 runs; last kept curve point)
+          model error %, all inputs: at 5,854 runs 157 (143 to 181); at the last checkpoint within 1.0 cell-year 190 (140 to 221)
+          first crossing of 95 %: within 5,854 runs 7 of 12; within 1.0 cell-year 7 of 12; at or above 95 % at the end: 5,854 runs 7 of 12; 1.0 cell-year 6 of 12
+  ucb     best recipe %: at 5,854 runs 89 (87 to 97); at 1.0 cell-year 89 (88 to 96) (median 3680 runs; last kept curve point)
+          model error %, all inputs: at 5,854 runs 159 (137 to 224); at the last checkpoint within 1.0 cell-year 154 (129 to 210)
+          first crossing of 95 %: within 5,854 runs 7 of 12; within 1.0 cell-year 6 of 12; at or above 95 % at the end: 5,854 runs 5 of 12; 1.0 cell-year 4 of 12
+  qnipv   best recipe %: at 5,854 runs 52 (41 to 61); at 1.0 cell-year 57 (44 to 63) (median 5024 runs; last kept curve point)
+          model error %, all inputs: at 5,854 runs 42 (41 to 42); at the last checkpoint within 1.0 cell-year 43 (43 to 44)
+          first crossing of 95 %: within 5,854 runs 0 of 12; within 1.0 cell-year 0 of 12; at or above 95 % at the end: 5,854 runs 0 of 12; 1.0 cell-year 0 of 12
+  ei~opt  best recipe %: at 5,854 runs 86 (84 to 89); at 1.0 cell-year 87 (82 to 89) (median 3680 runs; last kept curve point)
+          model error %, all inputs: at 5,854 runs 287 (220 to 1055); at the last checkpoint within 1.0 cell-year 255 (199 to 334)
+          first crossing of 95 %: within 5,854 runs 0 of 12; within 1.0 cell-year 0 of 12; at or above 95 % at the end: 5,854 runs 0 of 12; 1.0 cell-year 0 of 12

@@ -1,0 +1,5 @@
+distinct recipes by year (schedule: 4 replicates of each design after 11,708 runs): {1: 4184, 5: 15301, 10: 22077}
+year  1: tallest true stripe among the arm's   4184 distinct random recipes: median 65.8 % (61.7 to 69.2); if every run were a new recipe (4184): median 65.8 %
+year  5: tallest true stripe among the arm's  15301 distinct random recipes: median 71.5 % (68.8 to 74.4); if every run were a new recipe (26080): median 73.8 %
+year 10: tallest true stripe among the arm's  22077 distinct random recipes: median 73.0 % (69.4 to 75.0); if every run were a new recipe (53184): median 76.5 %
+published for the arm (the sparse GP's pick among tested stripes): year 1 52 %, year 5 53.0 % (50.0 to 67.5), year 10 52.7 %

@@ -18,6 +18,9 @@ from twin.truth import Truth
 
 stop_runs = int(sys.argv[1])
 seeds = [int(s) for s in sys.argv[2:]]
+POLICY = os.environ.get("TFF_POLICY", "sparse_hybrid~s30sweeprp")      # the STALL_PLAN twin arm by default
+WINDOW = os.environ.get("TFF_WINDOW")                                  # e.g. 24: twin/bench.py's "-w24" decision window
+KW = dict(window_h=float(WINDOW), plan_runs=16) if WINDOW else {}
 
 
 class Stop(Exception):
@@ -42,7 +45,8 @@ for seed in seeds:
             raise Stop()
         return _orig(self, kind, Uc, n, best)
     P.SparseArm._search_sparse = search
-    pol = P.make("sparse_hybrid~s30sweeprp", seed=seed, seed_record=SeedRecord(seed, arm="proposed+sparse_hybrid~s30sweeprp"))
+    arm = "proposed+" + POLICY + (f"-w{WINDOW}" if WINDOW else "")
+    pol = P.make(POLICY, seed=seed, seed_record=SeedRecord(seed, arm=arm), **KW)
     t0 = time.time()
     try:
         TC.run_one(case="proposed", policy=pol, seed=seed, years=1.0, truth=Truth(seed=seed), score=False)
@@ -51,7 +55,7 @@ for seed in seeds:
     P.SparseArm._search_sparse = orig
     flat = [f for f in fits if f["expl"] < 1e-6]
     first = fits[0] if fits else None
-    print(f"seed {seed:2d}: {len(fits)} fits to {stop_runs} runs; first fit (after {first['n_runs']} runs, {first['n_data']} final readings): smallest "
+    print(f"{arm} seed {seed:2d}: {len(fits)} fits to {stop_runs} runs; first fit (after {first['n_runs']} runs, {first['n_data']} final readings): smallest "
           f"lengthscales {np.round(first['ls'], 4).tolist()}, features hold {first['expl']:.3g} of the prior variance; "
           f"flat fits {len(flat)} of {len(fits)}"
           + (f", last flat at {flat[-1]['n_runs']} runs" if flat else "") + f"  ({time.time() - t0:.0f} s)", flush=True)
