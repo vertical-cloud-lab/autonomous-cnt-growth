@@ -1,17 +1,21 @@
 {
-  "generated_utc": "2026-12-31T20:36:50Z",
-  "git_commit": "6f7a9a5cef75f0201f2c36c9ba0b1f132f5f41b8",
+  "generated_utc": "2026-12-31T21:34:30Z",
+  "git_commit": "93d68f617cf2ae01db3b948ae948ba35d002d22e",
   "git_dirty": false,
   "sources": [
     "design/substrate/sputter-module/fit/fit.py",
     "design/substrate/sputter-module/fit/render_lab.py",
+    "design/substrate/sputter-module/fit/reach.py",
+    "design/substrate/sputter-module/cad/model.py",
     "design/substrate/sputter-module/cad/out/plan_boxes.json",
     "design/substrate/catalyst-module/fit/fit.py",
     "design/substrate/catalyst-module/fit/arrangements.py",
     "design/lab-layout/layout.py",
-    "design/lab-layout/check_layout.py"
+    "design/lab-layout/check_layout.py",
+    "design/robotics/cad/model.py",
+    "design/growth/options/robot_check_c.py"
   ],
-  "command": "/tmp/cadvenv/bin/python design/substrate/sputter-module/fit/fit.py && CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/substrate/sputter-module/fit/render_lab.py",
+  "command": "/tmp/cadvenv/bin/python design/substrate/sputter-module/fit/fit.py && CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/substrate/sputter-module/fit/render_lab.py && CNT_VENDOR_CAD=off /tmp/cadvenv/bin/python design/substrate/sputter-module/fit/reach.py && (reach.py --dock-gap 1300 --role fault; reach.py --relief-in 4 --relief-out 14 --ll-in-z 40 --role was-drawn: both fail, as recorded under Variants)",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -20,23 +24,25 @@
     "shapely": "2.2.0",
     "matplotlib": "3.11.2",
     "pillow": "13.0.0",
-    "numpy": "2.5.5"
+    "numpy": "2.5.5",
+    "trimesh": "5.2.6",
+    "python-fcl": "0.7.0.11"
   },
   "files": [
     {
       "path": "fit.json",
       "bytes": 15444,
-      "sha256": "74f615402c84e5d11daeab6252661550ddace087534190e43000e0b72c7418ab"
+      "sha256": "1cd73b8caaaaa410880f84485f7cce0b1fddece79d987ee4ab08378a9be3e7c5"
     },
     {
       "path": "fit.md",
       "bytes": 8523,
-      "sha256": "7eb18e4f4a03a2e2da2adc8675de43bcbc084b6046caf841a1f8643861e35739"
+      "sha256": "1dc590cfd5699a506d6802dabc1b90b696eed589dad6d320ac6118e8ef887a78"
     },
     {
       "path": "lab_render.png",
-      "bytes": 242858,
-      "sha256": "6381796811e15f27cbb0d021fde3923d67a64002e7393f96fe4c185ca5615604"
+      "bytes": 242277,
+      "sha256": "3ef9e371e3c57e51ec3a6050d9cf626a2887369d344a57dad906ef3eb4daff52"
     },
     {
       "path": "plan_fit.json",
@@ -47,6 +53,16 @@
       "path": "plan_fit.png",
       "bytes": 93615,
       "sha256": "0c02b3493a60002c939f436ddf5e03c0fde2b9d560ef7b278a032857e38a7c7d"
+    },
+    {
+      "path": "reach.json",
+      "bytes": 42938,
+      "sha256": "a1a09208203b1f6cd4dc777befd2c836ecfcc0aef2e638c5fabd8817906f9bf5"
+    },
+    {
+      "path": "reach.md",
+      "bytes": 8443,
+      "sha256": "b949b3e1839eb559202e4584cb0d16a45d2805b0dabd5ce6d361752ffb35c1b5"
     }
   ]
 }

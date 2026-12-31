@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-31T20:25:24Z",
-  "git_commit": "f072f0169a0230a5756631225740b80a69a30565",
+  "generated_utc": "2026-12-31T21:34:30Z",
+  "git_commit": "93d68f617cf2ae01db3b948ae948ba35d002d22e",
   "git_dirty": false,
   "sources": [
     "design/substrate/sputter-module/cad/model.py",
@@ -25,7 +25,7 @@
     {
       "path": "checks.json",
       "bytes": 5229,
-      "sha256": "ded2eda65cb48f5c6c4553e0921c1db8cf0889c3a4a3762608a088c7cdd33d5e"
+      "sha256": "13d06b45262934aed645f1d4def13155c9307605ce704145836d672dd6f65c98"
     },
     {
       "path": "parts.txt",
@@ -35,47 +35,47 @@
     {
       "path": "plan_boxes.json",
       "bytes": 7403,
-      "sha256": "4f684b2ec8ce5917e8e206912a4bb225598f0571f5de5198afaecf55263b6556"
+      "sha256": "4514ad0e5499bba3bb017ea7ac529ff784ee2a0b8a7fa793ba8277bed1f317d4"
     },
     {
       "path": "report.md",
-      "bytes": 11753,
-      "sha256": "449adc5d2774717074ec06b8e60007f8065541b315b968ebf609e84dfeb6e1ca"
+      "bytes": 12326,
+      "sha256": "c402f39de1cd1fba106dcfc2c92b60d3908c61b18842c3dd1cf48b260478383d"
     },
     {
       "path": "sputter_module_revA.step.gz",
-      "bytes": 198362,
-      "sha256": "43fdde996fc4721873ec79b5a0294fddebd4364c01be704e36be33573010e161"
+      "bytes": 198409,
+      "sha256": "4854c41439748377773fb17fa288a9b927b59648008c5a69a6e69d1cd5aa5f99"
     },
     {
       "path": "stills/01_outside.png",
-      "bytes": 150189,
-      "sha256": "7b4fb505f030ff427fe95574cc2d53c57ade5ac66c4684270e333affe579001f"
+      "bytes": 151308,
+      "sha256": "43f3631f50029f08a381c1140ce0b37f910ace8006011784b611e951656ee960"
     },
     {
       "path": "stills/02_cut.png",
-      "bytes": 386679,
-      "sha256": "6a6df55409064eb05e679ed5037c7490d7be02ed89fbbfbf524c242d83db569b"
+      "bytes": 387946,
+      "sha256": "e9baf633fcac1eb84dbc9ffb38e379c103a030fe3ba69a0784418576e6bfba72"
     },
     {
       "path": "stills/03_mask.png",
-      "bytes": 245443,
-      "sha256": "c90f264147fe3223fb15308c545694486d4f30f8aafcaa492abe156a821b7e9a"
+      "bytes": 246244,
+      "sha256": "f6eb3066a6a1a62379339bf87b4fc81b126debcfafd3a51bd8fa54177a644611"
     },
     {
       "path": "stills/04_target_change.png",
-      "bytes": 156765,
-      "sha256": "6c4d2784423efe2720d1e2500c09d1fab6b876b789d2ae011a5b869e2bb0fe66"
+      "bytes": 157577,
+      "sha256": "3710752733baa8dbbb26651af30286eedccc7da5e90214a06ea7769f58222c06"
     },
     {
       "path": "stills/05_loading.png",
-      "bytes": 362794,
-      "sha256": "ec731f14e8fed836f7cb84f1d720d09c6016062a476d4d15c24b32fea48ab97a"
+      "bytes": 364824,
+      "sha256": "6c1d93a9e6b9403b0e883779d209e70914c9d449ede470243b2c1dab258a8ae5"
     },
     {
       "path": "stills/stills.json",
       "bytes": 140,
-      "sha256": "6564e57826c776c06e020016c41402ed7b5238cd0da67ea814980300540e9480"
+      "sha256": "40a9a01b98dc16ee1839024d0243161c9f726f1ec28c64a8f921d7e4f859cf86"
     }
   ]
 }
