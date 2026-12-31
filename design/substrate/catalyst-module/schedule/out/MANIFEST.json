@@ -1,9 +1,12 @@
 {
-  "generated_utc": "2026-12-31T00:21:44Z",
-  "git_commit": "3cdfe31210ee28937e23f76e0dcf3955d760b976",
+  "generated_utc": "2026-12-31T00:22:42Z",
+  "git_commit": "ae4ea186f304af542407ea2943fcf74d11062ae5",
   "git_dirty": false,
   "sources": [
-    "design/substrate/catalyst-module/schedule/schedule.py"
+    "design/substrate/catalyst-module/schedule/schedule.py",
+    "design/growth/options/cycle-time.md",
+    "design/robotics/cell/out/checks.md",
+    "design/substrate/out/throughput.md"
   ],
   "command": "python design/substrate/catalyst-module/schedule/schedule.py --days 14 --seeds 20",
   "python": "3.13.18",
