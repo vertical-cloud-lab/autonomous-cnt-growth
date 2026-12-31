@@ -401,10 +401,16 @@ apply cleanly to this branch (`git apply --check`; the second with line offsets)
   (in the plan's twin part, seeds 1, 4 and 8 from the first fit and seed 14 at a later refit), the published tier-2
   `proposed+sparse_hybrid` rows at seeds 4 and 8, and DEC-629's seed-2 rows (one cold refit at 123 readings; the
   audit's rerun moves the fix arm's pick from 74.6 % to 72.5 % of the tallest and the unchanged arm's from 67.3 % to
-  57.5 %). This branch's three seed-2 rows in section 5 share that early history, so they change too. The stand-in's
-  rows shouldn't change, but the audit checked only that all 16 stand-in seeds start healthy, not every later refit.
-  Before relying on that, rerun one stand-in row per arm with the patch and compare it field by field (only `timing`
-  may differ).
+  57.5 %). This branch's three seed-2 rows in section 5 share that early history, so they change too. The stand-in's rows don't change in year one. The audit checked only that all 16 stand-in seeds start healthy, so I
+  ran 17 whole stand-in rows with the patch applied in a scratch worktree (`twin/report/rec/q_standin_check.py`,
+  [`q_standin_check.json`](q_standin_check.json)). Thirteen ran a full year: the rule at seeds 1, 4 and 6, the fix at
+  seeds 0, 3 and 5, the unchanged cell at seed 2, one factor at a time at seeds 0 and 1, and random search at seeds 0
+  to 3. Four ran half a year: the rule at seed 2, the fix at seeds 0 and 3, and the unchanged cell at seed 1. None
+  logged a cold refit, so the patch changed none of them. Over a full year of the fix at seed 3, the smallest share
+  the check saw at any of its 9 refits was 0.97 (median 0.99), against the 0.01 at which it acts. Patched and
+  unpatched copies of two rows (random search at seed 0 for a year, the fix at seed 0 for half a year) match in every
+  field except `timing`. Ten-year rows weren't checked; on ORC, a "cold" entry in a row's `cholesky_fix_log` would
+  show the patch acting.
 - **`policies-sparse-pending.patch` (finding O2).** Two changes to the twin's `SparseArm`. The initial design is
   counted by the rows handed out (then space-filling while the first results come back, as `GPArm._first` does)
   instead of by the runs that have landed, and the search treats the runs still in flight as earlier picks of the
@@ -478,6 +484,10 @@ python twin/report/rec/cliff.py --diagnosis /tmp/rec/diag/diagnosis.json \
 # the fresh seeds: diagnose.py --logs /tmp/rec/full_fresh --match <arm>_y1, then cliff.py on its diagnosis.json
 python twin/report/rec/model_probe.py --logs /tmp/rec/rebuilt_full --match s30_sweep_rp_rebuilt_y1 \
     --diagnosis twin/report/out_rec/diagnosis.json --out twin/report/out_rec/model_probe.json --workers 4
+# the code audit's Q patch on the stand-in (scratch worktree with the patch applied; one row per call)
+git worktree add --detach /tmp/wt_q 3f36a1f && git -C /tmp/wt_q apply docs/audits/code-2026-12-31/patches/engine-cold-refit-after-collapse.patch
+python3 -P twin/report/rec/q_standin_check.py run /tmp/wt_q rp_c8_top2 1 1.0 /tmp/qcheck     # and the other rows
+python3 -P twin/report/rec/q_standin_check.py summarize /tmp/qcheck twin/report/out_rec/q_standin_check.json
 # 3. rows that spend runs: screen on 0-3, confirm on 4-15 (both branch from the unchanged cell's log), fresh seeds
 STANDIN_FULL_LOG=/tmp/rec/full python twin/report/rec/run_rows.py --tasks s30_sweep_rp:0-3 rp_c8_top2:0-15 \
     rp_c8_kg:0-3 rp_c8m_top2:0-3 rp_c8m16_top2:0-3 rp_c8mw_top2:0-3 ofat:0-15 ofat_c8_top2:0-15 random:0-15 \
@@ -512,6 +522,7 @@ compare rows made on one machine, or rows that branch from the same log, as here
 
 - [`diagnosis.md`](diagnosis.md), [`diagnosis.json`](diagnosis.json): the gap split per seed and the near-peak table
   (16 rebuilt kept rows, year one); [`cliff.json`](cliff.json): where each ceiling recipe sits (the nearest input where the height halves);
+  [`q_standin_check.json`](q_standin_check.json): the code audit's Q patch on 17 stand-in rows (no cold refit).
   `diagnosis_fresh_*.json`, `cliff_fresh_*.json`: the same for the fresh seeds; [`model_probe.json`](model_probe.json): the year-end model refitted four ways; [`rebuild.md`](rebuild.md), [`rebuild.json`](rebuild.json): the rebuilt rows
   against the kept ones.
 - [`replay.md`](replay.md), [`replay_table.json`](replay_table.json), [`replay.json`](replay.json): the rules that spend

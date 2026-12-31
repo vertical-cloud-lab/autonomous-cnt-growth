@@ -39,9 +39,13 @@ release notes).
     `twin/PROVISIONAL.md`: no card change.
   - Follow-up (Sterling, 19:47 UTC): merged main (the code audit, PR 118); this branch's DEC-631 and DEC-632 clashed
     with the twin economics' and became DEC-638 and DEC-639. Reviewed the audit's two patches (agree with both, not
-    applied: each changes committed twin rows), did not re-cut the plan, and listed the nine steps left in
-    `twin/report/out_rec/README.md` section 6. Section 5's child-2 rows marked provisional (O2 changes all six, Q the
-    three at seed 2).
+    applied: each changes committed twin rows). The plan's own command findings are fixed in `stall_plan.py` and
+    `stall_standin.sbatch` (R4, R5, R6, R8, R2 wording; outside the code tree), and B's `run_fix.py` docstring is
+    corrected, but the plan page wasn't regenerated (no re-cut). The steps left are listed in
+    `twin/report/out_rec/README.md` section 6. Section 5's child-2 rows are marked provisional (O2 changes all six, Q
+    the three at seed 2). Q on the stand-in, checked on the runner: 17 whole rows (13
+    a year, 4 half a year) with the patch applied logged no cold refit (smallest share 0.97 against the patch's 0.01),
+    and two patched/unpatched pairs match apart from `timing` (`twin/report/rec/q_standin_check.py`).
   - Full data logs and decision logs: pre-release `rec-logs-2026-12-31` (not in git).
 - **Found:** no rule beats one factor at a time or closes any of the gap. Seeds 4 to 15: the rule (top-two
   confirmation, 1 run in 8, corrected mean − 1 sd) 85.9 % against one factor at a time's 86.3 % (−0.8, −4.5 to +2.9)
@@ -75,8 +79,8 @@ release notes).
   (CPU-dependent, like the Cholesky case). `check_all.py` after the merge: the same 102 pass, 8 skipped, 1 fail.
 - **Next:** a model that can represent the preheat cliff (warped preheat, inducing points along the cliff, or a
   kernel whose length scale changes across it), then the same comparison. A later run applies the audit's
-  two patches, reruns the six child-2 rows, fixes B, J, R4, R5, R6, R8 and R2, removes the fixed tests' markers and
-  re-cuts the plan (README section 6); then Sterling submits it from an approval-gated ORC session.
+  two patches, reruns the six child-2 rows, re-cuts the plan with the fixed generator and removes the fixed tests'
+  markers (README section 6); then Sterling submits it from an approval-gated ORC session.
 - **Time:** agent about 6 h on the diagnosis, rules, runner rows, the twin port and the report; person hands-on 0 h.
 
 ## 2026-12-31: agent run, issue 72, why the growth cell's optimizer stalls on the stand-ins, and fixes tested ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/52866241466))
