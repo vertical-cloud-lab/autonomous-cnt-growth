@@ -57,7 +57,8 @@ release notes).
   CAD and interface checks, and the control tests), 1 fails: `simulation/power-utilities/out`'s manifest, stale on
   `main` too (`bom/bom.csv` changed since a950d07). `pytest` on `test_sparse_cholesky.py`,
   `test_engine_search.py`, `test_acqopt.py` and `test_policies.py`: 72 passed. The decision-log bundle's sha256 on
-  the release matches the local one.
+  the release matches the local one. The unchanged arm rerun on seeds 0 to 3 with the final code gives the same rows
+  through day 365 as the rows made while the first, broader Cholesky fix was in the code (`basecheck.json`).
 - **Decided (working):** stopped the repulsion-only confirmation's extra pool tasks and the sticky local
   recommendation on seeds 1 and 3 to free the runner; ORC's own rows of the unchanged cell serve as the base on the
   confirmation seeds (DEC-627); four decisions recorded (DEC-626 to DEC-629).
