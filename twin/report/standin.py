@@ -446,6 +446,11 @@ def _quality(day, model, ds, Ut, tt, forest_t, Uf, tf, forest_f, frac):
     return r
 
 
+def branched_next(n_bo, until_k):
+    """While rebuilding a kept row: the next decision is a replayed log-EI one (the shadow model is needed)."""
+    return n_bo >= until_k
+
+
 def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=False, anim_seeds=None,
             replay=None, tag=None, stall=None) -> dict:
     """``stall`` (issue 72, 2026-12-31; None runs the arm exactly as before): a dict of the stall fixes tested in
@@ -502,6 +507,18 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
     diag = stall is not None or replay is not None
     n_fix0 = len(E.FIX_LOG)        # the Cholesky fix's actions during this row (engine.FIX_LOG, per process)
     until_k = int(replay["until_k"]) if replay is not None else 0
+    # replay["then"] (issue 72, 2026-12-31): the decision-log folder of a fix row made from this branch; its log-EI
+    # picks are replayed too, while the sweep's runs, the confirmation runs and every random number are made here as
+    # the row made them, so the row's data are rebuilt exactly without its acquisition search (each decision's run
+    # count is checked against that log)
+    then_dir = Path(replay["then"]) if replay is not None and replay.get("then") else None
+    then_meta = ([json.loads(x) for x in (then_dir / "decisions.jsonl").read_text().splitlines()]
+                 if then_dir is not None else None)
+    shadow = None
+    if then_dir is not None and replay.get("sync_gp", True):
+        import recrules as RR_
+        shadow = RR_.Shadow(then_dir, E)
+    mview = model                    # the model every rule reads (the shadow's view while rebuilding a kept row)
     branched = until_k == 0
     switch_days = float(fx.get("switch_days", SWITCH_DAYS))
     sweep = None
@@ -596,7 +613,7 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
             if conf is not None and pol in ("ofat", "random") and not conv and ds.n_runs > 0 and op_days >= switch_days:
                 n_cf = max(1, int(round(conf_share * len(Ub)))) if pol == "ofat" else int(round(conf_share * len(Ub)))
                 if n_cf > 0:
-                    Uc, _, _ = RR.confirm_picks(model, ds.get("Uend"), book.arrays()[0], n_cf, conf_rng, **conf)
+                    Uc, _, _ = RR.confirm_picks(mview, ds.get("Uend"), book.arrays()[0], n_cf, conf_rng, **conf)
                     Ub = np.vstack([Ub, Uc]) if pol == "ofat" else np.vstack([Ub[:len(Ub) - n_cf], Uc])
                     roles = np.concatenate([roles if pol == "ofat" else roles[:len(roles) - n_cf], np.full(n_cf, 4)])
                     B = len(Ub) if pol == "ofat" else B
@@ -651,11 +668,20 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                     Ub, recs_ = np.array(z_["U_picks"], float), None
                     roles = np.full(len(Ub), 1 if kind == "qnipv" else 2)
                 else:
-                    Ub, recs_ = E.pick_batch(model.gp, Ucand, Bd - n_sw - n_cf, kind_q, search=search, Uref=Uref, best=best,
-                                             tie=tie_t, post=(fix if conv else None), log=dlog, box=box,
-                                             scorer=scorer,
-                                             meta=dict(arm=arm, seed=seed, day=round(op_days, 3), n_runs=ds.n_runs,
-                                                       n_obs=int(len(ds.get("yH")))))
+                    if then_dir is not None and (shadow is None or shadow.diverged is None):
+                        k_then = n_bo - until_k
+                        if k_then >= len(then_meta) or then_meta[k_then]["n_runs"] != ds.n_runs:
+                            raise RuntimeError(f"replay out of step at decision {k_then}: {ds.n_runs} runs here")
+                        z_ = np.load(then_dir / f"d{k_then:06d}.npz", allow_pickle=False)
+                        Ub, recs_ = np.array(z_["U_picks"], float), None
+                        if len(Ub) != Bd - n_sw - n_cf:
+                            raise RuntimeError(f"replay out of step at decision {k_then}: {len(Ub)} picks logged")
+                    else:
+                        Ub, recs_ = E.pick_batch(model.gp, Ucand, Bd - n_sw - n_cf, kind_q, search=search, Uref=Uref,
+                                                 best=best, tie=tie_t, post=(fix if conv else None), log=dlog, box=box,
+                                                 scorer=scorer,
+                                                 meta=dict(arm=arm, seed=seed, day=round(op_days, 3), n_runs=ds.n_runs,
+                                                           n_obs=int(len(ds.get("yH")))))
                     roles = np.full(len(Ub), 1 if kind == "qnipv" else 2)
                     if n_sw > 0:
                         if loc_rec is not None and loc_rec.last is not None:
@@ -663,11 +689,11 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                         elif rec_rule is not None and j_rec is not None:     # the sweep follows the rule's leader
                             lead = np.array(ds.get("Uend")[j_rec], float)
                         else:
-                            lead = leader_run(model, ds)
+                            lead = leader_run(mview, ds)
                         Ub = np.vstack([Ub, sweep.take(n_sw, lead)])
                         roles = np.concatenate([roles, np.full(n_sw, 3)])
                     if n_cf > 0:
-                        Uc, _, _ = RR.confirm_picks(model, ds.get("Uend"), book.arrays()[0], n_cf, conf_rng, **conf)
+                        Uc, _, _ = RR.confirm_picks(mview, ds.get("Uend"), book.arrays()[0], n_cf, conf_rng, **conf)
                         if n_sw > 0:       # the sweep's rows stay last (sweep.update reads the batch's last rows)
                             Ub = np.vstack([Ub[:len(Ub) - n_sw], Uc, Ub[len(Ub) - n_sw:]])
                             roles = np.concatenate([roles[:len(roles) - n_sw], np.full(n_cf, 4), roles[len(roles) - n_sw:]])
@@ -769,22 +795,25 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                         best_tested_curve.append((round(t_end, 3), round(best_tested, 5)))
             sweep_rows = 0
             model.update(*ds.arrays("H"), Uend=ds.get("Uend"))
+            if shadow is not None and n_bo - until_k >= 0 and n_bo >= until_k and branched_next(n_bo, until_k):
+                shadow.after_update(n_bo - until_k, model, ds)
+                mview = shadow.view() if shadow.diverged is None else model     # parted: the row goes on by itself
             if loc_rec is not None and branched and len(ds.get("Uend")):
                 j_rec = loc_rec.pick(model, ds, seed=10_000 * s + n_dec)
                 frac = float(truth.targets(V.from_unit(ds.get("Uend")[j_rec][None]))["H"][0]) / Hmax
             elif rec_rule is not None and len(ds.get("Uend")) and model.gp is not None:
-                j_rec, _ = RR.recommend(rec_rule, model, ds.get("Uend"), book.arrays()[0], rec_opts)
+                j_rec, _ = RR.recommend(rec_rule, mview, ds.get("Uend"), book.arrays()[0], rec_opts)
                 frac = float(truth.targets(V.from_unit(ds.get("Uend")[j_rec][None]))["H"][0]) / Hmax
             else:
-                frac, _ = C.recommend(model, ds, truth, Hmax)
+                frac, _ = C.recommend(mview, ds, truth, Hmax)
             if (diag or flog is not None) and model.gp is not None and len(ds.get("Uend")):
-                j_def = int(torch.argmax(model.mean_end()))
+                j_def = int(torch.argmax(mview.mean_end()))
                 j_now = j_def if (rec_rule is None and loc_rec is None) or j_rec is None else int(j_rec)
                 if t_end <= horizon:
                     rec_track.append([round(t_end, 3), j_now] + [round(float(v), 6) for v in ds.get("Uend")[j_now]])
                 if flog is not None and flog.on():
                     f_def = float(truth.targets(V.from_unit(ds.get("Uend")[j_def][None]))["H"][0]) / Hmax
-                    flog.decision(model, ds, t_end, kind_now, len(Ub),
+                    flog.decision(mview, ds, t_end, kind_now, len(Ub),
                                   int(np.sum(roles == 3)) if roles is not None else 0,
                                   int(np.sum(roles == 4)) if roles is not None else 0, j_def, j_now, f_def, float(frac))
             frac_prev = float(frac)
@@ -855,12 +884,17 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                             slice_U=Us.astype(np.float32))
         row["anim_file"] = f"{arm}_y{years:g}_s{seed}_anim.npz"
     if diag:
-        row.update(stall=stall, replay=(None if replay is None else dict(dir=Path(replay["dir"]).name, until_k=until_k)),
+        row.update(stall=stall, replay=(None if replay is None else dict(dir=Path(replay["dir"]).name, until_k=until_k,
+                                                                          then=(None if then_dir is None else then_dir.name))),
                    tag=tag, best_tested_curve=best_tested_curve, ei_picks=pick_log,
                    tr_final=(None if tr is None else dict(L=tr.L)),
                    sweep_state=(None if sweep is None else dict(passes=sweep.passes, k=sweep.k)),
                    rec_local=(None if loc_rec is None else dict(calls=loc_rec.calls, fit_s=round(loc_rec.fit_s, 1))),
                    cholesky_fix_log=[list(x) for x in E.FIX_LOG[n_fix0:]])
+        if shadow is not None:
+            row["shadow"] = dict(resyncs=shadow.resync, fits=shadow.n_fit, z_near=shadow.z_near,
+                                 z_dmax=shadow.z_dmax, rel_b_max=shadow.rel_b_max, rel_A_max=shadow.rel_A_max,
+                                 diverged=shadow.diverged)
     if diag or flog is not None:
         row.update(rec_rule=rec_rule, rec_opts=rec_opts or None,
                    confirm=(None if conf is None else dict(conf, share=conf_share)), n_confirm_runs=n_conf_total,

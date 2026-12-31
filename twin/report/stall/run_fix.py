@@ -84,10 +84,19 @@ VARIANTS["c8_top2_only"] = {"switch_days": 30.0, **REC, "confirm": dict(CONF)}
 VARIANTS["c8_kg_only"] = {"switch_days": 30.0, **REC, "confirm": dict(CONF, alloc="kg")}
 VARIANTS["c16_top2_only"] = {"switch_days": 30.0, **REC, "confirm": dict(CONF, share=0.0625)}
 VARIANTS["c25_top2_only"] = {"switch_days": 30.0, **REC, "confirm": dict(CONF, share=0.25)}
+# ... with the noise variance the sparse GP fitted (sig2="model") in place of the pooled within-recipe variance:
+# near the peak a reading's sd is 0.12 in ln(H + 1) (Monte Carlo through the lab, twin/report/rec/diagnose.py), the
+# model's noise matches it, and the pooled value (sd 0.22) is inflated by the noisier recipes far from the peak
+RECM = {"rec": "corr_lcb", "rec_opts": dict(kappa=1.0, sig2="model")}
+CONFM = dict(CONF, sig2="model")
+VARIANTS["rp_c8m_top2"] = {**VARIANTS["s30_sweep_rp"], **RECM, "confirm": dict(CONFM)}
+VARIANTS["rp_c8m16_top2"] = {**VARIANTS["s30_sweep_rp"], **RECM, "confirm": dict(CONFM, k=16)}
+VARIANTS["c8m_top2_only"] = {"switch_days": 30.0, **RECM, "confirm": dict(CONFM)}
+VARIANTS["c8m16_top2_only"] = {"switch_days": 30.0, **RECM, "confirm": dict(CONFM, k=16)}
 SCRATCH = {"list": "auto~list", "ofat": "auto_ofat", "random": "auto_random", "default": "auto"}
 # arms run from day 0 with a fix that is not about the search: one factor at a time with the local recommendation
 SCRATCH_FIX = {"ofat_rl": ("auto_ofat", "rec_local"), "random_rl": ("auto_random", "rec_local")}
-for _c in ("c8_top2", "c8_kg", "c16_top2", "c25_top2"):
+for _c in ("c8_top2", "c8_kg", "c16_top2", "c25_top2", "c8m_top2", "c8m16_top2"):
     SCRATCH_FIX[f"ofat_{_c}"] = ("auto_ofat", f"{_c}_only")
     SCRATCH_FIX[f"random_{_c}"] = ("auto_random", f"{_c}_only")
 

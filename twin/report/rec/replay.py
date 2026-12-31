@@ -54,14 +54,23 @@ def load(path):
     z = np.load(path, allow_pickle=False)
     d = {k: z[k] for k in z.files}
     d["meta"] = json.loads(str(d["meta"]))
-    off = np.concatenate([[0], np.cumsum(d["d_n_end"])])
-    d["off"] = off
+    n_log = d["d_n_log"] if "d_n_log" in d else d["d_n_end"]       # a capped log keeps a subset per decision
+    d["off"] = np.concatenate([[0], np.cumsum(n_log)])
     return d
 
 
 def post_at(d, k):
+    """(mu, vw, lam) at every stripe tested by decision k; in a capped log (STANDIN_FULL_LOG_TOP) the stripes it did
+    not keep get a mean of -1e9 and no variance (never picked; finite, so the corrected mean stays finite)."""
     a, b = d["off"][k], d["off"][k + 1]
-    return (d["mu"][a:b].astype(float), d["vw"][a:b].astype(float), d["lam"][a:b].astype(float))
+    mu, vw, lam = d["mu"][a:b].astype(float), d["vw"][a:b].astype(float), d["lam"][a:b].astype(float)
+    if "post_idx" not in d:
+        return mu, vw, lam
+    n = int(d["d_n_end"][k])
+    idx = d["post_idx"][a:b]
+    M, V, L = np.full(n, -1e9), np.zeros(n), np.zeros(n)
+    M[idx], V[idx], L[idx] = mu, vw, lam
+    return M, V, L
 
 
 def fast_rules(d, k):
@@ -141,8 +150,9 @@ def rule_loc(d, k, n_lead=8, n_near=200, seed=0):
     return bj, info
 
 
-def rule_lrec(d, k, seed):
-    """standin.LocalRecommend's pick (k=32, n=300) from the logged sparse-GP mean and the readings in hand."""
+def rule_lrec(d, k, seed, last=None):
+    """standin.LocalRecommend's pick (k=32, n=300) from the logged sparse-GP mean and the readings in hand; ``last``:
+    the previous pick, kept among the candidates (``keep_last``, the sticky version)."""
     import torch
     import gpytorch
     from botorch.fit import fit_gpytorch_mll
@@ -158,7 +168,7 @@ def rule_lrec(d, k, seed):
     top_mu = np.argsort(-mu, kind="stable")[:kk]
     top_y = np.argsort(-y, kind="stable")[:kk]
     near = [int(np.argmin(np.abs(Ue - U[i][None]).max(1))) for i in top_y]
-    cand = np.unique(np.concatenate([top_mu, near]))
+    cand = np.unique(np.concatenate([top_mu, near] + ([[last]] if last is not None and last < n else [])))
     C_ = Ue[cand]
     dd = np.min(np.abs(U[:, None, :] - C_[None, :, :]).max(2), axis=1)
     idx = np.argsort(dd, kind="stable")[:nn]
@@ -184,7 +194,11 @@ def rule_lrec(d, k, seed):
     jb = int(np.argmax(d["htrue"][:n]))
     near_pick = float(np.mean(np.abs(U[idx] - Ue[j][None]).max(1) < 0.05))
     near_best = float(np.mean(np.abs(U[idx] - Ue[jb][None]).max(1) < 0.05))
-    return j, dict(n_cand=int(len(cand)), best_in_cand=bool(np.any(np.all(np.abs(C_ - Ue[jb][None]) < 1e-9, axis=1))),
+    same_b = lambda J: bool(np.any(np.all(np.abs(Ue[np.asarray(J, int)] - Ue[jb][None]) < 1e-9, axis=1)))  # noqa: E731
+    inb = np.flatnonzero(np.all(np.abs(C_ - Ue[jb][None]) < 1e-9, axis=1))
+    return j, dict(n_cand=int(len(cand)), best_in_cand=bool(len(inb)), best_in_top_mu=same_b(top_mu),
+                   best_in_top_y=same_b(near),
+                   m_best_minus_pick=round(float(m[inb].max() - m.max()), 4) if len(inb) else None,
                    near_pick=round(near_pick, 3), near_best=round(near_best, 3),
                    ls_Tp=round(float(ls[8]), 3), ls_min=round(float(ls.min()), 3))
 
