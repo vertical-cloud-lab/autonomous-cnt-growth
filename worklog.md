@@ -4,6 +4,85 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-31: agent run, issue 72, how the growth cell chooses its final recipe ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/52987446503))
+
+- **Asked for:** Sterling, on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72): fix
+  how the cell's optimizer chooses its final recipe, now that the search is fixed (the best recipe tested reaches
+  95.1 % at year one, the recommended one 87.1 %, one factor at a time 86.3 %). Say why the better recipe isn't
+  chosen and how much of the gap any rule could close from noisy measurements; replay rules that spend no runs on
+  every kept log; test rules that spend runs (confirmation runs counted against the year's total, the sweep following
+  a new leader); choose on seeds 0 to 3, confirm on 4 to 15, beside one factor at a time and random search with the
+  same rule; check the winner on child 2's truth; re-cut the ORC plan with the winner as a ten-year arm and logs
+  that let rules be replayed, not submitted. Keep the full recipe space, options off by default, logs out of git;
+  leave `FIX_PLAN.md` and its worktrees alone; no video. A background watcher checked the issue every 2 minutes for
+  follow-ups (none came).
+- **Changed:**
+  - New `twin/report/recrules.py`: corrected posterior from each recipe's own readings, recommendation rules,
+    confirmation picks (top-two, knowledge gradient), the full data log (`STANDIN_FULL_LOG`, optional cap), and the
+    shadow model that rebuilds kept rows from their GP snapshots.
+  - `twin/report/standin.py` `run_arm`: `stall` options `rec`, `rec_opts`, `confirm` (with `watch`), the full log,
+    replay of a fix row's own picks (`replay.then`). `twin/report/stall/run_fix.py`: the `rp_*` and `*_c8*` variants.
+  - `twin/policies.py` `SparseArm`: `rec`, `rec_opts`, `confirm`; tags `s30sweeprpc8`, `s30sweeprpc8m`,
+    `s30sweeprpc8m16`, `s30sweeprpc8mw`; `row_extra()` and `final_picks()`, written by `twin/bench.py` as
+    `policy_extra` (with the policy's own final pick scored on the truth) only when set.
+    A confirmation request carries its leader, because the twin learns each run's measured film and two runs of one
+    request don't match by value (the first child-2 rows matched 0 of 364).
+  - New `twin/report/rec/`: `rebuild.py`, `diagnose.py`, `replay.py`, `lrec_trace.py`, `run_rows.py`,
+    `summarize.py`, `screen.py`, `compare.py`, `child2.py`, `figures.py`, `cliff.py`, `model_probe.py`. New
+    `twin/tests/test_recrules.py` (8 tests).
+  - New `twin/report/out_rec/`: README (the report), diagnosis, rebuild, replay, screen, comparison (seeds 4 to 15,
+    fresh seeds 16 to 23, pooled) and child-2 tables, three figures, every row (`rows/`).
+  - Manifests re-stamped without regenerating, with spot checks in their commands: `twin/out/policies`,
+    `design/substrate/catalyst-module/twin-lots/out`, `twin/report/out_engine_fix`.
+  - ORC plan: re-cut at `c042be3` (commit `ae97246`, 131 m12 core-hours), then put back to main's version after the
+    follow-up (below). Kept: `stall_plan.py` text and `stall_standin.sbatch` writing capped full logs.
+    `twin/PROVISIONAL.md`: no card change.
+  - Follow-up (Sterling, 19:47 UTC): merged main (the code audit, PR 118); this branch's DEC-631 and DEC-632 clashed
+    with the twin economics' and became DEC-638 and DEC-639. Reviewed the audit's two patches (agree with both, not
+    applied: each changes committed twin rows). The plan's own command findings are fixed in `stall_plan.py` and
+    `stall_standin.sbatch` (R4, R5, R6, R8, R2 wording; outside the code tree), and B's `run_fix.py` docstring is
+    corrected, but the plan page wasn't regenerated (no re-cut). The steps left are listed in
+    `twin/report/out_rec/README.md` section 6. Section 5's child-2 rows are marked provisional (O2 changes all six, Q
+    the three at seed 2). Q on the stand-in, checked on the runner: 17 whole rows (13
+    a year, 4 half a year) with the patch applied logged no cold refit (smallest share 0.97 against the patch's 0.01),
+    and two patched/unpatched pairs match apart from `timing` (`twin/report/rec/q_standin_check.py`).
+  - Full data logs and decision logs: pre-release `rec-logs-2026-12-31` (not in git).
+- **Found:** no rule beats one factor at a time or closes any of the gap. Seeds 4 to 15: the rule (top-two
+  confirmation, 1 run in 8, corrected mean − 1 sd) 85.9 % against one factor at a time's 86.3 % (−0.8, −4.5 to +2.9)
+  and the fix's 87.1 %; fresh seeds 16 to 23: 88.2 % against 86.8 % (+1.1, −3.9 to +5.7); all 20: −0.0 (−3.0 to
+  +2.9) against one factor at a time, −0.2 (−2.5 to +2.2) against the fix, with 8.2 points between the best recipe
+  tested (95.9 %) and the recommended one. On the 16 kept rows the noise floor is 0.2 points on average; the best
+  recipe a rule could find was read once on every seed, sits at the preheat cliff (805 to 860 °C) on 14, and the sparse
+  GP predicts it 0.26 to 1.53 ln too low on 13, ranking it 879th to 7,654th. The same on the 8 fresh seeds (read once on all 8 with the fix,
+  at the preheat cliff on 7). Refitting the year-end model with 1,024 inducing points moves the pick +0.4 points
+  (the cliff recipe still ranks around 3,500th); a peak-weighted fit does worse. None of 14 rules that spend no runs
+  beats the default (the lower bound ties, −0.5, and changes the pick less). The local exact GP lost seed 0's peak
+  because the peak recipe left its candidates after day 154. Child 2, seeds 0 and 2: the rule's own pick 63.0 % and
+  70.8 %, equal to or 0.5 below the highest sparse-GP mean. The twin bench had never scored a policy's own pick; the
+  twin port first matched no repeat (fixed, tested).
+- **Checked:** `twin/tests/test_recrules.py` 8 passed (the measured-film test fails on the old code);
+  default paths unchanged: the twin's sparse arm makes the same 48 proposals and recommendation as c0fa957, and the
+  stand-in's `auto` row (half a year, seed 1) is identical at c0fa957 and at this branch apart from timing; the new
+  child-2 rows match the earlier fixed reruns field for field apart from one more model fit; the three re-stamped
+  manifests pass; seed 18's duplicated decision log lines removed and every `.npz` of it checked; both log bundles
+  checked with `zstd -t` and their sizes after upload.
+- **Decided (working):** the rule for confirmation (DEC-630), the default pick stays (DEC-638), the ORC plan left
+  as main's until the audit's fixes are in (DEC-639), the audit's patches reviewed but not applied (DEC-640); the kept rows serve as the base on seeds 4 to 15 (they and the rule's rows replay the same first 30
+  days); two near-diverged rebuilds (seeds 11 and 15) kept as hybrids, said so.
+- **Unsure / blocked:** `twin/tests/test_sparse_cholesky.py::test_failing_fit_completes[proposed_s1]` fails on this
+  Intel runner at c0fa957 too (its fixture factorizes here without the fix), so the stall study's test is
+  CPU-dependent. `check_all.py`: 102 pass, 8 skipped, 1 fail (`simulation/power-utilities/out`, stale on main too;
+  before the three manifests were re-stamped, 99 pass and 4 fail). Seeds 4 to 15 had confirmed the search fixes before;
+  8 fresh seeds were added. Two child-2 seeds can't separate a few points; ORC's 16 can. The twin has no full data
+  log yet, so rules can't be replayed on its rows. After merging main, the audit's tests give 15 expected failures and
+  1 failure: `test_sparse_arm_conditions_on_runs_in_flight` passes unexpectedly on this Intel runner, at main as well
+  (CPU-dependent, like the Cholesky case). `check_all.py` after the merge: the same 102 pass, 8 skipped, 1 fail.
+- **Next:** a model that can represent the preheat cliff (warped preheat, inducing points along the cliff, or a
+  kernel whose length scale changes across it), then the same comparison. A later run applies the audit's
+  two patches, reruns the six child-2 rows, re-cuts the plan with the fixed generator and removes the fixed tests'
+  markers (README section 6); then Sterling submits it from an approval-gated ORC session.
+- **Time:** agent about 6 h on the diagnosis, rules, runner rows, the twin port and the report; person hands-on 0 h.
+
 ## 2026-12-31: agent run, issue 72, why the growth cell's optimizer stalls on the stand-ins, and fixes tested ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/52866241466))
 
 - **Asked for:** Sterling, on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72): find

@@ -9,8 +9,13 @@ pre-release ``engine-search-decision-logs-2026-12-25``): the first BO decisions 
 fix's branch point (the switch to log EI, or the earlier switch the fix asks for), so every fix and the unchanged
 baseline (``base``) start the log-EI phase from the same state, and only that phase is simulated again. Arms that
 don't branch (``--scratch``: the old list, one factor at a time, random search) run from day 0 with
-``standin.run_arm``. With ``--declog -`` every fix runs from day 0 instead (the ORC plan, twin/orc/STALL_PLAN.md: on the
-logged campaign's CPU the replayed decisions are the logged ones, so both ways give the same rows there). Every row is
+``standin.run_arm``. With ``--declog -`` every fix runs from day 0 instead (the ORC plan, twin/orc/STALL_PLAN.md). On
+the logged campaign's CPU the replayed decisions are the logged ones, so both ways give the same rows there only for
+fixes without model options (``inducing``, ``refit_obs``, ``fit_subset``) or a local recommendation (``rec_local``).
+Run from day 0, those options act from the first BO decision instead of from the fix's branch point, so ``ind_top``,
+``s30_sweep_m_fit``, ``s30_sweep_rl`` and ``s30_sweep_rp_rlk`` are different treatments that way (code audit
+2026-12-31, finding B, docs/audits/code-2026-12-31/README.md; its ``standin-branch-by-day.patch`` predates this
+branch's standin.py and must be redone by hand). Every row is
 written as ``<variant>_y<years>_s<seed>.json``, and with ``CAMPAIGN_DECISION_LOG`` set its decisions go to
 ``standin_<variant>_y<years>_s<seed>/``.
 """
@@ -67,9 +72,41 @@ VARIANTS["s30_sweep_rp_rl"] = {**VARIANTS["s30_sweep_rp"], **VARIANTS["rec_local
 # ... with the last local recommendation kept among the candidates (s30_sweep_rl seed 0 found the peak, recommended
 # it from day 150 to 270, then lost it when it fell out of the 32 tallest readings); tuning seeds 0 and 2
 VARIANTS["s30_sweep_rp_rlk"] = {**VARIANTS["s30_sweep_rp"], "rec_local": dict(k=32, n=300, every=4, keep_last=True)}
+# issue 72, 2026-12-31 (second request): how the cell chooses its final recipe (twin/report/recrules.py,
+# twin/report/out_rec/). A share of each log-EI decision's runs repeats the leading recipes (``confirm``), and the
+# recommendation reads each recipe's own repeats (``rec``: the corrected posterior's mean minus 1 sd, noise variance
+# pooled from the repeats); the leader sweep follows that recommendation.
+REC = {"rec": "corr_lcb", "rec_opts": dict(kappa=1.0, sig2="pool")}
+CONF = dict(share=0.125, k=6, alloc="top2", sig2="pool", pool_by="ucb", kappa=1.0)
+VARIANTS["rp_c8_top2"] = {**VARIANTS["s30_sweep_rp"], **REC, "confirm": dict(CONF)}
+VARIANTS["rp_c8_kg"] = {**VARIANTS["s30_sweep_rp"], **REC, "confirm": dict(CONF, alloc="kg")}
+VARIANTS["rp_c16_top2"] = {**VARIANTS["s30_sweep_rp"], **REC, "confirm": dict(CONF, share=0.0625)}
+VARIANTS["rp_c25_top2"] = {**VARIANTS["s30_sweep_rp"], **REC, "confirm": dict(CONF, share=0.25)}
+VARIANTS["rp_rec"] = {**VARIANTS["s30_sweep_rp"], **REC}          # the rule alone (no runs spent), sweep following it
+# the same rule and confirmation runs for one factor at a time and random search, from day 30 of operation as the
+# cell's log-EI phase (``switch_days`` only gates the confirmation runs in those arms)
+VARIANTS["c8_top2_only"] = {"switch_days": 30.0, **REC, "confirm": dict(CONF)}
+VARIANTS["c8_kg_only"] = {"switch_days": 30.0, **REC, "confirm": dict(CONF, alloc="kg")}
+VARIANTS["c16_top2_only"] = {"switch_days": 30.0, **REC, "confirm": dict(CONF, share=0.0625)}
+VARIANTS["c25_top2_only"] = {"switch_days": 30.0, **REC, "confirm": dict(CONF, share=0.25)}
+# ... with the noise variance the sparse GP fitted (sig2="model") in place of the pooled within-recipe variance:
+# near the peak a reading's sd is 0.12 in ln(H + 1) (Monte Carlo through the lab, twin/report/rec/diagnose.py), the
+# model's noise matches it, and the pooled value (sd 0.22) is inflated by the noisier recipes far from the peak
+RECM = {"rec": "corr_lcb", "rec_opts": dict(kappa=1.0, sig2="model")}
+CONFM = dict(CONF, sig2="model")
+VARIANTS["rp_c8m_top2"] = {**VARIANTS["s30_sweep_rp"], **RECM, "confirm": dict(CONFM)}
+VARIANTS["rp_c8m16_top2"] = {**VARIANTS["s30_sweep_rp"], **RECM, "confirm": dict(CONFM, k=16)}
+# ... with the two tallest stripes of the last 22 sweep runs among the leaders (``watch``): the diagnosis
+# (twin/report/out_rec) found each seed's best recipe tested was a sweep level read once, ranked low by the model
+VARIANTS["rp_c8mw_top2"] = {**VARIANTS["s30_sweep_rp"], **RECM, "confirm": dict(CONFM, watch=2, watch_last=22)}
+VARIANTS["c8m_top2_only"] = {"switch_days": 30.0, **RECM, "confirm": dict(CONFM)}
+VARIANTS["c8m16_top2_only"] = {"switch_days": 30.0, **RECM, "confirm": dict(CONFM, k=16)}
 SCRATCH = {"list": "auto~list", "ofat": "auto_ofat", "random": "auto_random", "default": "auto"}
 # arms run from day 0 with a fix that is not about the search: one factor at a time with the local recommendation
 SCRATCH_FIX = {"ofat_rl": ("auto_ofat", "rec_local"), "random_rl": ("auto_random", "rec_local")}
+for _c in ("c8_top2", "c8_kg", "c16_top2", "c25_top2", "c8m_top2", "c8m16_top2"):
+    SCRATCH_FIX[f"ofat_{_c}"] = ("auto_ofat", f"{_c}_only")
+    SCRATCH_FIX[f"random_{_c}"] = ("auto_random", f"{_c}_only")
 
 
 def branch_k(declog: Path, seed: int, switch_days: float | None) -> int:

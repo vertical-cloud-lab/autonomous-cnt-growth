@@ -333,7 +333,7 @@ class Policy:
             why = inf.get("why", "")
             out.append(dict(recipe=[float(v) for v in x], fidelity="indent" if any(ind) else "insitu",
                             tag=why[:60], priority=inf.get("acq"), u=u, x=S.as_recipe(u), indent=ind, why=why,
-                            policy=self.name, decision=self.k))
+                            policy=self.name, decision=self.k, **({"cf": inf["cf"]} if "cf" in inf else {})))
         self.k += 1
         if windowed:
             out, self._plan = out[:n_ask], out[n_ask:]
@@ -1450,7 +1450,8 @@ class SparseArm(Policy):
     fit runs inside fork_rng (the engine seeds torch globally; the wrapper keeps that from leaking)."""
     family = "sparse"
 
-    def __init__(self, seed=0, name=None, kind="qnipv", fast=False, switch_runs=None, sweep=None, repel=None, **kw):
+    def __init__(self, seed=0, name=None, kind="qnipv", fast=False, switch_runs=None, sweep=None, repel=None,
+                 rec=None, rec_opts=None, confirm=None, **kw):
         super().__init__(seed, name, fast, **kw)
         self.kind = kind
         self.model = S.ENG.Model(self.seed, m=128 if fast else S.ENG.M_IND)
@@ -1465,6 +1466,25 @@ class SparseArm(Policy):
         self.switch_runs = None if switch_runs is None else int(switch_runs)   # None: the engine's switch, read when used
         self.sweep_cfg = dict(sweep) if sweep else None
         self._sweep, self._sw_credit, self._sw_out = None, 0.0, []
+        # issue 72, 2026-12-31 (the recommendation study, twin/report/out_rec): ``rec`` ("corr_lcb" or "corr", with
+        # ``rec_opts`` kappa and sig2) recommends from each recipe's own repeats (twin/report/recrules.py: the
+        # leftover variance conditioned on the recipe's readings), and the sweep follows that recommendation;
+        # ``confirm`` (a dict: ``share`` of each EI decision's runs, plus recrules.confirm_picks' options) repeats the
+        # runs of the leading recipes. A repeat is matched to its leader by request id: the request carries its
+        # leader (``cf``), and the run repeats the leader run's requested design. Recipes can't be matched by value,
+        # because the policy learns each run's film as the metrology station measured it (surrogates.entry), which
+        # differs between two runs of the same lot. Both off by default.
+        self.rec_rule = rec
+        self.rec_opts = dict(rec_opts or {})
+        self.conf_cfg = dict(confirm) if confirm else None
+        self._cf_credit = 0.0
+        self._cf_req = {}          # req_id -> (leader stripe, position) of a confirmation run in flight
+        self._cf_grp = {}          # stripe index -> leader stripe (a confirmation run's repeat)
+        self._scan_n, self._stripe_run = 0, []     # history entries scanned; per stripe (run design, position)
+        self._stripe_req = []                      # per stripe, its run's requested design (None if unknown)
+        self._sw_req, self._sw_stripes = set(), []   # sweep requests in flight; stripes of sweep runs (``watch``)
+        self.n_confirm, self.n_confirm_matched = 0, 0
+        self._cf_rng = np.random.default_rng(90_000 + self.seed)
 
     def _update(self):
         with torch.random.fork_rng():
@@ -1473,11 +1493,140 @@ class SparseArm(Policy):
 
     def recommend(self, history):
         self.data.sync(history)
+        self._scan_repeats(history)
         if len(self.data.get("Uend")) < 2 * S.N_STRIPES:
             return super().recommend(history)
         self._update()
+        if self.rec_rule:
+            return self.data.get("Uend")[self._rec_index()]
         mu = self.model.mean_end()
         return self.data.get("Uend")[int(torch.argmax(mu))]
+
+    # the recommendation study's rule and confirmation runs (off unless ``rec`` or ``confirm`` is set)
+    CONF_WHY = "confirmation: a repeat of a leading recipe's run"
+
+    def _note_history(self, history, budget=None):
+        self._scan_repeats(history)
+        super()._note_history(history, budget)
+
+    def row_extra(self):
+        """What the bench keeps in the row (twin/bench.py ``policy_extra``): the confirmation runs asked for and
+        matched to their leaders, and the recommendation rule; None when neither option is on."""
+        if not (self.rec_rule or self.conf_cfg):
+            return None
+        return dict(rec=self.rec_rule, rec_opts=self.rec_opts, confirm=self.conf_cfg, n_confirm=int(self.n_confirm),
+                    n_confirm_matched=int(self.n_confirm_matched), n_repeat_groups=int(len(set(self._cf_grp.values()))))
+
+    def final_picks(self, history):
+        """The rule's pick and the highest-mean pick from the whole history, for the bench to score on the truth
+        (twin/bench.py ``policy_extra["final"]``; asked only when ``rec`` or ``confirm`` is set). The model is updated
+        on the last results as ``recommend`` does; the run is over, so nothing proposed changes."""
+        self.data.sync(history)
+        self._scan_repeats(history)
+        U = self.data.get("Uend")
+        if len(U) < 2 * S.N_STRIPES:
+            return None
+        self._update()
+        j_def = int(torch.argmax(self.model.mean_end()))
+        j_rec = self._rec_index() if self.rec_rule else j_def
+        inv, counts, _ = self._groups()
+        return dict(rule=self.rec_rule or "highest mean", n_stripes=int(len(U)), j_rec=int(j_rec), j_def=int(j_def),
+                    rec_reads=int(counts[inv[j_rec]]), def_reads=int(counts[inv[j_def]]),
+                    rec_u=[float(v) for v in U[j_rec]], def_u=[float(v) for v in U[j_def]])
+
+    def _scan_repeats(self, history):
+        """Follow surrogates.Data.sync's stripes (same entries, same order) to know each stripe's run and position,
+        and mark the stripe of each confirmation run that repeats its leader."""
+        if not (self.rec_rule or self.conf_cfg):
+            return
+        for e in history[self._scan_n:]:
+            u, rec = S.entry(e)
+            rid, u_req = None, None
+            if isinstance(e, dict):
+                rid = e.get("req_id")
+                if isinstance(e.get("request"), dict):
+                    rid = e["request"].get("req_id") if rid is None else rid
+                    u_req = e["request"].get("u")
+                elif e.get("u") is not None:
+                    u_req = e["u"]
+            lead = self._cf_req.pop(rid, None) if rid is not None else None
+            is_sw = rid is not None and rid in self._sw_req
+            self._sw_req.discard(rid)
+            if rec is None:
+                continue
+            H = np.asarray(rec["H_obs"], float)
+            last = len(np.asarray(rec["t_read"], float)) - 1
+            for s_ in range(S.N_STRIPES):
+                if np.isfinite(H[s_, last]):
+                    if lead is not None and s_ == lead[1]:
+                        self._cf_grp[len(self._stripe_run)] = lead[0]
+                        self.n_confirm_matched += 1
+                    if is_sw:
+                        self._sw_stripes.append(len(self._stripe_run))
+                    self._stripe_run.append((None if u is None else np.asarray(u, float), s_))
+                    self._stripe_req.append(None if u_req is None else np.asarray(u_req, float))
+        self._scan_n = len(history)
+        if len(self._stripe_run) != len(self.data.get("Uend")):
+            raise RuntimeError(f"repeat tracking out of step: {len(self._stripe_run)} stripes, "
+                               f"{len(self.data.get('Uend'))} in the data")
+
+    def _groups(self):
+        """Repeat groups for recrules: identical recipes (to 1e-6), joined with each confirmation run's repeat."""
+        RR = _recrules()
+        Ue = self.data.get("Uend")
+        inv, _, _ = RR.groups(Ue, decimals=6)
+        lab = inv.copy()
+        for j, lead in self._cf_grp.items():
+            lab[j] = lab[lead]
+        _, inv = np.unique(lab, return_inverse=True)
+        inv = inv.reshape(-1)
+        counts = np.bincount(inv)
+        first = np.full(len(counts), len(inv), int)
+        np.minimum.at(first, inv, np.arange(len(inv)))
+        return inv, counts, first
+
+    def _rec_index(self):
+        RR = _recrules()
+        j, _ = RR.recommend(self.rec_rule, self.model, self.data.get("Uend"), self.data.get("yend"), self.rec_opts,
+                            grp=self._groups())
+        return int(j)
+
+    def _watch(self):
+        """The ``watch`` tallest stripes of the last ``watch_last`` sweep runs (as the stand-in's confirmation runs)."""
+        w = int(self.conf_cfg.get("watch", 0))
+        if not w or not self._sw_stripes:
+            return None
+        idx = np.array(self._sw_stripes[-3 * int(self.conf_cfg.get("watch_last", 22)):], int)
+        y = self.data.get("yend")[idx]
+        return idx[np.argsort(-y, kind="stable")[:w]].tolist()
+
+    def _confirm_runs(self, n_cf):
+        RR = _recrules()
+        cfg = {k: v for k, v in self.conf_cfg.items() if k not in ("share", "watch", "watch_last")}
+        _, leads, _ = RR.confirm_picks(self.model, self.data.get("Uend"), self.data.get("yend"), n_cf, self._cf_rng,
+                                       grp=self._groups(), extra=self._watch(), **cfg)
+        U, cf = [], []
+        for j in leads:
+            u, pos = self._stripe_run[j]
+            if self._stripe_req[j] is not None:   # the design the leader's run was asked for (its lot's film)
+                u = self._stripe_req[j]
+            U.append(u)
+            cf.append((int(j), int(pos)))
+        self.n_confirm += len(U)
+        return np.array(U, float).reshape(-1, D), cf
+
+    SWEEP_WHY = "one factor at a time around the leader (sweep beside EI)"
+
+    def _issue(self, out, t_now=None):
+        res = super()._issue(out, t_now)
+        if self.conf_cfg:
+            for r in res:
+                why = str(r.get("why", ""))
+                if why.startswith(self.CONF_WHY) and "req_id" in r and r.get("cf") is not None:
+                    self._cf_req[r["req_id"]] = tuple(r["cf"])
+                elif why.startswith(self.SWEEP_WHY) and "req_id" in r and self.conf_cfg.get("watch"):
+                    self._sw_req.add(r["req_id"])
+        return res
 
     def _propose(self, n):
         if self.data.n_runs < 7 and len(self.data.get("yend")) < 2 * S.N_STRIPES:
@@ -1539,16 +1688,27 @@ class SparseArm(Policy):
         self._sw_credit += share * n
         n_sw = min(n, int(self._sw_credit))
         self._sw_credit -= n_sw
+        n_cf = 0
+        if self.conf_cfg:
+            self._cf_credit += float(self.conf_cfg.get("share", 0.125)) * n
+            n_cf = min(n - n_sw, int(self._cf_credit))
+            self._cf_credit -= n_cf
         parts, info = [], []
-        if n - n_sw > 0:
-            U, inf = self._propose_kind("ei", n - n_sw)
+        if n - n_sw - n_cf > 0:
+            U, inf = self._propose_kind("ei", n - n_sw - n_cf)
             parts.append(np.asarray(U, float)), info.extend(inf)
+        if n_cf:
+            Uc, cf = self._confirm_runs(n_cf)
+            parts.append(Uc), info.extend(dict(i_, cf=c_) for i_, c_ in zip(_info(len(Uc), self.CONF_WHY), cf))
         if n_sw:
-            mu = self.model.mean_end()
-            leader = self.data.get("Uend")[int(torch.argmax(mu))]
+            if self.rec_rule:            # the sweep follows the rule's leader
+                leader = self.data.get("Uend")[self._rec_index()]
+            else:
+                mu = self.model.mean_end()
+                leader = self.data.get("Uend")[int(torch.argmax(mu))]
             Us = self.snap(self.in_box(self._sweep.take(n_sw, leader)))
             self._sw_out.extend(list(Us))
-            parts.append(Us), info.extend(_info(n_sw, "one factor at a time around the leader (sweep beside EI)"))
+            parts.append(Us), info.extend(_info(n_sw, self.SWEEP_WHY))
         return np.vstack(parts), info
 
     def _search_sparse(self, kind, Uc, n, best):
@@ -1569,6 +1729,22 @@ class SparseArm(Policy):
             picks.append(u), vals.append(val), recs.append(rec), v_raws.append(v_raw)
         self._record_search(kind, Uc, v_raws, recs, picks)
         return np.array(picks), _info(len(picks), f"campaign engine {kind} (sparse GP, optimized)", np.array(vals))
+
+
+def _recrules():
+    """twin/report/recrules.py (the recommendation study's rules), loaded once by path (twin/report is not a
+    package)."""
+    import importlib.util
+    import sys
+    from pathlib import Path
+    m = sys.modules.get("recrules")
+    if m is None:
+        path = Path(__file__).resolve().parent / "report" / "recrules.py"
+        spec = importlib.util.spec_from_file_location("recrules", path)
+        m = importlib.util.module_from_spec(spec)
+        sys.modules["recrules"] = m
+        spec.loader.exec_module(m)
+    return m
 
 
 # ------------------------------------------------------------------ the arms
@@ -1616,6 +1792,19 @@ STALL_TAGS = {"rp": dict(repel=0.1), "s30": dict(switch_runs=440), "s30rp": dict
               "s30sweeprp": dict(switch_runs=440, repel=0.1, sweep=dict(share=0.25, levels=11, span=0.25, shrink=0.6,
                                                                          center="leader", first="full"))}
 MODE_TAGS.update(STALL_TAGS)
+# The recommendation study's rule and confirmation runs on top of "s30sweeprp" (issue 72, 2026-12-31;
+# twin/report/out_rec): "c8m" recommends the corrected posterior's mean minus 1 sd with the model's noise and spends
+# 12.5 % of each EI decision's runs repeating the 6 leading recipes (top-two Thompson sampling); "c8m16" picks among
+# 16 leaders; "c8" uses the pooled within-recipe variance; "c8mw" adds the two tallest stripes of the last 22 sweep
+# runs to the leaders. Same seeds and streams as the arm.
+_REC_TAG = dict(rec="corr_lcb", rec_opts=dict(kappa=1.0, sig2="model"))
+_CONF_TAG = dict(share=0.125, k=6, alloc="top2", sig2="model", pool_by="ucb", kappa=1.0)
+REC_TAGS = {"s30sweeprpc8m": dict(STALL_TAGS["s30sweeprp"], **_REC_TAG, confirm=dict(_CONF_TAG)),
+            "s30sweeprpc8m16": dict(STALL_TAGS["s30sweeprp"], **_REC_TAG, confirm=dict(_CONF_TAG, k=16)),
+            "s30sweeprpc8": dict(STALL_TAGS["s30sweeprp"], rec="corr_lcb", rec_opts=dict(kappa=1.0, sig2="pool"),
+                                 confirm=dict(_CONF_TAG, sig2="pool")),
+            "s30sweeprpc8mw": dict(STALL_TAGS["s30sweeprp"], **_REC_TAG, confirm=dict(_CONF_TAG, watch=2, watch_last=22))}
+MODE_TAGS.update(REC_TAGS)
 
 
 def split_tag(name):

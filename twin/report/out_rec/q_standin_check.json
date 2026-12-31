@@ -1,0 +1,204 @@
+{
+ "what": "Stand-in rows run with the code audit's engine-cold-refit-after-collapse.patch (worktree q) and without it (worktree base), same commit; a 'cold' entry would mean the patch changed the row",
+ "rows": [
+  {
+   "worktree": "base",
+   "row": "auto_random_y1.0_s0",
+   "n_runs": 4464,
+   "n_decisions": 192,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "7b597598606762e7fb77106e09c7f1724b9773a6d8d3ba4738f7c72b160e7565"
+  },
+  {
+   "worktree": "base",
+   "row": "s30_sweep_rp_y0.5_s0",
+   "n_runs": 1248,
+   "n_decisions": 123,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "f421f4834fd8fba3c1d3f02b2e79f5a3ec4a2d94d703ca6f4adf3e08a3923c83"
+  },
+  {
+   "worktree": "q",
+   "row": "auto_ofat_y1.0_s0",
+   "n_runs": 3208,
+   "n_decisions": 338,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "7e264f2d013e2898e58d134cf5ba86235537dadf4cab4e6cae845923c7a04e18"
+  },
+  {
+   "worktree": "q",
+   "row": "auto_ofat_y1.0_s1",
+   "n_runs": 3056,
+   "n_decisions": 319,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "c437029e96d652cfb692137fad284675e1002c2e9210acc6a6f7160e856f4490"
+  },
+  {
+   "worktree": "q",
+   "row": "auto_random_y1.0_s0",
+   "n_runs": 4464,
+   "n_decisions": 192,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "3abf2f02d1bc62e9c0fcb64f3907b1e9399e960e57b0f1ba00939e37aacde059"
+  },
+  {
+   "worktree": "q",
+   "row": "auto_random_y1.0_s1",
+   "n_runs": 4240,
+   "n_decisions": 190,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "ab20ff4b3935cb397e04e03964eacb126728215dce6658508505fedcb20122ad"
+  },
+  {
+   "worktree": "q",
+   "row": "auto_random_y1.0_s2",
+   "n_runs": 4352,
+   "n_decisions": 191,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "6016265e9042494a343b88f4a493da368cc556a940dc03cb2ccb335df96a811b"
+  },
+  {
+   "worktree": "q",
+   "row": "auto_random_y1.0_s3",
+   "n_runs": 4576,
+   "n_decisions": 193,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "6f7b199533d7d84e01bfa4540f27a25a117a4983f4bcb2d9b21cbe1517f265e0"
+  },
+  {
+   "worktree": "q",
+   "row": "auto_y0.5_s1",
+   "n_runs": 1280,
+   "n_decisions": 125,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "eac09034fa2dc02b73bb165175615bbd0be2e019c477615b3572ede399badcb3"
+  },
+  {
+   "worktree": "q",
+   "row": "auto_y1.0_s2",
+   "n_runs": 3568,
+   "n_decisions": 184,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "83c27675b7ca281a7938e47b9c74070aeedf633db007678a288dca835f408b67"
+  },
+  {
+   "worktree": "q",
+   "row": "rp_c8_top2_y0.5_s2",
+   "n_runs": 1088,
+   "n_decisions": 113,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "6f808aca66f06897877e9df0a86015b5c7a808ad539c1a02ca00e1902f28edec"
+  },
+  {
+   "worktree": "q",
+   "row": "rp_c8_top2_y1.0_s1",
+   "n_runs": 3008,
+   "n_decisions": 179,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "0a9a5c4136f3292d38d7cc051986a884ec64e30c300003aac20e057c0fad5144"
+  },
+  {
+   "worktree": "q",
+   "row": "rp_c8_top2_y1.0_s4",
+   "n_runs": 2896,
+   "n_decisions": 178,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "1e52eaba6d10754a1aa4d0d0249bc09a659c7ecf164748c80a21921b0f7f0143"
+  },
+  {
+   "worktree": "q",
+   "row": "rp_c8_top2_y1.0_s6",
+   "n_runs": 3008,
+   "n_decisions": 179,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "c08dcf1ddc72ad8380941dcf7cb15170b1124e40029cbe3974027e8b1b16aff9"
+  },
+  {
+   "worktree": "q",
+   "row": "s30_sweep_rp_y0.5_s0",
+   "n_runs": 1248,
+   "n_decisions": 123,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "fffc1d9177118e2e96f9b888ed5c7b6ad5e0c908fc63f957824b6340e65470c3"
+  },
+  {
+   "worktree": "q",
+   "row": "s30_sweep_rp_y0.5_s3",
+   "n_runs": 1248,
+   "n_decisions": 123,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "a2941d1c2fb3ee05ff72644b366da374d14523f53d352ce7658763a204cceea3"
+  },
+  {
+   "worktree": "q",
+   "row": "s30_sweep_rp_y1.0_s0",
+   "n_runs": 3120,
+   "n_decisions": 180,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "7a33a8f97c69969eac46b6b41355d1d509c95ff9437f22828bb3ab30874d5b40"
+  },
+  {
+   "worktree": "q",
+   "row": "s30_sweep_rp_y1.0_s3",
+   "n_runs": 3232,
+   "n_decisions": 181,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "499227044a2145fa6fa0703d029576c7bd9c7afb4be649b4ef4dff406dd86054"
+  },
+  {
+   "worktree": "q",
+   "row": "s30_sweep_rp_y1.0_s5",
+   "n_runs": 2784,
+   "n_decisions": 177,
+   "cold": [],
+   "fix_log": [],
+   "sha256": "acac4d1d857c3b66d9e4b99a7c0e3038ffb1bf2141bc8a26884d9d4828828c09"
+  }
+ ],
+ "pairs": [
+  {
+   "row": "auto_random_y1.0_s0",
+   "keys": 29,
+   "differ": [
+    "timing"
+   ]
+  },
+  {
+   "row": "s30_sweep_rp_y0.5_s0",
+   "keys": 43,
+   "differ": [
+    "timing"
+   ]
+  }
+ ],
+ "patched_rows": 17,
+ "patched_rows_with_cold": 0,
+ "shares": {
+  "row": "s30_sweep_rp_y1.0_s3",
+  "env": "Q_SHARES=1",
+  "refits_checked": 9,
+  "min": 0.9745,
+  "median": 0.9949,
+  "acts_under": 0.01
+ },
+ "commit": "3f36a1f (scratch worktrees: q with docs/audits/code-2026-12-31/patches/engine-cold-refit-after-collapse.patch applied, base without)",
+ "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+}

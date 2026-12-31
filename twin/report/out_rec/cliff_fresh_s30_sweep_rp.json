@@ -1,0 +1,191 @@
+{
+ "summary": {
+  "n": 8,
+  "n_preheat_cliff_above": 7,
+  "T_p_C": [
+   772.3,
+   876.1
+  ],
+  "half_height_within_C": [
+   68.2,
+   107.2
+  ]
+ },
+ "seeds": [
+  {
+   "seed": 16,
+   "ceiling_frac": 0.95754,
+   "model_minus_expected": -0.759,
+   "nearest_cliff_input": "T_p",
+   "direction": 1,
+   "half_height_within_unit": 0.1,
+   "u": [
+    0.9357,
+    0.7305,
+    1.0,
+    0.9377,
+    0.718,
+    0.2111,
+    0.87,
+    0.264,
+    0.8,
+    1.0
+   ],
+   "T_p_C": 805.0,
+   "half_height_within_C": 97.5
+  },
+  {
+   "seed": 17,
+   "ceiling_frac": 0.97165,
+   "model_minus_expected": -0.095,
+   "nearest_cliff_input": "T_p",
+   "direction": 1,
+   "half_height_within_unit": 0.11,
+   "u": [
+    1.0,
+    0.7478,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.9361,
+    1.0,
+    0.8729,
+    1.0
+   ],
+   "T_p_C": 876.1,
+   "half_height_within_C": 107.2
+  },
+  {
+   "seed": 18,
+   "ceiling_frac": 0.96209,
+   "model_minus_expected": -0.503,
+   "nearest_cliff_input": "T_p",
+   "direction": 1,
+   "half_height_within_unit": 0.07,
+   "u": [
+    0.971,
+    0.7406,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9423,
+    0.0,
+    0.8,
+    1.0
+   ],
+   "T_p_C": 805.0,
+   "half_height_within_C": 68.2
+  },
+  {
+   "seed": 19,
+   "ceiling_frac": 0.92704,
+   "model_minus_expected": -0.922,
+   "nearest_cliff_input": "T_p",
+   "direction": 1,
+   "half_height_within_unit": 0.07,
+   "u": [
+    0.9025,
+    0.6859,
+    1.0,
+    1.0,
+    0.8473,
+    1.0,
+    0.9326,
+    0.0,
+    0.8,
+    1.0
+   ],
+   "T_p_C": 805.0,
+   "half_height_within_C": 68.2
+  },
+  {
+   "seed": 20,
+   "ceiling_frac": 0.96795,
+   "model_minus_expected": -0.49,
+   "nearest_cliff_input": "T_p",
+   "direction": 1,
+   "half_height_within_unit": 0.07,
+   "u": [
+    0.99,
+    0.7573,
+    1.0,
+    0.9942,
+    0.7936,
+    0.845,
+    0.9252,
+    0.0,
+    0.8,
+    1.0
+   ],
+   "T_p_C": 805.0,
+   "half_height_within_C": 68.2
+  },
+  {
+   "seed": 21,
+   "ceiling_frac": 0.87393,
+   "model_minus_expected": -0.095,
+   "nearest_cliff_input": "water",
+   "direction": -1,
+   "half_height_within_unit": 0.195,
+   "u": [
+    1.0,
+    0.7331,
+    0.7803,
+    1.0,
+    0.9,
+    1.0,
+    0.9189,
+    0.7615,
+    0.0173,
+    1.0
+   ],
+   "T_p_C": 41.8
+  },
+  {
+   "seed": 22,
+   "ceiling_frac": 0.96363,
+   "model_minus_expected": -0.018,
+   "nearest_cliff_input": "T_p",
+   "direction": 1,
+   "half_height_within_unit": 0.105,
+   "u": [
+    1.0,
+    0.7624,
+    1.0,
+    1.0,
+    1.0,
+    0.6161,
+    0.9124,
+    0.0,
+    0.7665,
+    0.9915
+   ],
+   "T_p_C": 772.3,
+   "half_height_within_C": 102.4
+  },
+  {
+   "seed": 23,
+   "ceiling_frac": 0.97233,
+   "model_minus_expected": -0.84,
+   "nearest_cliff_input": "T_p",
+   "direction": 1,
+   "half_height_within_unit": 0.07,
+   "u": [
+    0.9263,
+    0.7294,
+    0.7734,
+    1.0,
+    1.0,
+    0.4981,
+    0.9222,
+    0.0,
+    0.8,
+    1.0
+   ],
+   "T_p_C": 805.0,
+   "half_height_within_C": 68.2
+  }
+ ]
+}
