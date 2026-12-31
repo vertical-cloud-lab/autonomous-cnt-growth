@@ -178,7 +178,14 @@ def main():
                                      **agg([m.simulate(t, n, 15.0, 14.0, s) for s in range(20)])))
 
     vol = math.pi * 1.65 ** 2 * 0.1 * 0.2             # cm3: 1.3 in. x 1 mm target, 20 % used (assumption)
-    life = vol / (math.pi * (THROW_MM / 10) ** 2 * 1e-7 * 3)   # 1 nm films, cosine source, 3x overhead
+    # runs on one target, one coupon a batch: pre-sputtering wears the target as deposition does, at the same power
+    per_nm = math.pi * (THROW_MM / 10) ** 2 * 1e-7    # cm3 of iron sputtered per nm on the coupon (cosine source)
+    runs = {}
+    for film, (ang, watts) in FILMS.items():
+        dep = ang / (RATE_200W * watts / 200) / 60
+        for mm in (1.0, 2.54):
+            for pre in (PRESPUTTER, 0.5):
+                runs[f"{film}, {mm:g} mm target, {pre:g} min pre-sputter"] = vol * mm / (ang / 10 * (1 + pre / dep) * per_nm)
     ar_sccm = 2e-3 * 260 / 760 * 1000 * 60            # 2 mTorr at the turbo's 260 l/s
     corner = math.hypot(6.5, 6.5)
     falloff = 1 - (1 + (corner / THROW_MM) ** 2) ** -2
@@ -188,7 +195,7 @@ def main():
         v = [shape(math.hypot(x + off, y)) for x in (-6.5, 0, 6.5) for y in (-6.5, 0, 6.5)]
         spread[f"{off:g}"] = 100 * (max(v) - min(v)) / max(v)
     late = {k: RATE_200W * w / 200 / 10 for k, (_, w) in FILMS.items()}
-    geo = dict(spread_pct_by_offset_mm=spread, nm_per_s_of_shutter_delay=late, rate_A_s_20W=RATE_200W * 0.1, target_life_1nm_exposures=life, argon_sccm_upper=ar_sccm,
+    geo = dict(spread_pct_by_offset_mm=spread, nm_per_s_of_shutter_delay=late, rate_A_s_20W=RATE_200W * 0.1, runs_per_target=runs, argon_sccm_upper=ar_sccm,
                corner_falloff_pct=100 * falloff, mask_blur_um_at_0p1mm_gap=0.1 * 20 / THROW_MM * 1000)
     res = dict(tube_min=tube, dry_loading_usd=dry, dry_loading_min=dry_min, c20_left_out_usd=[float(c20["unit_low_usd"]), float(c20["unit_high_usd"])],
                ebeam_usd=eb, sputter_usd=tot, saving_usd=saves, request_with_hot_wall=req,

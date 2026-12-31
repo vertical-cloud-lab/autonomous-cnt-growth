@@ -61,8 +61,21 @@ the 24 mm opening. The crystal monitor sets the dose. The ellipsometer reads the
 (section 4).
 
 **Geometry (estimates):** 0.75 % fall-off at the corner of the 13 mm window (limit 1 %), ignoring gas scattering. About
-0.09 A/s at 20 W, scaled from the MAK manual's copper rate and iron's relative rate. One target lasts roughly 800
-exposures of 1 nm if 20 % of it is used.
+0.09 A/s at 20 W, scaled from the MAK manual's copper rate and iron's relative rate.
+
+**Target changes (estimates, if 20 % of the target is used):** rare at a few runs a day, but not if the tube runs nonstop, because this gun's
+target is small and thin.
+
+| 4 nm of iron a run | Runs on one target | At 40 runs a day | At 4 runs a day |
+|---|---|---|---|
+| 1 mm target, 3 min of cleaning before every run | 290 | 7 days | 10 weeks |
+| 2.54 mm target, the thickest the gun allows for iron | 740 | 18 days | 6 months |
+| 2.54 mm target, cleaning cut to 0.5 min | 1,300 | 32 days | 11 months |
+
+At 8 nm a target lasts about half as many runs, and at 1 nm three times as many with the 3 min cleaning. A change means venting the process chamber, and
+that stop is not in the simulated runs a day. The four targets in the parts list cover about 1,200 runs at 4 nm, enough for the first
+year at several runs a day. **Preference:** the thickest target that still gives a stable plasma, and short cleaning between back-to-back runs. The
+vendor draft asks how thick that is. A larger gun would also last longer.
 
 **Rate control:** deposition is slow enough to stop on a measurement. The crystal monitor watches the rate, the
 ellipsometer reads the iron on the plain twin or a blanket coupon as it grows (section 5), and the shutter closes at the target. A shutter that

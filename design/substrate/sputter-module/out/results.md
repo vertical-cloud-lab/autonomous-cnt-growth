@@ -63,7 +63,7 @@ Parts $104,836 to $145,986, against $136,724 to $181,374 for the e-beam module (
 - spread_pct_by_offset_mm: 0: 0.75, 3: 1.1, 5: 1.5
 - nm_per_s_of_shutter_delay: 1 nm Fe at 20 W: 0.0095, 4 nm Fe at 50 W: 0.024, 8 nm Fe at 100 W: 0.047
 - rate_A_s_20W: 0.0949
-- target_life_1nm_exposures: 807
+- runs_per_target: 1 nm Fe at 20 W, 1 mm target, 3 min pre-sputter: 8.9e+02, 1 nm Fe at 20 W, 1 mm target, 0.5 min pre-sputter: 1.9e+03, 1 nm Fe at 20 W, 2.54 mm target, 3 min pre-sputter: 2.3e+03, 1 nm Fe at 20 W, 2.54 mm target, 0.5 min pre-sputter: 4.8e+03, 4 nm Fe at 50 W, 1 mm target, 3 min pre-sputter: 2.9e+02, 4 nm Fe at 50 W, 1 mm target, 0.5 min pre-sputter: 5.1e+02, 4 nm Fe at 50 W, 2.54 mm target, 3 min pre-sputter: 7.4e+02, 4 nm Fe at 50 W, 2.54 mm target, 0.5 min pre-sputter: 1.3e+03, 8 nm Fe at 100 W, 1 mm target, 3 min pre-sputter: 1.5e+02, 8 nm Fe at 100 W, 1 mm target, 0.5 min pre-sputter: 2.6e+02, 8 nm Fe at 100 W, 2.54 mm target, 3 min pre-sputter: 3.7e+02, 8 nm Fe at 100 W, 2.54 mm target, 0.5 min pre-sputter: 6.5e+02
 - argon_sccm_upper: 41.1
 - corner_falloff_pct: 0.747
 - mask_blur_um_at_0p1mm_gap: 13.3
