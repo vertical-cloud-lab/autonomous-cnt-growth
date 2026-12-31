@@ -2087,7 +2087,7 @@
 - id: REQ-205
   statement: >-
     Measure the Fe by ellipsometry inside the deposition chamber, before it is exposed to air, on every blanket coupon and,
-    for patterned coupons, on a plain witness in the same batch (REQ-206), with any
+    for patterned samples, on the plain twin coated in the same exposure (REQ-206), with the
     Al2O3 measured at the same spot just before the Fe, for Fe of 0.5 to 10 nm: Fe repeatable to 0.02 nm (1 sigma) and within 0.1 nm or
     10 % of an independent method (whichever is larger), in 1 minute or less added per coupon.
   traces_to: [SQ-02, SQ-04, SQ-08, SQ-72]
@@ -2107,19 +2107,19 @@
 
 - id: REQ-206
   statement: >-
-    Take simple coupons, one lithographic pattern each (3 to 10 um walls, 5 to 200 um openings) with no features added for
-    measurement; deposit Fe that varies by 2 % or less across the 13 mm window; and keep the Fe on the coupon within 2 % of the Fe
-    read on the plain witness coated just before it.
+    Take pairs of 7 x 15 mm pieces side by side, split along the gas flow: a sample with one lithographic pattern (3 to 10 um
+    walls, 5 to 200 um openings) and a plain twin, neither with features added for measurement; deposit Fe that varies by 2 % or less across the 13 mm window; and keep the sample's average Fe within 1 %
+    of the Fe read on its twin.
   traces_to: [SQ-02, SQ-04, SQ-08, SQ-72]
   enabling: null
   subsystem: substrate
   source: >-
     Rob: patterned, partly infiltrated forests for optics and chromatography are the main interest and need reproducible
-    geometry and pore structure; many samples are needed, so each must be simple (2026-12-30). Numbers agent-proposed, from the group's published feature sizes
+    geometry and pore structure; many samples are needed, so each must be simple; twins are fine (2026-12-30). Numbers agent-proposed, from the group's published feature sizes
     (design/substrate/sputter-module/README.md section 4)
   standard: null
   verification: test
-  verified_by: "POC-204; at commissioning, a five-point Fe map of a blanket coupon, and witness, blanket coupon, witness runs, 10 times"
+  verified_by: "POC-204; at commissioning, a five-point Fe map of a blanket coupon, and 10 pairs of plain twins measured on both sides"
   result: null
   result_note: null
   evidence: "design/substrate/sputter-module/out/patterned.md"

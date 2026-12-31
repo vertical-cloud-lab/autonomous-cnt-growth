@@ -59,7 +59,7 @@ NEW = [  # id, item, spec, unit, vendor, pn, link, low, high, basis, note
      500, 1200, "estimate", "Shares the growth module's argon cylinder if the plan allows"),
     ("SP09", "Shutter paddle and chimney shield", "304, on SB23's 90 degree drive", "EA", "", "", "", 300, 600,
      "estimate", "Shop-made"),
-    ("SP10", "Border masks for face-up coupons, set of 24", "304 or 6061 ring, 13 mm window, sits on the growth carrier",
+    ("SP10", "Border masks for face-up coupons, set of 24", "0.25 mm sheet on a stiff ring; two 6 x 13 mm openings with a 2 mm strip over the twins' gap, or one 13 mm window",
      "set", "", "", "", 500, 1200, "estimate", "Shop-made; keeps iron off the carrier and coupon edge"),
     ("SP11", "Pre-patterned alumina wafers, 100 mm, set of 10, with photomasks",
      "native oxide only, 50 nm sputtered Al2O3, blanket or lithographic pattern, 21 coupons of 15 mm a wafer", "set of 10", "", "", "",
@@ -89,7 +89,7 @@ PUMP = {"fast load lock": 3.0, "slow load lock": 12.0}   # 12 is the e-beam modu
 
 def batch(n_coupons, film, pump):
     ang, watts = FILMS[film]
-    n = n_coupons + 1                                 # one bare witness for thickness
+    n = n_coupons                                     # no witness: the iron is read on the plain twin (README section 4)
     dep = ang / (RATE_200W * watts / 200) / 60
     fixed = ROUGH + PUMP[pump] + TRAY + ARGON + PRESPUTTER + VENT
     return dict(dep_min=dep, fixed=fixed, per_carrier=dep + STEP_S / 60,
@@ -164,6 +164,7 @@ def main():
                 b = batch(n, film, pump)
                 times.append(dict(film=film, pump=pump, coupons=n, **b, per_coupon=b["total"] / n))
     m.ROBOT_PER_CARRIER = ROBOT_MIN
+    m.WITNESSES = 0                                   # the iron is read on the plain twin
     sims = []
     for speed, t in tube.items():
         sims.append(dict(speed=speed, case="cleanroom stock", film="", pump="", coupons=None,
@@ -198,7 +199,7 @@ def main():
          f"(${saves[0]:,.0f} to ${saves[1]:,.0f} less). Request with the hot-wall tube, dry loading "
          f"(${dry[0]:,.0f} to ${dry[1]:,.0f}) and no in-situ balance (C20) ${req[0]:,.0f} to "
          f"${req[1]:,.0f} (${req[1] - 1.4e6:,.0f} over $1.4M at the high end; placeholder personnel rates).", "",
-         "## Batch time (one witness in every batch)", "",
+         "## Batch time (a coupon is one carrier: a patterned sample and its plain twin, or one blanket square)", "",
          "| Film | Load lock | Coupons | Iron per coupon (min) | Batch, door to door (min) | Per coupon (min) |",
          "|---|---|---|---|---|---|"]
     L += [f"| {t['film']} | {t['pump']} | {t['coupons']} | {t['dep_min']:.1f} | {t['total']:.1f} | "

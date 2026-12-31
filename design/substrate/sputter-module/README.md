@@ -8,15 +8,15 @@ e-beam design, its CAD and the instrument BOM are unchanged. Nothing here has be
 - **Concept:** alumina goes on in the BYU cleanroom, blanket or patterned, because its thickness does not need to vary.
   The instrument's own module then sputters only iron, with the thickness chosen for each coupon by the control software.
 - **Speed:** it keeps pace with the hot-wall tube. A coupon needs about 2 to 3 min of iron. With a fast load lock, a
-  batch of one coupon and one witness takes 23 to 25 min door to door, against 34 to 57 min for a growth run. In a
-  simulation with one robot, the tube makes 39.8 or more runs a day, against 40.3 with a ready stock of cleanroom coupons.
+  batch of one takes 18 to 19 min door to door, against 34 to 57 min for a growth run. In a
+  simulation with one robot, the tube makes 40 or more runs a day, against 40.3 with a ready stock of cleanroom coupons.
 - **Ellipsometry in the chamber is a core requirement** (REQ-205): iron is measured as metal, before it sees
-  air, on every blanket coupon and on the witness for patterned ones (sections 4 and 5). It is in the parts, the times and the layout below.
+  air, on every blanket coupon and on the plain twin of every patterned sample (sections 4 and 5). It is in the parts, the times and the layout below.
 - **Cost:** parts of **$104,836 to $145,986**, which is $31,888 to $35,388 less than the e-beam module. This counts the
   ports and windows; the ellipsometer head is the one the instrument already plans to buy (MTR1), moved into this chamber.
   With the hot-wall tube, the request's high end is $30,110 over $1.4M (placeholder personnel rates).
-- **Patterned coupons are the main case** (section 4). Walls of 3 to 4 um need lithography. Each coupon has one
-  pattern and nothing else; the iron is read on a plain witness in the same batch. A test must first show that the openings stay clear of nanotubes.
+- **Patterned coupons are the main case** (section 4). Walls of 3 to 4 um need lithography. Each run pairs a sample, with
+  one pattern and nothing else, with a plain twin on which the iron is read. A test must first show that the openings stay clear of nanotubes.
 - **Patterned and unpatterned growth, with the same module:** blanket and patterned alumina coupons run the same way. For
   patterned ones, pattern the alumina, not the iron: iron thickness stays free for every coupon and the iron never sees
   resist.
@@ -56,17 +56,17 @@ It reuses the e-beam module's process cross, load lock, tray, transfer arm, gate
 
 **One coupon's path:** the robot loads carriers into the load lock, which pumps down and opens to a process chamber that
 stays under vacuum. Argon is set, the target is cleaned behind a closed shutter, and the tray steps each coupon under
-the 24 mm opening. The crystal monitor sets the dose. A bare witness goes first in each batch, and the ellipsometer reads it.
+the 24 mm opening. The crystal monitor sets the dose. The ellipsometer reads the plain twin beside each sample
+(section 4).
 
 **Geometry (estimates):** 0.75 % fall-off at the corner of the 13 mm window (limit 1 %), ignoring gas scattering. About
 0.09 A/s at 20 W, scaled from the MAK manual's copper rate and iron's relative rate. One target lasts roughly 800
 exposures of 1 nm if 20 % of it is used.
 
 **Rate control:** deposition is slow enough to stop on a measurement. The crystal monitor watches the rate, the
-ellipsometer reads the iron on the witness or a blanket coupon as it grows (section 5), and the shutter closes at the target.
-Patterned coupons repeat the witness's dose (section 4). A shutter that
+ellipsometer reads the iron on the plain twin or a blanket coupon as it grows (section 5), and the shutter closes at the target. A shutter that
 closes 1 s late adds 0.009 nm at 20 W (1 nm film), 0.024 nm at 50 W (4 nm) and 0.047 nm at 100 W (8 nm), each about 1 % or
-less of the film. Slow drift from target wear is therefore corrected in every batch and does not build up. Once the
+less of the film. Slow drift from target wear is therefore corrected on every coupon and does not build up. Once the
 iron's optical constants are calibrated, the calibration, not the rate, limits the accuracy.
 
 **Uniformity across the coupon:** calculated, not measured. The film varies by 0.7 % over the 13 mm window with the coupon
@@ -81,11 +81,12 @@ center and four corners, at 1 and 8 nm, with a new target and again with a worn 
 | 1 nm Fe at 20 W | Fast load lock (3 min to process vacuum) | Slow load lock (12 min) |
 |---|---|---|
 | Iron on one coupon | 1.8 min | 1.8 min |
-| Batch of 1 coupon and a witness | 23 min | 32 min |
-| Batch of 2 and a witness | 27 min (13.5 per coupon) | 36 min (18 per coupon) |
-| Batch of 7 and a witness | 49 min (7.0 per coupon) | 58 min (8.2 per coupon) |
+| Batch of 1 | 18 min | 27 min |
+| Batch of 2 | 23 min (11 per coupon) | 32 min (16 per coupon) |
 
-For 4 nm at 50 W, or 8 nm at 100 W, the iron takes 2.8 min a coupon and the batch of one takes 25 min (fast) or 34 min (slow).
+A coupon here is one carrier: a sample and its twin, or one blanket square.
+
+For 4 nm at 50 W, or 8 nm at 100 W, the iron takes 2.8 min a coupon and the batch of one takes 19 min (fast) or 28 min (slow).
 These times include 20 s a carrier for ellipsometry.
 
 The 12 min is the e-beam module's assumption. A load lock should beat it, because the main chamber never sees air and
@@ -94,12 +95,11 @@ carriers is the thing that could slow it.
 
 Against the hot-wall tube (one robot, simulated):
 
-- **Fast load lock:** one coupon at a time keeps up at both ends of the tube's 34 to 57 min cycle, dry loading included.
-- **Slow load lock:** one at a time costs the fast tube 3 to 4 runs a day (36.9 or 36.2, against 40.3). Batches of 2
-  remove the loss.
+- **One coupon at a time keeps up** at both ends of the tube's 34 to 57 min cycle, dry loading included, even with the slow load
+  lock (40.2 runs a day, against 40.3 from a ready stock). Reading the twin instead of a separate witness made the difference.
 - **Time in air** stays under 30 min one at a time and under 90 min in pairs (REQ-204 allows 120).
 
-**What it means for the AI loop:** each film has to be chosen about 40 min before its growth starts, so with the fastest
+**What it means for the AI loop:** each film has to be chosen about 20 to 30 min before its growth starts, so with the fastest
 tube cycle the choice is made before the previous forest has been tested. A few ready coupons at different thicknesses,
 or an iron wedge, would cover that gap.
 
@@ -132,7 +132,7 @@ chromatography. They need the same geometry and pore structure every time. Numbe
   contrast with sputtered iron stops at 3 nm (Noda et al. 2007). [POC-204](../poc/POC-204-patterned-alumina-contrast/README.md)
   is therefore a gate for this concept.
 - **Fallback if the openings are not clean:** bring coupons in with a resist pattern on blanket alumina, sputter over it, read the
-  iron on the witness before air, and lift off the resist afterwards, outside the instrument. The iron's thickness is still known
+  iron on the plain twin before air, and lift off the resist afterwards, outside the instrument. The iron's thickness is still known
   from before air. It adds a wet step by hand for every coupon, the iron then meets solvent and air, and resist outgassing must be checked.
 
 **Iron uniformity.** Height depends most on thin iron: 3 nm grew about 50 % faster than 2 nm, while 7 and 10 nm differed by less
@@ -141,27 +141,53 @@ than 10 % (Moulton et al. 2012). So 0.1 nm of iron moves height by about 4 % at 
 That is small next to the run-to-run spread the group reports, so iron uniformity should not limit geometry. It also says
 nothing about density or pore structure, which have to be measured on forests.
 
-**Keep each coupon simple.** The instrument needs many coupons, so a patterned coupon is silicon, one alumina layer and one pattern,
-with no pads or other features for measurement. One lithography run makes 21 at a time.
+**Each run makes a pair of twins** (Rob: twins are fine; the layout is agent-proposed). Two 7 x 15 mm pieces of silicon sit side by
+side in the carrier's 15.6 mm pocket, split along the gas flow: a **sample** with one pattern, and a **plain twin** of blanket
+alumina. Neither has any feature added for measurement. The instrument needs many samples, so they must stay simple: one lithography
+run patterns one half of each 15 mm square, 21 squares a wafer, and dicing cuts out the 1 mm between the halves.
 
-**Where the ellipsometer reads: on a plain witness, not on the patterned coupon.** The spot is far larger than the features, so over
-a pattern it would mix walls and openings. Every batch already carries one witness, a plain piece of silicon with native oxide, and
-its time is already in section 3.
+**The ellipsometer reads the iron on the plain twin, as it grows, and stops at the target.** The spot is far larger than the
+features, so over a pattern it would mix walls and openings. The twin is coated in the same exposure as the sample, so nothing depends
+on the gun holding steady between two pieces, and no witness is needed. That takes one carrier out of every batch.
 
-- **Order:** the witness goes under the gun first and the iron is read on it, in vacuum, before air. The patterned coupon follows
-  minutes later with the same power and pressure. Its shutter closes when the crystal monitor reaches the dose that gave the target on
-  the witness.
-- **What is gained:** no extra step on the coupon, no extra area growing nanotubes, and room for Film Sense's standard beam
-  (4 x 11 mm at 70 degrees, tight in the 13 mm window). The focused beam becomes optional. It also works for coupons on fused
-  silica, whose back surface would disturb a direct reading.
-- **What is given up:** the iron on a patterned coupon is inferred, not read. The two pieces are coated one after the other, so
-  the rate must hold for a few minutes. That is not measured. Limit (agent-proposed): witness and coupon agree within 2 %, which
-  at 2.5 nm of iron is 0.05 nm, or about 2 % in height.
-- **How to check it:** at commissioning, run a witness, a blanket alumina coupon and a second witness, 10 times, and read all three.
-  This also shows whether iron reads the same on alumina as on bare oxide. Blanket coupons are always read directly.
-- **If they disagree by more than 2 %:** read the coupon's own plain edge. The pattern stops about 2 mm short of the window on one side,
-  which is a change to the mask drawing and adds no process step. It needs the focused beam (0.8 x 2.4 mm at 70 degrees, so a
-  clear strip of 1.8 x 3.3 mm), and iron close to the border mask may be thinner.
+| Carrier off the gun's axis, across the split | Iron read on the twin, against the sample's average (calculated) |
+|---|---|
+| 0 mm | 0.05 % high |
+| 3 mm | 0.4 % low |
+| 5 mm | 0.7 % low |
+
+**What has to change for the twins to work:**
+
+- **Turn the carrier 90 degrees in the sputter tray.** The beam crosses the tray, because the tray's rails and gate valve take the other
+  two arms of the cross. As drawn, the carrier's long side, which is the gas-flow direction in the tube, runs along the tray. The
+  11 mm spot would then lie across the twin's 6 mm opening and miss most of it. Turned, the spot lies along the twin, with 1 mm to
+  spare on each side. The tray is a made part and not yet drawn for this module. Its pitch grows from 48 to 64 mm, so it holds 6
+  carriers, not 8. The robot's reach and grip at the load lock with the carrier turned have not been checked.
+- **Aim the beam 4 mm off the gun's axis,** along the tray, by placing the two ports there. A blanket 15 mm coupon can be read at the
+  same place, so the aim never moves.
+- **Use a thin border mask.** At 70 degrees, a mask hides 2.7 times its own thickness at each end of the spot. On a 13 mm opening the
+  mask can be 0.27 mm thick at most, with 0.2 mm of placement error, so the draft uses 0.25 mm sheet on a stiffer ring set back from
+  the beam. The aperture plate below the gun needs a slot for the beam.
+- **Cover the gap.** The mask has two 6 x 13 mm openings with a 2 mm strip between them. The strip keeps iron off the carrier and
+  0.5 mm of each piece's inner edge.
+- **Hold the pieces apart.** The pocket leaves 1.6 mm of slack around two 7 mm pieces, more than the beam allows. A 1 mm rib down the
+  middle of the pocket holds each piece to about 0.3 mm. The rib is a change to the growth carrier, which other subsystems share.
+
+**If the carrier cannot be turned,** Film Sense's focused beam (0.8 x 2.4 mm at 70 degrees) fits across the twin as drawn, if the
+maker can supply it in situ.
+
+**Rules for the twins:**
+
+- **An oiled twin never goes back** into the tube, the sputter chamber or the load lock. The twin is used up in an oil test of pore size.
+- **Weigh each piece before the iron goes on.** That keeps the iron from extra time in room air. It still crosses room air once, from
+  the module's load lock to the tube, unless the sealed argon carrier is bought (section 6).
+- **The iron's mass comes from its thickness:** 4 nm on one opening is about 2.5 ug, too little for a 10 ug balance.
+- **Samples on fused silica** get a twin on silicon, because a clear piece also reflects from its back surface. That takes two wafers.
+- **Not known:** whether the twin and the sample grow alike. The plain twin uses more gas than a grid beside it. Some runs should have
+  the two sides swapped.
+
+**Small shifts in iron on purpose.** Steps of a few tenths of a nanometer are within reach: two films repeatable to 0.02 nm each (REQ-205)
+differ by a random 0.03 nm. If the iron's optical constants are 5 % off, a 0.3 nm step at 4 nm is wrong by roughly 0.04 nm.
 
 **Starting coupons (agent-proposed), one pattern each:**
 
@@ -241,7 +267,7 @@ Film Sense's standard beam covers 4 by 9 mm at 65 degrees, so about 4 by 11 mm a
 Its focused beam (0.8 by 1.9 mm) would solve that if it works at this chamber's distance. The quote request asks.
 
 **How it is used.** Read the alumina, read the iron as it grows, stop at the target. That also corrects for target wear.
-For patterned coupons the witness is read instead (section 4).
+For patterned samples the plain twin is read instead (section 4).
 
 **One head or two.** The base plan puts the only head in this chamber and gives up the at-line map of finished coupons. A
 second, at-line head would cost about $25,000 to $60,000 more.
@@ -302,7 +328,7 @@ uniformity of ultrasonic-sprayed iron for forests, so this compares the methods,
 |---|---|---|
 | Grows forests | yes (section 1) | likely: yes from spray-gun iron chloride on alumina (Gohier et al. 2012, [doi:10.1016/j.apsusc.2012.02.115](https://doi.org/10.1016/j.apsusc.2012.02.115), abstract only) and from iron and aluminum nitrates (Roussey et al. 2019, [open copy](https://hal.archives-ouvertes.fr/hal-02133685/file/S0921510719301229.pdf)) |
 | Metallic iron measured before air (REQ-205) | yes | **no.** The deposit is a salt, then an oxide or hydroxide. Roussey et al. saw no metallic iron after drying (XPS). Metal would appear only on reduction in hot hydrogen, when a film also breaks into particles |
-| Amount of iron | read on each blanket coupon or witness and stopped at the target | set by concentration, flow and passes; needs a separate check such as XRF or RBS |
+| Amount of iron | read on each blanket coupon or plain twin and stopped at the target | set by concentration, flow and passes; needs a separate check such as XRF or RBS |
 | Uniformity | about 1 % calculated | depends on wetting and drying; to be measured |
 | Mixed catalysts (Fe with Ni, Co and others) | one target per composition, or a second gun | **its main advantage:** composition can change from coupon to coupon |
 | Equipment | vacuum module | no vacuum, but solvent vapor, a drying and heating step, and cleaning between solutions |
@@ -316,9 +342,10 @@ test would be sprayed and sputtered iron of equal amount per area, grown side by
 
 1. Is fixed alumina right for the first build? REQ-201 now asks for both films per coupon, and would change to iron only.
 2. Does scattered iron reach the neighboring coupons in the tray? A witness beside the opening would show it.
-3. Pump-down time, rate at 20 to 50 W, target drift, and how closely a witness and the next coupon agree need the real gun.
+3. Pump-down time, rate at 20 to 50 W, target drift and the match between a twin and its sample need the real gun.
 4. Twenty-one of the 55 prices are estimates. The gun's $3,000 to $10,000 is a guess; a request is
    drafted in [`outreach/vendors/meivac-2026-12-30.md`](../../../outreach/vendors/meivac-2026-12-30.md).
 5. Whether openings of 5 to 200 um stay clear, and how growth on sputtered iron compares with evaporated iron: POC-204.
 6. Film Sense's price, in situ angle, beam size and working distance: a request is drafted in
    [`outreach/vendors/film-sense-insitu-2026-12-30.md`](../../../outreach/vendors/film-sense-insitu-2026-12-30.md).
+7. The turned carrier: robot reach and grip at the load lock, the tray, and the rib in the growth carrier's pocket.
