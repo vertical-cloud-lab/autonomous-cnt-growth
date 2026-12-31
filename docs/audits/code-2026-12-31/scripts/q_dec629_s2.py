@@ -9,7 +9,7 @@ else), with the stall study's `twin/report/stall/rerun_twin.py` under the portab
     PYTHONHASHSEED=0 python twin/report/stall/rerun_twin.py "proposed+sparse_hybrid" 2 --out dec629_base_s2.json
 
 Compared with `twin/report/out_stall/child2.json` (recommended recipe `reports["1y"]["model_rec_frac"]`, best
-tested `best_curve[-1]`). Seed 0's rows don't change (the patch never acts there in 450 runs).
+tested `best_curve[-1]`). At seed 0 the patch doesn't act in the first 450 runs (`out/twin_first_fit_patched_pin.txt`).
 
     python q_dec629_s2.py > ../out/q_dec629_s2.txt
 """

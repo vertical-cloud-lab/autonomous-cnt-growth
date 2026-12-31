@@ -229,8 +229,8 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
     runs goes cold, and no decision over 0.45 years scores its list as one value, against 698 of 1,104 without it
     ([`out/twin_flat_model_s14_patched.txt`](out/twin_flat_model_s14_patched.txt)).
   - At DEC-629's seeds, under the pin ([`out/twin_first_fit_patched_pin.txt`](out/twin_first_fit_patched_pin.txt)):
-    at seed 0 the patch never acts in the first 450 runs, so those rows are unchanged. At seed 2 it refits cold once,
-    at 123 readings, after a refit whose features held a median 0.04 % of the prior variance. So DEC-629's seed-2 rows
+    at seed 0 the patch doesn't act in the first 450 runs (later in the year wasn't checked). At seed 2 it refits cold
+    once, at 123 readings, after a refit whose features held a median 0.04 % of the prior variance. So DEC-629's seed-2 rows
     (both arms, which are the same policy before 440 runs) change. Rerun for a year with this patch alone
     ([`scripts/q_dec629_s2.py`](scripts/q_dec629_s2.py), [`out/q_dec629_s2.txt`](out/q_dec629_s2.txt)): the fix arm
     recommends 0.725 of the tallest (published 0.746) and the unchanged arm 0.575 (published 0.673), so the fix's lead
@@ -740,7 +740,7 @@ changes, and which rows it would change.
 
 | Patch | Finding | Changes published rows? |
 |---|---|---|
-| `engine-cold-refit-after-collapse.patch` | Q | No stand-in row; the 1-year ORC rows at seeds 4 and 8 (best tested by day 182.6: 0.337 → 0.413 and 0.296 → 0.420; seed 8's year end 0.750 → 0.613) and any twin sparse row at a collapsed seed; DEC-629's seed-2 rows (one cold refit at 123 readings; the fix's lead +7.2 → +15.1 points), not its seed-0 rows |
+| `engine-cold-refit-after-collapse.patch` | Q | No stand-in row; the 1-year ORC rows at seeds 4 and 8 (best tested by day 182.6: 0.337 → 0.413 and 0.296 → 0.420; seed 8's year end 0.750 → 0.613) and any twin sparse row at a collapsed seed; DEC-629's seed-2 rows (one cold refit at 123 readings; the fix's lead +7.2 → +15.1 points); not its seed-0 rows through 450 runs |
 | `policies-sparse-pending.patch` | O2 | Every twin sparse row in the facility. DEC-629's four rows move by 5 to 15 points; the fix's lead goes from +8.4 and +7.2 to +9.9 and −2.4 points (`out/o2_dec629.txt`) |
 | `policies-sparse-qnipv-scale.patch` | O1 | Twin sparse rows past about 1,000 runs in the qNIPV phase |
 | `standin-branch-by-day.patch` | B | None (published rows are replayed) |
@@ -843,6 +843,9 @@ So nobody has to repeat these:
   - Checkpoints are atomic, sha256-checked, and refuse other code, plans, CPUs or environments.
   - The branched replay is exact on the same CPU (33 of 33 points), and `default` equals plain `auto`.
   - The published stall rows' options match `VARIANTS`, and the screen and confirmation folders share no arm and seed.
+  - Published twin rows rerun exactly on this runner under the portable pin, as DEC-629 assumes: the seed-0 fix row
+    field by field ([`out/o2_dec629.txt`](out/o2_dec629.txt)), and ORC's seed-4 and seed-8 tier-2 rows (made at
+    `5efdedb`) to mid-year ([`out/q_rows_s4_s8.txt`](out/q_rows_s4_s8.txt)). So the patch reruns above are exact pairs.
 - **Control.**
   - The exhaustive interlock-chain check (65,536 cases) holds, and no software path arms the chain.
   - All 25 faults end in STOPPED with heat and gas off.
