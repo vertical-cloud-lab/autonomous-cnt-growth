@@ -1,0 +1,52 @@
+{
+  "generated_utc": "2026-12-31T20:36:38Z",
+  "git_commit": "46869663e9abc6161adcdaaeaa8a5a1c85113836",
+  "git_dirty": true,
+  "sources": [
+    "design/substrate/sputter-module/fit/fit.py",
+    "design/substrate/sputter-module/fit/render_lab.py",
+    "design/substrate/sputter-module/cad/out/plan_boxes.json",
+    "design/substrate/catalyst-module/fit/fit.py",
+    "design/substrate/catalyst-module/fit/arrangements.py",
+    "design/lab-layout/layout.py",
+    "design/lab-layout/check_layout.py"
+  ],
+  "command": "/tmp/cadvenv/bin/python design/substrate/sputter-module/fit/fit.py && CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/substrate/sputter-module/fit/render_lab.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "cadquery": "2.8.0",
+    "pyvista": "0.49.3",
+    "shapely": "2.2.0",
+    "matplotlib": "3.11.2",
+    "pillow": "13.0.0",
+    "numpy": "2.5.5"
+  },
+  "files": [
+    {
+      "path": "fit.json",
+      "bytes": 15444,
+      "sha256": "74f615402c84e5d11daeab6252661550ddace087534190e43000e0b72c7418ab"
+    },
+    {
+      "path": "fit.md",
+      "bytes": 8523,
+      "sha256": "7eb18e4f4a03a2e2da2adc8675de43bcbc084b6046caf841a1f8643861e35739"
+    },
+    {
+      "path": "lab_render.png",
+      "bytes": 242858,
+      "sha256": "6381796811e15f27cbb0d021fde3923d67a64002e7393f96fe4c185ca5615604"
+    },
+    {
+      "path": "plan_fit.json",
+      "bytes": 18198,
+      "sha256": "41ac1c7b42d61c0a83df93a390a446164e0b192dfa655f7b25f932f6c6d935cc"
+    },
+    {
+      "path": "plan_fit.png",
+      "bytes": 93615,
+      "sha256": "0c02b3493a60002c939f436ddf5e03c0fde2b9d560ef7b278a032857e38a7c7d"
+    }
+  ]
+}

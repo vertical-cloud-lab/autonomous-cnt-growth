@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-31T20:28:58Z",
-  "git_commit": "7334d4b90b3d1454c60e1444e39f5f52088e1eb3",
-  "git_dirty": true,
+  "generated_utc": "2026-12-31T20:29:04Z",
+  "git_commit": "46869663e9abc6161adcdaaeaa8a5a1c85113836",
+  "git_dirty": false,
   "sources": [
     "design/substrate/sputter-module/build.py",
     "design/substrate/sputter-module/options.py",

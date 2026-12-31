@@ -1,0 +1,560 @@
+{
+ "generated_utc": "2026-12-31T20:35:10Z",
+ "seconds": 17,
+ "module": {
+  "source": "cad/out/plan_boxes.json",
+  "footprint_mm": [
+   1734,
+   935
+  ],
+  "face_y": -111.8,
+  "back_y": 467.4,
+  "gun_connector_z": 1724,
+  "rack": {
+   "w": 600.0,
+   "d": 600.0,
+   "h": 900.0,
+   "mass_kg": 110.0,
+   "src": "agent-proposed: 19 in. rack cabinet 600 W x 600 D x about 900 H (16U) holding the PD500X2 DC supply (SP02), the turbo's OmniControl (SB35), the gauge controller (SB41), the crystal monitor (SB28), the argon flow controller's readout and the interlock box (SB54); all on 120 V single phase; mass an assumption"
+  },
+  "dc_cable": [
+   4572.0,
+   "agent-proposed: a 15 ft (4.57 m) HN-to-N cable from the PD500X2 to the gun, as long as the e-beam's HV kit; SP16 lists the 3 ft one, which PR 114 marked 'confirm the length'"
+  ],
+  "keepout": [
+   0.0,
+   "no keep-out zone beyond the hardware: no X-rays, and the 1 kV DC output is a shielded cable into a grounded gun whose connector cover is interlocked (RISK-208)"
+  ]
+ },
+ "smallest_room": {
+  "c_alone": {
+   "shrink_W": {
+    "dim": "W",
+    "start": 5400.0,
+    "min_pass": 5100.0,
+    "fails_at": 5075.0,
+    "rules": [
+     "MiR corridor 1,450 mm: charger->hotel leg (4808,2000)->(2460,2397): vl_mechanical inside",
+     "MiR corridor 1,450 mm: growth->mechanical leg (1362,2397)->(4903,2397): vl_growth inside",
+     "MiR corridor 1,450 mm: hotel->charger leg (2460,2397)->(4808,2000): vl_mechanical inside",
+     "MiR corridor 1,450 mm: mechanical->hotel leg (4903,2397)->(2460,2397): vl_growth inside",
+     "MiR pivot circle 1,800 mm: charger->hotel turn at (2460, 2397): hits vl_mechanical",
+     "MiR pivot circle 1,800 mm: hotel->charger turn at (2460, 2397): hits vl_mechanical",
+     "MiR pivot circle 1,800 mm: some trip has no turn spot with a free pivot circle"
+    ]
+   },
+   "shrink_L": {
+    "dim": "L",
+    "start": 6600.0,
+    "min_pass": 6000.0,
+    "fails_at": 5975.0,
+    "rules": [
+     "MiR pivot circle 1,800 mm: growth->mechanical turn at (4903, 2397): hits charger",
+     "MiR pivot circle 1,800 mm: some trip has no turn spot with a free pivot circle"
+    ]
+   },
+   "L": 6000.0,
+   "W": 5100.0,
+   "area_m2": 30.6
+  },
+  "south_mid": {
+   "shrink_W": {
+    "dim": "W",
+    "start": 5400.0,
+    "min_pass": 5100.0,
+    "fails_at": 5075.0,
+    "rules": [
+     "MiR corridor 1,450 mm: charger->hotel leg (7008,3050)->(2460,2397): vl_growth inside",
+     "MiR corridor 1,450 mm: evaporator->growth leg (4940,2397)->(1460,2397): vl_growth inside",
+     "MiR corridor 1,450 mm: evaporator->hotel leg (4940,2397)->(2460,2397): vl_growth inside",
+     "MiR corridor 1,450 mm: growth->mechanical leg (1460,2397)->(7381,2397): vl_growth inside",
+     "MiR corridor 1,450 mm: hotel->charger leg (2460,2397)->(7008,3050): vl_growth inside",
+     "MiR corridor 1,450 mm: hotel->evaporator leg (2460,2397)->(4940,2397): vl_growth inside",
+     "MiR corridor 1,450 mm: mechanical->hotel leg (7381,2397)->(2460,2397): vl_growth inside",
+     "MiR pivot circle 1,800 mm: hotel->evaporator turn at (4940, 2397): hits vl_mechanical",
+     "MiR pivot circle 1,800 mm: some trip has no turn spot with a free pivot circle"
+    ]
+   },
+   "shrink_L": {
+    "dim": "L",
+    "start": 8800.0,
+    "min_pass": 8300.0,
+    "fails_at": 8275.0,
+    "rules": [
+     "MiR pivot circle 1,800 mm: growth->mechanical turn at (7381, 2397): hits wall",
+     "MiR pivot circle 1,800 mm: some trip has no turn spot with a free pivot circle"
+    ]
+   },
+   "L": 8300.0,
+   "W": 5100.0,
+   "area_m2": 42.33
+  }
+ },
+ "ebeam_smallest_room": {
+  "L": 8375.0,
+  "W": 5100.0
+ },
+ "today_room_6000x4650": {
+  "c_alone": {
+   "n": 28,
+   "n_pass": 17,
+   "fails": [
+    "MiR Charge 48V front 2,800 mm: vl_growth inside",
+    "MiR corridor 1,450 mm: charger->hotel leg (4208,2000)->(2460,2397): vl_mechanical, vl_growth inside",
+    "MiR corridor 1,450 mm: growth->mechanical leg (1362,2397)->(4903,2397): vl_growth inside",
+    "MiR corridor 1,450 mm: hotel->charger leg (2460,2397)->(4208,2000): vl_mechanical, vl_growth inside",
+    "MiR corridor 1,450 mm: mechanical->hotel leg (4903,2397)->(2460,2397): vl_growth inside",
+    "MiR pivot circle 1,800 mm: charger->hotel turn at (2460, 2397): hits vl_mechanical",
+    "MiR pivot circle 1,800 mm: charger->hotel turn at (4208, 2000): hits vl_growth",
+    "MiR pivot circle 1,800 mm: hotel->charger turn at (2460, 2397): hits vl_mechanical",
+    "MiR pivot circle 1,800 mm: hotel->charger turn at (4208, 2000): hits vl_growth",
+    "MiR pivot circle 1,800 mm: some trip has no turn spot with a free pivot circle",
+    "hood face zone 1,000 mm free of robot motion: robot's swept area enters the zone in front of the sash (closest 0 mm)"
+   ]
+  },
+  "south_mid": {
+   "n": 49,
+   "n_pass": 23,
+   "fails": [
+    "MiR Charge 48V front 2,800 mm: consumables, growth_enclosure, vl_growth inside",
+    "MiR Charge 48V sides 550 mm: consumables inside",
+    "MiR corridor 1,450 mm: charger->hotel leg (4208,3050)->(2460,2397): growth_enclosure, vl_growth inside",
+    "MiR corridor 1,450 mm: evaporator->growth leg (4940,2397)->(1460,2397): vl_growth inside",
+    "MiR corridor 1,450 mm: evaporator->hotel leg (4940,2397)->(2460,2397): vl_growth inside",
+    "MiR corridor 1,450 mm: growth->mechanical leg (1460,2397)->(7381,2397): vl_growth, charger, wall inside",
+    "MiR corridor 1,450 mm: hotel->charger leg (2460,2397)->(4208,3050): growth_enclosure, vl_growth inside",
+    "MiR corridor 1,450 mm: hotel->evaporator leg (2460,2397)->(4940,2397): vl_growth inside",
+    "MiR corridor 1,450 mm: mechanical->hotel leg (7381,2397)->(2460,2397): vl_growth, charger, wall inside",
+    "MiR pivot circle 1,800 mm: charger->hotel turn at (4208, 3050): hits growth_enclosure",
+    "MiR pivot circle 1,800 mm: growth->mechanical turn at (7381, 2397): hits wall",
+    "MiR pivot circle 1,800 mm: hotel->charger turn at (4208, 3050): hits growth_enclosure",
+    "MiR pivot circle 1,800 mm: hotel->evaporator turn at (4940, 2397): hits vl_mechanical",
+    "MiR pivot circle 1,800 mm: some trip has no turn spot with a free pivot circle",
+    "NEC 110.26 panel working space: bench_s2, vl_mechanical, robot docked at mechanical",
+    "gas cabinet front 914 mm clear: consumables",
+    "hood face zone 1,000 mm free of robot motion: robot's swept area enters the zone in front of the sash (closest 0 mm)",
+    "inside the room: bench_s2 sticks out of the room",
+    "inside the room: extinguisher sticks out of the room",
+    "lane clearance 50 mm: charger lane at (4208,3050,0): vl_growth",
+    "lane clearance 50 mm: mechanical lane at (7381,2397,180): wall",
+    "no overlaps: bench_s2 overlaps panel",
+    "no overlaps: gas_cabinet overlaps consumables",
+    "no overlaps: gas_cabinet overlaps waste_bin"
+   ]
+  }
+ },
+ "arrangement": {
+  "name": "south_mid",
+  "params": {
+   "x_h": 857.0,
+   "x_a": 5778.0,
+   "s2_west": 820.0,
+   "x_g": 3250.0,
+   "yc": 2397.0,
+   "W": 5100.0,
+   "L": 8300.0,
+   "door_x": 6827.8,
+   "hood_x": 0.0,
+   "gas_dx": 45.0,
+   "panel_y": 600.0,
+   "y_ch": 3050.0,
+   "hood": true,
+   "xg": 3063.0,
+   "c_mirror": false,
+   "c_margin": 0.0,
+   "c_rear_gap": 0.0,
+   "gas_x": null,
+   "cons": [
+    7780.0,
+    4200.0,
+    8300.0,
+    5100.0
+   ],
+   "bin_x": null,
+   "bin": [
+    7320.0,
+    4760.0,
+    7720.0,
+    5080.0
+   ],
+   "evap": true,
+   "evap_wall": "S",
+   "x_ev": 3337.0,
+   "evap_wall_gap": 0.0,
+   "evap_dock_gap": 700.0,
+   "dock_dx": 0.0,
+   "turbo_side": "robot",
+   "rack": [
+    4236.4800000000005,
+    0.0,
+    4836.4800000000005,
+    600.0,
+    "N"
+   ],
+   "chiller": [
+    0.0,
+    1900.0,
+    559.0,
+    2738.0,
+    "y"
+   ],
+   "panel_wall": "E",
+   "panel_x": null
+  },
+  "L": 8300.0,
+  "W": 5100.0,
+  "n_checks": 43,
+  "n_fail": 0
+ },
+ "checks": [
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "charger->hotel turn at (6508, 3050)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "charger->hotel turn at (5600, 2397)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "hotel->evaporator turn at (2460, 2397)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "hotel->evaporator turn at (5600, 2397)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "evaporator->growth turn at (1460, 2397)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "hotel->growth turn at (1460, 2397)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "growth->mechanical turn at (7381, 2397)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "hotel->charger turn at (2460, 2397)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "hotel->charger turn at (5600, 2397)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "hotel->charger turn at (6508, 3050)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "charger->hotel leg (6508,3050)->(5600,2397)",
+   "value": 1813,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "charger->hotel leg (5600,2397)->(2460,2397)",
+   "value": 1453,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "hotel->evaporator leg (2460,2397)->(5600,2397)",
+   "value": 1453,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "hotel->evaporator leg (5600,2397)->(4940,2397)",
+   "value": 1453,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "evaporator->hotel leg (4940,2397)->(2460,2397)",
+   "value": 1453,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "evaporator->growth leg (4940,2397)->(1460,2397)",
+   "value": 1453,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "hotel->growth leg (2460,2397)->(1460,2397)",
+   "value": 1802,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "growth->mechanical leg (1460,2397)->(7381,2397)",
+   "value": 1453,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "mechanical->hotel leg (7381,2397)->(2460,2397)",
+   "value": 1453,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "hotel->charger leg (2460,2397)->(5600,2397)",
+   "value": 1453,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "hotel->charger leg (5600,2397)->(6508,3050)",
+   "value": 1813,
+   "limit": 1450.0
+  },
+  {
+   "rule": "lane clearance 50 mm",
+   "ok": true,
+   "detail": "every lane pose checked",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "VL-marker zone (2,400 mm front, 150 mm sides)",
+   "ok": true,
+   "detail": "hotel",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "VL-marker wall spacing 500 mm (left)",
+   "ok": true,
+   "detail": "hotel: docking axis 500 mm from the station face",
+   "value": 500,
+   "limit": 500.0
+  },
+  {
+   "rule": "VL-marker zone (2,400 mm front, 150 mm sides)",
+   "ok": true,
+   "detail": "mechanical",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "VL-marker wall spacing 500 mm (left)",
+   "ok": true,
+   "detail": "mechanical: docking axis 640 mm from the station face",
+   "value": 640,
+   "limit": 500.0
+  },
+  {
+   "rule": "VL-marker zone (2,400 mm front, 150 mm sides)",
+   "ok": true,
+   "detail": "growth",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "VL-marker wall spacing 500 mm (left)",
+   "ok": true,
+   "detail": "growth: docking axis 590 mm from the station face",
+   "value": 590,
+   "limit": 500.0
+  },
+  {
+   "rule": "VL-marker wall spacing 500 mm (left)",
+   "ok": true,
+   "detail": "evaporator: docking axis 700 mm from the station face",
+   "value": 700,
+   "limit": 500.0
+  },
+  {
+   "rule": "MiR Charge 48V front 2,800 mm",
+   "ok": true,
+   "detail": "free; closest consumables 97 mm",
+   "value": 97,
+   "limit": null
+  },
+  {
+   "rule": "MiR Charge 48V sides 550 mm",
+   "ok": true,
+   "detail": "free; closest consumables 97 mm",
+   "value": 97,
+   "limit": null
+  },
+  {
+   "rule": "MiR Charge 48V marker to the walls (700 mm right, 350 mm left)",
+   "ok": true,
+   "detail": "3367 mm to the south wall (its right), 1733 mm to the north wall (its left)",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "REQ-704 gas cabinet keep-out 500 mm (plan view)",
+   "ok": true,
+   "detail": "closest base pose 1309 mm",
+   "value": 1309,
+   "limit": 500.0
+  },
+  {
+   "rule": "hood face zone 1,000 mm free of robot motion",
+   "ok": true,
+   "detail": "robot's swept area stays out of the zone in front of the sash (closest 288 mm)",
+   "value": 288,
+   "limit": null
+  },
+  {
+   "rule": "hood 10 ft from the door",
+   "ok": true,
+   "detail": "6972 mm",
+   "value": 6972,
+   "limit": 3048.0
+  },
+  {
+   "rule": "NEC 110.26 panel working space",
+   "ok": true,
+   "detail": "clear",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "gas cabinet front 914 mm clear",
+   "ok": true,
+   "detail": "clear",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "door landing clear (915 x 1,000 mm)",
+   "ok": true,
+   "detail": "clear",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "VL-marker zone (2,400 mm front, 150 mm sides)",
+   "ok": true,
+   "detail": "sputter module (its own frame, rack and chiller excluded, as each station's own bench or enclosure is; how far each station's own body reaches into its zone, mm: hotel: bench_s1 130, mechanical: bench_s2 4, growth: growth_enclosure 190, evaporator: evap_hardware 286)",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "Sputter module's hardware: only its own trips come near it (no keep-out zone: no X-rays)",
+   "ok": true,
+   "detail": "clear; closest other trip 987 mm from the sputter module",
+   "value": 987,
+   "limit": 0.0
+  },
+  {
+   "rule": "rack front 914 mm clear (120 V supplies)",
+   "ok": true,
+   "detail": "clear",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "chiller air space 305 mm front and back",
+   "ok": true,
+   "detail": "clear",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "DC cable reaches the gun (15 ft HN to N, agent-proposed)",
+   "ok": true,
+   "detail": "rack to the gun's connector along the floor: 3427 mm (rack's mid-height down, floor run, up to the connector at 1724 mm, 300 mm slack)",
+   "value": 3427,
+   "limit": 4572.0
+  }
+ ],
+ "docks": {
+  "hotel": [
+   610.0,
+   1262.0,
+   180.0
+  ],
+  "mechanical": [
+   5531.0,
+   1540.0,
+   180.0
+  ],
+  "growth": [
+   3310.0,
+   3259.0,
+   0.0
+  ],
+  "evaporator": [
+   3090.0,
+   1279.2,
+   180.0
+  ],
+  "charger": [
+   7708.4,
+   3050.0,
+   0.0
+  ]
+ },
+ "notes": [
+  {
+   "c_x": [
+    1337,
+    4467
+   ],
+   "c_face": 3849
+  },
+  {
+   "evap_origin": [
+    3750.3,
+    467.4
+   ],
+   "evap_face": 579.2,
+   "feedthrough_world": [
+    3750.3,
+    467.4,
+    1723.6
+   ]
+  }
+ ]
+}
