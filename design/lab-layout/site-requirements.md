@@ -18,11 +18,21 @@ the row is instrument data only. Any other entry is a fact from the repo, with i
 
 ## The two candidate rooms
 
-- **Rob Davis's lab** (the default, DEC-930). Building and room: _[Sterling to fill in]_. The repo knows only that
-  it has "two long lab benches and a fume hood" (Sterling, video v3 at 4:40). There is no drawing; the lab plan
-  ([`layout.py`](layout.py)) assumed 6.0 × 4.65 m with a 3.0 m ceiling.
-- **The tidy room** (the option, DEC-930): a room cleared and laid out for the instrument alone. The repo names no
-  room, so Facilities is asked to suggest one or two (RN, "The tidy-room option").
+- **The tidy room** (the most likely home, not final; DEC-939, 2026-12-31): a room cleared and laid out for the
+  instrument alone, as an autonomous lab. Sterling, after a call with Rob: "Tidy room could become the autonomous lab.
+  Seems like the most likely. Also has a fumehood." Building, room number and dimensions: _[Sterling to fill in]_.
+  The repo does not know them yet, so every plan below keeps its assumed shape.
+- **Rob Davis's lab** (the fallback; the default under DEC-930 until DEC-939). Building and room: _[Sterling to fill
+  in]_. The repo knows only that it has "two long lab benches and a fume hood" (Sterling, video v3 at 4:40). There is
+  no drawing; the lab plan ([`layout.py`](layout.py)) assumed 6.0 × 4.65 m with a 3.0 m ceiling.
+
+**The fume hood is already in the plan.** Every plan in this repo includes one: a 4 ft bench-top hood (the Labconco
+Protector XStream's footprint, 1,219 × 959 mm, on its base) in the north-west corner, with 1,000 mm in front of its
+sash kept free of robot motion and the hood more than 10 ft from the door. With option C and the sputter module the
+room needs 8.3 × 5.1 m (42.3 m²), hood included; option C alone needs 6.0 × 5.1 m, also with the hood (section 11;
+[`fit.md`](../substrate/sputter-module/fit/out/fit.md)). Because the tidy room has its own hood, none is bought (LL3
+and LL4 stay at quantity 0). Its width, wall and sash still go into the layout check when Facilities sends the plan:
+a hood on another wall can change the room's size.
 
 ## What we already know
 
@@ -30,7 +40,8 @@ the row is instrument data only. Any other entry is a fact from the repo, with i
   robot's charger, the safety panel and one robot lane fit 6.0 × 4.65 m (27.9 m²) with a 3.0 m ceiling. The mobile
   robot's 1,450 mm corridor and 1,800 mm turning circle set the size, so a room with no hood is only 50 mm
   narrower: 6.0 × 4.60 m (search). REQ-930 still asks for 40 m²; DEC-937 proposes 28 m² for the cell, with the
-  operator's desk and the HEPA enclosure outside the robot's lane.
+  operator's desk and the HEPA enclosure outside the robot's lane. With option C (the hot-wall tube, DEC-340) and the
+  sputter module the plan needs 8.3 × 5.1 m (42.3 m²), hood included (section 11).
 - **Exhaust.** 750 cfm of non-recirculating exhaust for the instrument (REQ-931), plus 286 to 476 cfm for a 4 ft
   fume hood: 1,036 to 1,226 cfm in the room (calcs).
 - **Power.** Six dedicated 120 V 20 A circuits and a lockable disconnect (REQ-932). The robot's charger is safer
@@ -53,10 +64,10 @@ the row is instrument data only. Any other entry is a fact from the repo, with i
 
 | Item | Instrument needs (source) | Rob's lab | Tidy room |
 |---|---|---|---|
-| Floor plan | 6.0 × 4.65 m clear as planned; 6.0 × 4.60 m with no hood (search). Another shape works if the layout checks pass on it (RN, last section) | Plan assumes 6.0 × 4.65 m. To measure, or a dimensioned plan (PDF or CAD) | Facilities to supply; add room for a desk and the HEPA enclosure, 908 × 740 mm (SF28): REQ-930's 40 m² counted both |
+| Floor plan | 8.3 × 5.1 m with option C and the sputter module, 6.0 × 5.1 m with option C alone, both with the hood (section 11); the earlier plan without them, 6.0 × 4.65 m (6.0 × 4.60 m with no hood; search). Another shape works if the layout checks pass on it (RN, last section) | Plan assumes 6.0 × 4.65 m. To measure, or a dimensioned plan (PDF or CAD) | The most likely home (DEC-939): a dimensioned plan, Facilities to supply; add room for a desk and the HEPA enclosure, 908 × 740 mm (SF28): REQ-930's 40 m² counted both |
 | Ceiling | 3.0 m or more (REQ-930) | Plan assumes 3.0 m. To measure | Facilities to supply |
 | Clear height under ducts, pipes and lights | The tallest items stand 2.40 m (hood on its base) and 2.10 m (growth enclosure) and need 18 in. (457 mm) clear below sprinkler deflectors (RN 9). Gas lines and exhaust drops run at 2.15 to 2.4 m (RN 1) | To measure | Facilities to supply |
-| Benches, hood, columns, sinks, fixed casework | Their positions decide where each station goes; the robot lane is 1,450 mm wide (DEC-931) | Two long benches and a fume hood (v3 video, 4:40). Bench length, depth, top height and legs; hood model, width, sash height and wall: to measure | Facilities to supply. A new hood only if the room has none (LL3, LL4) |
+| Benches, hood, columns, sinks, fixed casework | Their positions decide where each station goes; the robot lane is 1,450 mm wide (DEC-931) | Two long benches and a fume hood (v3 video, 4:40). Bench length, depth, top height and legs; hood model, width, sash height and wall: to measure | It has a fume hood (Sterling, 2026-12-31), so LL3 and LL4 stay at quantity 0. Hood model, width, sash height and wall, and any benches and casework: Facilities to supply |
 | Outside or shaft wall | The gas cabinet stands against one, so its duct is short (REQ-930) | Which wall: Facilities to supply | Facilities to supply |
 | Room volume | Sets the O2 and hydrogen numbers above: 84 m³ in the plan (calcs) | From the measured plan | Facilities to supply |
 
@@ -120,7 +131,7 @@ the row is instrument data only. Any other entry is a fact from the repo, with i
 | Growth enclosure branch | At least 150 cfm, continuous; the reactor vent and pump exhaust join it (REQ-931; [`interfaces.md`](../../docs/interfaces.md)) | Facilities to supply | Facilities to supply |
 | CNT handling station | About 150 cfm; the HEPA enclosure's canopy has a 6 in. collar (SF28, SF34; REQ-919) | Facilities to supply, or EHS accepts the existing hood instead (DEC-932) | Facilities to supply |
 | Instrument total | At least 750 cfm of non-recirculating laboratory exhaust (REQ-931) | Spare capacity: Facilities to supply | Facilities to supply |
-| Fume hood | 286 to 476 cfm for a 4 ft hood at 60 to 100 fpm with an 18 in. sash (calcs) | Existing hood: its flow, face velocity and last certification: Facilities to supply | Only if a hood is added (LL3) |
+| Fume hood | 286 to 476 cfm for a 4 ft hood at 60 to 100 fpm with an 18 in. sash (calcs) | Existing hood: its flow, face velocity and last certification: Facilities to supply | It has one (Sterling, 2026-12-31): its flow, face velocity and last certification, Facilities to supply |
 | Room total | 1,036 to 1,226 cfm with the hood; 886 to 1,076 cfm if the hood also serves CNT handling (calcs) | Facilities to supply | Facilities to supply |
 | Fan status | A dry contact per exhaust branch to the safety controller, or the instrument's own pressure switches (REQ-909; SF19) | Facilities to supply | Facilities to supply |
 | Make-up air | Room negative to the corridor, make-up air for the total, at least 6 air changes an hour, and a door still easy to open (REQ-931; FAC; RN 3) | Present air changes and pressure: Facilities to supply | Facilities to supply |
@@ -161,7 +172,7 @@ The e-beam version of this section (208 V three-phase, X-ray survey) is in this 
 
 | Item | Instrument needs (source) | Rob's lab | Tidy room |
 |---|---|---|---|
-| Floor plan | About 8.3 × 5.1 m (42.3 m²) for option C and the sputter module (the e-beam needed 8.4 × 5.1 m); about 6.0 × 5.1 m for option C alone (RISK-343) | Facilities to supply | Facilities to supply |
+| Floor plan | About 8.3 × 5.1 m (42.3 m²) for option C and the sputter module (the e-beam needed 8.4 × 5.1 m); about 6.0 × 5.1 m for option C alone (RISK-343). Both include the 4 ft hood in the north-west corner | Facilities to supply | Facilities to supply |
 | Ceiling | About 2.25 m clear over the module for a target change: the gun lifts 0.29 m out of its nipple, its top reaches 2.08 m, and 0.15 m is kept for hands; about 1.96 m if the nipple comes off with the gun (top at 1.81 m) (sputter-module/cad/out/report.md) | to measure | to measure |
 | 208 V three-phase | Not needed: it was for the e-beam supply, which is gone | none needed | none needed |
 | 120 V | Two 20 A circuits at the module: the chiller alone on one; the DC sputter supply (PD500X2, 1 kW out), turbo controller, scroll pump, gauges, crystal monitor and argon flow controller on the other. The supply's input rating is not yet read from Lesker's sheet | Facilities to supply | Facilities to supply |
@@ -173,7 +184,7 @@ The e-beam version of this section (208 V three-phase, X-ray survey) is in this 
 
 ## Questions for Facilities
 
-For Rob's lab and for any room Facilities can suggest for the instrument alone:
+For the tidy room (the most likely home, DEC-939) and for Rob's lab (the fallback):
 
 1. Building, room number and a dimensioned floor plan (PDF or CAD) showing walls, columns, doors, windows,
    benches, sinks and fixed casework. Which walls are outside walls or next to a shaft?
@@ -194,7 +205,8 @@ For Rob's lab and for any room Facilities can suggest for the instrument alone:
 9. Exhaust: how much non-recirculating exhaust is spare for this room? The instrument needs at least 750 cfm in
    three branches (450 cfm through the gas cabinet's 8 in. stack, 150 cfm for the growth enclosure, about 150 cfm
    for a HEPA enclosure), plus any fume hood. Does the exhaust run around the clock?
-10. For the hood in Rob's lab: its exhaust flow, face velocity and last certification date.
+10. For the hood in the tidy room (and in Rob's lab): its width, sash height, wall, exhaust flow, face velocity
+    and last certification date.
 11. Can each exhaust branch's fan status reach the instrument as a dry contact? What are the room's present air
     changes an hour and pressure relative to the corridor, and can make-up air be added for 1,000 to 1,200 cfm
     (750 cfm in a room with no hood)?

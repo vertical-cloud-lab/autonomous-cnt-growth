@@ -47,6 +47,8 @@ scenarios:
       Like every scenario since issue 119, it includes the sputter module for iron on cleanroom Al2O3
       (DEC-210, agreed by Rob and Sterling) and dry loading (PR 114). The e-beam evaporator it replaces
       (design/substrate/bom.csv, DEC-203 and DEC-204, superseded) priced $136,724 to $181,374 in parts.
+      Since Sterling's follow-up on issue 119, every scenario also has the bench balance the robot loads
+      (C72, C76 to C78: $42,312 to $43,962; design/in-situ/analysis/out/bench_balance.md).
     option: C
     add: []
 

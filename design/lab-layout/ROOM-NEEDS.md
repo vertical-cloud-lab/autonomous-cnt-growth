@@ -19,8 +19,8 @@ first rule that fails ([`out/layout_search.json`](out/layout_search.json)):
 |---|---|---|---|
 | Width (north-south) | 4,650 | 4,625 | The robot's path enters the 1,000 mm zone in front of the hood's sash |
 | Length (east-west) | 6,000 | 6,000 | MiR's 1,800 mm turn circle at the at-line entry hits the charger |
-| Width, no hood (tidy room) | 4,650 | 4,600 | The growth module's docking marker enters MiR's 1,450 mm corridor |
-| Length, no hood (tidy room) | 6,000 | 6,000 | Same as with the hood |
+| Width, no hood | 4,650 | 4,600 | The growth module's docking marker enters MiR's 1,450 mm corridor |
+| Length, no hood | 6,000 | 6,000 | Same as with the hood |
 
 Five rules set the room's size. MiR's corridor is 1,450 mm wide; centered 725 mm from the at-line docking marker,
 it puts the travel line at y = 2,400. MiR's pivot circle is 1,800 mm. Each docking marker needs 2,400 mm clear in
@@ -200,16 +200,20 @@ hood's face zone.
   south (agent-proposed, DEC-938). If MiR reads the 2,800 mm as the robot's width only, the charger can go back on the
   travel line.
 
-## The tidy-room option
+## The tidy room (the most likely home, DEC-939)
 
-If a room can be cleared for the instrument instead of sharing Rob's lab, the same pieces still need about
-6.0 × 4.6 m. Leaving the hood off the robot's side of the room saves only 50 mm of width (the table above), because the
-robot's corridor and the docking markers set the size. A cleared room changes other things:
+Updated 2026-12-31: Sterling, after a call with Rob, says the tidy room is now the most likely home, as an autonomous
+lab, and that it has a fume hood; the choice can still change. Its building, room number and dimensions are still to come.
+Without option C or the sputter module, the pieces in this file still need about 6.0 × 4.6 m; with them the plan needs
+8.3 × 5.1 m, hood included ([`fit.md`](../substrate/sputter-module/fit/out/fit.md)). Leaving the hood off the robot's
+side of the room would save only 50 mm of width (the table above), because the robot's corridor and the docking markers
+set the size. A cleared room changes other things:
 
 - no shared benches or foot traffic in the robot's lane, so fewer stops by the MiR's safety scanners;
 - the gas cabinet can go on an outside or shaft wall and the door where the plan wants it;
 - space outside the lane for a desk and the XPert Nano enclosure (SF28);
-- a new hood only if the room has none (BOM options LL3 and LL4, $13,411 to $15,650 together).
+- no hood to buy, since it has one (BOM options LL3 and LL4, $13,411 to $15,650 together, stay at quantity 0); where
+  it stands goes into the layout check.
 
 ## Re-running with Rob's real room
 

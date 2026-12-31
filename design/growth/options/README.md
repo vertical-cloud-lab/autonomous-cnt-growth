@@ -128,6 +128,12 @@ a 15 mm coupon.
 6. Option C's preheat cap (RISK-349): the model says 850 and 950 C over-crack the feed in a 2 in. tube. Keep C's
    preheat at 750 C or below, or give the preheat zone a narrower tube (a joint in the quartz), until POC-301's
    stage A shows what Rob's furnace does at those set points?
+7. What can't the group's present furnaces do that option C needs? Sterling (2026-12-31, after a call with Rob): the
+   two furnaces with the preheat controlled on its own will probably stay, and that is another reason for a custom
+   system. The repo knows only the furnace in BYU's published recipe, a single 1 in. Lindberg/Blue M tube furnace
+   (Hutchison 2008; [`../analysis/out/sizing.md`](../analysis/out/sizing.md)). Does any present furnace set a
+   preheat apart from the growth zone, change it during a run, image the forest, or take a coupon without a person?
+   **Rob.**
 
 ![Option C overview](cad/img/c_overview.png)
 

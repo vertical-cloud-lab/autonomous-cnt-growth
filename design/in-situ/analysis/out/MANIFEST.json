@@ -1,22 +1,33 @@
 {
-  "generated_utc": "2026-12-09T19:18:25Z",
-  "git_commit": "776a4ba8aa52275a76fff7d6acad44b352b685b8",
+  "generated_utc": "2026-12-31T23:10:22Z",
+  "git_commit": "5a07c05bd3189bd0de6911dd3e7cee0e66cc8487",
   "git_dirty": false,
   "sources": [
     "design/in-situ/analysis/insitu_numbers.py",
     "design/in-situ/analysis/rank.py",
     "design/in-situ/analysis/options.csv",
-    "design/in-situ/analysis/height_from_image.py"
+    "design/in-situ/analysis/height_from_image.py",
+    "design/in-situ/analysis/bench_balance.py"
   ],
-  "command": "python design/in-situ/analysis/insitu_numbers.py; python design/in-situ/analysis/rank.py; python design/in-situ/analysis/height_from_image.py selftest; python design/in-situ/analysis/height_from_image.py still",
+  "command": "python design/in-situ/analysis/insitu_numbers.py; python design/in-situ/analysis/rank.py; python design/in-situ/analysis/height_from_image.py selftest; python design/in-situ/analysis/height_from_image.py still; python design/in-situ/analysis/bench_balance.py",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {
     "numpy": "2.5.5",
     "matplotlib": "3.11.2",
     "pillow": "13.0.0"
   },
   "files": [
+    {
+      "path": "bench_balance.json",
+      "bytes": 5352,
+      "sha256": "b60d9dc1c7df600d16db47e1967d97465fd56a30b434916a1fd1abfb2848e5e0"
+    },
+    {
+      "path": "bench_balance.md",
+      "bytes": 7296,
+      "sha256": "57a9483396aebd9505257492d6b9624247cd9d02be13c797fe04410d7948f403"
+    },
     {
       "path": "camera_view_sim.png",
       "bytes": 499581,

@@ -31,7 +31,7 @@ through two MTI furnaces, with flat windows fused into its sides for side-view h
 growth, loaded by the robot through a load lock (DEC-340 and DEC-390, agent-proposed). The cold-wall cell
 (DEC-301) stays open for Rob and Sterling, and the BOM and most renders still show it. Around the reactor:
 an in-situ probe, a custom at-line indentation station (DEC-524), Raman after growth, a UR12e arm on a
-MiR250 mobile base (DEC-711), an open control stack that runs end to end on simulated devices, a digital
+MiR250 mobile base (DEC-711; the mobile manipulator is settled, DEC-717), an open control stack that runs end to end on simulated devices, a digital
 twin of the lab, and the gas safety and facility plan. Start with
 **[`docs/overview.md`](docs/overview.md)**: what it is, the eight driving questions, one render per subsystem, cost, the schedule against BYU's Kuali and NSF's dates, the national-priorities
 fit, and every open question for Rob and Brian.
@@ -40,9 +40,9 @@ fit, and every open question for Rob and Brian.
 - Catalyst (2026-12-31): a small sputter gun on the instrument adds the iron to alumina coupons made beforehand in BYU's
   cleanroom, replacing the e-beam evaporator (DEC-210, proposed by Rob and agreed by Sterling). Its CAD, checks, lab fit
   and costs are in [`design/substrate/sputter-module/`](design/substrate/sputter-module/README.md)
-- Baseline parts $457,566 to $709,569 ([`bom/cost.md`](bom/cost.md), rolled up on 2026-12-31 with the sputter module);
-  with the hot-wall tube (option C), the MRI request is $950,760 to $1,410,067 with placeholder personnel rates, $10,067
-  over $1.4M at the high end
+- Baseline parts $499,878 to $753,531 ([`bom/cost.md`](bom/cost.md), rolled up on 2026-12-31 with the sputter module
+  and the bench balance); with the hot-wall tube (option C), the MRI request is $993,072 to $1,454,029 with placeholder
+  personnel rates, $54,029 over $1.4M at the high end
 - Interfaces between the subsystems, 17 still open (8 checked by script, 9 noted) and one proposed: [`docs/interfaces.md`](docs/interfaces.md)
 - Every check: `python .claude/skills/autonomous-prototyping/scripts/check_all.py`
 

@@ -206,7 +206,8 @@ with a low cable exit toward -y and a 25 mm cable stub, which the tee has to tak
 **Since the simulation wave (PR 42, run 7, simulation):** carbon infiltration adds about 50 mg (300 um forest)
 to 155 mg (1 mm forest) on 1 cm2, so the balance needs its +/-500 mg range (DEC-412, REQ-407), and the hanging
 carrier, hook and chip must stay under the head's 5 g capacity less the infiltrated mass: the 44 x 32 x 1.6 mm
-quartz growth carrier alone is about 5 g, so the balance needs a lighter hanging carrier. The head's movement is
+quartz growth carrier alone is 4.7 g (5.0 g with its two pieces; `design/in-situ/analysis/out/bench_balance.md`,
+which replaces `sizing.md` S7's older 3.6 g), so the balance needs a lighter hanging carrier. The head's movement is
 rated to 80 C, so the hang-down needs a standoff from a 900 C chip.
 
 **Options B and C (issue 84):** neither keeps a top port over the growing forest. Option B's second heater takes

@@ -24,9 +24,9 @@ Dry loading (in the base): $2,950 to $8,200, 2.1 to 3.9 min a run.
 
 | Option | Added parts | Added minutes a run | High end over $1.4M | Runs a day, fast tube | slow tube |
 |---|---|---|---|---|---|
-| base, with dry loading | $0 to $0 | 0.0 to 0.0 | $10,067 | 40 to 40 | 25 to 25 |
-| + sealed argon carrier | $6,700 to $13,200 | 1.0 to 1.0 | $23,267 | 39 to 39 | 24 to 24 |
-| + vacuum link | $42,480 to $62,980 | 10.0 to 20.0 | $73,047 | 26 to 31 | 19 to 21 |
+| base, with dry loading | $0 to $0 | 0.0 to 0.0 | $54,029 | 40 to 40 | 25 to 25 |
+| + sealed argon carrier | $6,700 to $13,200 | 1.0 to 1.0 | $67,229 | 39 to 39 | 24 to 24 |
+| + vacuum link | $42,480 to $62,980 | 10.0 to 20.0 | $117,009 | 26 to 31 | 19 to 21 |
 
 | Part | Low | High |
 |---|---|---|

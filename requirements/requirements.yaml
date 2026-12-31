@@ -974,6 +974,29 @@
   result_note: "model_raman.py: every check passes on option C's model (2026-12-17)"
   evidence: design/in-situ/raman-c/cad/out/report_raman.md
 
+- id: REQ-424
+  statement: >-
+    Weigh each growth carrier with its two pieces (5.0 g) on a bench balance the robot loads, before and after
+    growth, with a repeatability of 3.5 ug or better (1 sigma, one weighing, carrier on the pan), so that the
+    forest on one 6 x 13 mm window is known to 10 % or better from 0.05 mg up (a 50 um chromatography pattern);
+    the balance's draft-shield door, zero and readings work on command (REQ-101), and a reading starts only once
+    the robot's hand is out of the shield.
+  pass_fail: true
+  traces_to: [SQ-01, SQ-02]
+  enabling: null
+  subsystem: in-situ
+  source: >-
+    agent-proposed (issue 119, Sterling's follow-up of 2026-12-31: pick the readability from the samples);
+    design/in-situ/analysis/out/bench_balance.md
+  standard: null
+  verification: test
+  verified_by: >-
+    20 robot loads each of a reference carrier and of a carrier with a calibrated 50 ug wire, logged with the
+    room's pressure, temperature and humidity
+  result: null
+  result_note: null
+  evidence: design/in-situ/analysis/out/bench_balance.md
+
 # ===== mechanical testing (issue 21, PR 29); moved from requirements/requirements.yaml =====
 
 - id: REQ-501
