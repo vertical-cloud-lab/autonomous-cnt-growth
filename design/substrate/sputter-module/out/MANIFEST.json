@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-31T01:01:02Z",
-  "git_commit": "60d25c3228a1c59e04c6eefee01ab6e101a5d214",
+  "generated_utc": "2026-12-31T01:04:13Z",
+  "git_commit": "790c9a8686748cd72c3a155beb507f60f21c2232",
   "git_dirty": false,
   "sources": [
     "design/substrate/sputter-module/build.py",
@@ -18,12 +18,12 @@
     {
       "path": "argon_transfer.json",
       "bytes": 1646,
-      "sha256": "ea10ac5f636f64014332ffcb68a20cb15ea5be39c380e8be5d0b33b54254d285"
+      "sha256": "03aa6722bf2fee91e2e8b7ea2f19ad7f1c4b1d59cb624c136d15a8e460572e61"
     },
     {
       "path": "argon_transfer.md",
       "bytes": 1796,
-      "sha256": "0b855705054239cbd171f11a8af0d2a4d1cf612c85bf9be232c4710faa04c2a1"
+      "sha256": "e6c33cf0682b8cdf84641a2e3946e07b6536896c2b8428e14a94dda4ce6e8cdd"
     },
     {
       "path": "insitu_se.json",
@@ -38,12 +38,12 @@
     {
       "path": "options.json",
       "bytes": 1111,
-      "sha256": "0b930e0e06e55f5a691385d9a1712017f1b822ec0bd7d7edea376b3a0d5308e0"
+      "sha256": "d04462e074aa500c4f77e3d92fa2b770a229946b29642167c97585507ab48592"
     },
     {
       "path": "options.md",
       "bytes": 941,
-      "sha256": "671834bccd9e28faa88778212b47e317826df8667e702a789f9df35c037b6ce5"
+      "sha256": "a2d2a159ba5f12250535fe4b4acd050398be62883446da9d238bdb217ddc4315"
     },
     {
       "path": "patterned.json",
@@ -57,13 +57,13 @@
     },
     {
       "path": "results.json",
-      "bytes": 17741,
-      "sha256": "f3ad6e61b67036cf747ecaa3ae365ed2e29b501c46151b779df56d396e6ec940"
+      "bytes": 17742,
+      "sha256": "13131dfca93692a7057c8911ba6a0d70c09131e7d108bf2c39914db1e535c032"
     },
     {
       "path": "results.md",
       "bytes": 4617,
-      "sha256": "e2421d6af6c70053f23a35743ef30e0848b9ad77e8d91ced508f7150f1a0c10c"
+      "sha256": "57c8e5bab1c9a3a62adb58a6c41f2e44dffc012c24948310571af870dda15196"
     },
     {
       "path": "uniformity.json",
