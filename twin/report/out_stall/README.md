@@ -51,7 +51,47 @@ phase from the same state, and only that phase is simulated again ([`../stall/ru
 | `rec_local` | the recommendation re-read by an exact GP on the 300 readings nearest the leaders (`standin.LocalRecommend`) | exact GP on a well-chosen subset |
 | `fit_top` | hyperparameters fitted on readings weighted to the tallest (half of the 400 from the top 10 %) | added: the fit near the best recipes |
 
-TBD_SCREEN
+Year one, seeds 0 to 3. Each fix is paired with the unchanged arm rerun here. ORC's rows of the other arms are on the
+same seeds. The full table, with half a year as well, is in [`screen.md`](screen.md).
+
+| Arm | Recommended recipe, median | Paired change vs unchanged, points (95 % interval); seeds better / worse | Within 5 % by year one | Best recipe tested, median (seeds within 5 %) |
+|---|---|---|---|---|
+| unchanged (`base`) | 81.8 % | | 0 of 4 | 84.2 % (0) |
+| `switch30` | 87.3 % | +4.9 (+0.6 to +8.6); 3 / 1 | 0 of 4 | 87.7 % (0) |
+| `repel` | 87.6 % | +2.6 (-0.5 to +6.7); 3 / 1 | 0 of 4 | 88.9 % (0) |
+| `nei` | 85.9 % | +3.0 (-1.6 to +7.5); 2 / 2 | 0 of 4 | 87.1 % (0) |
+| `tr` | 84.2 % | +0.2 (-3.3 to +4.3); 2 / 2 | 0 of 4 | 84.4 % (0) |
+| `ind_top` | 87.2 % | +5.8 (-0.6 to +12.1); 3 / 1 | 1 of 4 | 88.3 % (1) |
+| `sweep` | 82.6 % | +0.4 (-3.2 to +4.1); 2 / 2 | 0 of 4 | 90.0 % (0) |
+| `sweep_m` | 85.1 % | +2.8 (-3.1 to +8.6); 2 / 2 | 0 of 4 | 87.6 % (0) |
+| `s30_sweep` (switch + sweep) | 87.5 % | +5.2 (+1.5 to +9.0); 4 / 0 | 0 of 4 | 93.1 % (1) |
+| `s30_sweep_m_fit` (2 seeds) | 85.3 % | +1.1; 1 / 1 | 1 of 2 | 91.9 % (1) |
+| `s30_sweep_rl` (2 seeds) | 85.7 % | +1.5; 1 / 1 | 1 of 2 | 94.1 % (1) |
+| **`s30_sweep_rp`** (switch + sweep + repulsion) | 86.8 % | **+6.6 (+3.6 to +9.6); 4 / 0** | 1 of 4 | **95.7 % (2)** |
+| ORC: unchanged cell | 83.4 % | +0.2 (-2.1 to +1.8); 3 / 1 | 0 of 4 | |
+| ORC: old candidate list | 82.3 % | -0.3 (-4.4 to +3.8); 2 / 2 | 0 of 4 | |
+| ORC: one factor at a time | 84.2 % | +3.3 (-5.9 to +12.1); 2 / 2 | 1 of 4 | |
+| ORC: random search | 50.5 % | -33.4 (-49.0 to -17.5); 0 / 4 | 0 of 4 | |
+
+What the tuning seeds show:
+- **The earlier switch is the strongest single fix** (+4.9 points, 3 of 4 seeds better), but its recommendation
+  stops at 87 %. It reaches the plateau sooner and stays there, as the diagnosis predicted.
+- **Repulsion removes the mechanism.** With it, every log-EI batch holds as many distinct recipes as it has picks (112
+  of 112, against 1 unchanged; [`fix_batch_distinct.json`](fix_batch_distinct.json)). On its own that is worth
+  +2.6 points (3 of 4 better).
+- **NEI** (+3.0) and the **trust region** (+0.2) do little on their own. **Better-placed inducing points** (+5.8,
+  interval -0.6 to +12.1) give the only single-fix seed within 5 % (seed 1).
+- **The sweep beside EI** raises the best recipe tested (90 % against 84 %) but not the recommendation (+0.4), unless
+  it starts early. With the earlier switch it gives +5.2 on all 4 seeds, and the best tested reaches 93 %.
+- **The local recommendation** found the peak and then lost it. On `s30_sweep_rl` seed 0 it recommended 96 to 98 %
+  from day 150 to day 270, then 87 to 88 %, while the best tested stayed at 98.6 %. The likely cause (not checked
+  directly): its candidates are the 32 highest sparse-GP means and the stripes of the 32 tallest readings, and the
+  peak's stripe can drop out of both as noisy plateau readings pile up. A version that keeps its last
+  recommendation among the candidates is tried in section 3.
+- **The combination of the earlier switch, the sweep and repulsion** (`s30_sweep_rp`, chosen at 01:55 UTC from its
+  parts' first rows) is best: +6.6 points on all 4 seeds. Its best recipe tested is within 5 % on 2 of 4 seeds, and
+  seed 0 recommends 98.3 % at year one. It went to the confirmation seeds.
+
 
 ## 3. The combination on the confirmation seeds
 

@@ -98,8 +98,8 @@ def fig_best(arms: dict, show: list, labels: dict, title: str, out: Path, end_da
         rows = arms[name]
         y = median_curve(rows, "best_curve", days)
         emph = name == show[-1]
-        col = EMPH if emph else ("black" if name == "base" else GRAY)
-        ls = "--" if name.startswith("orc_") else "-"
+        col = EMPH if emph else ("black" if name in ("base", "orc_auto") else GRAY)
+        ls = "--" if name.startswith("orc_") and name != "orc_auto" else "-"
         ax.plot(days, 100 * y, color=col, lw=3 if emph else 1.8, ls=ls)
         ends.append((100 * y[-1], labels.get(name, name), col))
         if emph:
