@@ -24,7 +24,11 @@ agent, with the code and scripts, to try to disprove; its verdict is in the tabl
      lengthscales to 1e-4 (or to the 0.01 floor), and the posterior becomes the prior. At seeds 1, 4 and 8 this is
      the first fit, on two runs; at seed 14 a later refit. Every later refit is warm-started from it, so it stays
      flat: every candidate scores the same, and the qNIPV and EI picks are arbitrary. At seed 1 that lasts 2,857 runs,
-     more than half of a one-year campaign. A cold refit would have been sound from 36 readings.
+     more than half of a one-year campaign. A cold refit would have been sound from 36 readings. The second agent
+     reproduced it under the portable pin and found two published rows on this path: the one-year ORC rows of
+     `proposed+sparse_hybrid` at seeds 4 and 8 were flat for their first few hundred runs. They end the year inside the
+     other seeds' range (0.64 and 0.75 of the tallest, against 0.50 to 0.75), since the flat stretch fell in the
+     mapping phase, where arbitrary picks cost little.
    - **O2: EI re-picks runs still in flight.** The arm ignores runs it has asked for that haven't landed, and its
      repulsion acts only within one call. In the facility, which asks for one or two runs at a time, 66 % and 68 % of
      the EI picks at seeds 0 and 2 landed within 0.01 of a run still in flight. DEC-629's twin check of the chosen
@@ -50,9 +54,10 @@ agent, with the code and scripts, to try to disprove; its verdict is in the tabl
 
    The decade summary isn't published, but any decade comparison with the conventional lab drawn from these rows is
    wrong.
-5. **The decade table's "model error" measures the scorer, not the arms (S1).** The scorer conditions on at most
-   3,000 stripes, half of them the newest. So the error rises with years for arms that concentrate near the optimum
-   (61 to 159 % for `sparse_hybrid-w24`), and stays flat for random and Sobol search despite 12 times more data.
+5. **The decade table's model error is capped by its scorer (S1).** The scorer conditions on at most 3,000 stripes,
+   half of them the newest (stated in the code). So random and Sobol search's error stays at 46 to 48 % despite 12
+   times more data, and the column can't be read as improving with data. Whether the rule also causes the rise for
+   arms that concentrate near the optimum (61 to 159 % for `sparse_hybrid-w24`) isn't shown.
 6. **Several physics numbers in the narrated video and `docs/overview.md` are off, but none flips a hardware choice
    (Ph1 to Ph8).**
    - The coupling's "near 300 °C past the O-ring" is an upper bound; as drawn it is about 50 to 55 °C, so the risk
@@ -114,25 +119,25 @@ trying to disprove it (section 4 has the details).
 
 | | Finding | Where (c0fa957) | | Challenged | Touches |
 |---|---|---|---|---|---|
-| Q | Twin sparse model collapses on its first fit; warm-started refits keep it flat (every candidate scores the same) | `simulation/campaign/engine.py:396-430`, `:132-165`, `:57-62` | C | pending | STALL_PLAN twin part; DEC-626, DEC-629; twin sparse rows without the window |
-| O2 | Twin sparse arm ignores runs in flight; its initial design is indexed by landed runs | `twin/policies.py:1482-1485`, `:1554-1570` | C | pending | STALL_PLAN twin part; DEC-629 (seeds 0 and 2); every twin sparse row |
-| L-A | Conventional cost per tested forest computed with every forest tested ($204.98; about $251 with half) | `twin/econ_campaign.py:40` | C | pending | `twin/econ_out/facility_cost_by_year.*`; worklog.md:1184 |
+| Q | Twin sparse model collapses on its first fit; warm-started refits keep it flat (every candidate scores the same) | `simulation/campaign/engine.py:396-430`, `:132-165`, `:57-62` | C | confirmed under the pin (details corrected); reaches the 1-year ORC rows at seeds 4 and 8 | STALL_PLAN twin part; DEC-626; the 1-year tier-2 `proposed+sparse_hybrid` rows at seeds 4 and 8; twin sparse rows without the window |
+| O2 | Twin sparse arm ignores runs in flight; its initial design is indexed by landed runs | `twin/policies.py:1482-1485`, `:1554-1570` | C | confirmed | STALL_PLAN twin part; DEC-629 (seeds 0 and 2); every twin sparse row |
+| L-A | Conventional cost per tested forest computed with every forest tested ($204.98; about $251 with half) | `twin/econ_campaign.py:40` | C | confirmed ($252.29 on 3 seeds; also in the v4 and v5 video scripts) | `twin/econ_out/facility_cost_by_year.*`; worklog.md:1184 |
 | W | Twin conventional arm stops learning in the decade rows: sweeps matched by exact recipe lose fill-run and off-film runs | `twin/policies.py:1368-1388` (`_close_sweep`); `:448` (`snap`); fill runs (`fill_idle="auto"`) | C | pending | the twin report's planned decade comparison (`conventional+conventional`, `full_twin`, 16 seeds); its 1-year column (documented) |
-| B | `--declog -` turns model options and local recommendation on from the first decision, not at the switch | `twin/report/standin.py:497`, `:506-514`, `:570-574`, `:708`; `stall/run_fix.py:11-14` | C | pending | STALL_PLAN `ind_top`, `s30_sweep_m_fit`, `s30_sweep_rl`, `s30_sweep_rp_rlk`; DEC-627, DEC-628 |
-| R3 | DONE.json written before the row exists; a failed scoring step loses the row and the chain calls it done | `twin/checkpoint.py:622`; `twin/bench.py:584-588`; `twin/orc/twin_orc.py:375`, `:426-427`, `:501` | C | pending | chained ORC plans (DEC-691, DEC-692) |
-| R2 | Rows aren't tied to the code that made them; tools take the first or the last row of a name | `standin.py:741-768`; `run_fix.py:89-91`; `summarize.py:173-176`; `twin/repro.py:296-299`; `twin/bench.py:723` | C | pending | all stall rows; 12 bench run ids with two different rows |
-| R4 | STALL_PLAN's summarize uses `--base base`; the plan makes `default` | `twin/report/stall/summarize.py:167` | C | pending | STALL_PLAN |
-| O1 | Twin sparse qNIPV search unscaled: L-BFGS-B stops at its starts past about 1,000 runs | `twin/policies.py:1554-1570` | C | pending | twin sparse qNIPV phases (twin-fix-chain, twin-decade, twin-window-1y plans) |
-| S1 | Decade scorer's model error rises with years by construction (3,000 conditioned stripes, newest half) | `twin/bench.py:447-487` | C | pending | decade table's model-error column |
-| C | Percentile bootstrap intervals under-cover at 4 seeds (0.81) | `twin/report/stall/summarize.py:73` | C | pending | stall README tuning-seed intervals |
-| L-B | Two-cell runs draw per-use robot faults on cell 0 only | `twin/facility.py:346`, `:864-870` | C | pending | FACILITY.md two-cell table |
-| J | "Measured" sweep center moves only when a decision ends on an input's last level | `simulation/campaign/engine.py:322-337` | C | pending | `sweep_m`, `s30_sweep_m_fit` (screen and plan) |
-| N2 | Noisy log EI underflows to a flat floor 0.75 ln units below the incumbent | `twin/acqopt.py:569-572` | C | pending | `nei` (4 screen rows, 16 plan rows) |
-| A | One factor at a time decides every 10 runs; the optimizer every 7 to 224; unstated | `twin/report/standin.py:559-563`; `engine.py:657-667` | C | pending | stall READMEs |
-| S2 | "Within 5 % by then" counts the first crossing, not the day's recommendation | `twin/report/stall/summarize.py:95-97` | C | pending | stall README, all16 |
-| T1 | Stand-in input scatter drawn per stripe, documented per run | `simulation/campaign/virtual_lab.py:287-298`, `:319` | C | pending | cell stand-in rows (negligible near the optimum) |
-| T2 | Twin conventional lab never uses the documented optical height | `twin/facility.py:1362`, `:1501`; `twin/truth.py:134-140` | C | pending | twin conventional arms |
-| T4 | Reactor seasoning never switched on | `twin/truth.py:91`; nothing sets `runs_since_clean` | C | pending | every twin campaign (easier than documented) |
+| B | `--declog -` turns model options and local recommendation on from the first decision, not at the switch | `twin/report/standin.py:497`, `:506-514`, `:570-574`, `:708`; `stall/run_fix.py:11-14` | C | confirmed (latent; no published row) | STALL_PLAN `ind_top`, `s30_sweep_m_fit`, `s30_sweep_rl`, `s30_sweep_rp_rlk`; DEC-627, DEC-628 |
+| R3 | DONE.json written before the row exists; a failed scoring step loses the row and the chain calls it done | `twin/checkpoint.py:622`; `twin/bench.py:584-588`; `twin/orc/twin_orc.py:375`, `:426-427`, `:501` | C | overstated (the row shows as left; deleting DONE.json or `CHAIN=0` remakes it) | chained ORC plans (DEC-691, DEC-692) |
+| R2 | Rows aren't tied to the code that made them; tools take the first or the last row of a name | `standin.py:741-768`; `run_fix.py:89-91`; `summarize.py:173-176`; `twin/repro.py:296-299`; `twin/bench.py:723` | C | overstated (the 12 duplicate bench rows are identical in their results; the tr pair is documented) | all stall rows; 12 bench run ids with two different rows |
+| R4 | STALL_PLAN's summarize uses `--base base`; the plan makes `default` | `twin/report/stall/summarize.py:167` | C | confirmed | STALL_PLAN |
+| O1 | Twin sparse qNIPV search unscaled: L-BFGS-B stops at its starts past about 1,000 runs | `twin/policies.py:1554-1570` | C | confirmed (narrower: not the `-w24` or `s30` rows) | twin sparse qNIPV phases (twin-fix-chain, twin-decade, twin-window-1y plans) |
+| S1 | Decade scorer's model error is capped (3,000 conditioned stripes, newest half) | `twin/bench.py:447-487` | C | overstated (the cap is stated; its effect on the rise isn't shown) | decade table's model-error column |
+| C | Percentile bootstrap intervals under-cover at 4 seeds (0.81) | `twin/report/stall/summarize.py:73` | C | confirmed (0.78 to 0.81 at n = 4) | stall README tuning-seed intervals |
+| L-B | Two-cell runs draw per-use robot faults on cell 0 only | `twin/facility.py:346`, `:864-870` | C | confirmed (-6.7 % and -5.4 %; about 1.86 times one cell) | FACILITY.md two-cell table |
+| J | "Measured" sweep center moves only when a decision ends on an input's last level | `simulation/campaign/engine.py:322-337` | C | confirmed | `sweep_m`, `s30_sweep_m_fit` (screen and plan) |
+| N2 | Noisy log EI underflows to a flat floor 0.75 ln units below the incumbent | `twin/acqopt.py:569-572` | C | confirmed (floor from about -0.68) | `nei` (4 screen rows, 16 plan rows) |
+| A | One factor at a time decides every 10 runs; the optimizer every 7 to 224; unstated | `twin/report/standin.py:559-563`; `engine.py:657-667` | C | confirmed (a documentation gap) | stall READMEs |
+| S2 | "Within 5 % by then" counts the first crossing, not the day's recommendation | `twin/report/stall/summarize.py:95-97` | C | documented (`summarize.py:94-95`); the flattering effect is real | stall README, all16 |
+| T1 | Stand-in input scatter drawn per stripe, documented per run | `simulation/campaign/virtual_lab.py:287-298`, `:319` | C | confirmed (run-to-run CV unchanged, 0.141 vs 0.142) | cell stand-in rows (negligible near the optimum) |
+| T2 | Twin conventional lab never uses the documented optical height | `twin/facility.py:1362`, `:1501`; `twin/truth.py:134-140` | C | confirmed (total scatter 11.1 % vs 10.7 %) | twin conventional arms |
+| T4 | Reactor seasoning never switched on | `twin/truth.py:91`; nothing sets `runs_since_clean` | C | confirmed | every twin campaign (easier than documented) |
 | C1 | F24 (both outlets blocked): safe stop keeps 1000 sccm argon flowing into the sealed tube | `control/cntctl/supervisor.py:703` | C | confirmed (20 to 26 s to the rating) | RISK-906, REQ-921, DEC-804 |
 | C2 | Too-hot-to-open check reads one TC; NaN and stale readings pass | `supervisor.py:526-533` | C | confirmed (NaN and stale need a driver that breaks its contract) | REQ-916, RISK-702 |
 | C3 | Purge counted against 1.66 L; option C's tube is 2.44 L | `control/envelope.yaml:38`; `envelope.py:160`, `:182` | C | overstated (a known placeholder; 1.3 % air, and only without argon while heating) | REQ-905, IF-12, DEC-983 |
@@ -143,12 +148,12 @@ trying to disprove it (section 4 has the details).
 | Ph2 | Stage power 208/317 W comes from a ×1.78 scale the coupled models contradict (about 115 to 140 / 190 to 230 W) | `simulation/integration/xcheck-thermal-flow-power/crosscheck.py:516-517` | C | confirmed (range raised from 112 to 130 / 186 to 215) | overview.md:125, 136, 436; DEC-328 |
 | Ph3, Ph4 | Coupon spreads don't reproduce on ORC; radiation with 24 directions isn't converged in angle | `coupled-cht/cht/case.py:42` | C | Ph3 confirmed; Ph4 overstated (center 5 to 25 K high, not 25) | script.md:149-150, overview.md:776 |
 | Ph5 to Ph8 | "235 W into the water" (66 to 78 W); NTP liters at 86 kPa; viewport 7.9 → 8.3 to 8.4 MPa; residence times at 1 atm | `design/growth/analysis/cooling.py:28`; `design/safety/safety_calcs.py:245-251`; `sizing.py:74-75` | C | Ph6 confirmed; Ph5, Ph7 overstated; Ph8 already documented | script.md:65, 117, 158, 80-82 |
-| L-C | `econ.run_cost` counts conventional core-facility fees twice (+18 %) | `twin/econ.py:823`, `:858`, `:1112-1117` | C | pending | ECON.md API example |
-| R5 to R8 | No CPU constraint; pinned commit lacks the plan; truncated rows skipped; minor | `twin/orc/stall_standin.sbatch`; `orc.sh:66`; `standin.py:787` | C/S | pending | STALL_PLAN |
-| E | Log EI is the plain formula; loses the tail below z of -8 | `twin/acqopt.py:539-541`; `engine.py:481-483` | C | pending | none measurable (starts have z ≥ 0) |
-| G | `share_runs_forest` reads every fourth reading after readings were dropped | `simulation/campaign/campaign.py:188` | C | pending | a bench-row field no report reads |
-| D, F, K, H | Failed fit leaves no record; noisy EI crashes on one stripe; `ExactGP.lengthscales` raises; "FITC-style" is DTC | `engine.py:157-160`; `acqopt.py:503`; `twin/surrogates.py:360-361`; engine docstrings | C | pending | latent or documentation |
-| L-E to L-I, T3, T5 to T8 | Small cost double counts; ledger window; gas bookkeeping; docstrings | see section 4 | C | pending | under 0.5 % of a year, or documentation |
+| L-C | `econ.run_cost` counts conventional core-facility fees twice (+14 to +22 %) | `twin/econ.py:823`, `:858`, `:1112-1117` | C | confirmed, narrow (+21.8 % at `final`, +13.9 % at `indent`) | ECON.md API example |
+| R5 to R8 | No CPU constraint; pinned commit lacks the plan; truncated rows skipped; minor | `twin/orc/stall_standin.sbatch`; `orc.sh:66`; `standin.py:787` | C | confirmed (R5 too; all low) | STALL_PLAN |
+| E | Log EI is the plain formula; loses the tail below z of -8 | `twin/acqopt.py:539-541`; `engine.py:481-483` | C | confirmed (small reach) | none measurable (starts have z ≥ 0) |
+| G | `share_runs_forest` reads every fourth reading after readings were dropped | `simulation/campaign/campaign.py:188` | C | confirmed (diagnostic only) | a bench-row field no report reads |
+| D, F, K, H | Failed fit leaves no record; noisy EI crashes on one stripe; `ExactGP.lengthscales` raises; "FITC-style" is DTC | `engine.py:157-160`; `acqopt.py:503`; `twin/surrogates.py:360-361`; engine docstrings | C | confirmed (latent, dead code, naming) | latent or documentation |
+| L-E to L-I, T3, T5 to T8 | Small cost double counts; ledger window; gas bookkeeping; docstrings | see section 4 | C | confirmed, all small; T6 and T7 overstated | under 0.5 % of a year, or documentation |
 
 ## 4. The findings
 
@@ -162,7 +167,8 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   readings). `engine.Model.update` (`engine.py:396-430`) refits on a doubling schedule, always warm-started from the
   last fit (`fit_hypers(..., warm=self.hyp)`, line 407), with no prior on the lengthscales (`fit_hypers`, 132-165). On
   two runs, one of which grew nothing, the marginal likelihood is maximized by lengthscales of 1e-4 on several
-  inputs. Under those, the inducing features hold none of the prior variance at any new run: the posterior mean is the
+  inputs (unpinned; under the portable pin the rows ran with, seed 1's K(Z, Z) then fails to factorize and the floor
+  refit gives 0.01 on five inputs, still flat, and seed 8 collapses to 0.0011 with no floor). Under those, the inducing features hold none of the prior variance at any new run: the posterior mean is the
   constant and the variance is the prior's, so every candidate scores the same.
   - The gradient with respect to a collapsed lengthscale is about zero, so the warm-started refits never leave.
   - The root: `fit_hypers` passes a bare `ScaleKernel(MaternKernel)` (147-149), which drops the dimension-scaled
@@ -171,7 +177,8 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
     through 1,200 readings (0.95) ([`scripts/q_prior.py`](scripts/q_prior.py), [`out/q_prior.txt`](out/q_prior.txt)).
   - Issue 72's fix (DEC-626, comment at `engine.py:57-62`, `build_sparse` 168-182) refits with a floor of 0.01 only
     when K(Z, Z) fails to factorize. It deliberately keeps "a model whose K(Z, Z) factorizes, collapsed lengthscales
-    or not". A floor of 0.01 in the unit cube is still flat: seeds 4 and 8 got it and stayed flat.
+    or not". A floor of 0.01 in the unit cube is still flat: seed 1 got it under the pin, seeds 4 and 8 without, and
+    all stayed flat.
 - **What it should do.** Not carry a collapsed fit forward. A cold refit on the same data is sound from 36 readings.
 - **Evidence.**
   - [`scripts/q_collapse.py`](scripts/q_collapse.py) reads the readings the arm passed to its model at seed 1
@@ -201,12 +208,21 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   - [`scripts/standin_first_fit.py`](scripts/standin_first_fit.py): the stand-in's model (first fit on 60 to 78
     readings) is sound at all 16 seeds.
   - Test `test_a_collapsed_first_fit_does_not_persist` uses seed 1's 18 readings.
+  - The second agent, under the pin, as `twin/bench.py` builds the campaign: seed 1 flat at 269 of 269 decisions to
+    283 runs (where it stopped), seed 8 at 235 of 235 to 246 runs, seed 4 at 5 of 6 to 27 runs; seeds 0, 2, 3, 5, 6,
+    7, 11 and 14 not flat in their first 20 to 29 runs; all 16 first fits with the window healthy. Flat picks aren't
+    literally tied: argmax takes the run nearest an inducing point in the collapsed inputs, which says nothing about
+    height, and 13 of 269 batches at seed 1 repeat a recipe.
   - With the patch below applied alone to `c0fa957`: at seeds 1, 4 and 8 only the first fit is flat, and the next
     refit is sound ([`out/twin_first_fit_patched.txt`](out/twin_first_fit_patched.txt)). At seed 14 the refit at 106
     runs goes cold, and no decision over 0.45 years scores its list as one value, against 698 of 1,104 without it
     ([`out/twin_flat_model_s14_patched.txt`](out/twin_flat_model_s14_patched.txt)).
 - **What it touches.**
   - The STALL_PLAN twin part (seeds 1, 4, 8 and 14 of its 16; it runs without the window).
+  - Published: the one-year tier-2 `proposed+sparse_hybrid` rows (`fix_child6`, ORC, `5efdedb`) at seeds 4 and 8. A
+    pinned rerun matches seed 8's published best curve digit for digit through day 98.8, with the model flat from day
+    94.85. Their year-end best tested recipes (0.64 and 0.75 of the tallest) are inside the other seeds' 0.50 to 0.75.
+    The published `s30sweeprp` rows of DEC-629 (seeds 0 and 2) aren't flat.
   - DEC-626's choice to leave factorizable collapsed models alone.
   - Any twin sparse row run without the decision window. Those include the twin-fix-chain reruns of the four
     Cholesky-failure rows (`stall_plan.py:45`: `proposed+sparse_hybrid` s1 and s15, `conventional+sparse_hybrid` s4
@@ -256,8 +272,13 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   - `random`: $204.94 per tested forest, reproducing the published $204.98.
   - `random_mixed`: $250.90; $253.8 averaged over years 2 to 5.
 - **What it touches.** `twin/econ_out/facility_cost_by_year.{md,csv,png}` (the conventional rows) and worklog.md:1184:
-  "11 times as many forests for 1.7 times the cost" becomes about 15 times for about 2.0 times. Not fixed here: a
-  one-word change, but it remakes a published table, so it is left for the owner of that table.
+  "11 times as many forests for 1.7 times the cost" becomes about 15 times for about 2.0 times. The $205 also
+  appears in the narrated scripts (`media/narrated/2026-12-13-v4/script.md:230`, `2026-12-16-v5/script.md:262`) and
+  `factcheck.md:33`. Not fixed here: a one-word change, but it remakes a published table, so it is left for the owner
+  of that table.
+- **Second agent: confirmed.** Its own rerun at HEAD (3 seeds, 10 years): $204.93 with `random`, $252.29 with
+  `random_mixed`, from the same 7,279 runs; 14.9 times the forests for 1.96 times the cost. The worklog's steady-year
+  estimate by hand ("$250", worklog.md:1180-1181) matches the half-tested figure.
 
 ### W. The twin's conventional arm stops learning in its decade rows (confirmed)
 
@@ -310,7 +331,7 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   `s30_sweep_m_fit`, `s30_sweep_rl` and `s30_sweep_rp_rlk` would be a different treatment; DEC-627 and DEC-628.
 - **Fix (patch).** [`standin-branch-by-day.patch`](patches/standin-branch-by-day.patch).
 
-### R3. DONE.json is written before the row exists (confirmed)
+### R3. DONE.json is written before the row exists (confirmed; second agent: overstated)
 
 - **What the code does.** `Journal.finish()` writes DONE.json (`twin/checkpoint.py:622`) when called at
   `twin/bench.py:584`. Scoring (588) and the row append come after it. `twin/orc/twin_orc.py:375` reads DONE.json as
@@ -321,27 +342,35 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
 - **What it touches.** A scoring step killed by a job limit or an error loses its row until someone deletes
   DONE.json (and the ledger's `done`). This applies to chained plans, including the `twin-fix-chain` rows now on ORC
   (DEC-691, DEC-692). Not fixed here: `twin/orc/` is frozen. The fix is to write DONE.json after the row is appended.
+- **Second agent: overstated.** The row isn't silently lost: `todo` and the collect summary list it as left, and
+  deleting DONE.json or resubmitting with `CHAIN=0` remakes it from the kept checkpoints. What holds: in a chained plan
+  it ends the chain as done and blocks automatic and plain resubmission, contrary to `twin_slices.sbatch:179`.
 
-### R2. Rows aren't tied to the code that made them (confirmed)
+### R2. Rows aren't tied to the code that made them (confirmed in part; second agent: overstated)
 
 - **Stall rows.** Stand-in and stall rows record only `versions` (`standin.py:741-768`): no commit, code tree or CPU.
   `out_stall/rows/screen_tr_off/tr_y1_s0.json` (trust region off, from a bug) and `rows/screen/tr_y1_s0.json` have
-  identical `stall`, `tag`, `replay`, `versions` and `standin` fields but different results; only the folder tells
-  them apart.
+  identical `stall`, `tag`, `replay`, `versions` and `standin` fields but different results. (Second agent: the pair is
+  documented, `out_stall/README.md:269-271`, and `tr_final` tells them apart. ORC stand-in tasks also write provenance
+  files with the commit and CPU, `stall_standin.sbatch:43-63`.)
 - **Tools.** `run_fix.py:89-91` skips any file with the row's name. `summarize.py:173-176` lets a later `--rows`
   folder replace an earlier one regardless of horizon: a 1-year row replaced a 10-year row in
   [`scripts/records/summ/plan_summarize.py`](scripts/records/summ/plan_summarize.py).
 - **Code tree.** `twin/repro.py:296-299` leaves `twin/report/` out of the code tree, so STALL_PLAN's "code tree
   2d5aa62b8a78e94c" doesn't cover `standin.py`, `run_fix.py` or `summarize.py`.
-- **Bench rows.** `twin/bench.py:723` keeps the first row per run id by file order, so 12 run ids (`c70_ei_s0..11_1y`)
-  have two different rows (EPYC 9V45 vs 7763, different code trees), and every reader gets `initial.jsonl`'s
-  ([`scripts/records/scan_dup_runids.py`](scripts/records/scan_dup_runids.py)).
+- **Bench rows.** `twin/bench.py:723` keeps the first row per run id by file order, and 12 run ids (`c70_ei_s0..11_1y`)
+  have two rows each (EPYC 9V45 vs 7763, different code trees;
+  [`scripts/records/scan_dup_runids.py`](scripts/records/scan_dup_runids.py)). Refuted as a problem by the second
+  agent: the two rows' results are identical under `repro.stable()`, as the deliberate reproduction check they are
+  (`out_engine_fix/orc/tables.md`: "12 of 12 seeds identical"). What remains is that nothing would catch two
+  different rows under one id.
 
-### R4 to R8. The plan's commands (confirmed except R5)
+### R4 to R8. The plan's commands (confirmed; second agent: confirmed, all low)
 
 - **R4.** `summarize.py:167` defaults to `--base base`; the plan makes `default`. 0 arms get paired changes; with
   `--base default`, 17 do.
-- **R5 (suspected).** No `--constraint` in `stall_standin.sbatch:13-19` or STALL_PLAN.md:32.
+- **R5.** No `--constraint` in `stall_standin.sbatch:13-19` or STALL_PLAN.md:32. The plan's bit-for-bit check of
+  `default` would catch a wrong-CPU landing, but only after the compute is spent.
 - **R6.** `9e1d271` has neither the plan JSON nor STALL_PLAN.md (added in `cd2a53a3`). `orc.sh:66` fetches
   `claude/twin-repro` by default, whose head has no `stall-twin.json`.
 - **R7.** `standin.py:787` writes the row in place, so a truncated row is skipped by `run_fix.one` and breaks
@@ -371,7 +400,7 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
 - **Fix (patch).** [`policies-sparse-qnipv-scale.patch`](patches/policies-sparse-qnipv-scale.patch) does what the
   engine does.
 
-### S1. The decade scorer's model error rises with years by construction (confirmed)
+### S1. The decade scorer caps the model error's data (confirmed; second agent: overstated)
 
 - **What the code does.** `twin/bench.py` `_score_twin` (447-487) fits `ExactGP(n_fit_max=600, n_cond_max=3000)` on
   the arm's stripes, keeping the newest half plus a seeded sample of the rest.
@@ -384,6 +413,10 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
     sample.
 - **What it touches.** Any reading of the decade table's model-error column as a property of the arm, or as growing
   with data. The recommendations and best-tested columns are unaffected.
+- **Second agent: overstated.** The cap is stated in the code (`bench.py:449-450`, `surrogates.py:302-305`), and the
+  flat error of random and Sobol search follows from it. The synthetic check shows the newest-half rule adds 2 to 8
+  points at one year, but nobody rescored an arm's own decade data, so that the rule causes the rise for targeted
+  arms isn't shown.
 
 ### C. The stall study's "95 %" intervals are too narrow at four seeds (confirmed; a method proposal)
 
@@ -406,6 +439,8 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   - `two_cells`: 10,287 → 9,807 (-4.7 %).
   - F01 faults 58 → 101 and F02 37 → 81 over 2 years.
 - **What it touches.** FACILITY.md's two-cell rows: "11,039 a year, 2.0 times one cell" is closer to 1.9.
+- **Second agent: confirmed.** Moving only the per-use robot faults to every cell: -6.7 % (`two_cells_hotel144`, 3
+  seeds) and -5.4 % (`two_cells`, 2 seeds); about 1.86 times one cell. Both rest on few seeds.
 
 ### J. The "measured" sweep center barely moves (confirmed, first attempt)
 
@@ -422,7 +457,7 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
 ### N2. Noisy log EI sits on a flat floor far below the incumbent (confirmed)
 
 - **What the code does.** `SparseRun._nei` (`acqopt.py:569-572`) computes `tau * softplus(imp / tau)` in linear space
-  with tau = 1e-3, then takes the log. Once every draw is more than about 0.745 ln units below the incumbent, the value
+  with tau = 1e-3, then takes the log. Once every draw is more than about 0.68 to 0.745 ln units below the incumbent, the value
   underflows to the 1e-300 clamp (-690.8) with zero gradient. The comment says it "keeps a gradient (qLogNEI's idea)".
   BoTorch does this in log space.
 - **Evidence.**
@@ -443,7 +478,7 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
 - **What it touches.** Neither `twin/report/README.md` nor `out_stall/README.md` says so. It favors one factor at a
   time in reacting to data, which is part of the comparison's design but should be stated.
 
-### S2. "Within 5 % by then" is the first crossing (confirmed, first attempt)
+### S2. "Within 5 % by then" is the first crossing (confirmed, first attempt; second agent: documented)
 
 - **What the code does.** `summarize.py:95-97` counts a seed once its recommendation first reaches 95 % (`hits["5"]`).
   The day's count (`within5_now`) is computed but not shown in the README tables.
@@ -451,6 +486,8 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   recommendation falls by a median of 32.1 points.
 - **What it touches.** The stall README lines 6 and 63 ("One factor at a time gets within 5 % on 7 of 16 seeds by
   year 5") and all16.md. The conclusion that the optimum is reachable stands.
+- **Second agent: documented.** `summarize.py:94-95` defines the count as a first hit and computes `within5_now`
+  beside it; the README says "by year 5". The flattering effect is real, but the definition is stated in the code.
 
 ### T1, T2, T4. The truth and lab models (confirmed, truth reader)
 
@@ -464,8 +501,9 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
 - **T2.** The twin's conventional `final` reading is documented as one optical height (`twin/TRUTH.md:56`,
   `twin/noise.py:22`). The facility samples `insitu` or `indent` (`facility.py:1362`) and keeps the camera's last
   reading (`_final_only`, 1501), so `truth.py:134-140` is unreachable.
-  - Measurement noise is 5.4 % against 2.2 % documented. The bias is slightly against the conventional lab
-    ([`scripts/truth/conv_final.py`](scripts/truth/conv_final.py)).
+  - Measurement noise is 5.4 % against 2.2 % documented (the second agent: 6.7 %). The bias is slightly against the
+    conventional lab ([`scripts/truth/conv_final.py`](scripts/truth/conv_final.py)). The total scatter barely moves
+    (11.1 % against 10.7 %), so the effect is small.
 - **T4.** Only `twin/truth.py` reads `runs_since_clean`, which defaults to None ("seasoned", line 91), and nothing sets
   it. Yet `truth_growth.py:17-21` and `TRUTH.md:50` say the facility passes it. So every twin campaign ran without the
   documented drift after a clean, which makes them easier than described. `policy_loop.py:133` also says the truth
@@ -570,20 +608,26 @@ Demos are in [`scripts/control/`](scripts/control/) (they run on a scratch copy 
 ### Smaller findings (confirmed)
 
 - **L-C.** `econ.run_cost` counts the conventional lab's core-facility fees twice: in the time cost (`econ.py:823`,
-  fees at 1112-1117) and in `measurement()` (858). That is +18.0 % for the conventional lab and -0.02 % for the
-  autonomous one. It touches ECON.md's API example; only `twin/tests/test_econ.py` calls it.
+  fees at 1112-1117) and in `measurement()` (858). That is +21.8 % at `final` and +13.9 % at `indent` for the
+  conventional lab (second agent; my +18.0 % mixed the two), and nothing for the autonomous one. It touches ECON.md's
+  API example; only `twin/tests/test_econ.py` calls it. The same function's default run length for the conventional
+  lab (68 min, the autonomous run's, not 120) errs the other way.
 - **L-E.** The BOM's consumables module is capitalized and also charged as supplies, per-task parts and spares: 0.42 %
   of the steady year.
 - **L-F.** Planned non-blocking tasks MT-38/39/56/57 book no part, and F15 books none: about $490 a year.
 - **L-G.** `Ledger.window` (`facility.py:215`) sums whole days: 8 or 9 extra runs in a 2-year window.
-- **L-H.** Aborted runs draw their full gas but book only what they used: about $80 a year.
+- **L-H.** Aborted runs draw their full gas from the simulated cylinder but book only what they used, about $80 a
+  year. The second agent: the cost is right (the used fraction is the real draw); the simulated cylinder is
+  over-drawn.
 - **L-I.** `supply.py:288-289` says lead times are drawn up front; they come from one sequential generator (340).
 - **T3.** `TRUTH.md:64`'s "fast-flow corner" is wrong. The best flow is 200 sccm in 5 seeds and 2000 in 1; with flow
   fixed at 2000 sccm the best height is a median 87 % of the maximum.
 - **T5 to T8.**
   - T5: cyclic retention is 0.718929 for every recipe.
-  - T6: `final` leaks `terminated`.
-  - T7: the stand-in's modulus docstring says ρ^2.8 and 14 MPa; the code has 2.4 and 20 MPa.
+  - T6: `final` leaks `terminated` (overstated: no simulation calls that path, only a test; on the path used,
+    `sigma["t_term_min"]` survives and no policy reads it).
+  - T7: the stand-in's modulus docstring says ρ^2.8 and 14 MPa; the code has 2.4 and 20 MPa (overstated: the code's
+    20 MPa at alignment 0.6 is about 14 MPa at 0.5, so only the exponent differs).
   - T8: reported σ adds the camera edge term linearly.
 - **T9 (suspected).** Partial pressures assume sea level; BYU is at 85.6 kPa.
 - **E.** Log EI is `log(sd (z Φ(z) + φ(z)))` with `torch.special.ndtr` (`acqopt.py:539-541`; float32 in
