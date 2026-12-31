@@ -100,6 +100,11 @@ iron's optical constants are calibrated, the calibration, not the rate, limits t
 
 - **Distance and centering matter; gun size hardly does.** At 200 mm, a 1.3 in. gun gives 0.45 % and a 3 in. gun 0.43 %. The larger gun earns its
   place through target life and power. Moving from 150 to 200 mm costs 44 % of the rate, which the larger gun makes up with more power.
+- **Very close also works on paper** (Rob's point), but it is a narrow sweet spot. About 28 mm from the target, the ring of erosion fills in the middle and the
+  spread drops to 0.3 %. In between is worst: 3.2 % at 50 mm. The sweet spot moves with the ring: if it sits at 25 mm instead of 18 to 26 mm, the spread
+  at 28 mm is 3.4 %. Far away, the same change does nothing (0.42 to 0.43 % at 200 mm).
+- **Close brings other problems here.** The rate is 20 times higher, so 0.3 nm takes under 3 s even at 20 W. The sample sits in or near the plasma, and there is no
+  room for the shutter. So the draft stays far. The stem can slide to 250 mm (0.28 %) if the measured map calls for it, at 36 % less rate.
 - **Centered, the twin and the sample get the same average.** An offset that repeats can be measured once and corrected. Only its change from run to
   run is lost, and that depends on how well the tray repeats.
 - **A worn target** (modeled as a more forward-directed source) raises the spread from 0.43 to 0.53 %. A groove that emits 10 % more on one side
