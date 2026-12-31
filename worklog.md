@@ -13,10 +13,11 @@ release notes).
   services and safety; cost and the request range against $1.4M; the alumina supply; a fair comparison with ultrasonic
   spray; text and outreach; a list of what still says e-beam; the twin's needs as a follow-up (`twin/*.py`,
   `twin/report/`, `twin/orc/` and `simulation/campaign/` off limits). A background watcher checked issue 119 and PR 114
-  every 2 minutes for follow-ups and for new commits on PR 114. PR 114 got no new commits; Sterling posted two
-  follow-ups on issue 119 (22:34 and 22:38): the mobile manipulator is settled; compare Rob's load lock between
-  growth and sputtering (one shared lock) with the two drawn locks and the vacuum link; and add a robot-loadable
-  bench balance to the BOM and the request.
+  every 2 minutes for follow-ups and for new commits on PR 114. PR 114 got no new commits; Sterling posted three
+  follow-ups on issue 119 (22:34, 22:38 and 23:01): the mobile manipulator is settled; compare Rob's load lock between
+  growth and sputtering (one shared lock) with the two drawn locks and the vacuum link; add a robot-loadable
+  bench balance to the BOM and the request; and, from a call with Rob, the tidy room as the most likely home and why
+  the instrument builds its own sputter module and growth system (text only).
 - **Changed:**
   - Merged PR 114 (07e4b53); `decisions.csv` keeps every row from both sides, no duplicate ids.
   - DEC-210 (sputtered Fe on cleanroom Al2O3, Rob and Sterling), DEC-211 (the FS-8 head into the chamber, the at-line
@@ -31,6 +32,16 @@ release notes).
   - Follow-ups: DEC-717 (the mobile manipulator is settled, Sterling's words; overview questions 11 and 29 and the
     robotics README updated); `load_lock_options.py` with a block layout, README section 6, DEC-214 and a question
     for Rob.
+  - Bench balance: `design/in-situ/analysis/bench_balance.py` (sample masses, five balances with fetched prices);
+    C72 (Mettler Toledo XPR106DUH), C76 to C78 (ionizer, stone slab on isolators, carrier nest) and three qty 0
+    options C73 to C75 in the in-situ BOM; REQ-424; the carrier's mass settled at 4.7 g, 5.0 g with its pieces
+    (`sizing.py` S7, IF-07 in `docs/interfaces.md`); the budget note, overview, README and RISK-957 carry the new range.
+  - Call notes (23:01): DEC-939 (the tidy room is the most likely home, not final; supersedes DEC-930 in part);
+    `site-requirements.md`, `ROOM-NEEDS.md`, the lab-layout README and the Facilities draft follow it; LL3 and LL4
+    renamed "a room with no hood". DEC-210 gains Sterling's reason (the group's sputter tool is not suited to
+    automation); the overview, the sputter README (section 1, Rob question 9), the growth options README (question 7)
+    and `proposal/national-priorities.md` say why the instrument builds its own sputter module and keeps two
+    furnaces, with what the present tools lack left as questions for Rob.
   - Text: root README, `docs/overview.md`, IF-01 in `docs/interfaces.md`, `design/lab-layout/site-requirements.md`
     section 11, banners on the e-beam READMEs and the metrology README; the Telemark and evaporator-chamber drafts
     marked no longer needed, the at-line Film Sense draft superseded, Rob's cold-wall draft partly outdated. The two
@@ -59,13 +70,28 @@ release notes).
     chambers ($1,084 to $12,284 more with two arms and a hand-off), keeps the iron metallic and makes 34 to 38 runs a
     day against 40; the vacuum link (C) adds $42,480 to $62,980 and makes 26 to 31. A stays the baseline: B puts the
     tube's gas, soot and forests one gate from the sputter chamber and the gun inside the growth enclosure (DEC-214, open).
+  - Bench balance: Sterling's estimates hold. One 6 x 13 mm window of a 50 um chromatography pattern holds about
+    0.05 mg of forest and a 500 um collimator about 0.3 mg; the twin's 0.02 mg error is 38 % of the smaller. A
+    0.01 mg balance weighs it to 19 to 27 % (typical) and the XPR106DUH (0.002 mg repeatability) to about 8 %; a 1 ug
+    microbalance to 2 % at $55,100. With its ionizer, slab and nest the balance adds $42,312 to $43,962, so the
+    option C request is $993,072 to $1,454,029, $54,029 over $1.4M at the high end. Air buoyancy on the carrier is
+    2.0 mg, so weighing before and after growth in the same air cancels it to about 0.006 mg.
+  - The 8.300 x 5.100 m plan already includes a 4 ft fume hood in the north-west corner (option C alone: 6.000 x
+    5.100 m, also with the hood), so the tidy room's own hood means none is bought, if it sits where the plan puts it.
 - **Checked:** `check_all.py` on the tree after the merge of `main` (21:34 to 22:37 UTC): 112 of 116 pass, none skipped.
   The 4 failures are stale manifests, each expected: `design/integrated/out` (the assembly video's captions read
   `bom/bom.csv` and `bom/cost.md`; this run may not re-render videos), `design/substrate/catalyst-module/out` (the
   e-beam record), `simulation/power-utilities/out` (already stale on `main` since a950d07) and `twin/econ_out` (reads
-  the BOM and the budget; `twin/` is off limits here). After the follow-ups: @@FOLLOWCHECKS@@
-- **Next:** Rob's seven questions (README section 11); quotes for the FS-8 head and the module's estimated lines; the
-  twin's and the operations model's `sputter` route; the plate's supports and wrench access in CAD.
+  the BOM and the budget; `twin/` is off limits here). After the follow-ups (23:00 to 23:40 UTC): `trace_check.py` 0 errors (2 warnings, SQ-72 and SQ-73, from
+  before); `bom/rollup.py --check` passes (718 lines); `bom_check.py` 0 errors on the in-situ BOM and on `bom/bom.csv`;
+  the manifests of `design/in-situ/analysis/out` and `design/substrate/sputter-module/out` match 5a07c05; memo quotes
+  80 checked, 0 errors; every row of `decisions.csv`, `risks.csv` and the in-situ BOM has its header's column count,
+  and no id repeats.
+- **Next:** Rob's nine questions (sputter README section 11), two on the balance (in-situ `options.md` section 9),
+  one on the present furnaces (growth options README, question 7) and DEC-214 (one shared load lock or two); the
+  tidy room's plan from Facilities, then the layout and fit checks re-run on it; quotes for the FS-8 head, the
+  balance and the module's estimated lines; the balance's reach and door commands in CAD and control; the twin's
+  balance noise (0.02 mg to about 0.004 mg) and `sputter` route; the plate's supports and wrench access in CAD.
 - **Time:** agent about 6 h; person hands-on 0 h.
 
 ## 2026-12-31: agent run, issue 72, how the growth cell chooses its final recipe ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/52987446503))

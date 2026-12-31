@@ -18,7 +18,8 @@ render, not a photo. The records behind it are
   through two MTI OTF-1200X-S furnaces (preheat and growth). The camera images the forest through a
   polished flat window fused into each side of the round tube at the growth zone (DEC-390, which replaces
   DEC-340's square window section). The robot loads the tube through a load lock with magnetic transfer
-  arms. First runs start with the preheat off (DEC-341). Option B, today's cell heated from both sides, is
+  arms. First runs start with the preheat off (DEC-341). The two furnaces, with the preheat set apart from the growth
+  zone, will probably stay (Sterling, 2026-12-31), one more reason for a custom system (SQ-31). Option B, today's cell heated from both sides, is
   the challenger, and POC-301's stage C decides between them. DEC-301's cold-wall hybrid stays open for
   Rob and Sterling. Until they decide, the BOM keeps the cell's lines and carries option C's and option B's
   reactor parts at qty 0; the gas train's ends and the water line that issue 84 designed for option C (GE
@@ -357,7 +358,8 @@ gives one. The simulation wave of 2026-12-11 (PR 42, [section 3a](#3a-analyses))
 
    **Sterling**, with whoever wires it (the control and data layer, issue 24). Records:
    [`decisions/decisions.csv:125`](../decisions/decisions.csv), [`design/growth/bom.csv:126`](../design/growth/bom.csv)
-5. **The room (IF-08).** The safety layout draws 7 x 6 m (42 m2); the robotics layout draws 7 x 5 m
+5. **The room (IF-08).** Update 2026-12-31: the tidy room, which has a fume hood, is now the most likely home, not
+   final (DEC-939); its building and size are not known yet. The safety layout draws 7 x 6 m (42 m2); the robotics layout draws 7 x 5 m
    (35 m2, under REQ-930's 40 m2). The runs have since added space claims: the control panel's NEC 110.26
    working space (914 mm in front of the back-wall panel, clear of the robot path); the G200X fallback,
    813 x 915 mm plus 300 mm at the sides and rear and 900 mm in front, with its lid peaking at 2534 mm or
@@ -905,5 +907,17 @@ and stays as a record. Rob's own choices are quoted in DEC-205 to DEC-209; every
   motorized doors on a documented command) to about 8 %. With an ionizer, a stone slab and a carrier nest it adds
   $42,312 to $43,962 (C72, C76 to C78, REQ-424). The carrier weighs 5.0 g with its pieces, which settles the 3.6 g in
   `sizing.md` S7 against `docs/interfaces.md`'s 5 g ([`bench_balance.md`](../design/in-situ/analysis/out/bench_balance.md)).
-- **Rob:** the eight short questions in the module's README, section 11, and two on the balance (in-situ
-  `options.md`, section 9: a balance BYU already has, and whether density runs leave the twin piece off).
+- **Location** (Sterling's notes from a call with Rob, 2026-12-31; DEC-939): the tidy room is now the most likely home,
+  as an autonomous lab, and it has a fume hood. Not final; its building, room number and dimensions are not known yet.
+  The 8.300 x 5.100 m plan already includes a 4 ft fume hood in the north-west corner, so with a hood the room needs
+  8.300 x 5.100 m (42.3 m2) for option C and the sputter module, or 6.000 x 5.100 m for option C alone. No hood is
+  bought (LL3 and LL4 stay at quantity 0); where the room's own hood stands goes into the layout check
+  ([`site-requirements.md`](../design/lab-layout/site-requirements.md)).
+- **Why new modules rather than the group's tools** (the same notes): the group's current sputtering tool "is just
+  really not suited to automation" (Sterling; DEC-210), so the instrument builds its own. The two-furnace growth
+  layout with the preheat controlled on its own will probably stay, which is another reason for a custom system. The
+  only furnace the repo knows is the one in BYU's published recipe, a single 1 in. Lindberg/Blue M tube furnace
+  (Hutchison 2008); what the group's present furnaces and sputter tool cannot do is a question for Rob.
+- **Rob:** the nine short questions in the module's README, section 11 (the ninth asks what the present sputter tool
+  lacks), two on the balance (in-situ `options.md`, section 9: a balance BYU already has, and whether density runs
+  leave the twin piece off), and one on the present furnaces (growth options README, question 7).

@@ -151,8 +151,8 @@ Priced for running the instrument, not building it: 30 lines in [`tools/bom-cons
 | MTR12 | metrology | Camera computer: Raspberry Pi 5, 4 GB | $85 | Option since DEC-211 (issue 119, agent-proposed): the at-line station is not built, because the FS-8 head (MTR |
 | MTR13 | metrology | Raspberry Pi 5 kit: Active Cooler, 27 W USB-C supply, 32 GB card, camera cable | $25 to $40 | Option since DEC-211 (issue 119, agent-proposed): the at-line station is not built, because the FS-8 head (MTR |
 | MTR16 | metrology | Option: used laser ellipsometer for Al2O3-only checks (Gaertner L116C class) | $3,250 to $4,301 | Asking prices read through the lab Pi (PicClick mirror), metrology/used-market.csv. BYU's IML already has a Ga |
-| LL3 | lab-layout | OPTION (tidy room): bench-top fume hood, 4 ft, Labconco Protector XStream | $11,411 to $12,750 | Zoro lists 110410000 at $11,410.99 plus $120 delivery; Krackeler at $12,750 (search results 2026-12-12; Fisher |
-| LL4 | lab-layout | OPTION (tidy room): hood base cabinet, 48 in., Labconco Protector standard storage | $2,000 to $2,900 | About $2,460 in a distributor search snippet (Avantor); catalog number to confirm on the quote. Work surface ( |
+| LL3 | lab-layout | OPTION (a room with no hood): bench-top fume hood, 4 ft, Labconco Protector XStream | $11,411 to $12,750 | Zoro lists 110410000 at $11,410.99 plus $120 delivery; Krackeler at $12,750 (search results 2026-12-12; Fisher |
+| LL4 | lab-layout | OPTION (a room with no hood): hood base cabinet, 48 in., Labconco Protector standard storage | $2,000 to $2,900 | About $2,460 in a distributor search snippet (Avantor); catalog number to confirm on the quote. Work surface ( |
 | TL14 | tools | Knockout punch set, 22.5 mm pushbutton (tools.csv TL-22) | $497 to $671 | qty 0: BYU electricians very likely have a 22.5 mm knockout; buy only if not |
 | TL15 | tools | Square knockout punch unit, 45 mm (tools.csv TL-23) | $959 to $1,783 | qty 0: two holes do not justify the punch |
 | TL16 | tools | Helium leak detector (tools.csv TL-41) | $20,000 to $40,000 | qty 0: needed only if the helium specification in REQ-513 is adopted |

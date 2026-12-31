@@ -150,6 +150,13 @@ issue 9 proposes them). Candidate reasons, each to be checked against the litera
 3. Each forest is grown, measured and mechanically tested with no person handling it, so the
    comparison between conditions does not carry handling differences.
 
+Why new modules rather than the group's present tools (Sterling, after a call with Rob, 2026-12-31). The
+group's current sputtering tool "is just really not suited to automation", so catalyst deposition is built
+in as a small sputter module that adds the iron coupon by coupon (DEC-210). The growth module keeps two
+furnaces with the preheat controlled on its own (SQ-31), another reason for a custom system. Rob should say
+what each present tool lacks before the text claims it (the sputter module's README, section 11; the growth
+options README, question 7).
+
 Precedent matters here: AFRL's ARES ran closed-loop CVD growth of carbon nanotubes with in-situ
 Raman (Nikolaev et al., *npj Computational Materials* 2, 16031, 2016,
 [DOI](https://doi.org/10.1038/npjcompumats.2016.31)). The proposal has to say what this instrument

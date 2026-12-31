@@ -59,6 +59,9 @@ DEC-203 chose e-beam because one gun makes both films in one pump-down. With alu
   and the rate drifts as it wears. Argon scatters the iron, so shadow-mask edges are softer than with e-beam.
 - **Thermal evaporation** of iron, which BYU has used, is the other simple choice and gives sharper mask edges. Its
   basket has to be refilled and the coupon has to face down, so it suits unattended work less.
+- **Why a new module rather than the group's sputter tool.** Sterling, after a call with Rob (2026-12-31): "the
+  current sputtering tool is just really not suited to automation" (DEC-210). What it lacks (robot loading, software
+  control of the gun and shutter, room for an ellipsometer in the chamber) is for Rob to say (section 11, question 9).
 
 ## 2. The module
 
@@ -670,6 +673,8 @@ says e-beam, and the one status video that would need a new version, is listed i
 6. Can the at-line ellipsometer station become an option? It loses maps of finished coupons and wedges (DEC-211).
 7. Is a fixed 0.1 mm mask, 0.3 mm above the coupon, acceptable? (DEC-213.)
 8. Can the cleanroom's ellipsometer map every lot before dicing? (REQ-251.)
+9. What keeps the group's present sputter tool from running unattended: loading, software control, no room for an
+   ellipsometer in the chamber, or something else? (Sterling says it is not suited to automation; section 1.)
 
 **For the vendors and the build:**
 
