@@ -14,7 +14,7 @@
 Hello,
 
 We are preparing a National Science Foundation Major Research Instrumentation proposal at Brigham Young University for an
-automated instrument that grows carbon nanotube forests. A small magnetron sputters iron, 0.5 to 10 nm, onto 15 mm silicon
+automated instrument that grows carbon nanotube forests. A small magnetron sputters iron, 0.3 to 10 nm (usually about 2 nm), onto 15 mm silicon
 coupons that already carry about 50 nm of alumina on native oxide. We want to measure the alumina, then the metallic
 iron as it grows, before the iron sees air, at one fixed angle of incidence near 70 degrees.
 
@@ -33,7 +33,7 @@ Could you tell us:
 5. How much sample height and tilt error is acceptable when a robot places each coupon, and can auto-align correct it
    for every coupon?
 6. Does light from the sputtering plasma affect the reading? What do you suggest to keep metal off the windows?
-7. What precision and accuracy do you expect for 0.5 to 10 nm of metallic iron on alumina? How do you suggest finding the
+7. What precision and accuracy do you expect for 0.3 to 10 nm of metallic iron on alumina? How do you suggest finding the
    optical constants of such thin films? Could you run a demonstration on sample coupons?
 8. Can our software start readings, get raw Psi and Delta and the fitted thickness live, and stop the deposition at a
    target, through FS-API? Is there a license cost?

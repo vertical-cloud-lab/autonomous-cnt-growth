@@ -81,6 +81,7 @@ the 24 mm opening. The crystal monitor sets the dose. The ellipsometer reads the
   593 V (0.100 in., 2.7 mTorr). The PD500X2 gives 1,000 V for $320 more.
 - **Rate:** about 0.06 A/s at 20 W and 0.28 A/s at 100 W, scaled from the maker's chart for this gun and its table of rates. A 0.3 nm film takes about
   50 s at 20 W, the lowest power the supply is stated to hold. Whether iron holds a steady plasma that low on a 3 in. target is a question for the maker.
+  A 2 nm film takes about 70 s at 100 W.
 - **Target changes are rare.** One target lasts about 45 days at 40 runs a day around the clock, or over a year at 4 a day. At 8 nm it lasts half as
   many runs. A change means venting the process chamber, which is not in the simulated runs a day. The parts list has two targets.
 - **Height and floor space (hand calculation from the drawings; hoses and the stem coupler are allowances).** With the cross axis 1.00 m above the floor, the top of the gun
@@ -308,6 +309,10 @@ software interface. It shows one on a sputter chamber. Random error at 70 degree
 | Full spectrum, 400 to 1000 nm | 0.0006 nm | 0.046 nm | 0.018 nm | 0.011 nm |
 
 - **One angle works.** With known constants, every head is far below the 0.1 nm that REQ-205 asks for.
+- **Iron range: 0.3 to 10 nm.** Rob expects about 2 nm as the usual film, ranging from less than 1 nm to over 4 nm (2026-12-31). At 0.3, 0.5 and 2 nm the FS-8's
+  random error is about 0.001 nm with known constants, and 0.07 to 0.10 nm before calibration. So the thinnest films are read well only after calibration. REQ-205
+  allows 0.1 nm of error, which is a third of a 0.3 nm film, and its 0.02 nm repeatability is 7 % of one. Iron below about 1 nm may be islands instead of a
+  continuous film, and bulk constants then do not describe it, so the calibration needs films there too.
 - **Best wavelengths:** the short ones. At 370 nm, 1 nm of iron turns Delta by about 15 degrees per nm, against 3 at 450 nm.
   The best pair is 370 and 450 nm, and adding 525 and 595 nm gives most of what all eight do.
 - **Best angle:** 60 to 65 degrees, but broad. 70 degrees raises the error at 1 nm by about 10 % and fits the 10 in. cross.
@@ -315,8 +320,8 @@ software interface. It shows one on a sputter chamber. Random error at 70 degree
   calibrated; before that it misses 0.1 nm at 1 nm of iron. Neither has a public price. The FS-8 is already in the budget
   (MTR1, $25,000 to $60,000, an estimate), so no extra full-spectrum head is needed.
 - **Calibration sets the accuracy.** If the assumed constants (n and k) are 5 % off, the iron reads wrong by 0.11 nm at
-  1 nm, 0.53 nm at 4 nm and 1.1 nm at 8 nm. The paper's constants are for evaporated, oxidized films, so about five
-  thicknesses of sputtered metal should be measured in the chamber and by an independent method such as RBS.
+  1 nm, 0.53 nm at 4 nm and 1.1 nm at 8 nm. The paper's constants are for evaporated, oxidized films, so about six
+  thicknesses of sputtered metal, from 0.3 to 8 nm, should be measured in the chamber and by an independent method such as RBS.
 - **Read the alumina first, at the same spot.** With the FS-8, 1 nm of alumina error shifts the iron by 0.01 nm at 1 nm
   and about 0.25 nm at 4 to 8 nm.
 - **Assumptions:** bulk constants that do not change with thickness, and assumed noise. For the paper's own case (oxidized

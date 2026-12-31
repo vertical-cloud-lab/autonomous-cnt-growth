@@ -14,7 +14,7 @@
 Hello,
 
 We are preparing a National Science Foundation Major Research Instrumentation proposal at Brigham Young University. The instrument
-would sputter 0.3 to 10 nm of iron onto pairs of 7 x 15 mm silicon pieces, about 40 coatings a day, pointing down from about 200 mm in a 10 in. CF
+would sputter 0.3 to 10 nm of iron (usually about 2 nm) onto pairs of 7 x 15 mm silicon pieces, about 40 coatings a day, pointing down from about 200 mm in a 10 in. CF
 six-way cross.
 
 Please send an itemized budgetary quote, valid through at least 2027-06-30, for:

@@ -117,3 +117,4 @@ quoted in `decisions/decisions.csv`).
 - **Sputtering is the choice for iron** (Rob, 2026-12-30: "Sputtering is better I think"); no comparison with evaporated iron is planned.
 - **Gun changed to a 3 in. Kurt J. Lesker** (Rob; DEC-209), 200 mm above the coupon: about 1,800 runs a target at 4 nm, against 290 for the small gun
   first drafted. `uniformity.py` compares guns, distances, centering, wear and mask edges.
+- **Iron range** (Rob, 2026-12-31: 2 nm is reasonable, probably less than 1 nm to over 4 nm): the gun already covered 0.3 to 10 nm; REQ-205 and the Film Sense draft now start at 0.3 nm, not 0.5, with calibration films below 1 nm.
