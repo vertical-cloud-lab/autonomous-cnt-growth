@@ -1,7 +1,7 @@
 """Shared set-up for the optimizer audit scripts: imports the campaign engine from the repo (read-only)."""
 import os, sys, warnings
 os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("MKL_NUM_THREADS", "1")
-REPO = "/home/runner/work/autonomous-cnt-growth/autonomous-cnt-growth"
+REPO = os.environ.get("AUDIT_REPO") or str(__import__("pathlib").Path(__file__).resolve().parents[4])
 sys.path.insert(0, os.path.join(REPO, "simulation", "campaign")); sys.path.insert(0, REPO)
 warnings.filterwarnings("ignore", category=FutureWarning)
 import numpy as np, torch

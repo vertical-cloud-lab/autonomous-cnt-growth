@@ -35,6 +35,23 @@ Scripts are in [`scripts/`](scripts/); each prints the numbers quoted here.
 - **A failed hyperparameter fit is swallowed in `engine.fit_hypers`** (`except Exception: pass`), but on 30 fits of
   Sobol data (7 to 130 runs, 6 seeds) none failed (`scripts/fit_fail.py`). Counts from full one-year campaigns follow.
 
+- **The twin's exact-GP path equals BoTorch's** (`scripts/exact_path.py`, a fitted `surrogates.ExactGP`): `acqopt.Table`
+  and `cached_gp` return `model.posterior`'s mean and covariance to 2e-15; qLogNEI and qUCB on the cached model and on
+  the table equal the same acquisition on the real model (same sampler, baseline and pending stripes) to the 6 digits
+  printed, gradients to 9e-14; `ExactIPV` equals `qNegIntegratedPosteriorVariance` (relative 4e-14), with pending
+  stripes and a pick conditioned on; `surrogates.greedy_ipv` picks the same runs with the same values; `tabulate`
+  1e-15.
+- **The engine's sparse GP is the textbook DTC (projected-process) predictive**, to 5e-8 in the mean and 6e-11 in the
+  variance against a brute-force calculation with the same jitter (`scripts/dtc_fitc.py`). Its docstring says
+  "FITC-style"; GPyTorch's inducing-point model in eval mode is FITC and differs from it (by up to 0.3 ln units at 384
+  inducing points and 1,200 readings).
+- **The float32 list scores pick what float64 picks**: 16 of 16 picks equal for qNIPV, UCB and log EI at 3,003 and
+  25,008 readings (`scripts/float32_and_leftover.py`).
+- **The published stall tables reproduce from the committed rows** (`scripts/recompute_tables.py`): medians, shares
+  within 5 %, paired means and bootstrap intervals, tuning and confirmation seeds.
+- **One factor at a time has no head start in height**: its starting recipe (`virtual_lab.byu_baseline`) grows 75 um,
+  3.0 % of the true maximum, and the best of the optimizer's seven Sobol starts is taller at all 16 seeds (median 8.5 %).
+
 ## Findings
 
-To come.
+To come: the candidates are being reproduced and then challenged by a second reader before they are listed.

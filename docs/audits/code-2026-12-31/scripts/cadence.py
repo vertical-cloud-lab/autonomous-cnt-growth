@@ -10,7 +10,7 @@ This runs the stand-in cell for a year, from day 0, with the optimizer's batch c
 import json, os, sys, time, warnings
 os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("MKL_NUM_THREADS", "1")
 warnings.filterwarnings("ignore")
-REPO = "/home/runner/work/autonomous-cnt-growth/autonomous-cnt-growth"
+REPO = os.environ.get("AUDIT_REPO") or str(__import__("pathlib").Path(__file__).resolve().parents[4])
 sys.path.insert(0, os.path.join(REPO, "twin", "report")); sys.path.insert(0, os.path.join(REPO, "twin", "report", "stall"))
 from pathlib import Path
 import standin as S
@@ -19,7 +19,7 @@ import botorch.fit as BF
 E = S.E
 variant, seed = sys.argv[1], int(sys.argv[2])
 years = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0
-out = Path("/tmp/audit/cmp/rows")
+out = Path(os.environ.get("AUDIT_SCRATCH", "/tmp/audit-code-2026-12-31")) / "cadence_rows"
 
 fits = dict(ok=0, raised=0, msgs=[])
 _orig = BF.fit_gpytorch_mll
