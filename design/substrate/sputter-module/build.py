@@ -44,8 +44,8 @@ ONE = {  # item and spec for a tray of one carrier (README section 2, floor spac
     "SB32": ("Motorized magnetically coupled linear transfer arm, 457 mm stroke, 2.75 in. CF (UHV Design LPP40)",
              "linear, 457 mm (18 in.) stroke, stepper with gearbox, 2.75 in. CF (CF40); pushes the one-carrier tray"),
     "SB47": ("Load lock body, 6061, with rails and a 6 in. CF stainless flange insert",
-             "232 x 110 x 40 mm cavity, 16 mm walls, O-ring lid groove, KF ports, two rails from the gate valve's face "
-             "(cad/model.py)"),
+             "232 x 110 x 34 mm cavity (34 mm tall so the robot's wrist camera clears the walls, fit/reach.py), 16 mm "
+             "walls, O-ring lid groove, KF ports, two rails from the gate valve's face (cad/model.py)"),
     "SB49": ("Sled and rails",
              "6061 sled 200 x 60 x 8 mm with a pocket for 1 carrier turned 90 degrees and finger reliefs, PEEK pads; two "
              "stainless rails in the cross that run on through the reducer and the spool to the gate valve (cad/model.py)"),

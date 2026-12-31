@@ -8,7 +8,7 @@ priced in [`bom.csv`](bom.csv). Nothing is built, so every "how" below is a plan
 
 | Part (BOM) | Process | Why, and what to watch |
 |---|---|---|
-| Load lock body, 232 x 110 x 40 mm cavity (SB47) | 6061 machined from plate; O-ring lid groove; KF ports | aluminum is light and easy to machine. **Watch:** the 6 in. CF face that mates to the gate valve needs a stainless knife edge, so either an explosion-bonded aluminum-to-stainless flange or a welded 304 body. The $3,000 to $6,000 estimate may be low for either; ask in the quote |
+| Load lock body, 232 x 110 x 34 mm cavity (SB47) | 6061 machined from plate; O-ring lid groove; KF ports | aluminum is light and easy to machine. **Watch:** the 6 in. CF face that mates to the gate valve needs a stainless knife edge, so either an explosion-bonded aluminum-to-stainless flange or a welded 304 body. The $3,000 to $6,000 estimate may be low for either; ask in the quote |
 | Sled, rails (SB49) | 6061 sled 200 x 60 x 8 mm with the pocket and PEEK pads; 304 rails in the cross and the spool; rails machined into the load lock (SB47) | **Watch:** the PEEK pads run on bare 6061 in the load lock, which wears over 29,000 passes a year; hard-anodize those rails or press in 304 strips. The model checks the gaps (2.5 mm to every fixed part), not the wear |
 | Mask, 0.1 mm, two 6 x 14 mm openings (SP10, set of 24) | photo-etched or laser-cut 304 shim, on spacer strips under the aperture plate | a thin mask keeps sharp edges (section 2 of the README). **Watch:** a 0.1 mm sheet must stay flat to hold 0.3 mm over the coupon; spring tabs let it lift, not scrape (RISK-212). Prove flatness on a test piece first |
 | Aperture plate, 24 x 36 mm opening (SP15) | 1 mm 304, laser-cut, with flats for the snouts | standard sheet; the 2.5 mm gap to the coupon is the tight one |
@@ -23,7 +23,7 @@ priced in [`bom.csv`](bom.csv). Nothing is built, so every "how" below is a plan
 |---|---|---|
 | Gun, with its 6 in. to 2.75 in. reducer and stem coupler | straight down the 6 in. nipple, 3.86 mm a side | yes: 293 mm of lift in 9 steps |
 | Sled and carrier | along the transfer axis, through the gate valve and spool | yes: 36 positions |
-| Load lock lid | swings 100 degrees on its pneumatic hinge (SB48); the robot reaches in from above | the blades' clearance, yes; the arm's reach, see [`fit/out/reach.md`](fit/out/reach.md) |
+| Load lock lid | swings 100 degrees on its pneumatic hinge (SB48); the robot reaches in from above | yes: the robot's whole place, arm and camera included, 2.0 mm closest after the cavity went to 34 mm and the finger slots to 5 and 16 mm ([`fit/out/reach.md`](fit/out/reach.md)) |
 | Shutter disk | the drive (SP17) is a 2.75 in. CF feedthrough, too small to pass the 50 mm disk, so the disk goes on its rod from inside the cross, through the top port before the gun or through a 10 in. end flange | **no** |
 | Mask and aperture plate | through a 10 in. end flange (the plate is wider than the 6 in. nipple's 97 mm bore) | **no** |
 | Crystal monitor head | through a side port on its feedthrough | **no**: the head is drawn, its tube is not |

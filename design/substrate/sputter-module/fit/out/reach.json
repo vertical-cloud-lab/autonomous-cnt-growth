@@ -1,0 +1,2380 @@
+{
+ "result": {
+  "generated_by": "design/substrate/sputter-module/fit/reach.py",
+  "tag": "Calculation from CAD, nothing built. Agent-proposed.",
+  "generated_utc": "2026-12-31T21:31:45Z",
+  "seconds": 59,
+  "flags": "",
+  "role": "result",
+  "robot_model": "design/robotics/cad/model.py (unchanged)",
+  "module_model": "design/substrate/sputter-module/cad/model.py (not edited; loading pose: sled at its load position, lid open, gate valve shut; CNT_VENDOR_CAD=off)",
+  "inputs_sha256": {
+   "reach.py": "a20334f1c78f18cbb588b56d834b3895a4711d57a6a11a0e47c7777aa6a9697e",
+   "sputter cad/model.py": "7e97ebb9fbddc9bb1089a074746d2dc32acb68062b6f915af583c0c28abb4098",
+   "robotics cad/model.py": "2e192027e8d2c306fc02c9b0655245fe0c4a2c3263d958f9d20c93d8acbc1603",
+   "robot_check_c.py": "505719e4c669b60efa0c63c3fce67db1e9876edfa5e5fdab0de301768f18fb6e"
+  },
+  "carrier": {
+   "carrier_l": 44.0,
+   "carrier_w": 32.0,
+   "carrier_t": 1.6,
+   "grip_gap": 26.58,
+   "open_gap": 36.0
+  },
+  "carrier_part": {
+   "l": 44.0,
+   "w": 32.0,
+   "t": 1.6,
+   "pocket": 15.6,
+   "pocket_depth": 0.3,
+   "code": 6.0,
+   "code_x": 16.0
+  },
+  "carrier_source": "design/growth/options/robot_check_c.py (CARRIER and CARR.C.update)",
+  "carrier_matches_source": true,
+  "carrier_yaw_deg": 90.0,
+  "relief_mm": {
+   "inside_edge": 5.0,
+   "outside_edge": 16.0,
+   "drawn": [
+    5.0,
+    16.0
+   ]
+  },
+  "ll_in_mm": {
+   "used": [
+    232.0,
+    110.0,
+    34.0
+   ],
+   "drawn": [
+    232.0,
+    110.0,
+    34.0
+   ]
+  },
+  "load_lock_top_z": 28.8,
+  "sled_top_z": 10.8,
+  "load_lock_wall_y": [
+   55.0,
+   71.0
+  ],
+  "lid_open_y": [
+   71.0,
+   114.42
+  ],
+  "hand_at_place": {
+   "camera": {
+    "x": [
+     -21.1,
+     21.0
+    ],
+    "y": [
+     -77.2,
+     -35.2
+    ],
+    "z": [
+     31.5,
+     54.5
+    ]
+   },
+   "bracket": {
+    "x": [
+     -23.0,
+     23.0
+    ],
+    "y": [
+     -80.0,
+     -31.0
+    ],
+    "z": [
+     54.5,
+     87.7
+    ]
+   },
+   "gripper": {
+    "x": [
+     -37.5,
+     37.5
+    ],
+    "y": [
+     -37.5,
+     48.6
+    ],
+    "z": [
+     54.5,
+     196.0
+    ]
+   },
+   "finger_0": {
+    "x": [
+     -34.5,
+     10.7
+    ],
+    "y": [
+     -21.2,
+     12.0
+    ],
+    "z": [
+     8.0,
+     69.5
+    ]
+   },
+   "finger_1": {
+    "x": [
+     -10.7,
+     34.5
+    ],
+    "y": [
+     -12.0,
+     21.2
+    ],
+    "z": [
+     8.0,
+     69.5
+    ]
+   }
+  },
+  "hand_at_place_other_yaw": {
+   "camera": {
+    "x": [
+     -21.0,
+     21.1
+    ],
+    "y": [
+     35.2,
+     77.2
+    ],
+    "z": [
+     31.5,
+     54.5
+    ]
+   },
+   "bracket": {
+    "x": [
+     -23.0,
+     23.0
+    ],
+    "y": [
+     31.0,
+     80.0
+    ],
+    "z": [
+     54.5,
+     87.7
+    ]
+   },
+   "gripper": {
+    "x": [
+     -37.5,
+     37.5
+    ],
+    "y": [
+     -48.6,
+     37.5
+    ],
+    "z": [
+     54.5,
+     196.0
+    ]
+   },
+   "finger_0": {
+    "x": [
+     -10.7,
+     34.5
+    ],
+    "y": [
+     -12.0,
+     21.2
+    ],
+    "z": [
+     8.0,
+     69.5
+    ]
+   },
+   "finger_1": {
+    "x": [
+     -34.5,
+     10.7
+    ],
+    "y": [
+     -21.2,
+     12.0
+    ],
+    "z": [
+     8.0,
+     69.5
+    ]
+   }
+  },
+  "z_center_above_floor": 1000.0,
+  "mesh_cache": "/tmp/robot-mesh-cache",
+  "pocket_x": 413.34,
+  "sled_load_x": 473.34,
+  "place_z_above_floor": 1010.0,
+  "face_y": -111.75,
+  "dock_gap": 700.0,
+  "dock_dx": 0.0,
+  "dock_in_module_frame": [
+   660.34,
+   -811.75,
+   0.0
+  ],
+  "lab_plan_dock": {
+   "dock": [
+    660.3,
+    -811.8,
+    0.0
+   ],
+   "face_y": -111.8,
+   "dock_gap": 700.0
+  },
+  "hub": [
+   413.3,
+   -300.0,
+   1250.0
+  ],
+  "approach_mm": 160.0,
+  "reach_ok": true,
+  "reach_limit_mm": 1125.0,
+  "max_wrist_dist_mm": 827.7,
+  "max_pos_err_mm": 0.0,
+  "max_rot_err_deg": 0.0,
+  "line_max_pos_err_mm": 0.0,
+  "line_max_rot_err_deg": 0.0,
+  "joint_margin_deg": {
+   "vias": 62.0,
+   "replay": 33.9
+  },
+  "joint_ok": true,
+  "motion_threshold_mm": 1.5,
+  "motion_min_mm": 2.0,
+  "motion_ok": true,
+  "worst": {
+   "robot_part": "finger_0",
+   "nearest": "sput_sled",
+   "mm": 2.0,
+   "frame": 36,
+   "phase": "down"
+  },
+  "self_min_mm": 104.2,
+  "self_ok": true,
+  "wrist_yaw_deg": 0.0,
+  "frames": 82,
+  "tried": {
+   "wrist yaw 0": {
+    "min_mm": 2.0,
+    "closest": [
+     {
+      "robot_part": "finger_0",
+      "nearest": "sput_sled",
+      "mm": 2.0,
+      "frame": 36,
+      "phase": "down"
+     },
+     {
+      "robot_part": "finger_1",
+      "nearest": "sput_sled",
+      "mm": 2.0,
+      "frame": 36,
+      "phase": "down"
+     },
+     {
+      "robot_part": "camera",
+      "nearest": "sput_load_lock",
+      "mm": 2.7,
+      "frame": 37,
+      "phase": "down"
+     }
+    ]
+   },
+   "wrist yaw 180": {
+    "min_mm": 0.0,
+    "closest": [
+     {
+      "robot_part": "bracket",
+      "nearest": "sput_ll_lid",
+      "mm": 0.0,
+      "frame": 34,
+      "phase": "down"
+     },
+     {
+      "robot_part": "camera",
+      "nearest": "sput_ll_lid",
+      "mm": 0.0,
+      "frame": 34,
+      "phase": "down"
+     },
+     {
+      "robot_part": "finger_0",
+      "nearest": "sput_sled",
+      "mm": 2.0,
+      "frame": 44,
+      "phase": "up"
+     }
+    ]
+   }
+  },
+  "closest": [
+   {
+    "robot_part": "finger_0",
+    "nearest": "sput_sled",
+    "mm": 2.0,
+    "frame": 36,
+    "phase": "down"
+   },
+   {
+    "robot_part": "finger_1",
+    "nearest": "sput_sled",
+    "mm": 2.0,
+    "frame": 36,
+    "phase": "down"
+   },
+   {
+    "robot_part": "camera",
+    "nearest": "sput_load_lock",
+    "mm": 2.7,
+    "frame": 37,
+    "phase": "down"
+   },
+   {
+    "robot_part": "finger_1",
+    "nearest": "placed carrier",
+    "mm": 3.3,
+    "frame": 44,
+    "phase": "up"
+   },
+   {
+    "robot_part": "finger_0",
+    "nearest": "placed carrier",
+    "mm": 3.3,
+    "frame": 44,
+    "phase": "up"
+   },
+   {
+    "robot_part": "arm_wrist1",
+    "nearest": "sput_gate_valve",
+    "mm": 9.0,
+    "frame": 30,
+    "phase": "down"
+   },
+   {
+    "robot_part": "arm_wrist2",
+    "nearest": "sput_gate_valve",
+    "mm": 16.6,
+    "frame": 30,
+    "phase": "down"
+   },
+   {
+    "robot_part": "bracket",
+    "nearest": "sput_load_lock",
+    "mm": 25.7,
+    "frame": 37,
+    "phase": "down"
+   },
+   {
+    "robot_part": "camera",
+    "nearest": "placed carrier",
+    "mm": 26.2,
+    "frame": 44,
+    "phase": "up"
+   },
+   {
+    "robot_part": "arm_wrist3",
+    "nearest": "sput_gate_valve",
+    "mm": 27.5,
+    "frame": 24,
+    "phase": "over the pocket"
+   },
+   {
+    "robot_part": "gripper",
+    "nearest": "sput_load_lock",
+    "mm": 31.7,
+    "frame": 37,
+    "phase": "down"
+   },
+   {
+    "robot_part": "finger_0",
+    "nearest": "sput_load_lock",
+    "mm": 32.7,
+    "frame": 47,
+    "phase": "up"
+   }
+  ],
+  "closest_base": [
+   {
+    "robot_part": "mir250_base",
+    "nearest": "sput_frame",
+    "mm": 351.6
+   },
+   {
+    "robot_part": "top_module",
+    "nearest": "sput_frame",
+    "mm": 365.9
+   },
+   {
+    "robot_part": "transport_pod",
+    "nearest": "sput_frame",
+    "mm": 546.2
+   }
+  ],
+  "closest_self": [
+   {
+    "robot_part": "arm_upperarm",
+    "nearest": "self: top_module",
+    "mm": 104.2,
+    "frame": 5,
+    "phase": "to hub"
+   },
+   {
+    "robot_part": "finger_0",
+    "nearest": "self: top_module",
+    "mm": 246.6,
+    "frame": 81,
+    "phase": "stow"
+   },
+   {
+    "robot_part": "finger_1",
+    "nearest": "self: top_module",
+    "mm": 246.6,
+    "frame": 81,
+    "phase": "stow"
+   },
+   {
+    "robot_part": "carrier",
+    "nearest": "self: top_module",
+    "mm": 251.9,
+    "frame": 0,
+    "phase": "to hub"
+   }
+  ],
+  "finger_detail": [
+   {
+    "finger": "finger_0",
+    "mm": 2.0,
+    "phase": "down",
+    "opening_mm": 26.58,
+    "sled_point": [
+     -24.84,
+     -14.0,
+     -0.07
+    ],
+    "finger_point": [
+     -24.84,
+     -12.0,
+     -0.07
+    ]
+   },
+   {
+    "finger": "finger_1",
+    "mm": 2.0,
+    "phase": "down",
+    "opening_mm": 26.58,
+    "sled_point": [
+     18.49,
+     -14.0,
+     -0.07
+    ],
+    "finger_point": [
+     18.49,
+     -12.0,
+     -0.07
+    ]
+   }
+  ],
+  "carrier_to_seat_mm": 0.0,
+  "ik": [
+   {
+    "station": "sputter load lock, wrist yaw 0",
+    "via": [
+     413.3,
+     -300.0,
+     1250.0
+    ],
+    "pos_err_mm": 2.3437142008433856e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     70.1,
+     -109.6,
+     116.9,
+     -97.3,
+     -90.0,
+     -19.9
+    ],
+    "wrist_dist_mm": 644.57548313828,
+    "tag": "",
+    "margin_deg": 63.095749967728956
+   },
+   {
+    "station": "sputter load lock, wrist yaw 0",
+    "via": [
+     413.3,
+     0.0,
+     1170.0
+    ],
+    "pos_err_mm": 2.426727990196001e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     77.6,
+     -77.9,
+     95.6,
+     -107.8,
+     -90.0,
+     -12.4
+    ],
+    "wrist_dist_mm": 814.5543789820633,
+    "tag": "",
+    "margin_deg": 84.3543591805589
+   },
+   {
+    "station": "sputter load lock, wrist yaw 0",
+    "via": [
+     413.3,
+     0.0,
+     1010.0
+    ],
+    "pos_err_mm": 1.3104190952870326e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     77.6,
+     -71.3,
+     104.8,
+     -123.5,
+     -90.0,
+     -12.4
+    ],
+    "wrist_dist_mm": 743.8029553080528,
+    "tag": "",
+    "margin_deg": 75.17904422736424
+   },
+   {
+    "station": "sputter load lock, wrist yaw 0",
+    "via": [
+     413.3,
+     -300.0,
+     1250.0
+    ],
+    "pos_err_mm": 8.038873388460929e-14,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     69.5,
+     -109.9,
+     117.1,
+     -97.2,
+     -90.0,
+     -19.0
+    ],
+    "wrist_dist_mm": 643.1160287871816,
+    "tag": " (dock off +9,+9 mm, +1.5 deg)",
+    "margin_deg": 62.92321563062369
+   },
+   {
+    "station": "sputter load lock, wrist yaw 0",
+    "via": [
+     413.3,
+     0.0,
+     1170.0
+    ],
+    "pos_err_mm": 2.312026534980663e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     76.7,
+     -78.1,
+     95.9,
+     -107.8,
+     -90.0,
+     -11.8
+    ],
+    "wrist_dist_mm": 812.4548272277368,
+    "tag": " (dock off +9,+9 mm, +1.5 deg)",
+    "margin_deg": 84.07347592855993
+   },
+   {
+    "station": "sputter load lock, wrist yaw 0",
+    "via": [
+     413.3,
+     0.0,
+     1010.0
+    ],
+    "pos_err_mm": 1.288890584467604e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     76.7,
+     -71.5,
+     105.1,
+     -123.6,
+     -90.0,
+     -11.8
+    ],
+    "wrist_dist_mm": 741.503099313674,
+    "tag": " (dock off +9,+9 mm, +1.5 deg)",
+    "margin_deg": 74.88978048733313
+   },
+   {
+    "station": "sputter load lock, wrist yaw 0",
+    "via": [
+     413.3,
+     -300.0,
+     1250.0
+    ],
+    "pos_err_mm": 2.3437142008433856e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     70.7,
+     -109.3,
+     116.7,
+     -97.4,
+     -90.0,
+     -20.8
+    ],
+    "wrist_dist_mm": 646.1360580572242,
+    "tag": " (dock off -9,-9 mm, -1.5 deg)",
+    "margin_deg": 63.280379113417084
+   },
+   {
+    "station": "sputter load lock, wrist yaw 0",
+    "via": [
+     413.3,
+     0.0,
+     1170.0
+    ],
+    "pos_err_mm": 2.4680004282953816e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     78.5,
+     -77.6,
+     95.4,
+     -107.7,
+     -90.0,
+     -13.0
+    ],
+    "wrist_dist_mm": 816.740649156918,
+    "tag": " (dock off -9,-9 mm, -1.5 deg)",
+    "margin_deg": 84.6474692232257
+   },
+   {
+    "station": "sputter load lock, wrist yaw 0",
+    "via": [
+     413.3,
+     0.0,
+     1010.0
+    ],
+    "pos_err_mm": 1.9701004518490508e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     78.5,
+     -71.1,
+     104.5,
+     -123.4,
+     -90.0,
+     -13.0
+    ],
+    "wrist_dist_mm": 746.196547828659,
+    "tag": " (dock off -9,-9 mm, -1.5 deg)",
+    "margin_deg": 75.48063731636486
+   },
+   {
+    "station": "sputter load lock, wrist yaw 0",
+    "via": [
+     413.3,
+     -300.0,
+     1250.0
+    ],
+    "pos_err_mm": 8.038873388460929e-14,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     70.2,
+     -107.9,
+     115.8,
+     -97.9,
+     -90.0,
+     -18.3
+    ],
+    "wrist_dist_mm": 653.9676303977385,
+    "tag": " (dock off +9,-9 mm, +1.5 deg)",
+    "margin_deg": 64.2091550920684
+   },
+   {
+    "station": "sputter load lock, wrist yaw 0",
+    "via": [
+     413.3,
+     0.0,
+     1170.0
+    ],
+    "pos_err_mm": 2.368281264479354e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     77.0,
+     -76.5,
+     93.9,
+     -107.4,
+     -90.0,
+     -11.5
+    ],
+    "wrist_dist_mm": 827.721634326707,
+    "tag": " (dock off +9,-9 mm, +1.5 deg)",
+    "margin_deg": 86.1295642261272
+   },
+   {
+    "station": "sputter load lock, wrist yaw 0",
+    "via": [
+     413.3,
+     0.0,
+     1010.0
+    ],
+    "pos_err_mm": 2.133866203512733e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     77.0,
+     -70.0,
+     103.0,
+     -123.0,
+     -90.0,
+     -11.5
+    ],
+    "wrist_dist_mm": 758.1999102734366,
+    "tag": " (dock off +9,-9 mm, +1.5 deg)",
+    "margin_deg": 77.00157982880717
+   },
+   {
+    "station": "sputter load lock, wrist yaw 0",
+    "via": [
+     413.3,
+     -300.0,
+     1250.0
+    ],
+    "pos_err_mm": 2.604892696897332e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     69.9,
+     -111.3,
+     118.0,
+     -96.7,
+     -90.0,
+     -21.6
+    ],
+    "wrist_dist_mm": 635.52898240477,
+    "tag": " (dock off -9,+9 mm, -1.5 deg)",
+    "margin_deg": 62.028295123216125
+   },
+   {
+    "station": "sputter load lock, wrist yaw 0",
+    "via": [
+     413.3,
+     0.0,
+     1170.0
+    ],
+    "pos_err_mm": 2.3310112733862577e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     78.2,
+     -79.3,
+     97.4,
+     -108.1,
+     -90.0,
+     -13.3
+    ],
+    "wrist_dist_mm": 801.5572086548202,
+    "tag": " (dock off -9,+9 mm, -1.5 deg)",
+    "margin_deg": 82.62479413604865
+   },
+   {
+    "station": "sputter load lock, wrist yaw 0",
+    "via": [
+     413.3,
+     0.0,
+     1010.0
+    ],
+    "pos_err_mm": 1.1457477458627052e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     78.2,
+     -72.6,
+     106.6,
+     -124.0,
+     -90.0,
+     -13.3
+    ],
+    "wrist_dist_mm": 729.5464061679764,
+    "tag": " (dock off -9,+9 mm, -1.5 deg)",
+    "margin_deg": 73.39391434592889
+   }
+  ],
+  "ok": true
+ },
+ "variants": {
+  "--dock-gap 1300": {
+   "generated_by": "design/substrate/sputter-module/fit/reach.py --dock-gap 1300",
+   "tag": "Calculation from CAD, nothing built. Agent-proposed.",
+   "generated_utc": "2026-12-31T21:32:50Z",
+   "seconds": 63,
+   "flags": "--dock-gap 1300",
+   "role": "fault",
+   "robot_model": "design/robotics/cad/model.py (unchanged)",
+   "module_model": "design/substrate/sputter-module/cad/model.py (not edited; loading pose: sled at its load position, lid open, gate valve shut; CNT_VENDOR_CAD=off)",
+   "inputs_sha256": {
+    "reach.py": "a20334f1c78f18cbb588b56d834b3895a4711d57a6a11a0e47c7777aa6a9697e",
+    "sputter cad/model.py": "7e97ebb9fbddc9bb1089a074746d2dc32acb68062b6f915af583c0c28abb4098",
+    "robotics cad/model.py": "2e192027e8d2c306fc02c9b0655245fe0c4a2c3263d958f9d20c93d8acbc1603",
+    "robot_check_c.py": "505719e4c669b60efa0c63c3fce67db1e9876edfa5e5fdab0de301768f18fb6e"
+   },
+   "carrier": {
+    "carrier_l": 44.0,
+    "carrier_w": 32.0,
+    "carrier_t": 1.6,
+    "grip_gap": 26.58,
+    "open_gap": 36.0
+   },
+   "carrier_part": {
+    "l": 44.0,
+    "w": 32.0,
+    "t": 1.6,
+    "pocket": 15.6,
+    "pocket_depth": 0.3,
+    "code": 6.0,
+    "code_x": 16.0
+   },
+   "carrier_source": "design/growth/options/robot_check_c.py (CARRIER and CARR.C.update)",
+   "carrier_matches_source": true,
+   "carrier_yaw_deg": 90.0,
+   "relief_mm": {
+    "inside_edge": 5.0,
+    "outside_edge": 16.0,
+    "drawn": [
+     5.0,
+     16.0
+    ]
+   },
+   "ll_in_mm": {
+    "used": [
+     232.0,
+     110.0,
+     34.0
+    ],
+    "drawn": [
+     232.0,
+     110.0,
+     34.0
+    ]
+   },
+   "load_lock_top_z": 28.8,
+   "sled_top_z": 10.8,
+   "load_lock_wall_y": [
+    55.0,
+    71.0
+   ],
+   "lid_open_y": [
+    71.0,
+    114.42
+   ],
+   "hand_at_place": {
+    "camera": {
+     "x": [
+      -21.1,
+      21.0
+     ],
+     "y": [
+      -165.7,
+      -121.4
+     ],
+     "z": [
+      4.7,
+      32.7
+     ]
+    },
+    "bracket": {
+     "x": [
+      -23.0,
+      23.0
+     ],
+     "y": [
+      -169.3,
+      -120.4
+     ],
+     "z": [
+      27.3,
+      66.5
+     ]
+    },
+    "gripper": {
+     "x": [
+      -37.6,
+      37.5
+     ],
+     "y": [
+      -141.6,
+      -55.4
+     ],
+     "z": [
+      33.6,
+      184.3
+     ]
+    },
+    "finger_0": {
+     "x": [
+      -34.5,
+      10.7
+     ],
+     "y": [
+      -112.6,
+      -71.6
+     ],
+     "z": [
+      -10.0,
+      51.6
+     ]
+    },
+    "finger_1": {
+     "x": [
+      -10.7,
+      34.5
+     ],
+     "y": [
+      -100.5,
+      -67.6
+     ],
+     "z": [
+      -10.0,
+      55.3
+     ]
+    }
+   },
+   "hand_at_place_other_yaw": {
+    "camera": {
+     "x": [
+      -21.0,
+      21.1
+     ],
+     "y": [
+      -54.3,
+      -10.1
+     ],
+     "z": [
+      19.5,
+      47.5
+     ]
+    },
+    "bracket": {
+     "x": [
+      -23.0,
+      23.0
+     ],
+     "y": [
+      -63.2,
+      -10.4
+     ],
+     "z": [
+      41.9,
+      75.1
+     ]
+    },
+    "gripper": {
+     "x": [
+      -37.6,
+      37.5
+     ],
+     "y": [
+      -156.4,
+      -58.9
+     ],
+     "z": [
+      33.6,
+      172.2
+     ]
+    },
+    "finger_0": {
+     "x": [
+      -10.7,
+      34.5
+     ],
+     "y": [
+      -100.5,
+      -67.6
+     ],
+     "z": [
+      -10.0,
+      55.3
+     ]
+    },
+    "finger_1": {
+     "x": [
+      -34.5,
+      10.7
+     ],
+     "y": [
+      -112.6,
+      -71.6
+     ],
+     "z": [
+      -10.0,
+      51.6
+     ]
+    }
+   },
+   "z_center_above_floor": 1000.0,
+   "mesh_cache": "/tmp/robot-mesh-cache",
+   "pocket_x": 413.34,
+   "sled_load_x": 473.34,
+   "place_z_above_floor": 1010.0,
+   "face_y": -111.75,
+   "dock_gap": 1300.0,
+   "dock_dx": 0.0,
+   "dock_in_module_frame": [
+    660.34,
+    -1411.75,
+    0.0
+   ],
+   "lab_plan_dock": {
+    "dock": [
+     660.3,
+     -811.8,
+     0.0
+    ],
+    "face_y": -111.8,
+    "dock_gap": 700.0
+   },
+   "hub": [
+    413.3,
+    -300.0,
+    1250.0
+   ],
+   "approach_mm": 160.0,
+   "reach_ok": false,
+   "reach_limit_mm": 1125.0,
+   "max_wrist_dist_mm": 1197.0,
+   "max_pos_err_mm": 122.7667,
+   "max_rot_err_deg": 11.1063,
+   "line_max_pos_err_mm": 112.3927,
+   "line_max_rot_err_deg": 10.2182,
+   "joint_margin_deg": {
+    "vias": 92.6,
+    "replay": 33.9
+   },
+   "joint_ok": true,
+   "motion_threshold_mm": 1.5,
+   "motion_min_mm": 0.0,
+   "motion_ok": false,
+   "worst": {
+    "robot_part": "carrier",
+    "nearest": "sput_load_lock",
+    "mm": 0.0,
+    "frame": 34,
+    "phase": "down"
+   },
+   "self_min_mm": 104.1,
+   "self_ok": true,
+   "wrist_yaw_deg": 0.0,
+   "frames": 82,
+   "tried": {
+    "wrist yaw 0": {
+     "min_mm": 0.0,
+     "closest": [
+      {
+       "robot_part": "carrier",
+       "nearest": "sput_load_lock",
+       "mm": 0.0,
+       "frame": 34,
+       "phase": "down"
+      },
+      {
+       "robot_part": "finger_0",
+       "nearest": "sput_load_lock",
+       "mm": 0.6,
+       "frame": 43,
+       "phase": "release"
+      },
+      {
+       "robot_part": "finger_1",
+       "nearest": "sput_load_lock",
+       "mm": 0.6,
+       "frame": 37,
+       "phase": "down"
+      }
+     ]
+    },
+    "wrist yaw 180": {
+     "min_mm": 0.0,
+     "closest": [
+      {
+       "robot_part": "carrier",
+       "nearest": "sput_load_lock",
+       "mm": 0.0,
+       "frame": 34,
+       "phase": "down"
+      },
+      {
+       "robot_part": "finger_1",
+       "nearest": "sput_load_lock",
+       "mm": 0.6,
+       "frame": 43,
+       "phase": "release"
+      },
+      {
+       "robot_part": "finger_0",
+       "nearest": "sput_load_lock",
+       "mm": 0.6,
+       "frame": 37,
+       "phase": "down"
+      }
+     ]
+    }
+   },
+   "closest": [
+    {
+     "robot_part": "carrier",
+     "nearest": "sput_load_lock",
+     "mm": 0.0,
+     "frame": 34,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "sput_load_lock",
+     "mm": 0.6,
+     "frame": 43,
+     "phase": "release"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "sput_load_lock",
+     "mm": 0.6,
+     "frame": 37,
+     "phase": "down"
+    },
+    {
+     "robot_part": "gripper",
+     "nearest": "sput_load_lock",
+     "mm": 11.7,
+     "frame": 37,
+     "phase": "down"
+    },
+    {
+     "robot_part": "arm_wrist3",
+     "nearest": "sput_gate_valve",
+     "mm": 35.4,
+     "frame": 37,
+     "phase": "down"
+    },
+    {
+     "robot_part": "arm_wrist2",
+     "nearest": "sput_gate_valve",
+     "mm": 37.1,
+     "frame": 37,
+     "phase": "down"
+    },
+    {
+     "robot_part": "gripper",
+     "nearest": "sput_gate_valve",
+     "mm": 38.7,
+     "frame": 33,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "sput_gate_valve",
+     "mm": 44.5,
+     "frame": 50,
+     "phase": "up"
+    },
+    {
+     "robot_part": "gripper",
+     "nearest": "placed carrier",
+     "mm": 49.5,
+     "frame": 44,
+     "phase": "up"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "sput_load_lock",
+     "mm": 49.8,
+     "frame": 37,
+     "phase": "down"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "sput_load_lock",
+     "mm": 50.4,
+     "frame": 37,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "placed carrier",
+     "mm": 51.8,
+     "frame": 44,
+     "phase": "up"
+    }
+   ],
+   "closest_base": [
+    {
+     "robot_part": "mir250_base",
+     "nearest": "sput_frame",
+     "mm": 951.6
+    },
+    {
+     "robot_part": "top_module",
+     "nearest": "sput_se_head_ny",
+     "mm": 830.4
+    },
+    {
+     "robot_part": "transport_pod",
+     "nearest": "sput_frame",
+     "mm": 1139.1
+    }
+   ],
+   "closest_self": [
+    {
+     "robot_part": "arm_upperarm",
+     "nearest": "self: top_module",
+     "mm": 104.1,
+     "frame": 6,
+     "phase": "to hub"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "self: top_module",
+     "mm": 246.6,
+     "frame": 81,
+     "phase": "stow"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "self: top_module",
+     "mm": 246.6,
+     "frame": 81,
+     "phase": "stow"
+    },
+    {
+     "robot_part": "carrier",
+     "nearest": "self: top_module",
+     "mm": 259.1,
+     "frame": 0,
+     "phase": "to hub"
+    }
+   ],
+   "finger_detail": [],
+   "carrier_to_seat_mm": 1000000000.0,
+   "ik": [
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      -300.0,
+      1250.0
+     ],
+     "pos_err_mm": 2.5421149729252077e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      81.0,
+      -48.2,
+      43.3,
+      -85.2,
+      -90.0,
+      -9.0
+     ],
+     "wrist_dist_mm": 1114.3276414049471,
+     "tag": "",
+     "margin_deg": 136.6536909175741
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1170.0
+     ],
+     "pos_err_mm": 112.39263951333928,
+     "rot_err_deg": 10.218161303842896,
+     "q_deg": [
+      82.1,
+      -17.9,
+      0.0,
+      -82.2,
+      -88.7,
+      -7.8
+     ],
+     "wrist_dist_mm": 1196.9863345084605,
+     "tag": "",
+     "margin_deg": 179.99999995011285
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1010.0
+     ],
+     "pos_err_mm": 85.43080290400505,
+     "rot_err_deg": 7.569091285315363,
+     "q_deg": [
+      82.3,
+      -11.2,
+      0.0,
+      -86.3,
+      -89.0,
+      -7.7
+     ],
+     "wrist_dist_mm": 1196.9863345084605,
+     "tag": "",
+     "margin_deg": 179.99999999995845
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      -300.0,
+      1250.0
+     ],
+     "pos_err_mm": 2.2737367544323206e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      79.9,
+      -48.5,
+      43.9,
+      -85.4,
+      -90.0,
+      -8.6
+     ],
+     "wrist_dist_mm": 1112.1088504253353,
+     "tag": " (dock off +9,+9 mm, +1.5 deg)",
+     "margin_deg": 136.0680943911987
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1170.0
+     ],
+     "pos_err_mm": 110.72247807196061,
+     "rot_err_deg": 10.074056523426929,
+     "q_deg": [
+      80.9,
+      -18.0,
+      0.0,
+      -82.0,
+      -88.7,
+      -7.5
+     ],
+     "wrist_dist_mm": 1196.9863345084605,
+     "tag": " (dock off +9,+9 mm, +1.5 deg)",
+     "margin_deg": 179.99999948127495
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1010.0
+     ],
+     "pos_err_mm": 83.68560842873293,
+     "rot_err_deg": 7.422023001669032,
+     "q_deg": [
+      81.1,
+      -11.2,
+      0.0,
+      -86.1,
+      -89.0,
+      -7.3
+     ],
+     "wrist_dist_mm": 1196.9863345084605,
+     "tag": " (dock off +9,+9 mm, +1.5 deg)",
+     "margin_deg": 179.99999999994756
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      -300.0,
+      1250.0
+     ],
+     "pos_err_mm": 2.4116620165382783e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      82.1,
+      -47.8,
+      42.7,
+      -84.9,
+      -90.0,
+      -9.4
+     ],
+     "wrist_dist_mm": 1116.6124215553814,
+     "tag": " (dock off -9,-9 mm, -1.5 deg)",
+     "margin_deg": 137.2646468963046
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1170.0
+     ],
+     "pos_err_mm": 114.10306332134475,
+     "rot_err_deg": 10.365419089622218,
+     "q_deg": [
+      83.2,
+      -17.9,
+      0.0,
+      -82.4,
+      -88.7,
+      -8.2
+     ],
+     "wrist_dist_mm": 1196.9863345084602,
+     "tag": " (dock off -9,-9 mm, -1.5 deg)",
+     "margin_deg": 179.9999998384752
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1010.0
+     ],
+     "pos_err_mm": 87.21804952061366,
+     "rot_err_deg": 7.719332583551564,
+     "q_deg": [
+      83.4,
+      -11.2,
+      0.0,
+      -86.5,
+      -89.0,
+      -8.0
+     ],
+     "wrist_dist_mm": 1196.9863345084605,
+     "tag": " (dock off -9,-9 mm, -1.5 deg)",
+     "margin_deg": 179.99999999996706
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      -300.0,
+      1250.0
+     ],
+     "pos_err_mm": 3.683874580478835e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      80.1,
+      -46.0,
+      39.5,
+      -83.6,
+      -90.0,
+      -8.4
+     ],
+     "wrist_dist_mm": 1128.1285869096348,
+     "tag": " (dock off +9,-9 mm, +1.5 deg)",
+     "margin_deg": 140.4803004649334
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1170.0
+     ],
+     "pos_err_mm": 122.76673352735463,
+     "rot_err_deg": 11.10629209155757,
+     "q_deg": [
+      -83.2,
+      -162.3,
+      0.0,
+      263.3,
+      88.6,
+      8.2
+     ],
+     "wrist_dist_mm": 1196.9863345084352,
+     "tag": " (dock off +9,-9 mm, +1.5 deg)",
+     "margin_deg": 96.6663350171679
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1010.0
+     ],
+     "pos_err_mm": 96.2706234570295,
+     "rot_err_deg": 8.474498234050111,
+     "q_deg": [
+      -83.4,
+      -169.0,
+      0.0,
+      267.4,
+      88.9,
+      8.0
+     ],
+     "wrist_dist_mm": 1196.9863345084602,
+     "tag": " (dock off +9,-9 mm, +1.5 deg)",
+     "margin_deg": 92.59460149183461
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      -300.0,
+      1250.0
+     ],
+     "pos_err_mm": 2.5421149729252077e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      81.9,
+      -50.2,
+      46.8,
+      -86.6,
+      -90.0,
+      -9.6
+     ],
+     "wrist_dist_mm": 1100.6371326875526,
+     "tag": " (dock off -9,+9 mm, -1.5 deg)",
+     "margin_deg": 133.15085279851496
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1170.0
+     ],
+     "pos_err_mm": 102.13024335244111,
+     "rot_err_deg": 9.327957925010791,
+     "q_deg": [
+      83.2,
+      -18.2,
+      0.0,
+      -81.0,
+      -88.8,
+      -8.2
+     ],
+     "wrist_dist_mm": 1196.9863345084605,
+     "tag": " (dock off -9,+9 mm, -1.5 deg)",
+     "margin_deg": 179.99999927800155
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1010.0
+     ],
+     "pos_err_mm": 74.70735131817432,
+     "rot_err_deg": 6.659847421913778,
+     "q_deg": [
+      83.4,
+      -11.4,
+      0.0,
+      -85.2,
+      -89.1,
+      -8.1
+     ],
+     "wrist_dist_mm": 1196.9863345084605,
+     "tag": " (dock off -9,+9 mm, -1.5 deg)",
+     "margin_deg": 179.99999999996476
+    }
+   ],
+   "ok": false
+  },
+  "--relief-in 4 --relief-out 14 --ll-in-z 40": {
+   "generated_by": "design/substrate/sputter-module/fit/reach.py --relief-in 4 --relief-out 14 --ll-in-z 40",
+   "tag": "Calculation from CAD, nothing built. Agent-proposed.",
+   "generated_utc": "2026-12-31T21:33:51Z",
+   "seconds": 60,
+   "flags": "--relief-in 4 --relief-out 14 --ll-in-z 40",
+   "role": "was-drawn",
+   "robot_model": "design/robotics/cad/model.py (unchanged)",
+   "module_model": "design/substrate/sputter-module/cad/model.py (not edited; loading pose: sled at its load position, lid open, gate valve shut; CNT_VENDOR_CAD=off)",
+   "inputs_sha256": {
+    "reach.py": "a20334f1c78f18cbb588b56d834b3895a4711d57a6a11a0e47c7777aa6a9697e",
+    "sputter cad/model.py": "7e97ebb9fbddc9bb1089a074746d2dc32acb68062b6f915af583c0c28abb4098",
+    "robotics cad/model.py": "2e192027e8d2c306fc02c9b0655245fe0c4a2c3263d958f9d20c93d8acbc1603",
+    "robot_check_c.py": "505719e4c669b60efa0c63c3fce67db1e9876edfa5e5fdab0de301768f18fb6e"
+   },
+   "carrier": {
+    "carrier_l": 44.0,
+    "carrier_w": 32.0,
+    "carrier_t": 1.6,
+    "grip_gap": 26.58,
+    "open_gap": 36.0
+   },
+   "carrier_part": {
+    "l": 44.0,
+    "w": 32.0,
+    "t": 1.6,
+    "pocket": 15.6,
+    "pocket_depth": 0.3,
+    "code": 6.0,
+    "code_x": 16.0
+   },
+   "carrier_source": "design/growth/options/robot_check_c.py (CARRIER and CARR.C.update)",
+   "carrier_matches_source": true,
+   "carrier_yaw_deg": 90.0,
+   "relief_mm": {
+    "inside_edge": 4.0,
+    "outside_edge": 14.0,
+    "drawn": [
+     5.0,
+     16.0
+    ]
+   },
+   "ll_in_mm": {
+    "used": [
+     232.0,
+     110.0,
+     40.0
+    ],
+    "drawn": [
+     232.0,
+     110.0,
+     34.0
+    ]
+   },
+   "load_lock_top_z": 34.8,
+   "sled_top_z": 10.8,
+   "load_lock_wall_y": [
+    55.0,
+    71.0
+   ],
+   "lid_open_y": [
+    71.0,
+    114.42
+   ],
+   "hand_at_place": {
+    "camera": {
+     "x": [
+      -21.1,
+      21.0
+     ],
+     "y": [
+      -77.2,
+      -35.2
+     ],
+     "z": [
+      31.5,
+      54.5
+     ]
+    },
+    "bracket": {
+     "x": [
+      -23.0,
+      23.0
+     ],
+     "y": [
+      -80.0,
+      -31.0
+     ],
+     "z": [
+      54.5,
+      87.7
+     ]
+    },
+    "gripper": {
+     "x": [
+      -37.5,
+      37.5
+     ],
+     "y": [
+      -37.5,
+      48.6
+     ],
+     "z": [
+      54.5,
+      196.0
+     ]
+    },
+    "finger_0": {
+     "x": [
+      -34.5,
+      10.7
+     ],
+     "y": [
+      -21.2,
+      12.0
+     ],
+     "z": [
+      8.0,
+      69.5
+     ]
+    },
+    "finger_1": {
+     "x": [
+      -10.7,
+      34.5
+     ],
+     "y": [
+      -12.0,
+      21.2
+     ],
+     "z": [
+      8.0,
+      69.5
+     ]
+    }
+   },
+   "hand_at_place_other_yaw": {
+    "camera": {
+     "x": [
+      -21.0,
+      21.1
+     ],
+     "y": [
+      35.2,
+      77.2
+     ],
+     "z": [
+      31.5,
+      54.5
+     ]
+    },
+    "bracket": {
+     "x": [
+      -23.0,
+      23.0
+     ],
+     "y": [
+      31.0,
+      80.0
+     ],
+     "z": [
+      54.5,
+      87.7
+     ]
+    },
+    "gripper": {
+     "x": [
+      -37.5,
+      37.5
+     ],
+     "y": [
+      -48.6,
+      37.5
+     ],
+     "z": [
+      54.5,
+      196.0
+     ]
+    },
+    "finger_0": {
+     "x": [
+      -10.7,
+      34.5
+     ],
+     "y": [
+      -12.0,
+      21.2
+     ],
+     "z": [
+      8.0,
+      69.5
+     ]
+    },
+    "finger_1": {
+     "x": [
+      -34.5,
+      10.7
+     ],
+     "y": [
+      -21.2,
+      12.0
+     ],
+     "z": [
+      8.0,
+      69.5
+     ]
+    }
+   },
+   "z_center_above_floor": 1000.0,
+   "mesh_cache": "/tmp/robot-mesh-cache",
+   "pocket_x": 413.34,
+   "sled_load_x": 473.34,
+   "place_z_above_floor": 1010.0,
+   "face_y": -111.75,
+   "dock_gap": 700.0,
+   "dock_dx": 0.0,
+   "dock_in_module_frame": [
+    660.34,
+    -811.75,
+    0.0
+   ],
+   "lab_plan_dock": {
+    "dock": [
+     660.3,
+     -811.8,
+     0.0
+    ],
+    "face_y": -111.8,
+    "dock_gap": 700.0
+   },
+   "hub": [
+    413.3,
+    -300.0,
+    1250.0
+   ],
+   "approach_mm": 160.0,
+   "reach_ok": true,
+   "reach_limit_mm": 1125.0,
+   "max_wrist_dist_mm": 827.7,
+   "max_pos_err_mm": 0.0,
+   "max_rot_err_deg": 0.0,
+   "line_max_pos_err_mm": 0.0,
+   "line_max_rot_err_deg": 0.0,
+   "joint_margin_deg": {
+    "vias": 62.0,
+    "replay": 33.9
+   },
+   "joint_ok": true,
+   "motion_threshold_mm": 1.5,
+   "motion_min_mm": 0.0,
+   "motion_ok": false,
+   "worst": {
+    "robot_part": "camera",
+    "nearest": "sput_load_lock",
+    "mm": 0.0,
+    "frame": 36,
+    "phase": "down"
+   },
+   "self_min_mm": 104.2,
+   "self_ok": true,
+   "wrist_yaw_deg": 0.0,
+   "frames": 82,
+   "tried": {
+    "wrist yaw 0": {
+     "min_mm": 0.0,
+     "closest": [
+      {
+       "robot_part": "camera",
+       "nearest": "sput_load_lock",
+       "mm": 0.0,
+       "frame": 36,
+       "phase": "down"
+      },
+      {
+       "robot_part": "finger_0",
+       "nearest": "sput_sled",
+       "mm": 0.4,
+       "frame": 43,
+       "phase": "release"
+      },
+      {
+       "robot_part": "finger_1",
+       "nearest": "sput_sled",
+       "mm": 0.5,
+       "frame": 44,
+       "phase": "up"
+      }
+     ]
+    },
+    "wrist yaw 180": {
+     "min_mm": 0.0,
+     "closest": [
+      {
+       "robot_part": "bracket",
+       "nearest": "sput_ll_lid",
+       "mm": 0.0,
+       "frame": 34,
+       "phase": "down"
+      },
+      {
+       "robot_part": "camera",
+       "nearest": "sput_ll_lid",
+       "mm": 0.0,
+       "frame": 34,
+       "phase": "down"
+      },
+      {
+       "robot_part": "camera",
+       "nearest": "sput_load_lock",
+       "mm": 0.0,
+       "frame": 36,
+       "phase": "down"
+      }
+     ]
+    }
+   },
+   "closest": [
+    {
+     "robot_part": "camera",
+     "nearest": "sput_load_lock",
+     "mm": 0.0,
+     "frame": 36,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "sput_sled",
+     "mm": 0.4,
+     "frame": 43,
+     "phase": "release"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "sput_sled",
+     "mm": 0.5,
+     "frame": 44,
+     "phase": "up"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "placed carrier",
+     "mm": 3.3,
+     "frame": 44,
+     "phase": "up"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "placed carrier",
+     "mm": 3.3,
+     "frame": 44,
+     "phase": "up"
+    },
+    {
+     "robot_part": "arm_wrist1",
+     "nearest": "sput_gate_valve",
+     "mm": 9.0,
+     "frame": 30,
+     "phase": "down"
+    },
+    {
+     "robot_part": "arm_wrist2",
+     "nearest": "sput_gate_valve",
+     "mm": 16.6,
+     "frame": 30,
+     "phase": "down"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "sput_load_lock",
+     "mm": 19.7,
+     "frame": 37,
+     "phase": "down"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "placed carrier",
+     "mm": 26.2,
+     "frame": 44,
+     "phase": "up"
+    },
+    {
+     "robot_part": "gripper",
+     "nearest": "sput_load_lock",
+     "mm": 27.0,
+     "frame": 37,
+     "phase": "down"
+    },
+    {
+     "robot_part": "arm_wrist3",
+     "nearest": "sput_gate_valve",
+     "mm": 27.5,
+     "frame": 24,
+     "phase": "over the pocket"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "sput_load_lock",
+     "mm": 29.6,
+     "frame": 47,
+     "phase": "up"
+    }
+   ],
+   "closest_base": [
+    {
+     "robot_part": "mir250_base",
+     "nearest": "sput_frame",
+     "mm": 351.6
+    },
+    {
+     "robot_part": "top_module",
+     "nearest": "sput_frame",
+     "mm": 365.9
+    },
+    {
+     "robot_part": "transport_pod",
+     "nearest": "sput_frame",
+     "mm": 546.2
+    }
+   ],
+   "closest_self": [
+    {
+     "robot_part": "arm_upperarm",
+     "nearest": "self: top_module",
+     "mm": 104.2,
+     "frame": 5,
+     "phase": "to hub"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "self: top_module",
+     "mm": 246.6,
+     "frame": 81,
+     "phase": "stow"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "self: top_module",
+     "mm": 246.6,
+     "frame": 81,
+     "phase": "stow"
+    },
+    {
+     "robot_part": "carrier",
+     "nearest": "self: top_module",
+     "mm": 251.9,
+     "frame": 0,
+     "phase": "to hub"
+    }
+   ],
+   "finger_detail": [
+    {
+     "finger": "finger_0",
+     "mm": 0.45,
+     "phase": "release",
+     "opening_mm": 36.0,
+     "sled_point": [
+      -30.0,
+      -0.93,
+      -2.8
+     ],
+     "finger_point": [
+      -29.55,
+      -0.93,
+      -2.8
+     ]
+    },
+    {
+     "finger": "finger_1",
+     "mm": 0.45,
+     "phase": "up",
+     "opening_mm": 36.0,
+     "sled_point": [
+      30.0,
+      -12.0,
+      -0.07
+     ],
+     "finger_point": [
+      29.55,
+      -12.0,
+      -0.07
+     ]
+    }
+   ],
+   "carrier_to_seat_mm": 0.0,
+   "ik": [
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      -300.0,
+      1250.0
+     ],
+     "pos_err_mm": 2.3437142008433856e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      70.1,
+      -109.6,
+      116.9,
+      -97.3,
+      -90.0,
+      -19.9
+     ],
+     "wrist_dist_mm": 644.57548313828,
+     "tag": "",
+     "margin_deg": 63.095749967728956
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1170.0
+     ],
+     "pos_err_mm": 2.426727990196001e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      77.6,
+      -77.9,
+      95.6,
+      -107.8,
+      -90.0,
+      -12.4
+     ],
+     "wrist_dist_mm": 814.5543789820633,
+     "tag": "",
+     "margin_deg": 84.3543591805589
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1010.0
+     ],
+     "pos_err_mm": 1.3104190952870326e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      77.6,
+      -71.3,
+      104.8,
+      -123.5,
+      -90.0,
+      -12.4
+     ],
+     "wrist_dist_mm": 743.8029553080528,
+     "tag": "",
+     "margin_deg": 75.17904422736424
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      -300.0,
+      1250.0
+     ],
+     "pos_err_mm": 8.038873388460929e-14,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      69.5,
+      -109.9,
+      117.1,
+      -97.2,
+      -90.0,
+      -19.0
+     ],
+     "wrist_dist_mm": 643.1160287871816,
+     "tag": " (dock off +9,+9 mm, +1.5 deg)",
+     "margin_deg": 62.92321563062369
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1170.0
+     ],
+     "pos_err_mm": 2.312026534980663e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      76.7,
+      -78.1,
+      95.9,
+      -107.8,
+      -90.0,
+      -11.8
+     ],
+     "wrist_dist_mm": 812.4548272277368,
+     "tag": " (dock off +9,+9 mm, +1.5 deg)",
+     "margin_deg": 84.07347592855993
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1010.0
+     ],
+     "pos_err_mm": 1.288890584467604e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      76.7,
+      -71.5,
+      105.1,
+      -123.6,
+      -90.0,
+      -11.8
+     ],
+     "wrist_dist_mm": 741.503099313674,
+     "tag": " (dock off +9,+9 mm, +1.5 deg)",
+     "margin_deg": 74.88978048733313
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      -300.0,
+      1250.0
+     ],
+     "pos_err_mm": 2.3437142008433856e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      70.7,
+      -109.3,
+      116.7,
+      -97.4,
+      -90.0,
+      -20.8
+     ],
+     "wrist_dist_mm": 646.1360580572242,
+     "tag": " (dock off -9,-9 mm, -1.5 deg)",
+     "margin_deg": 63.280379113417084
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1170.0
+     ],
+     "pos_err_mm": 2.4680004282953816e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      78.5,
+      -77.6,
+      95.4,
+      -107.7,
+      -90.0,
+      -13.0
+     ],
+     "wrist_dist_mm": 816.740649156918,
+     "tag": " (dock off -9,-9 mm, -1.5 deg)",
+     "margin_deg": 84.6474692232257
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1010.0
+     ],
+     "pos_err_mm": 1.9701004518490508e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      78.5,
+      -71.1,
+      104.5,
+      -123.4,
+      -90.0,
+      -13.0
+     ],
+     "wrist_dist_mm": 746.196547828659,
+     "tag": " (dock off -9,-9 mm, -1.5 deg)",
+     "margin_deg": 75.48063731636486
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      -300.0,
+      1250.0
+     ],
+     "pos_err_mm": 8.038873388460929e-14,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      70.2,
+      -107.9,
+      115.8,
+      -97.9,
+      -90.0,
+      -18.3
+     ],
+     "wrist_dist_mm": 653.9676303977385,
+     "tag": " (dock off +9,-9 mm, +1.5 deg)",
+     "margin_deg": 64.2091550920684
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1170.0
+     ],
+     "pos_err_mm": 2.368281264479354e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      77.0,
+      -76.5,
+      93.9,
+      -107.4,
+      -90.0,
+      -11.5
+     ],
+     "wrist_dist_mm": 827.721634326707,
+     "tag": " (dock off +9,-9 mm, +1.5 deg)",
+     "margin_deg": 86.1295642261272
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1010.0
+     ],
+     "pos_err_mm": 2.133866203512733e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      77.0,
+      -70.0,
+      103.0,
+      -123.0,
+      -90.0,
+      -11.5
+     ],
+     "wrist_dist_mm": 758.1999102734366,
+     "tag": " (dock off +9,-9 mm, +1.5 deg)",
+     "margin_deg": 77.00157982880717
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      -300.0,
+      1250.0
+     ],
+     "pos_err_mm": 2.604892696897332e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      69.9,
+      -111.3,
+      118.0,
+      -96.7,
+      -90.0,
+      -21.6
+     ],
+     "wrist_dist_mm": 635.52898240477,
+     "tag": " (dock off -9,+9 mm, -1.5 deg)",
+     "margin_deg": 62.028295123216125
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1170.0
+     ],
+     "pos_err_mm": 2.3310112733862577e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      78.2,
+      -79.3,
+      97.4,
+      -108.1,
+      -90.0,
+      -13.3
+     ],
+     "wrist_dist_mm": 801.5572086548202,
+     "tag": " (dock off -9,+9 mm, -1.5 deg)",
+     "margin_deg": 82.62479413604865
+    },
+    {
+     "station": "sputter load lock, wrist yaw 0",
+     "via": [
+      413.3,
+      0.0,
+      1010.0
+     ],
+     "pos_err_mm": 1.1457477458627052e-13,
+     "rot_err_deg": 0.0,
+     "q_deg": [
+      78.2,
+      -72.6,
+      106.6,
+      -124.0,
+      -90.0,
+      -13.3
+     ],
+     "wrist_dist_mm": 729.5464061679764,
+     "tag": " (dock off -9,+9 mm, -1.5 deg)",
+     "margin_deg": 73.39391434592889
+    }
+   ],
+   "ok": false
+  }
+ }
+}

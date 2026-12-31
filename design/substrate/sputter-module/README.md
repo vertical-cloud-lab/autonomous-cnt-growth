@@ -20,7 +20,8 @@ own CAD files (section 2).
 - **It fits.** All 22 checks of the CAD model pass (section 2): the gun goes through the 6 in. CF nipple with 3.86 mm
   around it, lifts out for a target change with its top at 2.08 m, and the ellipsometer beam at 70 degrees reaches the
   twin with 1.0 mm to spare. Beside the hot-wall tube, the lab needs 8.300 x 5.100 m, with all 43 layout rules passing
-  (section 8); the e-beam module needed 8.375 x 5.100 m.
+  (section 8); the e-beam module needed 8.375 x 5.100 m. The robot can set a carrier in the load lock, 2.0 mm clear of
+  every part, after the load lock was made 6 mm lower and the sled's finger slots wider (section 8).
 - **Cost:** parts of **$104,937 to $146,137**, dry loading included, which is $31,788 to $35,238 less than the e-beam
   module. This counts the ports and windows; the ellipsometer head is the one the instrument already planned to buy (MTR1),
   moved into this chamber, and the rest of the at-line station becomes an option (DEC-211). With the hot-wall tube, the
@@ -169,7 +170,7 @@ own CAD files are not in the cache, so they are drawn from Lesker's dimensioned 
 | Gun at 150, 200 and 250 mm | the stem slides in its coupler | at 150 mm the chimney ends 6.5 mm above the closed shutter |
 | Lifting the gun out for a target change | straight up 293 mm, guided by the nipple | 3.86 mm all the way; the gun's top reaches 2.08 m above the floor (1.81 m if the nipple comes off with it), under a 2.44 m ceiling |
 | Shutter's swing | a rotary flip (SB23) hits the chimney or the sled, so the 50 mm disk slides 80 mm on a pneumatic linear drive instead (SP17, DEC-213) | closed, it hides 100 % of the target from both openings; open, it hides none; 6.5 mm from every part along its stroke |
-| Tray and load lock for one carrier | a 200 x 60 mm sled on rails that run through the gate valve's spool; a 232 x 110 x 40 mm load lock | 2.5 mm from every fixed part at 36 positions; its corner 32.0 mm from the axis against 45.7 mm; 413 mm of travel on a 457 mm arm |
+| Tray and load lock for one carrier | a 200 x 60 mm sled on rails that run through the gate valve's spool; a 232 x 110 x 34 mm load lock | 2.5 mm from every fixed part at 36 positions; its corner 32.0 mm from the axis against 45.7 mm; 413 mm of travel on a 457 mm arm |
 | Ellipsometer heads and beam at 70 degrees | 90 rays from head to twin to head | all clear; the spot sits inside the mask opening with 1.0 mm a side and 1.5 mm at each end |
 | Carrier turned 90 degrees | the robot's blades in the open load lock | 41 mm from the end walls, 43 mm from the sides |
 | 0.1 mm mask | fixed 0.3 mm above the coupon, under the aperture plate | the coupon passes with 0.30 mm; the beam's outer ray clears the sheet by 0.15 mm with 14 mm openings (13 mm would cut it) |
@@ -278,8 +279,8 @@ on the gun holding steady between two pieces, and no witness is needed. That tak
 - **Turn the carrier 90 degrees in the sputter tray.** The beam crosses the tray, because the tray's rails and gate valve take the other
   two arms of the cross. As drawn, the carrier's long side, which is the gas-flow direction in the tube, runs along the tray. The
   11 mm spot would then lie across the twin's 6 mm opening and miss most of it. Turned, the spot lies along the twin, with 1 mm to
-  spare on each side. The tray is a made part and not yet drawn for this module. It holds one
-  carrier (section 2). The robot's reach and grip at the load lock with the carrier turned have not been checked.
+  spare on each side. The tray is now drawn as a sled that holds one carrier (section 2), and the robot's reach and
+  grip with the carrier turned are checked in section 8.
 - **Aim the beam 4 mm off the gun's axis,** along the tray, by placing the two ports there. A blanket 15 mm coupon can be read at the
   same place, so the aim never moves.
 - **Use a thin border mask.** At 70 degrees, a mask hides 2.7 times its own thickness at each end of the spot. On a 13 mm opening the
@@ -504,7 +505,18 @@ included, is 1,734 x 935 mm. The lab render places the module and option C from 
 |---|---|
 | ![Lab with option C and the sputter module](fit/out/lab_render.png) | ![Plan of the lab with the sputter module](fit/out/plan_fit.png) |
 
-<!-- reach -->
+**Robot reach** ([`fit/reach.py`](fit/reach.py), [`fit/out/reach.md`](fit/out/reach.md)). The robot's own model (the
+UR12e on the MiR250, with the Hand-E gripper and the D405 camera on the wrist) replays one place from the lab plan's dock:
+from the hub 1.25 m up, over the open load lock, straight down to the sled's pocket, release, and back. Every pose solves
+with the base anywhere in three times MiR's docking tolerance, the arm uses at most 828 of its 1,125 mm, and every joint
+keeps 34 degrees or more from its limit. Every robot part stays 2.0 mm or more from every module part (limit 1.5 mm):
+the closest are the fingers to the ends of their slots in the sled, the wrist camera 2.7 mm above the load lock's wall,
+and the wrist 9.0 mm from the gate valve. The first drawing failed this check, and two sizes changed (DEC-213): the
+cavity was 40 mm tall, so the camera hit the load lock's wall, and the finger slots ran from 4 to 14 mm off the
+carrier's edges, so the open fingers passed 0.45 mm from the sled. The cavity is now 34 mm tall and the slots run from
+5 to 16 mm. The hand must come in with the camera toward the robot: turned the other way, its bracket hits the open lid.
+A planted fault, the robot docked 1.3 m out, fails as it should.
+
 
 **Hand-offs.** The growth carrier now goes from the hotel to the sputter load lock and on to the tube without a change of
 carrier: there is no deposition carrier and no flip, so the e-beam module's swap step is gone. The tube's shelf hand-off
@@ -600,21 +612,23 @@ says e-beam, and the one status video that would need a new version, is listed i
 **Only Rob can answer these** (shortest first):
 
 1. Which alumina thicknesses first? (DEC-212 proposes 5, 10 and 30 nm.)
-2. Who in your group makes the coupons each week? (7 to 11 wafers at full pace.)
-3. May coupons wait up to 4 weeks after the alumina? (RISK-211.)
-4. Which patterns come first, and at what sizes? (Section 4; POC-204.)
-5. Can the cleanroom's ellipsometer map every lot before dicing? (REQ-251.)
+2. Which patterns come first, and at what sizes? (Section 4; POC-204.)
+3. Who in your group makes the coupons each week? (7 to 11 wafers at full pace.)
+4. May coupons wait up to 4 weeks after the alumina? (RISK-211.)
+5. Can the at-line ellipsometer station become an option? It loses maps of finished coupons and wedges (DEC-211).
 6. Is a fixed 0.1 mm mask, 0.3 mm above the coupon, acceptable? (DEC-213.)
-7. Can the at-line ellipsometer station become an option? It loses maps of finished coupons and wedges (DEC-211).
+7. Can the cleanroom's ellipsometer map every lot before dicing? (REQ-251.)
 
 **For the vendors and the build:**
 
 1. How small can the load lock and transfer arm be? The one-carrier layout is now drawn and checked; it needs a quote for
-   the 232 x 110 x 40 mm load lock and a 457 mm arm.
+   the 232 x 110 x 34 mm load lock and a 457 mm arm.
 2. Pump-down time, rate at 20 to 100 W, target drift and the match between a twin and its sample need the real gun.
 3. Twenty-six of the 58 lines with a quantity are priced by estimate. The gun, supply, cable and targets are list prices; a
    request for a formal quote is drafted in [`outreach/vendors/kurt-j-lesker-sputter-2026-12-31.md`](../../../outreach/vendors/kurt-j-lesker-sputter-2026-12-31.md).
 4. Whether openings of 5 to 200 um stay clear: POC-204.
 5. Film Sense's price, in situ angle, beam size and working distance: a request is drafted in
    [`outreach/vendors/film-sense-insitu-2026-12-30.md`](../../../outreach/vendors/film-sense-insitu-2026-12-30.md).
-6. The PD500X2's input power and plug, and the gun's minimum cooling water flow (the Lesker draft asks).
+6. The gun's minimum cooling water flow (the Lesker draft asks), and the PD500X2's input power and plug (it does not).
+7. A 15 ft HN-to-N cable: the Lesker draft names the listed 3 ft one (EJCBL3HN), which cannot reach the gun from its rack
+   (SP16). Worth one added line when Sterling sends it.

@@ -868,7 +868,9 @@ and stays as a record. Rob's own choices are quoted in DEC-205 to DEC-209; every
   a load lock and sled for one carrier. All 22 CAD checks pass against Lesker's VacuCAD bores: 3.86 mm around the gun
   in its nipple, a target change by lifting the gun 293 mm (its top at 2.08 m), and the beam clear with 1.0 mm to
   spare.
-- **Lab:** 8.300 x 5.100 m with option C, all 43 plan rules passing (the e-beam needed 8.375 x 5.100 m). No 208 V
+- **Lab:** 8.300 x 5.100 m with option C, all 43 plan rules passing (the e-beam needed 8.375 x 5.100 m). The robot
+  sets a carrier in the load lock with 2.0 mm to spare, once the load lock is 34 mm tall instead of 40 and the sled's
+  finger slots are wider ([`fit/out/reach.md`](../design/substrate/sputter-module/fit/out/reach.md)). No 208 V
   three-phase circuit, no 10 kV supply, no X-ray shielding or survey; a shock interlock for up to 1,000 V DC
   (RISK-208).
 - **Cost:** $104,937 to $146,137 in parts with dry loading, $31,788 to $35,238 less than the e-beam module. With

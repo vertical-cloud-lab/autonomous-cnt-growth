@@ -1,6 +1,6 @@
 # Sputter module: model checks
 
-Built from commit `f072f01` by `design/substrate/sputter-module/cad/model.py`. Agent-proposed layout; catalog parts drawn from their makers' drawings and pages (sources below), made parts as drawn. **Render** and calculation, nothing built.
+Built from commit `01c409e` by `design/substrate/sputter-module/cad/model.py`. Agent-proposed layout; catalog parts drawn from their makers' drawings and pages (sources below), made parts as drawn. **Render** and calculation, nothing built.
 
 | Check | Result | Detail |
 |---|---|---|
@@ -21,7 +21,7 @@ Built from commit `f072f01` by `design/substrate/sputter-module/cad/model.py`. A
 | sled travel clears everything fixed | pass | 36 positions from the load lock to the gun, closest 2.5 mm (piece_sample to aperture_plate at sled x 161); limit 2.0 mm |
 | coupon passes under the fixed mask | pass | closest 0.30 mm (limit 0.2 mm; the mask hangs 0.3 mm above the coupon face) |
 | sled's center stays over its rails across the gate valve | pass | rails from the cross through the spool end at x 264, the load lock's start at x 343 (gap 79 mm, the valve); sled 200 mm long; 36 positions, the center at least 5 mm inside its contact with the rails |
-| sled, carrier and rails pass the spool and the 4 in. gate valve | pass | farthest corner 32.0 mm from the axis; smallest bore radius 48.7 mm; limit 45.7 mm |
+| sled, carrier and rails pass the spool and the 4 in. gate valve | pass | farthest corner 32.2 mm from the axis; smallest bore radius 48.7 mm; limit 45.7 mm |
 | transfer arm stroke covers the travel | pass | travel 413 mm, stroke 457 mm (10 mm in reserve) |
 | robot blades reach the turned carrier through the open lid | pass | blades (24 mm wide, gripping the carrier's x sides) at least 41.0 mm from the cavity's end walls and 43.0 mm from its side walls (limit 3 mm); carrier center 70 mm from the gate-side wall |
 | pocket rib holds each 7 mm piece; mask opening stays on the piece | pass | slack 0.30 mm a piece (PR 114: about 0.3); mask opening 6 mm on a 7 mm piece leaves 0.20 mm of border at the worst placement; the beam has 1.0 mm a side inside the opening, which is fixed to the chamber, not the carrier |
@@ -80,9 +80,11 @@ Built from commit `f072f01` by `design/substrate/sputter-module/cad/model.py`. A
 | mask_t | 0.1 | 304 sheet (PR 114) |
 | mask_gap | 0.3 | mask underside above the coupon face: fixed in the chamber, the coupon slides under it |
 | plate | (1.0, 2.5, 24.0, 36.0) | aperture plate: thickness, underside above the coupon, opening x and y (the beam's lowest ray is 4.5 mm up at the opening's y edge, 1 mm over the plate) |
-| z_face | 11.8 | coupon face: sled top at z = 10, carrier 1.6, pocket 0.3, piece 0.5 |
+| z_face | 11.8 | coupon face: the carrier's seat floor at z = 10 (sled top 10.8), carrier 1.6, pocket 0.3, piece 0.5 |
 | sled | (200.0, 60.0, 8.0) | sled length x, width y, thickness: its center stays over the rails across the 79 mm gap at the gate valve, with 10 mm on the far rails |
 | pocket_x | -60.0 | carrier center from the sled's center (toward -x, the chamber end) |
+| seat_d | 0.8 | carrier seat in the sled's top: depth; 1 mm a side larger than the carrier (agent-proposed) |
+| relief | (5.0, 16.0) | finger reliefs beside the carrier's x sides: from 5 mm inside to 16 mm outside its edges, |y| < 14, floor 2 mm above the sled's underside (fit/reach.py: at 4 and 14 the open Hand-E blades come within 0.45 mm of the relief walls at release; at 5 and 16, 2.0 mm) |
 | rail_y | 31.5 | rails' inner edge from the axis |
 | rail_w | 10.0 | rail width |
 | spool_len | 50.8 | 6 in. CF spool, 2.0 in. (e-beam model, SB07) |
@@ -91,7 +93,7 @@ Built from commit `f072f01` by `design/substrate/sputter-module/cad/model.py`. A
 | gv_h | 459.0 | SG0400PVCF height with actuator (e-beam model) |
 | gv_below | 76.2 | valve body below the bore axis (UNCONFIRMED, e-beam model) |
 | gv_bore | 100.0 | 4 in. gate valve bore (101.6 nominal, taken smaller) |
-| ll_in | (232.0, 110.0, 40.0) | load-lock cavity x, y, z: the sled plus 16 mm at each end (agent-proposed) |
+| ll_in | (232.0, 110.0, 34.0) | load-lock cavity x, y, z: the sled plus 16 mm at each end (agent-proposed); 34 mm tall, not 40: at 40 the wrist camera (D405) hits the -y wall as the hand comes down to the pocket (fit/reach.py; 36 or less clears it) |
 | ll_wall | 16.0 | 6061 wall |
 | ll_lid_t | 19.05 | 3/4 in. 6061 lid |
 | arm_stroke | 457.2 | transfer arm stroke, 18 in. (SB32; PR 114) |

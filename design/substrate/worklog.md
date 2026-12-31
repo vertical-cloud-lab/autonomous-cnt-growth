@@ -118,3 +118,17 @@ quoted in `decisions/decisions.csv`).
 - **Gun changed to a 3 in. Kurt J. Lesker** (Rob; DEC-209), 200 mm above the coupon: about 1,800 runs a target at 4 nm, against 290 for the small gun
   first drafted. `uniformity.py` compares guns, distances, centering, wear and mask edges.
 - **Iron range** (Rob, 2026-12-31: 2 nm is reasonable, probably less than 1 nm to over 4 nm): the gun already covered 0.3 to 10 nm; REQ-205 and the Film Sense draft now start at 0.3 nm, not 0.5, with calibration films below 1 nm.
+
+## 2026-12-31: the switch to sputtered iron (agent, issue 119)
+
+- **Decided by Rob and Sterling:** the sputter module replaces the e-beam module (DEC-210; DEC-203 and DEC-204 superseded).
+  Full entry in the root [`worklog.md`](../../worklog.md).
+- **Did:** CAD of the module from Lesker's drawings with 22 checks, cross-checked against VacuCAD bores in the private
+  cache (`sputter-module/cad/`); the lab fit with option C and a 3-D lab render (`sputter-module/fit/`); the module in the
+  instrument roll-up; the alumina supply (`sputter-module/alumina_supply.py`); a design-for-X review; banners on this
+  folder's e-beam README and on `catalyst-module/`.
+- **Found:** it fits (3.86 mm around the gun in its nipple; 8.300 x 5.100 m with option C, 43 of 43 rules). Two layout
+  changes came from failed checks (the aperture plate raised to 2.5 mm, the sled lengthened to 200 mm with rails through
+  the spool), and two BOM gaps from the lab fit (a 15 ft DC cable, the equipment rack). The robot's place at the load
+  lock (`sputter-module/fit/reach.py`) failed as first drawn and passes with a 34 mm cavity and wider finger slots.
+- **Next:** Rob's questions (sputter README, section 11); quotes; the shutter, mask and crystal monitor's assembly paths.

@@ -87,7 +87,7 @@
  {
   "check": "sled, carrier and rails pass the spool and the 4 in. gate valve",
   "ok": true,
-  "detail": "farthest corner 32.0 mm from the axis; smallest bore radius 48.7 mm; limit 45.7 mm"
+  "detail": "farthest corner 32.2 mm from the axis; smallest bore radius 48.7 mm; limit 45.7 mm"
  },
  {
   "check": "transfer arm stroke covers the travel",

@@ -4,6 +4,49 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-31: agent run, issue 119, the catalyst module switched from e-beam to sputtered iron, with PR 114 merged ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/53027685105))
+
+- **Asked for:** Sterling, on [issue 119](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/119): switch
+  the catalyst module from e-beam to sputtering everywhere on `main`, after Rob's proposal in PR 114 and Sterling's
+  agreement (2026-12-31); merge PR 114's head (1479a6e) into a branch from `main`; record the decision and rewrite
+  REQ-201; CAD from vendor parts for the fits PR 114 calculated by hand; the module in the lab layout, robot reach,
+  services and safety; cost and the request range against $1.4M; the alumina supply; a fair comparison with ultrasonic
+  spray; text and outreach; a list of what still says e-beam; the twin's needs as a follow-up (`twin/*.py`,
+  `twin/report/`, `twin/orc/` and `simulation/campaign/` off limits). A background watcher checked issue 119 and PR 114
+  every 2 minutes for follow-ups and for new commits on PR 114 (none came).
+- **Changed:**
+  - Merged PR 114 (07e4b53); `decisions.csv` keeps every row from both sides, no duplicate ids.
+  - DEC-210 (sputtered Fe on cleanroom Al2O3, Rob and Sterling), DEC-211 (the FS-8 head into the chamber, the at-line
+    station to the options), DEC-212 (a few premade Al2O3 thicknesses), DEC-213 (the layout as checked in CAD);
+    DEC-203 and DEC-204 marked superseded. REQ-201, REQ-203, REQ-204 and REQ-251 rewritten; RISK-201, 203, 205 and
+    207 closed; RISK-202, 206 and 957 rewritten; RISK-208, 209, 211, 212, 213 and 214 added.
+  - New `design/substrate/sputter-module/cad/` (model, 22 checks, renders), `fit/` (lab fit and render),
+    `alumina_supply.py`, `dfx-review.md`, `e-beam-leftovers.md`; README rewritten around them.
+  - Cost: `bom/rollup.py` takes the sputter BOM in place of the e-beam one and prices option C line by line
+    (`option_delta`, `scenario_totals`); `bom/budget.yaml`'s scenario is now "Hot-wall tube (option C)"; the sputter
+    BOM gained a 15 ft DC cable and the equipment rack the lab fit draws; MTR2 to MTR13 at qty 0.
+  - Text: root README, `docs/overview.md`, IF-01 in `docs/interfaces.md`, `design/lab-layout/site-requirements.md`
+    section 11, banners on the e-beam READMEs and the metrology README; the Telemark and evaporator-chamber drafts
+    marked no longer needed, the at-line Film Sense draft superseded, Rob's cold-wall draft partly outdated. The two
+    drafts Sterling is sending (Film Sense in-situ, Lesker sputter) are unchanged.
+- **Found:**
+  - The module fits: 22 of 22 CAD checks, the gun 3.86 mm from the nipple's bore (measured on Lesker's VacuCAD file),
+    the beam clear with 1.0 mm a side; two first-layout failures fixed (the plate 1.5 mm from the twin's piece, the
+    180 mm sled tipping across the gate valve). The lab with option C: 8.300 x 5.100 m, 43 of 43 rules.
+  - Parts $104,937 to $146,137 ($31,788 to $35,238 less than the e-beam module); with option C the request is
+    $950,760 to $1,410,067, $10,067 over $1.4M at the high end.
+  - Checking the BOM against the lab fit found the listed 3 ft DC cable could not reach the gun and that neither
+    module's BOM priced its equipment rack.
+  - Robot reach (`fit/reach.py`, ping A's UR12e model placing one carrier in the sled): failed as first drawn (the
+    wrist camera on the load lock's wall with a 40 mm cavity; the open blades 0.45 mm from the sled's 4/14 mm finger
+    slots). The cavity is now 34 mm and the slots 5/16 mm, both in `P`, and the carrier sits on its 0.8 mm seat; the
+    place then passes with 2.0 mm closest (limit 1.5), and a planted fault (docked 1.3 m out) fails.
+  - Alumina: 140 to 225 coupons a week at full pace (7 to 11 wafers), $2.17 to $9.30 a coupon before people's time.
+- **Checked:** see the next bullet's results.
+- **Next:** Rob's seven questions (README section 11); quotes for the FS-8 head and the module's estimated lines; the
+  twin's and the operations model's `sputter` route; the shutter, mask and crystal monitor's assembly paths in CAD.
+- **Time:** agent about 6 h; person hands-on 0 h.
+
 ## 2026-12-31: agent run, issue 72, why the growth cell's optimizer stalls on the stand-ins, and fixes tested ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/52866241466))
 
 - **Asked for:** Sterling, on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72): find
