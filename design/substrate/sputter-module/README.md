@@ -589,6 +589,10 @@ sputter module is a third route, between the two:
 8. **Battery and economics:** replace the `evaporator` case in `battery.py` and `campaign.py` with `sputter`, and the
    evaporator's lines in `econ.py` with the module's.
 
+The operations model (`operations/`) has the same two routes and needs the same third one. Everything else that still
+says e-beam, and the one status video that would need a new version, is listed in
+[`e-beam-leftovers.md`](e-beam-leftovers.md).
+
 ## 11. Open questions
 
 **Only Rob can answer these** (shortest first):
