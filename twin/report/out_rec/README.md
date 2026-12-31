@@ -135,6 +135,16 @@ preheat through its best recipe, every other input fixed). This is the narrow pe
 be 815 to 910 °C"), seen now from the recipes the fixed search does test. 15 of the 16 ceiling recipes came from the
 one-factor sweep, 1 (seed 7) from EI.
 
+**The same on the fresh seeds** (16 to 23, `rec/diagnose.py` and `rec/cliff.py` on their full logs:
+[`diagnosis_fresh_s30_sweep_rp.json`](diagnosis_fresh_s30_sweep_rp.json),
+[`cliff_fresh_s30_sweep_rp.json`](cliff_fresh_s30_sweep_rp.json) and the same for `rp_c8_top2`). With the fix, the
+ceiling reaches 96.3 % (median, 6 of 8 within 5 %) and the noise floor is 0.2 points (median). The ceiling recipe was
+read once on all 8 seeds, the model is 0.02 to 0.92 ln too low there (0.49 or more on 5), it ranks that recipe 104th
+to 7,480th, and on 7 of 8 seeds the recipe sits at a preheat of 772 to 876 °C, with the height halving 68 to 107 °C
+hotter. With the rule, the confirmation runs reach it a little more often (2 to 4 readings on 4 of 8 seeds) and the
+model's error there shrinks (0.06 to 0.49 ln), but it still ranks 524th to 5,423rd, at the preheat cliff on all 8
+(804 to 875 °C).
+
 **The issue's table.** Each seed that tested a recipe within 5 % of the tallest, the best such recipe beside the
 recommended one (heights in µm; model mean and sd and the expected reading in ln(H + 1)):
 
@@ -380,6 +390,9 @@ PYTHONPATH=twin/report/rec python twin/report/rec/diagnose.py --logs /tmp/rec/re
     --match s30_sweep_rp_rebuilt_y1 --out /tmp/rec/diag
 python twin/report/rec/replay.py --logs /tmp/rec/rebuilt_full --out /tmp/rec/replay.json --slow-every 1000
 python twin/report/rec/lrec_trace.py /tmp/rec/rebuilt_full/s30_sweep_rp_rebuilt_y1_s0.npz --from-day 100 --out trace.json
+python twin/report/rec/cliff.py --diagnosis /tmp/rec/diag/diagnosis.json \
+    --logs "/tmp/rec/rebuilt_full/s30_sweep_rp_rebuilt_y1_s{s}.npz" --out twin/report/out_rec/cliff.json
+# the fresh seeds: diagnose.py --logs /tmp/rec/full_fresh --match <arm>_y1, then cliff.py on its diagnosis.json
 # 3. rows that spend runs: screen on 0-3, confirm on 4-15 (both branch from the unchanged cell's log), fresh seeds
 STANDIN_FULL_LOG=/tmp/rec/full python twin/report/rec/run_rows.py --tasks s30_sweep_rp:0-3 rp_c8_top2:0-15 \
     rp_c8_kg:0-3 rp_c8m_top2:0-3 rp_c8m16_top2:0-3 rp_c8mw_top2:0-3 ofat:0-15 ofat_c8_top2:0-15 random:0-15 \
@@ -413,7 +426,8 @@ compare rows made on one machine, or rows that branch from the same log, as here
 ## Files
 
 - [`diagnosis.md`](diagnosis.md), [`diagnosis.json`](diagnosis.json): the gap split per seed and the near-peak table
-  (16 rebuilt kept rows, year one); [`rebuild.md`](rebuild.md), [`rebuild.json`](rebuild.json): the rebuilt rows
+  (16 rebuilt kept rows, year one); [`cliff.json`](cliff.json): where each ceiling recipe sits (the nearest input where the height halves);
+  `diagnosis_fresh_*.json`, `cliff_fresh_*.json`: the same for the fresh seeds; [`rebuild.md`](rebuild.md), [`rebuild.json`](rebuild.json): the rebuilt rows
   against the kept ones.
 - [`replay.md`](replay.md), [`replay_table.json`](replay_table.json), [`replay.json`](replay.json): the rules that spend
   no runs on the rebuilt rows; [`replay_ofat_random.md`](replay_ofat_random.md) on one factor at a time and random
