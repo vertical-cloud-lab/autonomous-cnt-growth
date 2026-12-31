@@ -1517,6 +1517,23 @@ class SparseArm(Policy):
         return dict(rec=self.rec_rule, rec_opts=self.rec_opts, confirm=self.conf_cfg, n_confirm=int(self.n_confirm),
                     n_confirm_matched=int(self.n_confirm_matched), n_repeat_groups=int(len(set(self._cf_grp.values()))))
 
+    def final_picks(self, history):
+        """The rule's pick and the highest-mean pick from the whole history, for the bench to score on the truth
+        (twin/bench.py ``policy_extra["final"]``; asked only when ``rec`` or ``confirm`` is set). The model is updated
+        on the last results as ``recommend`` does; the run is over, so nothing proposed changes."""
+        self.data.sync(history)
+        self._scan_repeats(history)
+        U = self.data.get("Uend")
+        if len(U) < 2 * S.N_STRIPES:
+            return None
+        self._update()
+        j_def = int(torch.argmax(self.model.mean_end()))
+        j_rec = self._rec_index() if self.rec_rule else j_def
+        inv, counts, _ = self._groups()
+        return dict(rule=self.rec_rule or "highest mean", n_stripes=int(len(U)), j_rec=int(j_rec), j_def=int(j_def),
+                    rec_reads=int(counts[inv[j_rec]]), def_reads=int(counts[inv[j_def]]),
+                    rec_u=[float(v) for v in U[j_rec]], def_u=[float(v) for v in U[j_def]])
+
     def _scan_repeats(self, history):
         """Follow surrogates.Data.sync's stripes (same entries, same order) to know each stripe's run and position,
         and mark the stripe of each confirmation run that repeats its leader."""

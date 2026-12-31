@@ -602,6 +602,16 @@ def _sim_twin(c: dict) -> dict:
     lab = "conventional" if TC.CASES[case].kind == "conventional" else "autonomous"
     pe = getattr(pol, "row_extra", None)            # a policy's own counters (only when it has any: rows unchanged)
     pe = pe() if callable(pe) else None
+    if pe and callable(getattr(pol, "final_picks", None)):
+        # issue 72, 2026-12-31: the policy's own final pick (its rule) and the highest-mean pick, scored on the truth
+        # as the scorer's pick is; the scorer's reports judge the data, not the policy's recommendation rule
+        fp = pol.final_picks(f.history)
+        if fp:
+            from twin import surrogates as S_
+            for k in ("rec", "def"):
+                H_ = float(truth.expected(S_.from_unit(np.asarray(fp[k + "_u"], float)[None])[0])["H"])
+                fp[k + "_H_um"], fp[k + "_frac"] = round(H_, 4), round(H_ / hmax, 6)
+        pe = dict(pol.row_extra(), final=fp)
     return dict(
         lab=lab, policy="ofat" if pol_name == "conventional" else pol_name, twin_policy=pol_name, case=case,
         **({"decision_window": window} if window else {}),

@@ -34,10 +34,14 @@ def main():
     old = {e["seed"]: e for e in json.loads((STALL / "child2.json").read_text())}
     res = []
     for p in sorted(Path(a.rows).glob(f"*~{a.tag}_s*.json")):
+        if p.name.endswith(".first_port.json"):     # the first port's rows (no repeat matched), shown on one line
+            continue
         s = int(re.search(r"_s(\d+)(_1y)?\.json$", p.name).group(1))
         f = facts(json.loads(p.read_text()))
         o = old.get(s)
-        res.append(dict(seed=s, rule=f, fix_alone=None if o is None else {k: o[k][0] for k in ("rec", "tested", "rmse",
+        fp = p.with_name(p.name[:-len(".json")] + ".first_port.json")
+        res.append(dict(seed=s, rule=f, first_port=facts(json.loads(fp.read_text())) if fp.exists() else None,
+                        fix_alone=None if o is None else {k: o[k][0] for k in ("rec", "tested", "rmse",
                                                                                               "cover90", "results")},
                         unchanged=None if o is None else {k: o[k][1] for k in ("rec", "tested", "rmse", "cover90",
                                                                                "results")}))
@@ -56,6 +60,10 @@ def main():
     L.append("| Confirmation runs (matched to a leader) | " + " | ".join(
         f"{(e['rule']['policy_extra'] or {}).get('n_confirm', '-')} ({(e['rule']['policy_extra'] or {}).get('n_confirm_matched', '-')})"
         " / 0 / 0" for e in res) + " |")
+    if any(e["first_port"] for e in res):
+        L.append("| Recommended recipe, the first port (no repeat matched) | " + " | ".join(
+            (f"{100 * e['first_port']['rec']:.1f} % ({(e['first_port']['policy_extra'] or {}).get('n_confirm', '-')} "
+             f"confirmation runs, 0 matched)") if e["first_port"] else "-" for e in res) + " |")
     Path(a.out).with_suffix(".md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

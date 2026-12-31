@@ -180,7 +180,11 @@ def main(argv=None):
           "the old list, one factor at a time and random search in `twin/report/out_engine_fix/rows_orc/` "
           "(`python twin/report/stall/summarize.py --rows twin/report/out_stall/rows_orc --seeds 0-15 --days "
           "365.25,730.5,1826.25,3652.5 --orc`). `default` must match those `auto` rows bit for bit; if it does not, "
-          "say so before comparing anything else. The twin rows go to `twin/out/bench/runs/` as usual.", "",
+          "say so before comparing anything else. The rules that spend no runs are replayed on the full logs "
+          "afterward (`python twin/report/rec/replay.py --logs <run folder>/standin/full --out replay.json`), and "
+          "`python twin/report/rec/diagnose.py` splits each row's gap as the recommendation study did. The full "
+          "logs are too large for the repository: bundle them per the ORC data rules (CLAUDE.md). The twin rows go "
+          "to `twin/out/bench/runs/` as usual.", "",
           "**How the estimates were made:** " + "; ".join(sorted({f"`{t['variant']}`: {t['basis']}" for t in tasks}))
           + "; twin rows: " + "; ".join(sorted({j["basis"] for j in jobs})) + "."]
     (HERE / "STALL_PLAN.md").write_text("\n".join(L) + "\n")

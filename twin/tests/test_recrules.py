@@ -194,12 +194,17 @@ def test_twin_confirmation_matched_when_the_film_is_measured():
     for p in conf:                                  # each repeats its leader run's requested design exactly
         j, _pos = p["cf"]
         assert np.allclose(p["u"], pol._stripe_req[j])
+    fp = pol.final_picks(hist)                      # what twin/bench.py scores on the truth (policy_extra["final"])
+    U = pol.data.get("Uend")
+    assert np.allclose(fp["rec_u"], U[fp["j_rec"]]) and np.allclose(fp["def_u"], U[fp["j_def"]])
+    assert fp["rule"] == "corr_lcb" and fp["rec_reads"] >= 1 and fp["def_reads"] >= 1 and fp["n_stripes"] == len(U)
 
 
 def test_twin_sparse_arm_unchanged_when_off():
     sweep = dict(share=0.25, levels=5, span=0.25, shrink=0.6, center="leader", first="full")
-    _, _, a = _twin_campaign(sweep=sweep)
+    pa, _, a = _twin_campaign(sweep=sweep)
     _, _, b = _twin_campaign(sweep=sweep, rec=None, confirm=None)
+    assert pa.row_extra() is None                   # so twin/bench.py adds no policy_extra and asks no final picks
     ua = np.concatenate([[p["u"] for p in d] for d in a])
     ub = np.concatenate([[p["u"] for p in d] for d in b])
     assert np.array_equal(ua, ub)
