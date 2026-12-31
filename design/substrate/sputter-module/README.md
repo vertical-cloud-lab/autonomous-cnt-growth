@@ -162,7 +162,9 @@ frame. Catalog parts are drawn from their makers' drawings and pages, each dimen
 [`cad/out/report.md`](cad/out/report.md); a number scaled from a drawing or assumed is marked ESTIMATE or INFERRED there.
 Lesker's VacuCAD files for the nipple, the reducer and the cross went into the lab's private vendor-CAD cache and are used
 only to measure their bores. They are not committed, drawn or rendered here. The gun's and the gate valve's
-own CAD files are not in the cache, so they are drawn from Lesker's dimensioned drawings. All 22 checks pass:
+own CAD files are not in the cache, so they are drawn from Lesker's dimensioned drawings. Film Sense publishes no
+dimensions for its in-situ heads, so each head is an estimated envelope, a 45 x 110 mm cylinder (ESTIMATE in the report),
+until Film Sense answers the drafted request. All 22 checks pass:
 
 | Fit that PR 114 calculated by hand | In CAD | Margin |
 |---|---|---|
@@ -180,7 +182,8 @@ own CAD files are not in the cache, so they are drawn from Lesker's dimensioned 
 Two checks failed on the first layout and changed it (DEC-213). With the aperture plate 1.5 mm above the coupon, the
 twin's piece passed it with only 1.5 mm, so the plate went up to 2.5 mm, with a 24 x 36 mm opening to keep the beam clear.
 A 180 mm sled tipped across the 147 mm gap at the gate valve, so the rails now run through the spool and the sled is
-200 mm long. Measured on the model, the module is 1.69 m long and 0.85 m wide at the ellipsometer arms, against 1.4 m and
+200 mm long. The robot's reach check later changed two more sizes, the load lock's height and the sled's finger slots
+(section 8). Measured on the model, the module is 1.69 m long and 0.85 m wide at the ellipsometer arms, against 1.4 m and
 about 1.0 m in the hand table above: the gauges and shutter drive on the far flange add 0.21 m, and the load lock is
 0.26 m long with its walls.
 
@@ -505,18 +508,17 @@ included, is 1,734 x 935 mm. The lab render places the module and option C from 
 |---|---|
 | ![Lab with option C and the sputter module](fit/out/lab_render.png) | ![Plan of the lab with the sputter module](fit/out/plan_fit.png) |
 
-**Robot reach** ([`fit/reach.py`](fit/reach.py), [`fit/out/reach.md`](fit/out/reach.md)). The robot's own model (the
-UR12e on the MiR250, with the Hand-E gripper and the D405 camera on the wrist) replays one place from the lab plan's dock:
-from the hub 1.25 m up, over the open load lock, straight down to the sled's pocket, release, and back. Every pose solves
-with the base anywhere in three times MiR's docking tolerance, the arm uses at most 828 of its 1,125 mm, and every joint
-keeps 34 degrees or more from its limit. Every robot part stays 2.0 mm or more from every module part (limit 1.5 mm):
-the closest are the fingers to the ends of their slots in the sled, the wrist camera 2.7 mm above the load lock's wall,
-and the wrist 9.0 mm from the gate valve. The first drawing failed this check, and two sizes changed (DEC-213): the
-cavity was 40 mm tall, so the camera hit the load lock's wall, and the finger slots ran from 4 to 14 mm off the
-carrier's edges, so the open fingers passed 0.45 mm from the sled. The cavity is now 34 mm tall and the slots run from
-5 to 16 mm. The hand must come in with the camera toward the robot: turned the other way, its bracket hits the open lid.
-A planted fault, the robot docked 1.3 m out, fails as it should.
-
+**Robot reach** ([`fit/reach.py`](fit/reach.py), [`fit/out/reach.md`](fit/out/reach.md)). The robot's own model
+replays one place from the lab plan's dock: the UR12e on the MiR250, with the Hand-E gripper and the D405 camera on the
+wrist. The hand goes from the hub 1.25 m up to above the open load lock, straight down to the sled's pocket, lets go and
+goes back. Every pose solves with the base anywhere in three times MiR's docking tolerance. The arm uses at most 828 of
+its 1,125 mm, and every joint keeps 34 degrees or more from its limit. Every robot part stays at least 2.0 mm from every
+module part (limit 1.5 mm). The closest are the fingers to the ends of their slots in the sled; the wrist camera passes
+2.7 mm above the load lock's wall, and the wrist 9.0 mm from the gate valve. The first drawing failed this check, and two
+sizes changed (DEC-213). The cavity was 40 mm tall, so the camera hit the load lock's wall; it is now 34 mm. The finger
+slots ran from 4 to 14 mm off the carrier's edges, so the open fingers passed 0.45 mm from the sled; they now run from 5
+to 16 mm. The hand must come in with the camera toward the robot: turned the other way, its bracket hits the open lid. A
+planted fault, the robot docked 1.3 m out, fails as it should.
 
 **Hand-offs.** The growth carrier now goes from the hotel to the sputter load lock and on to the tube without a change of
 carrier: there is no deposition carrier and no flip, so the e-beam module's swap step is gone. The tube's shelf hand-off
