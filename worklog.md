@@ -20,7 +20,7 @@ release notes).
     station to the options), DEC-212 (a few premade Al2O3 thicknesses), DEC-213 (the layout as checked in CAD);
     DEC-203 and DEC-204 marked superseded. REQ-201, REQ-203, REQ-204 and REQ-251 rewritten; RISK-201, 203, 205 and
     207 closed; RISK-202, 206 and 957 rewritten; RISK-208, 209, 211, 212, 213 and 214 added.
-  - New `design/substrate/sputter-module/cad/` (model, 22 checks, renders), `fit/` (lab fit and render),
+  - New `design/substrate/sputter-module/cad/` (model, 23 checks, renders), `fit/` (lab fit and render),
     `alumina_supply.py`, `dfx-review.md`, `e-beam-leftovers.md`; README rewritten around them.
   - Cost: `bom/rollup.py` takes the sputter BOM in place of the e-beam one and prices option C line by line
     (`option_delta`, `scenario_totals`); `bom/budget.yaml`'s scenario is now "Hot-wall tube (option C)"; the sputter
@@ -30,7 +30,7 @@ release notes).
     marked no longer needed, the at-line Film Sense draft superseded, Rob's cold-wall draft partly outdated. The two
     drafts Sterling is sending (Film Sense in-situ, Lesker sputter) are unchanged.
 - **Found:**
-  - The module fits: 22 of 22 CAD checks, the gun 3.86 mm from the nipple's bore (measured on Lesker's VacuCAD file),
+  - The module fits: 23 of 23 CAD checks, the gun 3.86 mm from the nipple's bore (measured on Lesker's VacuCAD file),
     the beam clear with 1.0 mm a side; two first-layout failures fixed (the plate 1.5 mm from the twin's piece, the
     180 mm sled tipping across the gate valve). The lab with option C: 8.300 x 5.100 m, 43 of 43 rules.
   - Parts $104,937 to $146,137 ($31,788 to $35,238 less than the e-beam module); with option C the request is
@@ -41,10 +41,16 @@ release notes).
     wrist camera on the load lock's wall with a 40 mm cavity; the open blades 0.45 mm from the sled's 4/14 mm finger
     slots). The cavity is now 34 mm and the slots 5/16 mm, both in `P`, and the carrier sits on its 0.8 mm seat; the
     place then passes with 2.0 mm closest (limit 1.5), and a planted fault (docked 1.3 m out) fails.
+  - The crystal monitor's tube was missing from the model: one of its cylinders had a negative length, so the union
+    was an invalid solid that dropped the riser, and the interference check never saw it. Drawn alone, the riser rose
+    from a low port on the -x multiport through the aperture plate, 0.70 mm from the north rail. The monitor now takes
+    the upper port (the argon inlet the low one) and its tube runs 4.6 mm over the plate. The interference checks now
+    require every part to be a valid solid (the old code fails), and a 23rd check slides the plate and mask, then the
+    multiport with the shutter and monitor, in along +x (a planted fault, the monitor's head on the plate, fails).
   - Alumina: 140 to 225 coupons a week at full pace (7 to 11 wafers), $2.17 to $9.30 a coupon before people's time.
 - **Checked:** see the next bullet's results.
 - **Next:** Rob's seven questions (README section 11); quotes for the FS-8 head and the module's estimated lines; the
-  twin's and the operations model's `sputter` route; the shutter, mask and crystal monitor's assembly paths in CAD.
+  twin's and the operations model's `sputter` route; the plate's supports and wrench access in CAD.
 - **Time:** agent about 6 h; person hands-on 0 h.
 
 ## 2026-12-31: agent run, issue 72, how the growth cell chooses its final recipe ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/52987446503))

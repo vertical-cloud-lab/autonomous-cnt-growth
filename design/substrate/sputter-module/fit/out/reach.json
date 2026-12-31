@@ -2,15 +2,15 @@
  "result": {
   "generated_by": "design/substrate/sputter-module/fit/reach.py",
   "tag": "Calculation from CAD, nothing built. Agent-proposed.",
-  "generated_utc": "2026-12-31T22:10:36Z",
-  "seconds": 61,
+  "generated_utc": "2026-12-31T22:19:55Z",
+  "seconds": 66,
   "flags": "",
   "role": "result",
   "robot_model": "design/robotics/cad/model.py (unchanged)",
   "module_model": "design/substrate/sputter-module/cad/model.py (not edited; loading pose: sled at its load position, lid open, gate valve shut; CNT_VENDOR_CAD=off)",
   "inputs_sha256": {
    "reach.py": "a20334f1c78f18cbb588b56d834b3895a4711d57a6a11a0e47c7777aa6a9697e",
-   "sputter cad/model.py": "c57e629e732e7ffb67c13b6f98390b7caf454891d1f1bc189ef834001a67f2b5",
+   "sputter cad/model.py": "33816fca36e1dd027734995ec0f13c1a9ed5880b7c781284e9543883e9cab705",
    "robotics cad/model.py": "2e192027e8d2c306fc02c9b0655245fe0c4a2c3263d958f9d20c93d8acbc1603",
    "robot_check_c.py": "505719e4c669b60efa0c63c3fce67db1e9876edfa5e5fdab0de301768f18fb6e"
   },
@@ -806,15 +806,15 @@
   "--dock-gap 1300": {
    "generated_by": "design/substrate/sputter-module/fit/reach.py --dock-gap 1300",
    "tag": "Calculation from CAD, nothing built. Agent-proposed.",
-   "generated_utc": "2026-12-31T22:11:43Z",
-   "seconds": 65,
+   "generated_utc": "2026-12-31T22:21:05Z",
+   "seconds": 68,
    "flags": "--dock-gap 1300",
    "role": "fault",
    "robot_model": "design/robotics/cad/model.py (unchanged)",
    "module_model": "design/substrate/sputter-module/cad/model.py (not edited; loading pose: sled at its load position, lid open, gate valve shut; CNT_VENDOR_CAD=off)",
    "inputs_sha256": {
     "reach.py": "a20334f1c78f18cbb588b56d834b3895a4711d57a6a11a0e47c7777aa6a9697e",
-    "sputter cad/model.py": "c57e629e732e7ffb67c13b6f98390b7caf454891d1f1bc189ef834001a67f2b5",
+    "sputter cad/model.py": "33816fca36e1dd027734995ec0f13c1a9ed5880b7c781284e9543883e9cab705",
     "robotics cad/model.py": "2e192027e8d2c306fc02c9b0655245fe0c4a2c3263d958f9d20c93d8acbc1603",
     "robot_check_c.py": "505719e4c669b60efa0c63c3fce67db1e9876edfa5e5fdab0de301768f18fb6e"
    },
@@ -1576,15 +1576,15 @@
   "--relief-in 4 --relief-out 14 --ll-in-z 40": {
    "generated_by": "design/substrate/sputter-module/fit/reach.py --relief-in 4 --relief-out 14 --ll-in-z 40",
    "tag": "Calculation from CAD, nothing built. Agent-proposed.",
-   "generated_utc": "2026-12-31T22:12:46Z",
-   "seconds": 61,
+   "generated_utc": "2026-12-31T22:22:16Z",
+   "seconds": 69,
    "flags": "--relief-in 4 --relief-out 14 --ll-in-z 40",
    "role": "was-drawn",
    "robot_model": "design/robotics/cad/model.py (unchanged)",
    "module_model": "design/substrate/sputter-module/cad/model.py (not edited; loading pose: sled at its load position, lid open, gate valve shut; CNT_VENDOR_CAD=off)",
    "inputs_sha256": {
     "reach.py": "a20334f1c78f18cbb588b56d834b3895a4711d57a6a11a0e47c7777aa6a9697e",
-    "sputter cad/model.py": "c57e629e732e7ffb67c13b6f98390b7caf454891d1f1bc189ef834001a67f2b5",
+    "sputter cad/model.py": "33816fca36e1dd027734995ec0f13c1a9ed5880b7c781284e9543883e9cab705",
     "robotics cad/model.py": "2e192027e8d2c306fc02c9b0655245fe0c4a2c3263d958f9d20c93d8acbc1603",
     "robot_check_c.py": "505719e4c669b60efa0c63c3fce67db1e9876edfa5e5fdab0de301768f18fb6e"
    },

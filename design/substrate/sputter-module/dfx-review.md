@@ -24,9 +24,9 @@ priced in [`bom.csv`](bom.csv). Nothing is built, so every "how" below is a plan
 | Gun, with its 6 in. to 2.75 in. reducer and stem coupler | straight down the 6 in. nipple, 3.86 mm a side | yes: 293 mm of lift in 9 steps |
 | Sled and carrier | along the transfer axis, through the gate valve and spool | yes: 36 positions |
 | Load lock lid | swings 100 degrees on its pneumatic hinge (SB48); the robot reaches in from above | yes: the robot's whole place, arm and camera included, 2.0 mm closest after the cavity went to 34 mm and the finger slots to 5 and 16 mm ([`fit/out/reach.md`](fit/out/reach.md)) |
-| Shutter disk | the drive (SP17) is a 2.75 in. CF feedthrough, too small to pass the 50 mm disk, so the disk goes on its rod from inside the cross, through the top port before the gun or through a 10 in. end flange | **no** |
-| Mask and aperture plate | through a 10 in. end flange (the plate is wider than the 6 in. nipple's 97 mm bore) | **no** |
-| Crystal monitor head | through a side port on its feedthrough | **no**: the head is drawn, its tube is not |
+| Shutter disk | the drive (SP17) is a 2.75 in. CF feedthrough, too small to pass the 50 mm disk, so the disk goes on its rod while the -x multiport is off the cross, and goes in with the flange along +x | yes: 13 positions with the crystal monitor, 4.6 mm closest (the monitor's tube to the aperture plate) |
+| Mask and aperture plate | along +x through the -x arm before the multiport, the mask hung under the plate (the plate is wider than the 6 in. nipple's 97 mm bore) | yes: 13 positions, 11.5 mm closest (the north rail); the plate's supports are not drawn |
+| Crystal monitor head and tube | on the -x multiport, its tube from the upper port, in with the flange along +x. The tube was missing from the model until issue 119's check of valid solids; drawn, it rose from a lower port through the plate, so the monitor now takes the upper port (DEC-213) | yes, with the shutter disk; its water lines outside are not drawn |
 
 ## 3. Fasteners and tools
 
@@ -88,6 +88,6 @@ the baseline's high end. Twenty-six of its 58 lines with a quantity are estimate
 
 ## 10. Not checked
 
-The shutter disk's, mask's and plate's assembly paths; the crystal monitor's feedthrough and its view of the target;
+The plate's supports; the crystal monitor's view of the target and its water lines outside;
 wrench access to the CF bolts; the gate valve's cycle life; the flanges' angle tolerance; and anything that needs the
 real parts (pump-down time, the rate at low power, target drift, the twin against its sample).

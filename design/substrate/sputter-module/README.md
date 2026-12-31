@@ -17,7 +17,7 @@ own CAD files (section 2).
   simulation with one robot, the tube makes 40 or more runs a day, against 40.3 with a ready stock of cleanroom coupons.
 - **Ellipsometry in the chamber is a core requirement** (REQ-205): iron is measured as metal, before it sees
   air, on every blanket coupon and on the plain twin of every patterned sample (sections 4 and 5). It is in the parts, the times and the layout below.
-- **It fits.** All 22 checks of the CAD model pass (section 2): the gun goes through the 6 in. CF nipple with 3.86 mm
+- **It fits.** All 23 checks of the CAD model pass (section 2): the gun goes through the 6 in. CF nipple with 3.86 mm
   around it, lifts out for a target change with its top at 2.08 m, and the ellipsometer beam at 70 degrees reaches the
   twin with 1.0 mm to spare. Beside the hot-wall tube, the lab needs 8.300 x 5.100 m, with all 43 layout rules passing
   (section 8); the e-beam module needed 8.375 x 5.100 m. The robot can set a carrier in the load lock, 2.0 mm clear of
@@ -164,7 +164,7 @@ Lesker's VacuCAD files for the nipple, the reducer and the cross went into the l
 only to measure their bores. They are not committed, drawn or rendered here. The gun's and the gate valve's
 own CAD files are not in the cache, so they are drawn from Lesker's dimensioned drawings. Film Sense publishes no
 dimensions for its in-situ heads, so each head is an estimated envelope, a 45 x 110 mm cylinder (ESTIMATE in the report),
-until Film Sense answers the drafted request. All 22 checks pass:
+until Film Sense answers the drafted request. All 23 checks pass:
 
 | Fit that PR 114 calculated by hand | In CAD | Margin |
 |---|---|---|
@@ -178,12 +178,15 @@ until Film Sense answers the drafted request. All 22 checks pass:
 | 0.1 mm mask | fixed 0.3 mm above the coupon, under the aperture plate | the coupon passes with 0.30 mm; the beam's outer ray clears the sheet by 0.15 mm with 14 mm openings (13 mm would cut it) |
 | Pocket rib | 1 mm rib between two 7 x 15 mm pieces | 0.30 mm of slack a piece; at the worst placement, 0.20 mm of piece outside the mask opening |
 | Windows and gate valve | lines of sight from the target | none of 450 lines to the windows and none of 725 to the valve are open, at all three gun settings |
+| Assembly through the -x arm (not in PR 114) | the aperture plate with the mask under it, then the -x multiport carrying the shutter and the crystal monitor, each slid in along +x | 11.5 mm for the plate; 4.6 mm for the multiport's parts (the monitor's tube over the plate) |
 
 Two checks failed on the first layout and changed it (DEC-213). With the aperture plate 1.5 mm above the coupon, the
 twin's piece passed it with only 1.5 mm, so the plate went up to 2.5 mm, with a 24 x 36 mm opening to keep the beam clear.
 A 180 mm sled tipped across the 147 mm gap at the gate valve, so the rails now run through the spool and the sled is
 200 mm long. The robot's reach check later changed two more sizes, the load lock's height and the sled's finger slots
-(section 8). Measured on the model, the module is 1.69 m long and 0.85 m wide at the ellipsometer arms, against 1.4 m and
+(section 8). Last, a check that every part is a valid solid found the crystal monitor's tube missing from the model.
+Drawn, it rose from a low port on the -x multiport through the aperture plate, so the monitor now takes the upper port
+and the argon inlet the low one. Measured on the model, the module is 1.69 m long and 0.85 m wide at the ellipsometer arms, against 1.4 m and
 about 1.0 m in the hand table above: the gauges and shutter drive on the far flange add 0.21 m, and the load lock is
 0.26 m long with its walls.
 

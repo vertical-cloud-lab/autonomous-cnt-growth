@@ -1,6 +1,6 @@
 # Sputter module: model checks
 
-Built from commit `3dff035` by `design/substrate/sputter-module/cad/model.py`. Agent-proposed layout; catalog parts drawn from their makers' drawings and pages (sources below), made parts as drawn. **Render** and calculation, nothing built.
+Built from commit `1e531ef` by `design/substrate/sputter-module/cad/model.py`. Agent-proposed layout; catalog parts drawn from their makers' drawings and pages (sources below), made parts as drawn. **Render** and calculation, nothing built.
 
 | Check | Result | Detail |
 |---|---|---|
@@ -26,6 +26,7 @@ Built from commit `3dff035` by `design/substrate/sputter-module/cad/model.py`. A
 | robot blades reach the turned carrier through the open lid | pass | blades (24 mm wide, gripping the carrier's x sides) at least 41.0 mm from the cavity's end walls and 43.0 mm from its side walls (limit 3 mm); carrier center 70 mm from the gate-side wall |
 | pocket rib holds each 7 mm piece; mask opening stays on the piece | pass | slack 0.30 mm a piece (PR 114: about 0.3); mask opening 6 mm on a 7 mm piece leaves 0.20 mm of border at the worst placement; the beam has 1.0 mm a side inside the opening, which is fixed to the chamber, not the carrier |
 | heights: turbo above the floor, gun top under the ceiling | pass | turbo ends 578 mm above the floor; gun top at the 250 mm setting 1834 mm; ceiling 2438 mm |
+| assembly: plate and mask, then the -x multiport with the shutter and QCM, slide in along +x | pass | plate and mask: closest 11.5 mm (rail_n); multiport's shutter and QCM: closest 4.6 mm (aperture_plate), 13 positions each from outside the flange to home; limit 2.0 mm. Not drawn: the plate's supports and the QCM's water lines outside |
 
 ## Parameters
 

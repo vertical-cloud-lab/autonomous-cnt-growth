@@ -108,5 +108,10 @@
   "check": "heights: turbo above the floor, gun top under the ceiling",
   "ok": true,
   "detail": "turbo ends 578 mm above the floor; gun top at the 250 mm setting 1834 mm; ceiling 2438 mm"
+ },
+ {
+  "check": "assembly: plate and mask, then the -x multiport with the shutter and QCM, slide in along +x",
+  "ok": true,
+  "detail": "plate and mask: closest 11.5 mm (rail_n); multiport's shutter and QCM: closest 4.6 mm (aperture_plate), 13 positions each from outside the flange to home; limit 2.0 mm. Not drawn: the plate's supports and the QCM's water lines outside"
  }
 ]

@@ -123,7 +123,7 @@ quoted in `decisions/decisions.csv`).
 
 - **Decided by Rob and Sterling:** the sputter module replaces the e-beam module (DEC-210; DEC-203 and DEC-204 superseded).
   Full entry in the root [`worklog.md`](../../worklog.md).
-- **Did:** CAD of the module from Lesker's drawings with 22 checks, cross-checked against VacuCAD bores in the private
+- **Did:** CAD of the module from Lesker's drawings with 23 checks, cross-checked against VacuCAD bores in the private
   cache (`sputter-module/cad/`); the lab fit with option C and a 3-D lab render (`sputter-module/fit/`); the module in the
   instrument roll-up; the alumina supply (`sputter-module/alumina_supply.py`); a design-for-X review; banners on this
   folder's e-beam README and on `catalyst-module/`.
@@ -131,4 +131,6 @@ quoted in `decisions/decisions.csv`).
   changes came from failed checks (the aperture plate raised to 2.5 mm, the sled lengthened to 200 mm with rails through
   the spool), and two BOM gaps from the lab fit (a 15 ft DC cable, the equipment rack). The robot's place at the load
   lock (`sputter-module/fit/reach.py`) failed as first drawn and passes with a 34 mm cavity and wider finger slots.
-- **Next:** Rob's questions (sputter README, section 11); quotes; the shutter, mask and crystal monitor's assembly paths.
+  A check that every part is a valid solid found the crystal monitor's tube missing from the model; it now feeds from the
+  multiport's upper port, over the aperture plate, and a 23rd check slides the plate and the multiport in along +x.
+- **Next:** Rob's questions (sputter README, section 11); quotes; the plate's supports and wrench access in CAD.
