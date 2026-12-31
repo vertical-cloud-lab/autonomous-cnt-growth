@@ -23,12 +23,13 @@ agent, with the code and scripts, to try to disprove; its verdict is in the tabl
    - **Q: at some seeds the model learns nothing for months.** At 4 of 16 seeds (1, 4, 8 and 14), a fit sends
      lengthscales to 1e-4 (or to the 0.01 floor), and the posterior becomes the prior. At seeds 1, 4 and 8 this is
      the first fit, on two runs; at seed 14 a later refit. Every later refit is warm-started from it, so it stays
-     flat: every candidate scores the same, and the qNIPV and EI picks are arbitrary. At seed 1 that lasts 2,857 runs,
-     more than half of a one-year campaign. A cold refit would have been sound from 36 readings. The second agent
-     reproduced it under the portable pin and found two published rows on this path: the one-year ORC rows of
-     `proposed+sparse_hybrid` at seeds 4 and 8 were flat for their first few hundred runs. They end the year inside the
-     other seeds' range (0.64 and 0.75 of the tallest, against 0.50 to 0.75), since the flat stretch fell in the
-     mapping phase, where arbitrary picks cost little.
+     flat: the scores carry no information about height, and the qNIPV and EI picks are arbitrary. At seed 1 that
+     lasts 2,857 runs, more than half of a one-year campaign. A cold refit would have been sound from 36 readings.
+     The cause is that `fit_hypers` drops BoTorch's default lengthscale prior; with it, seed 1's fits are sound.
+     The second agent reproduced Q under the portable pin and found two published rows on this path: the one-year ORC
+     rows of `proposed+sparse_hybrid` at seeds 4 and 8 were flat for their first few hundred runs. They end the year
+     inside the other seeds' range (0.64 and 0.75 of the tallest, against 0.50 to 0.75), since the flat stretch fell
+     in the mapping phase, where arbitrary picks cost little.
    - **O2: EI re-picks runs still in flight.** The arm ignores runs it has asked for that haven't landed, and its
      repulsion acts only within one call. In the facility, which asks for one or two runs at a time, 66 % and 68 % of
      the EI picks at seeds 0 and 2 landed within 0.01 of a run still in flight. DEC-629's twin check of the chosen
@@ -82,8 +83,8 @@ agent, with the code and scripts, to try to disprove; its verdict is in the tabl
 
 1. **The twin part (16 rows of `proposed+sparse_hybrid~s30sweeprp`) would measure a broken arm at some seeds.**
    - At seeds 1, 4, 8 and 14 the model is flat for hundreds of runs (Q); at seed 1 for 2,857 runs.
-   - At the others, about two thirds of the EI picks repeat a recipe still in flight, so repulsion, one of the three
-     fixes being tested, can't act across the facility's asks (O2).
+   - At seeds 0 and 2, about two thirds of the EI picks repeat a recipe still in flight, so repulsion, one of the
+     three fixes being tested, can't act across the facility's asks (O2).
 
    Apply `engine-cold-refit-after-collapse.patch` and `policies-sparse-pending.patch` (or equivalent), then remake
    the twin part. O1 doesn't touch this arm, which switches to EI at 440 runs, but it does touch every other twin
@@ -167,9 +168,10 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   readings). `engine.Model.update` (`engine.py:396-430`) refits on a doubling schedule, always warm-started from the
   last fit (`fit_hypers(..., warm=self.hyp)`, line 407), with no prior on the lengthscales (`fit_hypers`, 132-165). On
   two runs, one of which grew nothing, the marginal likelihood is maximized by lengthscales of 1e-4 on several
-  inputs (unpinned; under the portable pin the rows ran with, seed 1's K(Z, Z) then fails to factorize and the floor
-  refit gives 0.01 on five inputs, still flat, and seed 8 collapses to 0.0011 with no floor). Under those, the inducing features hold none of the prior variance at any new run: the posterior mean is the
-  constant and the variance is the prior's, so every candidate scores the same.
+  inputs. (That is unpinned. Under the portable pin the rows ran with, seed 1's K(Z, Z) then fails to factorize and
+  the floor refit gives 0.01 on five inputs, still flat; seed 8 collapses to 0.0011 with no floor.) Under those, the
+  inducing features hold almost none of the prior variance at any new run: the posterior mean is the constant and the
+  variance is the prior's, so the scores carry no information about height.
   - The gradient with respect to a collapsed lengthscale is about zero, so the warm-started refits never leave.
   - The root: `fit_hypers` passes a bare `ScaleKernel(MaternKernel)` (147-149), which drops the dimension-scaled
     LogNormal lengthscale prior BoTorch 0.18 puts on `SingleTaskGP`'s default covariance. With that prior on the same
@@ -457,9 +459,9 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
 ### N2. Noisy log EI sits on a flat floor far below the incumbent (confirmed)
 
 - **What the code does.** `SparseRun._nei` (`acqopt.py:569-572`) computes `tau * softplus(imp / tau)` in linear space
-  with tau = 1e-3, then takes the log. Once every draw is more than about 0.68 to 0.745 ln units below the incumbent, the value
-  underflows to the 1e-300 clamp (-690.8) with zero gradient. The comment says it "keeps a gradient (qLogNEI's idea)".
-  BoTorch does this in log space.
+  with tau = 1e-3, then takes the log. Once every draw is more than about 0.68 to 0.745 ln units below the incumbent,
+  the value underflows to the 1e-300 clamp (-690.8) with zero gradient. The comment says it "keeps a gradient
+  (qLogNEI's idea)". BoTorch does this in log space.
 - **Evidence.**
   - [`scripts/nei_flat.py`](scripts/nei_flat.py): 858 to 978 of 1,024 Sobol runs share -690.8 in stand-in decisions,
     while plain log EI tells them apart (-9.5 to -690.8).
@@ -570,7 +572,7 @@ Demos are in [`scripts/control/`](scripts/control/) (they run on a scratch copy 
 - **Not fixed here.** These are safety-logic changes to make with the people who own the interlock design. Each demo
   is the test to keep.
 
-### Ph1 to Ph8. Physics numbers behind the video and the overview (physics reader and first attempt; second agent: 4 confirmed, 3 overstated, 1 documented)
+### Ph1 to Ph8. Physics numbers behind the video and the overview (second agent: 4 confirmed, 3 overstated, 1 documented)
 
 - **Ph1.** `simulation/coupled-cht/cht/case.py:375` fixes 750 °C gas at the coupling's inlet face, while the CAD
   (`design/growth/cad/model.py:80`) puts the furnace cap 100 mm upstream of the O-ring.
