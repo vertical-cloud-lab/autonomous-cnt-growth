@@ -217,6 +217,10 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
     refit is sound ([`out/twin_first_fit_patched.txt`](out/twin_first_fit_patched.txt)). At seed 14 the refit at 106
     runs goes cold, and no decision over 0.45 years scores its list as one value, against 698 of 1,104 without it
     ([`out/twin_flat_model_s14_patched.txt`](out/twin_flat_model_s14_patched.txt)).
+  - At DEC-629's seeds, under the pin ([`out/twin_first_fit_patched_pin.txt`](out/twin_first_fit_patched_pin.txt)):
+    at seed 0 the patch never acts in the first 450 runs, so those rows are unchanged. At seed 2 it refits cold once,
+    at 123 readings, after a refit whose features held a median 0.04 % of the prior variance. So DEC-629's seed-2 rows
+    (both arms, which are the same policy before 440 runs) would change; they weren't rerun.
 - **What it touches.**
   - The STALL_PLAN twin part (seeds 1, 4, 8 and 14 of its 16; it runs without the window).
   - Published: the one-year tier-2 `proposed+sparse_hybrid` rows (`fix_child6`, ORC, `5efdedb`) at seeds 4 and 8. A
@@ -672,7 +676,7 @@ changes, and which rows it would change.
 
 | Patch | Finding | Changes published rows? |
 |---|---|---|
-| `engine-cold-refit-after-collapse.patch` | Q | No stand-in row; twin sparse rows at collapsed seeds |
+| `engine-cold-refit-after-collapse.patch` | Q | No stand-in row; the 1-year ORC rows at seeds 4 and 8 and any twin sparse row at a collapsed seed; DEC-629's seed-2 rows (one cold refit at 123 readings), not its seed-0 rows |
 | `policies-sparse-pending.patch` | O2 | Every twin sparse row in the facility |
 | `policies-sparse-qnipv-scale.patch` | O1 | Twin sparse rows past about 1,000 runs in the qNIPV phase |
 | `standin-branch-by-day.patch` | B | None (published rows are replayed) |
