@@ -437,8 +437,8 @@ metallic. The options add to it:
   $1.4M ([`bom/cost.md`](../../../bom/cost.md)). The sealed carrier would make that $21,351 and the vacuum link $71,131. These
   totals leave out the in-situ balance (C20), which fits only the cold-wall cell. PR 114 estimated $22,554 over, before the
   at-line station became an option (DEC-211, $6,347 to $7,232 less in parts) and before the module's lines were revised with
-  the CAD. The request now comes from the instrument's roll-up ([`bom/rollup.py`](../../../bom/rollup.py)), not from this
-  module's script.
+  the CAD. The request now comes from the instrument's roll-up ([`bom/rollup.py`](../../../bom/rollup.py)), which this
+  module's script reads.
 - **To keep the vacuum link possible,** leave the port that faces the tube free ([`options.py`](options.py)).
 
 ## 7. Compared with depositing iron from solution (ultrasonic spray)
@@ -460,8 +460,8 @@ uniformity of ultrasonic-sprayed iron for forests, so this compares the methods,
 catalysts. Coupons sprayed outside the instrument could go straight into the tube, with no change to this module. A first
 test would be sprayed and sputtered iron of equal amount per area, grown side by side.
 
-**Is spray worth adding later, for catalysts of more than one metal?** Probably yes, as a separate station after the
-instrument runs, not in the first build. Sterling's lab already deposits solution precursors by ultrasonic spray, and an
+**Is spray worth adding later, for catalysts of more than one metal?** Probably yes, as a separate station added once the
+instrument runs. Sterling's lab already deposits solution precursors by ultrasonic spray, and an
 outside collaborator is interested, so the first test needs no purchase. In its favor:
 
 - **Composition is free.** Each coupon can get its own mix of Fe, Co, Ni or Mo salts, or a gradient across one coupon,
@@ -558,12 +558,12 @@ coupons and of thickness wedges (REQ-202). The station stays in [`metrology/bom.
 **What changes for the optimizer** (DEC-212). It treated Al2O3 thickness as a recipe input, set per coupon. With cleanroom
 alumina it becomes a choice among the lots in stock, with each lot's measured thickness as the value, while the iron stays
 continuous per coupon (0.3 to 10 nm). Proposed: two or three thicknesses at a time, for example 5, 10 and 30 nm, set by Rob.
-PR 110 found that ten premade films of both layers did nearly as well as a film per coupon: after 140 runs, the forest each search recommended reached 69 % and 72 % of the tallest the
-twin's landscape allows, a difference within the noise. Here only the alumina is premade and the iron stays free, so the loss should be no larger,
+PR 110 found that ten premade films of both layers did nearly as well as a film per coupon: after 140 runs, the forest each search recommended reached 69 % and 72 % of the tallest possible
+in the twin's model, a difference within the noise. Here only the alumina is premade and the iron stays free, so the loss should be no larger,
 but the digital twin has not run this case yet (section 10). If the optimizer later asks for a thickness between the lots, the
 cleanroom adds a lot at that thickness; it arrives a week or two later, so the search should plan its lots ahead.
 
-## 10. What the digital twin needs (follow-up, not done here)
+## 10. What the digital twin needs (a follow-up for another run)
 
 The twin (`twin/`) is being changed by other runs, so this run did not edit it. It models two coupon routes: `cleanroom`
 (both films made in the cleanroom in lots, DEC-304) and `evaporator` (both films made per coupon in the instrument). The

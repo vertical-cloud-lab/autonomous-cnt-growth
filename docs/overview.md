@@ -173,7 +173,7 @@ subsystem BOMs, after removing parts two BOMs both counted):
 | Commercial indenter route (adds C20, C22 and M90) | $668,950 to $1,242,653 | $1,145,575 to $1,904,641 |
 | **Hot-wall tube (option C), the proposed reactor** | $473,519 to $746,163 | **$950,144 to $1,408,151** |
 
-Every scenario now includes the catalyst module (DEC-210, proposed by Rob and agreed by Sterling on 2026-12-31): a
+Every scenario includes the catalyst module (DEC-210, proposed by Rob and agreed by Sterling on 2026-12-31): a
 small sputter gun adds the iron to alumina coupons made in BYU's cleanroom, with dry loading of the tube, for
 $104,321 to $144,221 in parts ([`design/substrate/sputter-module/`](../design/substrate/sputter-module/README.md)).
 The e-beam evaporator it replaces was an add-on scenario at $136,724 to $181,374 in parts. The at-line
@@ -879,6 +879,6 @@ and stays as a record. Rob's own choices are quoted in DEC-205 to DEC-209; every
 - **Alumina coupons:** Rob's group makes them in 4-wafer lots, 140 to 225 a week at full pace (7 to 11 wafers), at
   $2.17 to $9.30 a coupon before people's time. The optimizer picks among two or three premade thicknesses while
   the iron stays free per coupon (DEC-212).
-- **Ultrasonic spray** stays a candidate add-on for catalysts of more than one metal, not the base: its iron cannot
-  be measured as metal before air.
+- **Ultrasonic spray** stays a candidate add-on for catalysts of more than one metal. Its iron cannot be measured as
+  metal before air, so the base keeps sputtering.
 - **Rob:** the seven short questions in the module's README, section 11.
