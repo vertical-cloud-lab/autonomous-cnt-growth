@@ -34,7 +34,10 @@ confirmed 43, called 13 overstated (corrected below) and 2 already documented, a
    - **O2: EI re-picks runs still in flight.** The arm ignores runs it has asked for that haven't landed, and its
      repulsion acts only within one call. In the facility, which asks for one or two runs at a time, 66 % and 68 % of
      the EI picks at seeds 0 and 2 landed within 0.01 of a run still in flight. DEC-629's twin check of the chosen
-     fix (seeds 0 and 2, +8.4 and +7.3 points) ran this way. Its direction stands; its size is uncertain.
+     fix (seeds 0 and 2, +8.4 and +7.3 points) ran this way. Rerun with the patch on both arms, under the same pin
+     and seeds, the fix leads by 9.9 points at seed 0 and trails by 2.4 at seed 2, and each of the four rows moves
+     by 5 to 15 points. The check still shows no large break on child 2's truth, but it no longer shows the fix
+     ahead on both seeds.
    - **O1: qNIPV stops being optimized** past about 1,000 runs, because the arm doesn't scale the values the way the
      engine does.
 
@@ -260,6 +263,22 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   - Tests `test_sparse_arm_initial_design_is_not_repeated` and `test_sparse_arm_conditions_on_runs_in_flight`.
 - **What it touches.** Every twin sparse row in the facility. DEC-629's twin check of the chosen fix (seeds 0 and 2)
   ran this way, so repulsion, one of its three parts, couldn't work there. The same holds for the plan's twin part.
+  - **How much, on DEC-629's rows.** [`scripts/o2_dec629.py`](scripts/o2_dec629.py) and
+    [`out/o2_dec629.txt`](out/o2_dec629.txt): both arms rerun at c0fa957 with the patch, under the portable pin, with
+    the stall study's own `rerun_twin.py` (rows in [`out/o2_rows/`](out/o2_rows/)). Recommended recipe, share of the
+    tallest:
+
+    | Seed | Fix, published | Fix, with O2 | Unchanged, published | Unchanged, with O2 | Fix's lead |
+    |---|---|---|---|---|---|
+    | 0 | 0.635 | 0.765 | 0.551 | 0.666 | +8.4 → +9.9 points |
+    | 2 | 0.746 | 0.599 | 0.673 | 0.622 | +7.2 → −2.4 points |
+
+    The best recipe tested moves the same way (lead +11.9 → +8.7 and +9.7 → −2.7 points). With the runs in flight
+    counted, both arms finish 16 to 734 more results in the year, and the fix arm's model improves (RMSE in ln
+    height 0.67 and 0.42 against 0.99 and 0.72; coverage of the 90 % interval 0.76 and 0.84 against 0.64 and 0.59).
+    The rows move by 5 to 15 points from a change in how the arm handles runs in flight, so two seeds can't resolve
+    an 8-point effect. The plan's 16 seeds are the real test, and they should run with the patch. (The report's 7.3
+    comes from the rounded shares; unrounded it is 7.2.)
 - **Fix (patch).** [`policies-sparse-pending.patch`](patches/policies-sparse-pending.patch).
   - Caveat: for plain `sparse_ei` without repulsion, conditioning alone barely lowers EI at an open recipe. The
     leftover variance is 98 to 100 % of the variance at a log-EI pick, and the update can't reduce it. So `rp` or
@@ -677,7 +696,7 @@ changes, and which rows it would change.
 | Patch | Finding | Changes published rows? |
 |---|---|---|
 | `engine-cold-refit-after-collapse.patch` | Q | No stand-in row; the 1-year ORC rows at seeds 4 and 8 and any twin sparse row at a collapsed seed; DEC-629's seed-2 rows (one cold refit at 123 readings), not its seed-0 rows |
-| `policies-sparse-pending.patch` | O2 | Every twin sparse row in the facility |
+| `policies-sparse-pending.patch` | O2 | Every twin sparse row in the facility. DEC-629's four rows move by 5 to 15 points; the fix's lead goes from +8.4 and +7.2 to +9.9 and −2.4 points (`out/o2_dec629.txt`) |
 | `policies-sparse-qnipv-scale.patch` | O1 | Twin sparse rows past about 1,000 runs in the qNIPV phase |
 | `standin-branch-by-day.patch` | B | None (published rows are replayed) |
 | `engine-leadersweep-measured-center.patch` | J | `sweep_m`, `s30_sweep_m` rows; not leader mode |
@@ -790,7 +809,8 @@ So nobody has to repeat these:
   - `twin/seeding.py` was read (section 6) but its seed designs (`designs`, `imse_picks`) weren't tested.
   - The engine's scaling of log EI by the list's largest |value| is harmless at today's floor; not studied further.
 - **Twin.**
-  - O2's effect on DEC-629's rows wasn't measured by rerunning them.
+  - O2's effect was measured on DEC-629's two seeds only (section 4), not on the plan's 16 or on the published
+    10-year grid.
   - Q at 10 years without the window wasn't checked. The published `-w24` rows were checked only to 450 runs at
     seeds 0, 1, 2, 4, 8, 14 and 15 (the rows don't record their hyperparameters).
 - **Truth.** `calibrate_truth.py` stage B, literature constants against their papers, campaign reruns for T1 and T2,
@@ -816,6 +836,17 @@ python qnipv_scale.py                     # O1
 python nei_flat.py                        # N2
 python lab/conv_policy.py                 # L-A
 python comparison/q4_twin_conventional.py 0 auto   # W, about 10 s
+python o2_dec629.py                       # O2 on DEC-629's rows (reads out/o2_rows/)
+```
+
+The rows in `out/o2_rows/` come from the stall study's own rerun script, in a worktree at c0fa957 with the O2 patch
+applied, 35 to 40 minutes a row with four at once:
+
+```bash
+git worktree add --detach /tmp/wto2 c0fa957 && cd /tmp/wto2
+git apply "$OLDPWD/docs/audits/code-2026-12-31/patches/policies-sparse-pending.patch"
+PYTHONHASHSEED=0 python twin/report/stall/rerun_twin.py "proposed+sparse_hybrid~s30sweeprp" 0 --out fix_s0.json
+PYTHONHASHSEED=0 python twin/report/stall/rerun_twin.py "proposed+sparse_hybrid" 0 --out base_s0.json   # and seed 2
 ```
 
 Each script's docstring says what it shows and how long it takes. The twin scripts (`twin_*.py`) run without the
