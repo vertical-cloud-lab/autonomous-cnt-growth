@@ -53,6 +53,11 @@ release notes).
   - Repulsion alone on the confirmation seeds: 85.1 %, +2.5 over the unchanged cell (-1.4 to +6.5) and -2.6
     against one factor at a time (-4.5 to -0.9). Its EI picks are 98.4 % distinct recipes (1.0 % unchanged), but
     it tests nothing within 5 % on any of the 12 seeds.
+- **Checked:** `check_all.py` at 04:14 UTC (ae27748's tree): 102 pass, 8 skipped (no CadQuery environment for the
+  CAD and interface checks, and the control tests), 1 fails: `simulation/power-utilities/out`'s manifest, stale on
+  `main` too (`bom/bom.csv` changed since a950d07). `pytest` on `test_sparse_cholesky.py`,
+  `test_engine_search.py`, `test_acqopt.py` and `test_policies.py`: 72 passed. The decision-log bundle's sha256 on
+  the release matches the local one.
 - **Decided (working):** stopped the repulsion-only confirmation's extra pool tasks and the sticky local
   recommendation on seeds 1 and 3 to free the runner; ORC's own rows of the unchanged cell serve as the base on the
   confirmation seeds (DEC-627); four decisions recorded (DEC-626 to DEC-629).
