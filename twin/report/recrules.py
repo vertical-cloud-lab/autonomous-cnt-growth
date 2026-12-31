@@ -151,7 +151,7 @@ def recommend(rule, model, Ue, yend, opts=None, grp=None):
 
 # ------------------------------------------------------------------ confirmation runs (they spend runs)
 def confirm_picks(model, Ue, yend, n, rng, k=6, alloc="top2", sig2="pool", beta=0.5, pool_by="ucb", kappa=1.0,
-                  grp=None):
+                  grp=None, extra=None):
     """``n`` confirmation runs, each a repeat of one of the ``k`` leading recipes (a stripe's recipe as a run design,
     so it is that run's middle stripe exactly). The leaders are the top ``k`` by the corrected posterior's
     ``pool_by`` ("ucb": mean + kappa sd, so a recipe read once and high is checked; "mean"). ``alloc``:
@@ -162,8 +162,9 @@ def confirm_picks(model, Ue, yend, n, rng, k=6, alloc="top2", sig2="pool", beta=
       each pick's variance shrunk as if read before the next;
     * ``even``: the leaders in turn, from the top.
 
-    ``grp``: the repeat groups when the caller tracks them (as in ``recommend``). Returns (unit run designs (n, 10),
-    the leader stripe of each, info)."""
+    ``grp``: the repeat groups when the caller tracks them (as in ``recommend``). ``extra``: stripes whose recipes
+    join the leaders whatever their score (the stand-in's ``watch``: the tallest recent sweep readings). Returns (unit
+    run designs (n, 10), the leader stripe of each, info)."""
     if n <= 0 or len(Ue) == 0:
         return np.empty((0, Ue.shape[1] if len(Ue) else 10)), [], {}
     mu, vw, lam = stripe_posterior(model)
@@ -174,6 +175,9 @@ def confirm_picks(model, Ue, yend, n, rng, k=6, alloc="top2", sig2="pool", beta=
     mean, var, _ = corrected(mu, vw, lam, yend, inv, counts, first, s2)
     score = mean + kappa * np.sqrt(var) if pool_by == "ucb" else mean
     top = np.argsort(-score, kind="stable")[:k]
+    if extra:
+        gx = [int(g) for g in dict.fromkeys(inv[np.asarray(extra, int)].tolist()) if g not in set(top.tolist())]
+        top = np.concatenate([top, np.array(gx, int)]).astype(int)
     m_, cnt = mean[top].copy(), counts[top].astype(float).copy()
     lam_t, vw_t = lam[first[top]], vw[first[top]]
 

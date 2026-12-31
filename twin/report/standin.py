@@ -528,6 +528,19 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
     rec_opts = dict(fx.get("rec_opts") or {})
     conf = dict(fx["confirm"]) if fx.get("confirm") else None
     conf_share = float(conf.pop("share", 0.125)) if conf is not None else 0.0
+    # ``watch``: the confirmation runs may also repeat the ``watch`` tallest stripes of the last ``watch_last`` sweep
+    # runs (a narrow peak the sweep crosses is read once and ranks low in the model; this lets it earn repeats)
+    conf_watch = int(conf.pop("watch", 0)) if conf is not None else 0
+    conf_watch_last = int(conf.pop("watch_last", 22)) if conf is not None else 0
+
+    def _watch():
+        if not conf_watch or book is None:
+            return None
+        idx = np.flatnonzero(np.asarray(book.role) == 3)[-3 * conf_watch_last:]
+        if not len(idx):
+            return None
+        y_ = np.asarray(book.yend)[idx]
+        return idx[np.argsort(-y_, kind="stable")[:conf_watch]].tolist()
     book = flog = RR = None
     if not conv and (rec_rule is not None or conf is not None or os.environ.get("STANDIN_FULL_LOG")):
         import recrules as RR
@@ -693,7 +706,8 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                         Ub = np.vstack([Ub, sweep.take(n_sw, lead)])
                         roles = np.concatenate([roles, np.full(n_sw, 3)])
                     if n_cf > 0:
-                        Uc, _, _ = RR.confirm_picks(mview, ds.get("Uend"), book.arrays()[0], n_cf, conf_rng, **conf)
+                        Uc, _, _ = RR.confirm_picks(mview, ds.get("Uend"), book.arrays()[0], n_cf, conf_rng,
+                                                    extra=_watch(), **conf)
                         if n_sw > 0:       # the sweep's rows stay last (sweep.update reads the batch's last rows)
                             Ub = np.vstack([Ub[:len(Ub) - n_sw], Uc, Ub[len(Ub) - n_sw:]])
                             roles = np.concatenate([roles[:len(roles) - n_sw], np.full(n_cf, 4), roles[len(roles) - n_sw:]])
@@ -897,7 +911,9 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                                  diverged=shadow.diverged)
     if diag or flog is not None:
         row.update(rec_rule=rec_rule, rec_opts=rec_opts or None,
-                   confirm=(None if conf is None else dict(conf, share=conf_share)), n_confirm_runs=n_conf_total,
+                   confirm=(None if conf is None else dict(conf, share=conf_share, **(dict(
+                       watch=conf_watch, watch_last=conf_watch_last) if conf_watch else {}))),
+                   n_confirm_runs=n_conf_total,
                    rec_track=rec_track)
     if flog is not None and flog.on():
         row["full_log"] = Path(flog.save(ds, book, dict(arm=arm, seed=seed, years=years, tag=tag, stall=stall,

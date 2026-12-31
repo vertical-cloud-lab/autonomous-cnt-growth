@@ -91,6 +91,9 @@ RECM = {"rec": "corr_lcb", "rec_opts": dict(kappa=1.0, sig2="model")}
 CONFM = dict(CONF, sig2="model")
 VARIANTS["rp_c8m_top2"] = {**VARIANTS["s30_sweep_rp"], **RECM, "confirm": dict(CONFM)}
 VARIANTS["rp_c8m16_top2"] = {**VARIANTS["s30_sweep_rp"], **RECM, "confirm": dict(CONFM, k=16)}
+# ... with the two tallest stripes of the last 22 sweep runs among the leaders (``watch``): the diagnosis
+# (twin/report/out_rec) found each seed's best recipe tested was a sweep level read once, ranked low by the model
+VARIANTS["rp_c8mw_top2"] = {**VARIANTS["s30_sweep_rp"], **RECM, "confirm": dict(CONFM, watch=2, watch_last=22)}
 VARIANTS["c8m_top2_only"] = {"switch_days": 30.0, **RECM, "confirm": dict(CONFM)}
 VARIANTS["c8m16_top2_only"] = {"switch_days": 30.0, **RECM, "confirm": dict(CONFM, k=16)}
 SCRATCH = {"list": "auto~list", "ofat": "auto_ofat", "random": "auto_random", "default": "auto"}

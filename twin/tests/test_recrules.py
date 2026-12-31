@@ -177,3 +177,18 @@ def test_twin_sparse_arm_unchanged_when_off():
     ua = np.concatenate([[p["u"] for p in d] for d in a])
     ub = np.concatenate([[p["u"] for p in d] for d in b])
     assert np.array_equal(ua, ub)
+
+
+def test_twin_watch_takes_the_tallest_recent_sweep_stripes():
+    sweep = dict(share=0.5, levels=5, span=0.25, shrink=0.6, center="leader", first="full")
+    pol, hist, props = _twin_campaign(sweep=sweep, rec="corr_lcb", rec_opts=dict(kappa=1.0, sig2="model"),
+                                      confirm=dict(share=0.25, k=3, alloc="top2", sig2="model", watch=2,
+                                                   watch_last=22))
+    pol.recommend(hist)
+    sw = [p for b in props for p in b if p["why"].startswith(pol.SWEEP_WHY)]
+    assert sw and pol._sw_stripes and not pol._sw_req.intersection(e["req_id"] for e in hist)
+    w = pol._watch()
+    y = pol.data.get("yend")
+    last = np.array(pol._sw_stripes[-66:])
+    assert set(w) <= set(last.tolist()) and len(w) == 2
+    assert min(y[w]) >= np.sort(y[last])[-2] - 1e-12

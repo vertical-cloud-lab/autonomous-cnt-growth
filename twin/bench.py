@@ -600,9 +600,12 @@ def _sim_twin(c: dict) -> dict:
     facility_wall = result.pop("wall_s", None)              # a timing, not a result (repro.NESTED_VOLATILE)
     result["best_so_far_H_um"] = _decimate([[round(t, 3), round(b, 4)] for t, b in best], 400)
     lab = "conventional" if TC.CASES[case].kind == "conventional" else "autonomous"
+    pe = getattr(pol, "row_extra", None)            # a policy's own counters (only when it has any: rows unchanged)
+    pe = pe() if callable(pe) else None
     return dict(
         lab=lab, policy="ofat" if pol_name == "conventional" else pol_name, twin_policy=pol_name, case=case,
         **({"decision_window": window} if window else {}),
+        **({"policy_extra": pe} if pe else {}),
         horizon_days=round(c["years"] * 365.25, 3),
         best_curve=_decimate([[round(t / 24.0, 3), round(v, 6)] for t, v in zip([t for t, _ in best], fr)], 400),
         result=result, reports=reports, within_years=_within(yrs, fr), H_max_um=hmax,

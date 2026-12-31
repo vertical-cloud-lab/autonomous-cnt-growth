@@ -97,6 +97,38 @@ def rebuild_md(tab):
     return "\n".join(L)
 
 
+def diagnosis_md(diag):
+    """Two tables from diagnose.py: the gap split per seed, and the issue's near-peak table."""
+    import math
+    dg = sorted(diag, key=lambda d: d["seed"])
+    L = ["| Seed | Best tested | Ceiling (infinite repeats) | Recommended | Gap: noise floor + a rule's part, points | "
+         "Ceiling recipe: readings, model mean minus expected reading, rank by model mean | Recommended: readings | "
+         "Readings apart (z) | Repeats of each to tell them apart |", "|---|---|---|---|---|---|---|---|---|"]
+    for d in dg:
+        c, r, v = d["ceiling"], d["recommended"], d["ceiling_vs_rec"]
+        rd = lambda x: ", ".join(f"{h:,.0f}" for h in x["readings_um"])  # noqa: E731
+        L.append(f"| {d['seed']} | {100 * d['best_tested']['frac']:.1f} % | {100 * c['frac']:.1f} % | "
+                 f"{100 * r['frac']:.1f} % | {100 * d['gap_noise_floor']:.1f} + {100 * d['gap_rule']:.1f} | "
+                 f"{rd(c)} µm, {c['mu'] - c['Ey']:+.2f}, {c['rank_mu']:,} of {d['n_recipes']:,} | {rd(r)} µm | "
+                 + ("" if v["verdict"] == "chosen" else f"{v['z']:+.1f}") + " | "
+                 + ("chosen" if v["verdict"] == "chosen" else str(v.get("repeats_needed_each") or "")) + " |")
+    L += ["", "Each seed with a recipe tested within 5 % of the tallest possible: the best such recipe beside the "
+          "recommended one (heights in µm; model mean and sd, and the expected reading, in ln(H + 1)).", "",
+          "| Seed | Recipes tested within 5 % | Best of them: true height, readings (repeats), model mean ± sd, "
+          "corrected mean ± sd, expected reading | Recommended: true height, readings (repeats), model mean ± sd, "
+          "expected reading |", "|---|---|---|---|"]
+    for d in dg:
+        if not d["near"]:
+            continue
+        b, r = d["near"][0], d["recommended"]
+        L.append(f"| {d['seed']} | {d['n_near']} | {100 * b['frac']:.1f} %, "
+                 f"{', '.join(f'{h:,.0f}' for h in b['readings_um'])} ({b['n']}), {b['mu']:.2f} ± {b['sd']:.2f}, "
+                 f"{b['corr_mean']:.2f} ± {b['corr_sd']:.2f}, {b['Ey']:.2f} | {100 * r['frac']:.1f} %, "
+                 f"{', '.join(f'{h:,.0f}' for h in r['readings_um'])} ({r['n']}), {r['mu']:.2f} ± {r['sd']:.2f}, "
+                 f"{r['Ey']:.2f} |")
+    return "\n".join(L)
+
+
 def late_changes_track(track, lo=LATE[0], hi=LATE[1]):
     """Changes of the recommended recipe between consecutive decisions in [lo, hi] (``rec_track`` rows:
     [day, stripe, recipe...])."""
@@ -237,6 +269,8 @@ def main():
         for arm in tab:
             md += [f"### `{arm}`", "", replay_md(tab, arm, ceiling=ceil if "s30_sweep_rp" in arm else None), ""]
         (out / "replay.md").write_text("\n".join(md) + "\n")
+    if a.diagnosis and Path(a.diagnosis).exists():
+        (out / "diagnosis.md").write_text(diagnosis_md(json.loads(Path(a.diagnosis).read_text())) + "\n")
     seeds = set(SS.parse_seeds(a.seeds))
     rows = load_rows(Path(a.rows), seeds)
     arms = {k: v for k, v in rows.items() if not a.arms or k in a.arms.split(",")}
