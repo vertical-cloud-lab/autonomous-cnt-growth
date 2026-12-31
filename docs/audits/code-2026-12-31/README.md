@@ -228,10 +228,10 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
     pin, at seed 4 the first cold refit collapses again and a second one holds (below). At seed 14 the refit at 106
     runs goes cold, and no decision over 0.45 years scores its list as one value, against 698 of 1,104 without it
     ([`out/twin_flat_model_s14_patched.txt`](out/twin_flat_model_s14_patched.txt)).
-  - At DEC-629's seeds, under the pin ([`out/twin_first_fit_patched_pin.txt`](out/twin_first_fit_patched_pin.txt)):
-    at seed 0 the patch doesn't act in the first 450 runs (later in the year wasn't checked). At seed 2 it refits cold
-    once, at 123 readings, after a refit whose features held a median 0.04 % of the prior variance. So DEC-629's seed-2 rows
-    (both arms, which are the same policy before 440 runs) change. Rerun for a year with this patch alone
+  - At DEC-629's seeds, under the pin ([`out/twin_first_fit_patched_pin.txt`](out/twin_first_fit_patched_pin.txt)): at
+    seed 0 the patch doesn't act in the first 450 runs (later in the year wasn't checked). At seed 2 it refits cold
+    once, at 123 readings, after a refit whose features held a median 0.04 % of the prior variance. So DEC-629's seed-2
+    rows (both arms, which are the same policy before 440 runs) change. Rerun for a year with this patch alone
     ([`scripts/q_dec629_s2.py`](scripts/q_dec629_s2.py), [`out/q_dec629_s2.txt`](out/q_dec629_s2.txt)): the fix arm
     recommends 0.725 of the tallest (published 0.746) and the unchanged arm 0.575 (published 0.673), so the fix's lead
     at seed 2 goes from +7.2 to +15.1 points. The fix arm's best recipe tested rises from 0.769 to 0.942, while its
@@ -318,12 +318,12 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   - `random`: $204.94 per tested forest, reproducing the published $204.98.
   - `random_mixed`: $250.90; $253.8 averaged over years 2 to 5.
 - **What it touches.** `twin/econ_out/facility_cost_by_year.{md,csv,png}` (the conventional rows) and worklog.md:1184:
-  "11 times as many forests for 1.7 times the cost" becomes about 15 times for about 2.0 times. The same sentence,
-  with "31 dollars a tested forest against 205", is card `twin_3` and the spoken `[twin_3]` of the v4 and v5 narrated
-  videos (`media/narrated/2026-12-13-v4/script.md:230`, `2026-12-16-v5/script.md:262`, their `twin_numbers.json:65`
-  and `media/narrated/2026-12-13-v4/README.md:52`). `twin/report/out_engine_fix/videos.md` lists that card as "not
-  affected" by the engine fix, which is true, but this finding does affect it. Not fixed here: a one-word change, but it remakes a published table, so it is left for the owner
-  of that table.
+  "11 times as many forests for 1.7 times the cost" becomes about 15 times for about 2.0 times. The same sentence, with
+  "31 dollars a tested forest against 205", is card `twin_3` and the spoken `[twin_3]` of the v4 and v5 narrated videos
+  (`media/narrated/2026-12-13-v4/script.md:230`, `2026-12-16-v5/script.md:262`, their `twin_numbers.json:65` and
+  `media/narrated/2026-12-13-v4/README.md:52`). `twin/report/out_engine_fix/videos.md` lists that card as "not affected"
+  by the engine fix, which is true, but this finding does affect it. Not fixed here: a one-word change, but it remakes a
+  published table, so it is left for the owner of that table.
 - **Second agent: confirmed.** Its own rerun at HEAD (3 seeds, 10 years): $204.93 with `random`, $252.29 with
   `random_mixed`, from the same 7,279 runs; 14.9 times the forests for 1.96 times the cost. The worklog's steady-year
   estimate by hand ("$250", worklog.md:1180-1181) matches the half-tested figure.
