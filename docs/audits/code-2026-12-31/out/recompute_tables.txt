@@ -1,0 +1,37 @@
+confirmation seeds 4 to 15
+  s30_sweep_rp   n=12 median  87.1 %  IQR 86.0 to 88.0  within 5 %: 0  now: 0
+  repel          n=12 median  85.1 %  IQR 82.8 to 85.6  within 5 %: 0  now: 0
+  orc_auto       n=12 median  82.5 %  IQR 78.7 to 84.9  within 5 %: 0  now: 0
+  orc_list       n=12 median  86.7 %  IQR 85.7 to 88.2  within 5 %: 0  now: 0
+  orc_ofat       n=12 median  86.3 %  IQR 85.1 to 87.6  within 5 %: 1  now: 0
+  orc_random     n=12 median  51.7 %  IQR 41.7 to 61.4  within 5 %: 0  now: 0
+  three fixes - unchanged cell (ORC)     n=12 mean  +5.4  bootstrap (+1.7 to +9.2)  t (+1.0 to +9.9)  better/worse 10/2  sign p=0.039  Wilcoxon p=0.027
+  three fixes - one factor at a time     n=12 mean  +0.3  bootstrap (-2.0 to +2.5)  t (-2.4 to +3.0)  better/worse 6/6  sign p=1.000  Wilcoxon p=0.970
+  three fixes - old list                 n=12 mean  +0.6  bootstrap (-1.7 to +2.7)  t (-2.0 to +3.1)  better/worse 6/6  sign p=1.000  Wilcoxon p=0.622
+  repel - unchanged cell (ORC)           n=12 mean  +2.5  bootstrap (-1.4 to +6.5)  t (-2.2 to +7.2)  better/worse 7/5  sign p=0.774  Wilcoxon p=0.275
+  repel - one factor at a time           n=12 mean  -2.6  bootstrap (-4.5 to -0.9)  t (-4.7 to -0.5)  better/worse 3/9  sign p=0.146  Wilcoxon p=0.016
+  unchanged cell - one factor at a time  n=12 mean  -5.1  bootstrap (-8.9 to -1.6)  t (-9.5 to -0.8)  better/worse 4/8  sign p=0.388  Wilcoxon p=0.042
+tuning seeds 0 to 3
+  s30_sweep_rp   n= 4 median  86.8 %  IQR 86.1 to 89.7  within 5 %: 1  now: 1
+  repel          n= 4 median  87.6 %  IQR 83.9 to 88.7  within 5 %: 0  now: 0
+  base           n= 4 median  81.8 %  IQR 79.1 to 85.1  within 5 %: 0  now: 0
+  switch30       n= 4 median  87.3 %  IQR 87.1 to 87.5  within 5 %: 0  now: 0
+  ind_top        n= 4 median  87.2 %  IQR 85.8 to 89.5  within 5 %: 1  now: 0
+  s30_sweep      n= 4 median  87.5 %  IQR 87.0 to 88.1  within 5 %: 0  now: 0
+  nei            n= 4 median  85.9 %  IQR 84.1 to 87.2  within 5 %: 0  now: 0
+  sweep          n= 4 median  82.6 %  IQR 80.8 to 84.7  within 5 %: 0  now: 0
+  orc_auto       n= 4 median  83.4 %  IQR 80.5 to 85.5  within 5 %: 0  now: 0
+  orc_list       n= 4 median  82.3 %  IQR 80.4 to 83.9  within 5 %: 0  now: 0
+  orc_ofat       n= 4 median  84.2 %  IQR 82.3 to 87.5  within 5 %: 1  now: 1
+  orc_random     n= 4 median  50.5 %  IQR 41.7 to 57.7  within 5 %: 0  now: 0
+  switch30 - base                        n= 4 mean  +4.9  bootstrap (+0.6 to +8.6)  t (-2.9 to +12.6)  better/worse 3/1  sign p=0.625  Wilcoxon p=nan
+  repel - base                           n= 4 mean  +2.6  bootstrap (-0.5 to +6.7)  t (-4.5 to +9.7)  better/worse 3/1  sign p=0.625  Wilcoxon p=nan
+  nei - base                             n= 4 mean  +3.0  bootstrap (-1.6 to +7.5)  t (-5.4 to +11.3)  better/worse 2/2  sign p=1.000  Wilcoxon p=nan
+  ind_top - base                         n= 4 mean  +5.8  bootstrap (-0.6 to +12.1)  t (-6.3 to +17.8)  better/worse 3/1  sign p=0.625  Wilcoxon p=nan
+  sweep - base                           n= 4 mean  +0.4  bootstrap (-3.2 to +4.1)  t (-6.3 to +7.2)  better/worse 2/2  sign p=1.000  Wilcoxon p=nan
+  s30_sweep - base                       n= 4 mean  +5.2  bootstrap (+1.5 to +9.0)  t (-1.9 to +12.4)  better/worse 4/0  sign p=0.125  Wilcoxon p=nan
+  s30_sweep_rp - base                    n= 4 mean  +6.6  bootstrap (+3.6 to +9.6)  t (+0.9 to +12.2)  better/worse 4/0  sign p=0.125  Wilcoxon p=nan
+coverage of a nominal 95 % paired-bootstrap percentile interval for the mean (20,000 normal samples each):
+  n= 4: bootstrap 0.808, t interval 0.951
+  n=12: bootstrap 0.907, t interval 0.943
+  n=16: bootstrap 0.919, t interval 0.950

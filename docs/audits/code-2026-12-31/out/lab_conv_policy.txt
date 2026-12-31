@@ -1,0 +1,12 @@
+policy random:
+  seed 0: grown/yr [377, 510, 490, 490, 490]  tested/yr [377, 510, 490, 490, 490]  per tested $[214, 201, 206, 206, 206]  untested backlog at 5 y 1172  (2 s)
+  seed 1: grown/yr [417, 510, 490, 490, 490]  tested/yr [417, 510, 490, 490, 490]  per tested $[211, 202, 206, 206, 206]  untested backlog at 5 y 1192  (2 s)
+  seed 2: grown/yr [397, 510, 490, 490, 490]  tested/yr [397, 510, 490, 490, 490]  per tested $[213, 201, 206, 206, 206]  untested backlog at 5 y 1182  (2 s)
+  seed 3: grown/yr [407, 510, 490, 490, 490]  tested/yr [407, 510, 490, 490, 490]  per tested $[212, 201, 206, 206, 206]  untested backlog at 5 y 1187  (2 s)
+  mean per tested, years 2-5: $204.9
+policy random_mixed:
+  seed 0: grown/yr [552, 743, 740, 740, 740]  tested/yr [269, 365, 354, 354, 354]  per tested $[270, 251, 257, 257, 257]  untested backlog at 5 y 14  (2 s)
+  seed 1: grown/yr [613, 743, 740, 740, 740]  tested/yr [311, 357, 354, 354, 354]  per tested $[258, 256, 257, 257, 257]  untested backlog at 5 y 14  (2 s)
+  seed 2: grown/yr [584, 741, 742, 742, 742]  tested/yr [270, 376, 358, 358, 358]  per tested $[278, 246, 255, 255, 255]  untested backlog at 5 y 9  (2 s)
+  seed 3: grown/yr [598, 741, 741, 741, 741]  tested/yr [300, 372, 367, 367, 367]  per tested $[261, 248, 251, 251, 251]  untested backlog at 5 y 11  (2 s)
+  mean per tested, years 2-5: $253.8
