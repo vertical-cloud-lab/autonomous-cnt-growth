@@ -9,8 +9,13 @@ pre-release ``engine-search-decision-logs-2026-12-25``): the first BO decisions 
 fix's branch point (the switch to log EI, or the earlier switch the fix asks for), so every fix and the unchanged
 baseline (``base``) start the log-EI phase from the same state, and only that phase is simulated again. Arms that
 don't branch (``--scratch``: the old list, one factor at a time, random search) run from day 0 with
-``standin.run_arm``. With ``--declog -`` every fix runs from day 0 instead (the ORC plan, twin/orc/STALL_PLAN.md: on the
-logged campaign's CPU the replayed decisions are the logged ones, so both ways give the same rows there). Every row is
+``standin.run_arm``. With ``--declog -`` every fix runs from day 0 instead (the ORC plan, twin/orc/STALL_PLAN.md). On
+the logged campaign's CPU the replayed decisions are the logged ones, so both ways give the same rows there only for
+fixes without model options (``inducing``, ``refit_obs``, ``fit_subset``) or a local recommendation (``rec_local``).
+Run from day 0, those options act from the first BO decision instead of from the fix's branch point, so ``ind_top``,
+``s30_sweep_m_fit``, ``s30_sweep_rl`` and ``s30_sweep_rp_rlk`` are different treatments that way (code audit
+2026-12-31, finding B, docs/audits/code-2026-12-31/README.md; its ``standin-branch-by-day.patch`` predates this
+branch's standin.py and must be redone by hand). Every row is
 written as ``<variant>_y<years>_s<seed>.json``, and with ``CAMPAIGN_DECISION_LOG`` set its decisions go to
 ``standin_<variant>_y<years>_s<seed>/``.
 """

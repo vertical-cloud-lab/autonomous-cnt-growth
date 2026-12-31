@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import statistics as st
 import sys
 from datetime import datetime, timezone
@@ -78,9 +79,13 @@ def main(argv=None):
     ap.add_argument("--screen-variants", default="", help="run_fix.py VARIANTS to run for a year only (16 seeds each): "
                                                           "the single fixes the runner screened on 4 seeds")
     ap.add_argument("--screen-years", type=float, default=1.0)
+    ap.add_argument("--branch", default=None, help="the branch that holds this plan, passed to orc.sh submit (code "
+                    "audit 2026-12-31, R6: without one it fetches claude/twin-repro); default: the current branch")
     a = ap.parse_args(argv)
     made = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     tree, commit = R.code_tree(), R.code()["commit"]
+    branch = a.branch or subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True,
+                                        cwd=HERE).stdout.strip()
     ratio = json.loads(a.cost_ratio)
     variants = list(dict.fromkeys(v for v in a.variants.split(",") if v))
     base_h = orc_hours("auto", a.years)
@@ -169,18 +174,24 @@ def main(argv=None):
         L.append(f"| twin | `proposed+sparse_hybrid~{tag}` on child 2's truth, a year, seeds 0 to 15 | 16 | "
                  f"{sum(j['est_core_h'] for j in jj):.1f} | {max(j['est_core_h'] for j in jj):.2f} |")
     L += ["", f"Total: {sp['est']['m12_hours'] + bp['est']['core_h']:.0f} m12 core-hours.", "",
-          "**Commands** (from an approval-gated ORC session, in a worktree at the plan's commit; see "
-          "[`BRIEF.md`](BRIEF.md) for the session rules):", "",
+          "**Commands** (from an approval-gated ORC session, in a worktree at the commit that holds this page and "
+          f"its two plan files, on branch `{branch}`, whose code tree must be `{tree}`; the plan's `commit` is the "
+          "code it was cut at, which predates the plan files (code audit 2026-12-31, R6). See "
+          "[`BRIEF.md`](BRIEF.md) for the session rules. The stand-in array asks for the m12 nodes "
+          "(`--constraint=zen3` in `stall_standin.sbatch`, R5), and the twin part runs one core a row (`CPUS=1`, R8; "
+          "`orc.sh` defaults to 4):", "",
           "```",
           f"sbatch --array=0-{len(tasks) - 1}%32 --export=ALL,REPO_DIR=\"$PWD\",PLAN=twin/out/bench/plans/"
           f"{sp['name']}.json,OUT_DIR=<run folder>/standin twin/orc/stall_standin.sbatch",
-          f"bash twin/orc/orc.sh submit twin/out/bench/plans/{bp['name']}.json",
+          f"CPUS=1 bash twin/orc/orc.sh submit twin/out/bench/plans/{bp['name']}.json {branch}",
           "```", "",
           "The stand-in rows come back to `twin/report/out_stall/rows_orc/` and are compared with ORC's own rows of "
           "the old list, one factor at a time and random search in `twin/report/out_engine_fix/rows_orc/` "
           "(`python twin/report/stall/summarize.py --rows twin/report/out_stall/rows_orc --seeds 0-15 --days "
-          "365.25,730.5,1826.25,3652.5 --orc`). `default` must match those `auto` rows bit for bit; if it does not, "
-          "say so before comparing anything else. The rules that spend no runs are replayed on the full logs "
+          "365.25,730.5,1826.25,3652.5 --orc --base default`; with the default `--base base` it prints no paired "
+          "changes, R4). `default` must match those `auto` rows bit for bit, compared field by field over the keys "
+          "both rows have apart from `timing` (`default` rows carry extra keys, R2); if it does not, say so before "
+          "comparing anything else. The rules that spend no runs are replayed on the full logs "
           "afterward (`python twin/report/rec/replay.py --logs <run folder>/standin/full --out replay.json`), and "
           "`python twin/report/rec/diagnose.py` splits each row's gap as the recommendation study did. The full "
           "logs are too large for the repository: bundle them per the ORC data rules (CLAUDE.md). The twin rows go "

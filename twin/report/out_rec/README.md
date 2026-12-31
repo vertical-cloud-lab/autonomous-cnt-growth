@@ -76,8 +76,9 @@ them as provisional until they're rerun.
 fixes and rerun the rows they change. So the plan files are main's again and nothing was submitted. Section 6 gives
 what the re-cut should run (the rule for ten years on 16 seeds beside the fix as kept, the unchanged cell, and one
 factor at a time and random search with the rule, plus the rule and the fix alone on child 2's truth: 131 m12
-core-hours as estimated at `c042be3`), my review of the audit's two patches (I agree with both), and the nine steps
-left before the plan can be re-cut.
+core-hours as estimated at `c042be3`), my review of the audit's two patches (I agree with both), the plan's own
+findings, now fixed in its generator (R4, R5, R6, R8, the R2 wording and B's docstring; B and J by dropping their
+arms), and the four steps left before the plan can be re-cut.
 
 ![The gap per seed](fig/gap.png)
 
@@ -356,9 +357,10 @@ port's seed-0 row by 15 points from the fixed one. ORC's 16 seeds can (section 6
 The code audit merged from main ([PR 118](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/118),
 `docs/audits/code-2026-12-31/README.md`) found that `twin/orc/STALL_PLAN.md` isn't safe to run as written. Its
 follow-up asked for the audit's two patches to be reviewed and applied, the plan's own findings (B, R4, R5, R6 and J)
-fixed and the plan re-cut, or, if there wasn't time to do that safely, for the plan to be left alone. There wasn't:
-either patch changes committed twin rows (all six rows in section 5 among them), and those would have to be rerun
-before the manifests could be honestly re-stamped. So `STALL_PLAN.md` and its two plan files are main's again (the
+fixed and the plan re-cut, or, if there wasn't time to do that safely, for the plan to be left alone. There wasn't
+time for the patches: either changes committed twin rows (all six rows in section 5 among them), and those would have
+to be rerun before the manifests could be honestly re-stamped. The plan's own command findings are fixed in its
+generator (below), but the plan wasn't regenerated. So `STALL_PLAN.md` and its two plan files are main's again (the
 stall study's cut), nothing was submitted, and `FIX_PLAN.md`, its plan file and the rows running from it were left
 alone. The re-cut made earlier on this branch (commit `ae97246`: 131 m12 core-hours at code commit `c042be3`) is
 where the next run starts.
@@ -414,32 +416,46 @@ apply cleanly to this branch (`git apply --check`; the second with line offsets)
   alone and the unchanged arm at seeds 0 and 2) and the plan's twin part. The stand-in doesn't use `SparseArm`, so
   its rows don't change.
 
+### The plan's own findings: fixed in the generator, not yet in the plan
+
+`twin/orc/` is outside the code tree (`twin/repro.py` `NOT_CODE`), so these changes touch no code tree, manifest or
+row. The plan page itself wasn't regenerated (no re-cut), so it still shows the old commands until the next run
+reruns `stall_plan.py`. A trial run of the fixed generator in a scratch worktree gives the same cut as before (96
+stand-in tasks, 36 twin rows, 131 m12 core-hours) with the fixed commands.
+
+- **R4:** the summarize command on the page now has `--base default`.
+- **R5:** `twin/orc/stall_standin.sbatch` asks for the m12 nodes (`#SBATCH --constraint=zen3`).
+- **R6:** the page now says to work at the commit that holds the page and its plan files, whose code tree must match
+  the plan's. `stall_plan.py --branch` (default: the current branch) passes that branch to `orc.sh submit`, which
+  otherwise fetches `claude/twin-repro`. Every re-cut on this branch pinned the previous code commit, so it had the
+  same problem.
+- **R8:** the twin part's submit command runs one core a row (`CPUS=1`).
+- **R2:** the page now says to compare `default` with ORC's `auto` rows field by field over the keys both have,
+  apart from `timing`. That's the wording only; no script does the comparison yet.
+- **B:** `twin/report/stall/run_fix.py`'s docstring no longer says both ways give the same rows for every fix. Run
+  from day 0, fixes with model options or a local recommendation turn them on from the first decision. The four arms
+  B touches are dropped from the re-cut. The audit's `standin-branch-by-day.patch` no longer applies to this branch's
+  `twin/report/standin.py`, so if those arms come back it has to be redone by hand. By reading the code, B doesn't
+  reach the rule arm: before the switch its rule only records its pick, and its sweep center and confirmation runs
+  act only after the switch. One seed run both ways on ORC would confirm that.
+- **J:** `sweep_m` and `s30_sweep_m_fit` (the "measured" sweep center) are dropped from the re-cut. If they come
+  back, `engine-leadersweep-measured-center.patch` applies cleanly.
+
+No test marker came off. The audit has no tests for R2 to R8. The B and J tests check the engine and stand-in
+behavior, which is unchanged here because the arms are dropped instead.
+
 ### What's left before the plan can be re-cut
 
-1. Apply the two patches above. Rerun section 5's six child-2 rows and the published twin rows they change, then
-   re-stamp the twin manifests. Section 5's numbers don't count until then.
-2. Finding B: run from day 0 (`--declog -`), the four arms with model options or a local recommendation turn them on
-   from the first decision instead of at the switch. They're dropped from the re-cut. `run_fix.py:11-14` still says
-   both ways give the same rows, which needs correcting, and the audit's `standin-branch-by-day.patch` no longer
-   applies to `twin/report/standin.py` on this branch (it has to be redone by hand if those arms come back). By
-   reading the code, B doesn't reach the rule arm: before the switch its rule only records its pick, and its sweep
-   center and confirmation runs act only after the switch. One seed run both ways on ORC would confirm that.
-3. Finding J: `sweep_m` and `s30_sweep_m_fit` (the "measured" sweep center) are dropped from the re-cut;
-   `engine-leadersweep-measured-center.patch` applies cleanly if they come back.
-4. Finding R4: the summarize step needs `--base default` (with `--base base` it prints no paired changes).
-5. Finding R5: add `--constraint=zen3` to `twin/orc/stall_standin.sbatch`, so `default` can match ORC's `auto` rows
-   bit for bit and no comparison crosses CPUs.
-6. Finding R6: cut the plan at a commit that holds the plan files and pass the branch to `orc.sh submit`. Every re-cut
-   on this branch pinned the previous code commit, so it had the same problem.
-7. Smaller: `CPUS=1` for the twin part (R8; `orc.sh` defaults to 4), and a field-by-field check that `default`
-   matches `auto` (R2; `default` rows carry 9 extra keys).
-8. As each fix lands, remove the strict expected-failure marker from its test in `twin/tests/test_audit_2026_12_31.py`
+1. Apply the two patches. Rerun section 5's six child-2 rows and the published twin rows they change, then re-stamp
+   the twin manifests. Section 5's numbers don't count until then.
+2. Re-cut with the fixed generator: the command above, plus `--dropped`, at a commit whose code tree includes the
+   patches. The twin part's cost has to be measured again.
+3. As each fix lands, remove the strict expected-failure marker from its test in `twin/tests/test_audit_2026_12_31.py`
    (Q: `test_a_collapsed_first_fit_does_not_persist`; O2: `test_sparse_arm_initial_design_is_not_repeated` and
-   `test_sparse_arm_conditions_on_runs_in_flight`; B: `test_a_fix_run_from_day_0_leaves_the_model_alone_before_its_switch`;
-   J: `test_measured_sweep_moves_every_input`). On this runner's Intel CPU,
+   `test_sparse_arm_conditions_on_runs_in_flight`). On this runner's Intel CPU,
    `test_sparse_arm_conditions_on_runs_in_flight` already passes even at main, so pytest reports it as an unexpected
-   pass (a failure). The test needs a case that shows the bug on every CPU.
-9. A full data log for the twin's sparse arm, so rules can be replayed on the twin rows too (not written yet).
+   pass (a failure). It needs a case that shows the bug on every CPU.
+4. A full data log for the twin's sparse arm, so rules can be replayed on the twin rows too (not written yet).
 
 ## Reproduce
 

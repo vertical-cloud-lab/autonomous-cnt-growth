@@ -18,6 +18,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=4G
+#SBATCH --constraint=zen3
 #SBATCH --output=logs/%x_%A_%a.out
 
 set -eo pipefail
