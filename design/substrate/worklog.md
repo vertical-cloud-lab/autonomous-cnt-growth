@@ -115,5 +115,5 @@ quoted in `decisions/decisions.csv`).
 - **Patterned alumina test is optional before the deadline** (Rob, 2026-12-30): listed in `proposal/optional-experiments.md`; the design does not assume
   its result.
 - **Sputtering is the choice for iron** (Rob, 2026-12-30: "Sputtering is better I think"); no comparison with evaporated iron is planned.
-- **Target life:** the 1 mm iron target lasts about 290 runs at 4 nm, a week if the tube runs nonstop, so a thicker target is preferred; the vendor
-  draft asks.
+- **Gun changed to a 3 in. Kurt J. Lesker** (Rob; DEC-209), 200 mm above the coupon: about 1,800 runs a target at 4 nm, against 290 for the small gun
+  first drafted. `uniformity.py` compares guns, distances, centering, wear and mask edges.

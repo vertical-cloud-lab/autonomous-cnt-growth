@@ -7,14 +7,14 @@ e-beam design, its CAD and the instrument BOM are unchanged. Nothing here has be
 
 - **Concept:** alumina goes on in the BYU cleanroom, blanket or patterned, because its thickness does not need to vary.
   The instrument's own module then sputters only iron, with the thickness chosen for each coupon by the control software.
-- **Speed:** it keeps pace with the hot-wall tube. A coupon needs about 2 to 3 min of iron. With a fast load lock, a
+- **Speed:** it keeps pace with the hot-wall tube. A coupon needs about 1.5 to 2.5 min of iron. With a fast load lock, a
   batch of one takes 18 to 19 min door to door, against 34 to 57 min for a growth run. In a
   simulation with one robot, the tube makes 40 or more runs a day, against 40.3 with a ready stock of cleanroom coupons.
 - **Ellipsometry in the chamber is a core requirement** (REQ-205): iron is measured as metal, before it sees
   air, on every blanket coupon and on the plain twin of every patterned sample (sections 4 and 5). It is in the parts, the times and the layout below.
-- **Cost:** parts of **$104,836 to $145,986**, which is $31,888 to $35,388 less than the e-beam module. This counts the
+- **Cost:** parts of **$106,480 to $139,630**, which is $30,244 to $41,744 less than the e-beam module. This counts the
   ports and windows; the ellipsometer head is the one the instrument already plans to buy (MTR1), moved into this chamber.
-  With the hot-wall tube, the request's high end is $30,110 over $1.4M (placeholder personnel rates).
+  With the hot-wall tube, the request's high end is $23,754 over $1.4M (placeholder personnel rates).
 - **Patterned coupons are the main case** (section 4). Walls of 3 to 4 um need lithography. Each run pairs a sample, with
   one pattern and nothing else, with a plain twin on which the iron is read. Whether the openings stay clear of nanotubes is
   untested; resist and lift-off is the fallback.
@@ -37,8 +37,8 @@ DEC-203 chose e-beam because one gun makes both films in one pump-down. With alu
   e-beam iron on the same alumina.
 - **It is simpler.** No 10 kV supply, X-ray shielding or coupon flip. The gun points down at a coupon that stays face
   up in its growth carrier. The DC supply (up to 500 V) still needs a shock interlock.
-- **What it costs in return.** Iron shunts the gun's magnetic field, so the target must be thin (1.00 to 2.54 mm for
-  the 1.3 in. MeiVac MAK, from [its manual](https://meivac.ferrotec.com/wp-content/uploads/sites/10/MAK-MANUAL-09-11-08-WebSite.pdf)),
+- **What it costs in return.** Iron shunts the gun's magnetic field, so the target must be thin (up to 2.54 mm for
+  the gun chosen here, section 2),
   and the rate drifts as it wears. Argon scatters the iron, so shadow-mask edges are softer than with e-beam.
 - **Thermal evaporation** of iron, which BYU has used, is the other simple choice and gives sharper mask edges. Its
   basket has to be refilled and the coupon has to face down, so it suits unattended work less.
@@ -49,8 +49,8 @@ It reuses the e-beam module's process cross, load lock, tray, transfer arm, gate
 
 | Changed | From | To |
 |---|---|---|
-| Source | 4-pocket e-beam gun in a second 10 in. cross below | 1.3 in. magnetron through the top port, 150 mm above the coupon; second cross removed |
-| Power | 10 kV, 6 kW, three-phase | 500 W DC supply, run at about 20 to 100 W |
+| Source | 4-pocket e-beam gun in a second 10 in. cross below | 3 in. magnetron above the top port, 200 mm above the coupon; second cross removed |
+| Power | 10 kV, 6 kW, three-phase | 1 kW DC supply, run at about 20 to 200 W |
 | Gas | none | argon at about 2 mTorr, up to about 41 sccm with the turbo at full speed |
 | Coupon | face down in a deposition carrier, then flipped | face up in the growth carrier under a border mask |
 | Films | Al2O3 and Fe | Fe only |
@@ -60,47 +60,70 @@ stays under vacuum. Argon is set, the target is cleaned behind a closed shutter,
 the 24 mm opening. The crystal monitor sets the dose. The ellipsometer reads the plain twin beside each sample
 (section 4).
 
-**Geometry (estimates):** 0.75 % fall-off at the corner of the 13 mm window (limit 1 %), ignoring gas scattering. About
-0.09 A/s at 20 W, scaled from the MAK manual's copper rate and iron's relative rate.
+**The gun (Rob's choice: a 3 in. Kurt J. Lesker gun).** The model is the TORUS Mag Keeper 3 with high-strength magnets
+([maker's page](https://www.lesker.com/newweb/deposition_sources/torus_sputtercathodes_circularmagkeeper.cfm), read 2026-12-31), part TMK3HAANNN, list price $3,620.
 
-**Target changes (estimates, if 20 % of the target is used):** rare at a few runs a day, but not if the tube runs nonstop, because this gun's
-target is small and thin.
+| Check | 3 in. (TMK3) | 2 in. (TMK2) |
+|---|---|---|
+| Thickest iron target | 0.100 in.; the maker sells 0.090 in. for this gun, $135 | 0.060 in. (maker's note on 2 in. guns) |
+| Runs on one target at 4 nm (estimate, 20 % of it used) | about 1,800 | about 530 |
+| Evenness over sample and twin at 200 mm, centered | 0.43 % | 0.44 % |
+| Fit | 3.53 in. body goes through a 4 in. tube, so a 6 in. CF port | smaller |
+| Price with magnets for iron | $3,620 | $3,345 |
 
-| 4 nm of iron a run | Runs on one target | At 40 runs a day | At 4 runs a day |
-|---|---|---|---|
-| 1 mm target, 3 min of cleaning before every run | 290 | 7 days | 10 weeks |
-| 2.54 mm target, the thickest the gun allows for iron | 740 | 18 days | 6 months |
-| 2.54 mm target, cleaning cut to 0.5 min | 1,300 | 32 days | 11 months |
-
-At 8 nm a target lasts about half as many runs, and at 1 nm three times as many with the 3 min cleaning. A change means venting the process chamber, and
-that stop is not in the simulated runs a day. The four targets in the parts list cover about 1,200 runs at 4 nm, enough for the first
-year at several runs a day. **Preference:** the thickest target that still gives a stable plasma, and short cleaning between back-to-back runs. The
-vendor draft asks how thick that is. A larger gun would also last longer.
+- **It fits, 200 mm above the coupon, with one change.** The top port grows from 4.5 to 6 in. CF. The gun sits in a 6 in. CF nipple above the
+  cross, with its target just inside the reducer, so the tray, the ellipsometer beam (69 mm above the coupon where it leaves the cross) and the
+  windows stay clear. The gap between gun and nipple is only about 4 mm. The stem slides, so the distance can be set from 150 to 250 mm.
+- **The shutter is a small disk low down.** 40 mm above the coupon a 50 mm disk hides the whole target from the opening. The maker's own dome shutter
+  widens the gun to 4.4 in. on the drawing of the tilting version, too wide for the 4 in. tube.
+- **The 500 W supply first drafted is not enough.** It stops at 500 V. The maker ran iron on this gun at 520 V (0.080 in. target, 0.7 mTorr) and
+  593 V (0.100 in., 2.7 mTorr). The PD500X2 gives 1,000 V for $320 more.
+- **Rate:** about 0.06 A/s at 20 W and 0.28 A/s at 100 W, scaled from the maker's chart for this gun and its table of rates. A 0.3 nm film takes about
+  50 s at 20 W, the lowest power the supply is stated to hold. Whether iron holds a steady plasma that low on a 3 in. target is a question for the maker.
+- **Target changes are rare.** One target lasts about 45 days at 40 runs a day around the clock, or over a year at 4 a day. At 8 nm it lasts half as
+  many runs. A change means venting the process chamber, which is not in the simulated runs a day. The parts list has two targets.
+- **Cooling:** the gun needs water. The page gives no minimum flow, so the vendor draft asks.
 
 **Rate control:** deposition is slow enough to stop on a measurement. The crystal monitor watches the rate, the
 ellipsometer reads the iron on the plain twin or a blanket coupon as it grows (section 5), and the shutter closes at the target. A shutter that
-closes 1 s late adds 0.009 nm at 20 W (1 nm film), 0.024 nm at 50 W (4 nm) and 0.047 nm at 100 W (8 nm), each about 1 % or
+closes 1 s late adds 0.011 nm at 40 W (1 nm film), 0.028 nm at 100 W (4 nm) and 0.057 nm at 200 W (8 nm), each about 1 % or
 less of the film. Slow drift from target wear is therefore corrected on every coupon and does not build up. Once the
 iron's optical constants are calibrated, the calibration, not the rate, limits the accuracy.
 
-**Uniformity across the coupon:** calculated, not measured. The film varies by 0.7 % over the 13 mm window with the coupon
-centered under the gun, 1.1 % if it sits 3 mm off, and 1.5 % at 5 mm. Gas scattering, a worn target and shadowing by the
-border mask are left out. The ellipsometer reads one spot, so it cannot see this. Commissioning should map one coupon at the
-center and four corners, at 1 and 8 nm, with a new target and again with a worn one.
+**Evenness over the sample and its twin:** calculated, not measured ([`uniformity.py`](uniformity.py), [`out/uniformity.md`](out/uniformity.md)).
+
+| Distance, 3 in. gun | Spread over both pieces, centered | 5 mm off | Twin against sample, 1 mm off | 5 mm off |
+|---|---|---|---|---|
+| 150 mm | 0.73 % | 1.50 % | 0.13 % | 0.65 % |
+| **200 mm (proposed)** | 0.43 % | 0.88 % | 0.08 % | 0.38 % |
+| 250 mm | 0.28 % | 0.57 % | 0.05 % | 0.25 % |
+
+- **Distance and centering matter; gun size hardly does.** At 200 mm, a 1.3 in. gun gives 0.45 % and a 3 in. gun 0.43 %. The larger gun earns its
+  place through target life and power. Moving from 150 to 200 mm costs 44 % of the rate, which the larger gun makes up with more power.
+- **Centered, the twin and the sample get the same average.** An offset that repeats can be measured once and corrected. Only its change from run to
+  run is lost, and that depends on how well the tray repeats.
+- **A worn target** (modeled as a more forward-directed source) raises the spread from 0.43 to 0.53 %. A groove that emits 10 % more on one side
+  shifts the twin against the sample by 0.09 %.
+- **The mask matters more than any of these, at the edges.** If half the iron arrives from all directions after hitting argon, a 0.25 mm mask takes 2.6 % of
+  the iron 0.5 mm from its edge, and a 0.1 mm mask 0.5 %. So the mask is 0.1 mm sheet, and the outer 0.5 mm of each piece should not be used for data.
+  Running near 1 mTorr reduces the scattering.
+
+The ellipsometer reads one spot, so it cannot see any of this. Commissioning should map a pair of plain twins, at 1 and 8 nm, with a new target and
+again with a worn one.
 
 **No CAD yet.** The gun's fit in the top port, its clearance to the tray and the shutter's swing are not checked.
 
 ## 3. Time per coupon and pace
 
-| 1 nm Fe at 20 W | Fast load lock (3 min to process vacuum) | Slow load lock (12 min) |
+| 1 nm Fe at 40 W | Fast load lock (3 min to process vacuum) | Slow load lock (12 min) |
 |---|---|---|
-| Iron on one coupon | 1.8 min | 1.8 min |
+| Iron on one coupon | 1.5 min | 1.5 min |
 | Batch of 1 | 18 min | 27 min |
-| Batch of 2 | 23 min (11 per coupon) | 32 min (16 per coupon) |
+| Batch of 2 | 22 min (11 per coupon) | 31 min (16 per coupon) |
 
 A coupon here is one carrier: a sample and its twin, or one blanket square.
 
-For 4 nm at 50 W, or 8 nm at 100 W, the iron takes 2.8 min a coupon and the batch of one takes 19 min (fast) or 28 min (slow).
+For 4 nm at 100 W, or 8 nm at 200 W, the iron takes 2.4 min a coupon and the batch of one takes 19 min (fast) or 28 min (slow).
 These times include 20 s a carrier for ellipsometry.
 
 The 12 min is the e-beam module's assumption. A load lock should beat it, because the main chamber never sees air and
@@ -132,7 +155,8 @@ chromatography. They need the same geometry and pore structure every time. Numbe
 | Straightest walls ([Moulton et al. 2012](https://doi.org/10.1088/0960-1317/22/5/055004)) | | | 7 to 8 nm |
 | Ultra-black ([Laughlin 2022](https://scholarsarchive.byu.edu/etd/9579)) | unpatterned | 0.6 to 0.9 mm | 1 nm |
 
-(Kanyal, Moulton and Laughlin as summarized in the project's review of the group's papers; not reread here.)
+(Kanyal, Moulton and Laughlin as summarized in the project's review of the group's papers; not reread here. These papers used evaporated iron, so
+the best thickness on sputtered iron may differ. The group's current recipes are the better starting point.)
 
 - **Walls of 3 to 4 um need lithography.** A shadow mask cannot make them: the source's size alone blurs an edge by about 13 um
   at a 0.1 mm gap. So the pattern is made in the cleanroom, before the coupon enters the instrument.
@@ -152,7 +176,7 @@ chromatography. They need the same geometry and pore structure every time. Numbe
 
 **Iron uniformity.** Height depends most on thin iron: 3 nm grew about 50 % faster than 2 nm, while 7 and 10 nm differed by less
 than 10 % (Moulton et al. 2012). So 0.1 nm of iron moves height by about 4 % at 2 to 3 nm and 0.3 % at 7 to 10 nm. The calculated
-0.7 to 1.5 % variation across the coupon (section 2) would change height by at most about 1.5 % at 2.5 nm and 0.4 % at 8 nm.
+0.4 to 0.9 % variation over a sample and its twin (section 2) would change height by at most about 0.9 % at 2.5 nm and 0.2 % at 8 nm.
 That is small next to the run-to-run spread the group reports, so iron uniformity should not limit geometry. It also says
 nothing about density or pore structure, which have to be measured on forests.
 
@@ -167,9 +191,9 @@ on the gun holding steady between two pieces, and no witness is needed. That tak
 
 | Carrier off the gun's axis, across the split | Iron read on the twin, against the sample's average (calculated) |
 |---|---|
-| 0 mm | 0.05 % high |
-| 3 mm | 0.4 % low |
-| 5 mm | 0.7 % low |
+| 0 mm | 0.03 % high |
+| 3 mm | 0.2 % low |
+| 5 mm | 0.4 % low |
 
 **What has to change for the twins to work:**
 
@@ -181,7 +205,7 @@ on the gun holding steady between two pieces, and no witness is needed. That tak
 - **Aim the beam 4 mm off the gun's axis,** along the tray, by placing the two ports there. A blanket 15 mm coupon can be read at the
   same place, so the aim never moves.
 - **Use a thin border mask.** At 70 degrees, a mask hides 2.7 times its own thickness at each end of the spot. On a 13 mm opening the
-  mask can be 0.27 mm thick at most, with 0.2 mm of placement error, so the draft uses 0.25 mm sheet on a stiffer ring set back from
+  mask can be 0.27 mm thick at most, with 0.2 mm of placement error. The draft uses 0.1 mm sheet, which also evens out the iron at the edges (section 2), on a stiffer ring set back from
   the beam. The aperture plate below the gun needs a slot for the beam.
 - **Cover the gap.** The mask has two 6 x 13 mm openings with a 2 mm strip between them. The strip keeps iron off the carrier and
   0.5 mm of each piece's inner edge.
@@ -222,7 +246,7 @@ growth recipe for each run.
 
 **Growth on sputtered iron.** Tall forests grow on it: 2.5 mm (Noda et al. 2007), and over 400 um in 10 min
 (Chen et al. 2016, [doi:10.1039/c5nr05537g](https://doi.org/10.1039/c5nr05537g)), which found that particle size and spacing matter, not how
-the iron was made. Pei et al. 2011 ([doi:10.1166/nnl.2011.1195](https://doi.org/10.1166/nnl.2011.1195)) reported slower growth on sputtered
+the iron was made. The group that would use this instrument now grows mostly on sputtered iron, with good results (Rob, 2026-12-31). Pei et al. 2011 ([doi:10.1166/nnl.2011.1195](https://doi.org/10.1166/nnl.2011.1195)) reported slower growth on sputtered
 iron, but in 1 s growths about 2 um tall, where the start of growth dominates. Sputtering is the choice (Rob, 2026-12-30), and no
 comparison with evaporated iron is planned.
 
@@ -244,7 +268,7 @@ against it:
 | 350 nm of silica under the alumina improves contrast (p. 2 to 4) | left out: without it the simulated random error is 1.3 to 3.6 times larger, but still small once the iron's constants are known |
 | Full spectra, at two angles for the lower layers and seven (55 to 85 degrees) for the full stack (p. 3 to 4) | one angle and 8 wavelengths here. Metal needs no oxide in the model, and the film is read many times as it grows. See below |
 | Repeat readings of iron at one spot agree within about 0.015 nm (p. 8) | sets the target for REQ-205 |
-| Iron of 7 to 8 nm gives the best edges and straightness in patterned growth (p. 1) | the iron range goes up to 10 nm; 8 nm takes 2.8 min at 100 W |
+| Iron of 7 to 8 nm gives the best edges and straightness in patterned growth (p. 1) | the iron range goes up to 10 nm; 8 nm takes 2.4 min at 200 W |
 
 **Base case: one angle and a few wavelengths, with a Film Sense head** (simulated, [`insitu_se.py`](insitu_se.py),
 [`out/insitu_se.md`](out/insitu_se.md)). Film Sense makes two current models: the FS-4 (450, 525, 595 and 660 nm) and the
@@ -328,8 +352,8 @@ metallic. The options add to it:
   nitrogen is the cheaper choice there, with argon in the lock. In a closed 126 m3 room that is enough to approach the
   19.5 % oxygen limit in a day, so the room oxygen monitor (SF16, already planned) should shut it off. The lock needs a
   relief valve for the refill.
-- **Budget.** With dry loading, the request is $955,263 to $1,430,110, so its high end is $30,110 over $1.4M. The sealed carrier
-  would make that $43,310 and the vacuum link $93,090. These totals leave out the in-situ balance (C20), which fits only the
+- **Budget.** With dry loading, the request is $956,907 to $1,423,754, so its high end is $23,754 over $1.4M. The sealed carrier
+  would make that $36,954 and the vacuum link $86,734. These totals leave out the in-situ balance (C20), which fits only the
   cold-wall cell; earlier versions counted it and read $45,000 too high.
 - **To keep the vacuum link possible,** leave the port that faces the tube free ([`options.py`](options.py)).
 
@@ -356,9 +380,9 @@ test would be sprayed and sputtered iron of equal amount per area, grown side by
 
 1. Is fixed alumina right for the first build? REQ-201 now asks for both films per coupon, and would change to iron only.
 2. Does scattered iron reach the neighboring coupons in the tray? A witness beside the opening would show it.
-3. Pump-down time, rate at 20 to 50 W, target drift and the match between a twin and its sample need the real gun.
-4. Twenty-one of the 55 prices are estimates. The gun's $3,000 to $10,000 is a guess; a request is
-   drafted in [`outreach/vendors/meivac-2026-12-30.md`](../../../outreach/vendors/meivac-2026-12-30.md).
+3. Pump-down time, rate at 20 to 100 W, target drift and the match between a twin and its sample need the real gun.
+4. Nineteen of the 56 prices are estimates. The gun, supply, cable and targets are list prices; a request for a formal quote is
+   drafted in [`outreach/vendors/kurt-j-lesker-sputter-2026-12-31.md`](../../../outreach/vendors/kurt-j-lesker-sputter-2026-12-31.md).
 5. Whether openings of 5 to 200 um stay clear: POC-204.
 6. Film Sense's price, in situ angle, beam size and working distance: a request is drafted in
    [`outreach/vendors/film-sense-insitu-2026-12-30.md`](../../../outreach/vendors/film-sense-insitu-2026-12-30.md).

@@ -28,7 +28,7 @@ def main():
         pads[k] = dict(spot=(w, h * long), pad=(pw, ph), share_pct=100 * pw * ph / WINDOW ** 2)
     # twins: two 7 x 15 mm pieces, 1 mm apart, under two 6 x 13 mm openings (centers 4 mm either side of the carrier's center)
     def mean(x0, x1, y0, y1, n=40):
-        s = [(1 + ((x0 + (x1 - x0) * (i + .5) / n) ** 2 + (y0 + (y1 - y0) * (j + .5) / n) ** 2) / 150.0 ** 2) ** -2
+        s = [(1 + ((x0 + (x1 - x0) * (i + .5) / n) ** 2 + (y0 + (y1 - y0) * (j + .5) / n) ** 2) / 200.0 ** 2) ** -2
              for i in range(n) for j in range(n)]
         return sum(s) / len(s)
 
