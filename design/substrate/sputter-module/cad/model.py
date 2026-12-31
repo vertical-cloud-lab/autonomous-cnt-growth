@@ -999,6 +999,33 @@ def check(out: Path | None = None) -> list[tuple[str, bool, str]]:
     R.append(("heights: turbo above the floor, gun top under the ceiling", zt_floor >= 300 and top_run <= V["ceiling"],
               f"turbo ends {zt_floor:.0f} mm above the floor; gun top at the 250 mm setting {top_run:.0f} mm; "
               f"ceiling {V['ceiling']:.0f} mm"))
+    # 12. assembly through the -x arm, in order: the aperture plate with the mask hung under it, then the -x multiport
+    #     with the shutter (open) and the crystal monitor already on it, each slid in along +x. In place first: the
+    #     cross, the rails, the +-y flanges' snouts and the gun (the plate's supports are not drawn)
+    pp = build()
+    xf = -V["cross_cf"] - V["cf10_t"]
+
+    def slide(moving, fixed, steps=13):
+        """Closest approach of the moving parts to the fixed ones from just outside the -x flange's face to home."""
+        mv = moving[0].union(moving[1]) if len(moving) > 1 else moving[0]
+        x_max = mv.val().BoundingBox().xmax
+        out, near = 1e9, ""
+        for f in np.linspace(1.0, 0.0, steps):
+            m = mv.translate((-(x_max - xf + 5.0) * f, 0, 0))
+            for k in fixed:
+                d = dist(m, pp[k]["shape"])
+                if d < out:
+                    out, near = d, k
+        return out, near
+
+    fixed_a = ["cross", "rail_n", "rail_s", "se_snout_ny", "se_snout_py", "gun", "chimney"]
+    d_pl, n_pl = slide([pp["aperture_plate"]["shape"], pp["mask"]["shape"]], fixed_a)
+    d_mp, n_mp = slide([pp["shutter"]["shape"], pp["qcm_head"]["shape"]], fixed_a + ["aperture_plate", "mask"])
+    R.append(("assembly: plate and mask, then the -x multiport with the shutter and QCM, slide in along +x",
+              min(d_pl, d_mp) >= V["min_clear"],
+              f"plate and mask: closest {d_pl:.1f} mm ({n_pl}); multiport's shutter and QCM: closest {d_mp:.1f} mm "
+              f"({n_mp}), 13 positions each from outside the flange to home; limit {V['min_clear']} mm. Not drawn: "
+              f"the plate's supports and the QCM's water lines outside"))
     R.append(("(time)", True, f"{time.time() - t0:.0f} s"))
     return R
 
