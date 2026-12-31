@@ -102,6 +102,7 @@ P = {
     # crystal monitor: INFICON SL-A0E48 class head (the e-beam model's note: 27 x 61.47 x 17.53 mm)
     "qcm_c": ((-35.0, 38.0, 20.0), "head center x, y and height above the coupon (agent-proposed)"),
     "qcm_box": ((27.0, 61.5, 17.5), "sensor head, x by y by z (e-beam model's source note)"),
+    "qcm_tube_r": (4.8, "water and signal tube radius, 3/8 in. (ESTIMATE; INFICON's bent feedthrough tubes)"),
     # coupons, carrier, mask (DEC-201, DEC-208, REQ-206)
     "carrier": ((44.0, 32.0, 1.6), "growth carrier, fused quartz (DEC-201); turned 90 deg: 44 along y, 32 along x"),
     "pocket": ((15.6, 0.3), "pocket side and depth (DEC-201)"),
@@ -474,8 +475,10 @@ def build(sled_x=None, lid_open=False, gate_open=True, throw=None, shutter_open=
     xf = -L - V["cf10_t"]
     mp = _cyl(V["cf10_od"] / 2, V["cf10_t"], "x", (xf, 0, 0))
     zs = FACE + V["shutter_h"] + V["shutter_t"] / 2
-    ports = {"shutter": (0.0, zs), "qcm": (47.0, -64.7), "gauge": (-47.0, -64.7), "capman": (-76.1, 24.7),
-             "argon": (76.1, 24.7)}
+    # the QCM feeds from an upper port so that its tube runs above the aperture plate (a lower port's riser would
+    # have to pierce the plate, and passed 0.7 mm from the north rail); the argon inlet takes the lower port
+    ports = {"shutter": (0.0, zs), "qcm": (76.1, 24.7), "gauge": (-47.0, -64.7), "capman": (-76.1, 24.7),
+             "argon": (47.0, -64.7)}
     for nm, (py, pz) in ports.items():
         mp = mp.union(_cyl(V["cf275_od"] / 2, 30.0, "x", (xf - 30.0, py, pz)))
     add("end_flange_nx", mp, "stainless", COLORS["stainless"], "SB03", "10 in. CF multiport (shutter, QCM, gauges, Ar)", opacity=0.6)
@@ -486,20 +489,22 @@ def build(sled_x=None, lid_open=False, gate_open=True, throw=None, shutter_open=
         "Full-range gauge (PKR 361)")
     add("capman", _cyl(32.0, 90.0, "x", (xo - 90.0, -76.1, 24.7)), "stainless", "#4d5a66", "SP05",
         "Capacitance manometer, 0.1 Torr")
-    add("argon_inlet", _cyl(10.0, 60.0, "x", (xo - 60.0, 76.1, 24.7)), "stainless", "#4d5a66", "SP08", "Argon inlet")
+    add("argon_inlet", _cyl(10.0, 60.0, "x", (xo - 60.0, *ports["argon"])), "stainless", "#4d5a66", "SP08", "Argon inlet")
     # shutter: disk and rod along x
     sh_x = 0.0 if not shutter_open else -V["shutter_stroke"]
     disk = _cyl(V["shutter_d"] / 2, V["shutter_t"], "z", (sh_x, 0, FACE + V["shutter_h"]))
     rod = _cyl(3.0, sh_x - (xf + 1.0), "x", (xf + 1.0, 0, zs))
     add("shutter", disk.union(rod), "stainless", COLORS["stainless"], "SP09", "Shutter disk on its rod",
         moving=False, made=True)
-    # QCM: head facing up, on a bent water-cooled tube from the -x flange
+    # QCM: head facing up, on a bent water-cooled tube from the -x flange's upper port: along x above the aperture
+    # plate, then along -y into the head's +y side
     (qx, qy, qh), (bx, by, bz) = V["qcm_c"], V["qcm_box"]
     qz = FACE + qh
+    (tpy, tpz), tr = ports["qcm"], V["qcm_tube_r"]
     head = _box(qx - bx / 2, qx + bx / 2, qy - by / 2, qy + by / 2, qz - bz / 2, qz + bz / 2)
-    tube = _cyl(4.8, qx - xf - 1.0 + 0.0, "x", (xf + 1.0, 47.0, -64.7)).union(
-        _cyl(4.8, (qz - bz / 2) - (-64.7) + 4.8, "z", (qx, 47.0, -64.7 - 4.8))).union(
-        _cyl(4.8, 47.0 - (qy + by / 2) + 1.0, "y", (qx, qy + by / 2 - 1.0, qz - bz / 2 - 4.8)))
+    y_in = qy + by / 2 - 1.0                      # 1 mm into the head
+    tube = _cyl(tr, qx - (xf + 1.0), "x", (xf + 1.0, tpy, tpz)).union(
+        _cyl(tr, tpy + tr - y_in, "y", (qx, y_in, tpz)))
     add("qcm_head", head.union(tube), "stainless", "#e5b80b", "SB30", "Crystal monitor head and its tube")
     # +-y: custom end flanges, windows, heads, snouts
     for side, tag in ((-1, "ny"), (1, "py")):
@@ -514,7 +519,8 @@ def build(sled_x=None, lid_open=False, gate_open=True, throw=None, shutter_open=
         "Vent valve, chamber")
     # plate and mask
     pl, mk = mask_and_plate()
-    add("aperture_plate", pl, "stainless", "#9aa7b2", "SP15", "Aperture plate (24 x 30 mm opening)", made=True)
+    add("aperture_plate", pl, "stainless", "#9aa7b2", "SP15",
+        f"Aperture plate ({V['plate'][2]:g} x {V['plate'][3]:g} mm opening)", made=True)
     add("mask", mk, "stainless", "#5b6770", "SP10", "Mask, 0.1 mm, two 6 x 14 mm openings", made=True)
     # rails
     rl, _ = rails()
@@ -761,7 +767,12 @@ def check(out: Path | None = None) -> list[tuple[str, bool, str]]:
                     ("gun at 150 mm", dict(throw=150.0)), ("gun at 250 mm", dict(throw=250.0))):
         parts = build(**kw)
         bad, n = interference(parts)
-        R.append((f"interference, {tag}", not bad, f"{n} touching pairs checked; " +
+        # a part whose pieces were unioned into an invalid solid can drop a piece silently (the QCM's tube did, while
+        # one of its cylinders had a negative length), so every part must be a valid solid before it is checked
+        invalid = [k for k, v in parts.items() if not all(x.isValid() for x in v["shape"].vals())]
+        R.append((f"interference, {tag}", not bad and not invalid,
+                  f"{len(parts)} parts, " + ("all valid solids" if not invalid else "INVALID: " + ", ".join(invalid))
+                  + f"; {n} touching pairs checked; " +
                   ("no overlap" if not bad else "; ".join(f"{a}/{b} {v} mm3" for a, b, v in bad))))
     # 2. the gun in the nipple and the reducer: radial clearance at every setting, from the drawing
     ri_nip = V["cf6_tube_od"] / 2 - V["cf6_wall"]
