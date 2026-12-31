@@ -21,10 +21,10 @@ own CAD files (section 2).
   around it, lifts out for a target change with its top at 2.08 m, and the ellipsometer beam at 70 degrees reaches the
   twin with 1.0 mm to spare. Beside the hot-wall tube, the lab needs 8.300 x 5.100 m, with all 43 layout rules passing
   (section 8); the e-beam module needed 8.375 x 5.100 m.
-- **Cost:** parts of **$104,321 to $144,221**, dry loading included, which is $32,404 to $37,154 less than the e-beam
+- **Cost:** parts of **$104,937 to $146,137**, dry loading included, which is $31,788 to $35,238 less than the e-beam
   module. This counts the ports and windows; the ellipsometer head is the one the instrument already planned to buy (MTR1),
   moved into this chamber, and the rest of the at-line station becomes an option (DEC-211). With the hot-wall tube, the
-  request is **$950,144 to $1,408,151**, so its high end is $8,151 over $1.4M (placeholder personnel rates; section 6).
+  request is **$950,760 to $1,410,067**, so its high end is $10,067 over $1.4M (placeholder personnel rates; section 6).
 - **Alumina comes from the BYU cleanroom** (section 9): 140 to 225 coupons a week at full pace, which is 7 to 11 wafers,
   at about $2 to $9 a coupon before people's time. The optimizer picks among a few premade thicknesses instead of setting
   one per coupon (DEC-212).
@@ -433,11 +433,12 @@ metallic. The options add to it:
   nitrogen is the cheaper choice there, with argon in the lock. In a closed 126 m3 room that is enough to approach the
   19.5 % oxygen limit in a day, so the room oxygen monitor (SF16, already planned) should shut it off. The lock needs a
   relief valve for the refill.
-- **Budget.** With dry loading and the hot-wall tube, the request is $950,144 to $1,408,151, so its high end is $8,151 over
-  $1.4M ([`bom/cost.md`](../../../bom/cost.md)). The sealed carrier would make that $21,351 and the vacuum link $71,131. These
+- **Budget.** With dry loading and the hot-wall tube, the request is $950,760 to $1,410,067, so its high end is $10,067 over
+  $1.4M ([`bom/cost.md`](../../../bom/cost.md)). The sealed carrier would make that $23,267 and the vacuum link $73,047. These
   totals leave out the in-situ balance (C20), which fits only the cold-wall cell. PR 114 estimated $22,554 over, before the
   at-line station became an option (DEC-211, $6,347 to $7,232 less in parts) and before the module's lines were revised with
-  the CAD. The request now comes from the instrument's roll-up ([`bom/rollup.py`](../../../bom/rollup.py)), which this
+  the CAD and the lab fit: the DC cable grew from 3 to 15 ft to reach the gun from its rack (SP16), and the rack itself,
+  drawn in both modules' lab fits but priced in neither, became a line (SP24). The request now comes from the instrument's roll-up ([`bom/rollup.py`](../../../bom/rollup.py)), which this
   module's script reads.
 - **To keep the vacuum link possible,** leave the port that faces the tube free ([`options.py`](options.py)).
 
@@ -610,7 +611,7 @@ says e-beam, and the one status video that would need a new version, is listed i
 1. How small can the load lock and transfer arm be? The one-carrier layout is now drawn and checked; it needs a quote for
    the 232 x 110 x 40 mm load lock and a 457 mm arm.
 2. Pump-down time, rate at 20 to 100 W, target drift and the match between a twin and its sample need the real gun.
-3. Twenty-four of the 57 lines with a quantity are priced by estimate. The gun, supply, cable and targets are list prices; a
+3. Twenty-six of the 58 lines with a quantity are priced by estimate. The gun, supply, cable and targets are list prices; a
    request for a formal quote is drafted in [`outreach/vendors/kurt-j-lesker-sputter-2026-12-31.md`](../../../outreach/vendors/kurt-j-lesker-sputter-2026-12-31.md).
 4. Whether openings of 5 to 200 um stay clear: POC-204.
 5. Film Sense's price, in situ angle, beam size and working distance: a request is drafted in

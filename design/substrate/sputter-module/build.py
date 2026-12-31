@@ -119,8 +119,15 @@ NEW = [  # id, item, spec, unit, vendor, pn, link, low, high, basis, note
      "Film Sense", "FS-8", "", 0, 0, "estimate", "counted in metrology/bom.csv as MTR1 (DEC-211); drawn here for the fit"),
     ("SP19", "Growth carrier, fused quartz (G30)", "44 x 32 x 1.6 mm, turned 90 degrees in the sled", "EA", "", "", "", 0, 0,
      "estimate", "counted in design/growth/bom.csv as G30; drawn here for the fit"),
-    ("SP16", "Power cable, HN to N, 3 ft (KJLC EJCBL3HN)", "supply to gun", "EA", "Kurt J. Lesker", "EJCBL3HN", "https://www.lesker.com/newweb/deposition_sources/torus_sputtercathodes_circularmagkeeper.cfm", 284, 284,
-     "fetched", "Read 2026-12-31; confirm the length"),
+    ("SP16", "Power cable, HN to N, 15 ft (the listed one, EJCBL3HN, is 3 ft)",
+     "from the PD500X2 in the rack to the gun's connector 1.72 m above the floor: 3.43 m in the lab fit (fit/out/fit.md)",
+     "EA", "Kurt J. Lesker", "", "https://www.lesker.com/newweb/deposition_sources/torus_sputtercathodes_circularmagkeeper.cfm",
+     300, 700, "estimate", "The listed 3 ft cable (EJCBL3HN, $284, read 2026-12-31) cannot reach the top of the gun from a "
+     "floor-standing rack (issue 119's lab fit); length and price to confirm with Lesker"),
+    ("SP24", "Equipment rack, 19 in., 16U, about 600 x 600 mm, on casters",
+     "holds the PD500X2 (SP02), OmniControl (SB35), gauge controller (SB41), crystal monitor (SB28), the argon flow "
+     "controller's readout and the interlock box (SB54); 120 V power strip", "EA", "", "", "", 600, 1500, "estimate",
+     "Drawn in the lab fit (fit/fit.py, RACK) but missing from both modules' BOMs until issue 119"),
 ]
 
 # --- time ---------------------------------------------------------------------------------------------------------
@@ -199,6 +206,10 @@ def main():
             q["price_date"] = "2026-12-12"
         if i == "SP11":
             q["subsystem"] = "substrate: coupons"
+        if i in ("SP16", "SP24"):
+            q["price_date"] = "2026-12-31"
+        if i == "SP24":
+            q["subsystem"] = "substrate: load lock, tray and services"
         if i in ELSEWHERE:
             q.update(qty="0", status="candidate", traces_to="REQ-205" if i == "SP18" else "REQ-203",
                      notes="Integration (issue 9 rule): " + note)
@@ -291,7 +302,7 @@ def main():
          f"Parts ${tot[0]:,.0f} to ${tot[1]:,.0f}, dry loading (${dry[0]:,.0f} to ${dry[1]:,.0f}) included, against "
          f"${eb[0]:,.0f} to ${eb[1]:,.0f} for the e-beam module (${saves[0]:,.0f} to ${saves[1]:,.0f} less). Request "
          f"with the hot-wall tube (bom/cost.md, scenario \"{hot['name']}\": option C, no in-situ balance C20) "
-         f"${req[0]:,.0f} to ${req[1]:,.0f} (${req[1] - 1.4e6:+,.0f} against $1.4M at the high end; placeholder "
+         f"${req[0]:,.0f} to ${req[1]:,.0f} ({"+" if req[1] >= 1.4e6 else "-"}${abs(req[1] - 1.4e6):,.0f} against $1.4M at the high end; placeholder "
          "personnel rates).", "",
          "## Batch time (a coupon is one carrier: a patterned sample and its plain twin, or one blanket square)", "",
          "| Film | Load lock | Coupons | Iron per coupon (min) | Batch, door to door (min) | Per coupon (min) |",
