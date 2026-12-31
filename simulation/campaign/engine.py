@@ -54,6 +54,13 @@ N_CAND = 1024        # candidate runs per decision (global) ...
 N_LOCAL = 256        # ... plus local candidates around the best recipes (ucb, ei, hybrid)
 BETA_SQRT = 2.0
 HYBRID_SWITCH_RUNS = 2000
+# Issue 72, 2026-12-31: a fit on a campaign's first few recipes can send some lengthscales to 1e-7 to 1e-4 (each run's
+# stripes then look identical and K(Z, Z) falls below its jitter: the Cholesky failure of four tier-2 twin rows). Only
+# when a fit ends below LS_FLOOR (unit cube) is it redone from a cold start with that floor; only when the factorization
+# of K(Z, Z) fails is it retried with 10, 100 and 1000 times the jitter. Fits and models that never hit either are
+# unchanged, bit for bit (twin/tests/test_sparse_cholesky.py).
+LS_FLOOR = 1e-2
+JITTER_RETRY = (1e-5, 1e-4, 1e-3)
 POLICIES = ["sobol", "grid", "qnipv", "qnipv_cost", "ucb", "ei", "hybrid"]
 SEARCHES = ("optimize", "list")   # acquisition search: each pick optimized (default), or the old fixed list
 SEARCH = "optimize"
@@ -75,8 +82,22 @@ class SparseGP:
         self.noise = float(noise)
         self.mean = float(mean)
         self.Z = torch.as_tensor(Z)
-        Kzz = matern52(self.Z, self.Z, self.ls, self.os) + 1e-6 * self.os * torch.eye(len(self.Z))
-        self.L = torch.linalg.cholesky(Kzz)
+        K0 = matern52(self.Z, self.Z, self.ls, self.os)
+        self.jitter = 1e-6
+        try:
+            self.L = torch.linalg.cholesky(K0 + 1e-6 * self.os * torch.eye(len(self.Z)))
+        except RuntimeError as e:
+            if "positive-definite" not in str(e):
+                raise
+            for jit in JITTER_RETRY:
+                try:
+                    self.L = torch.linalg.cholesky(K0 + jit * self.os * torch.eye(len(self.Z)))
+                    self.jitter = jit
+                    break
+                except RuntimeError:
+                    continue
+            else:
+                raise
         M = len(self.Z)
         self.A = torch.eye(M)
         self.b = torch.zeros(M)
@@ -118,6 +139,7 @@ def fit_hypers(X, y, seed, warm=None):
     (lengthscales, outputscale, noise, mean) in the original y units."""
     from botorch.fit import fit_gpytorch_mll
     from botorch.models import SingleTaskGP
+    from gpytorch.constraints import GreaterThan
     from gpytorch.kernels import MaternKernel, ScaleKernel
     from gpytorch.mlls import ExactMarginalLogLikelihood
 
@@ -126,20 +148,31 @@ def fit_hypers(X, y, seed, warm=None):
     yt = torch.as_tensor(y)[:, None]
     mu, sd = yt.mean(), yt.std().clamp(min=1e-6)
     ys = (yt - mu) / sd
-    covar = ScaleKernel(MaternKernel(nu=2.5, ard_num_dims=Xt.shape[1]))
-    model = SingleTaskGP(Xt, ys, covar_module=covar, outcome_transform=None)
-    if warm is not None:
-        model.covar_module.base_kernel.lengthscale = torch.as_tensor(warm[0])
-        model.covar_module.outputscale = torch.as_tensor(warm[1] / sd.item() ** 2)
-        model.likelihood.noise = torch.as_tensor([max(warm[2] / sd.item() ** 2, 1.1e-4)])
-    mll = ExactMarginalLogLikelihood(model.likelihood, model)
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        try:
-            fit_gpytorch_mll(mll, optimizer_kwargs={"options": {"maxiter": 100}})
-        except Exception:
-            pass
+
+    def fit(floor=None, warm_=None):
+        kern = (MaternKernel(nu=2.5, ard_num_dims=Xt.shape[1]) if floor is None else
+                MaternKernel(nu=2.5, ard_num_dims=Xt.shape[1], lengthscale_constraint=GreaterThan(floor)))
+        model = SingleTaskGP(Xt, ys, covar_module=ScaleKernel(kern), outcome_transform=None)
+        if warm_ is not None:
+            model.covar_module.base_kernel.lengthscale = torch.as_tensor(warm_[0])
+            model.covar_module.outputscale = torch.as_tensor(warm_[1] / sd.item() ** 2)
+            model.likelihood.noise = torch.as_tensor([max(warm_[2] / sd.item() ** 2, 1.1e-4)])
+        mll = ExactMarginalLogLikelihood(model.likelihood, model)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            try:
+                fit_gpytorch_mll(mll, optimizer_kwargs={"options": {"maxiter": 100}})
+            except Exception:
+                pass
+        return model
+
+    model = fit(None, warm)
     ls = model.covar_module.base_kernel.lengthscale.detach().reshape(-1).clone()
+    if bool((ls < LS_FLOOR).any()):
+        # a collapsed fit (see LS_FLOOR): redo it from a cold start with the floor, the same torch seed
+        torch.manual_seed(seed)
+        model = fit(LS_FLOOR, None)
+        ls = model.covar_module.base_kernel.lengthscale.detach().reshape(-1).clone()
     os_ = model.covar_module.outputscale.detach().item() * sd.item() ** 2
     noise = model.likelihood.noise.detach().item() * sd.item() ** 2
     mean = model.mean_module.constant.detach().item() * sd.item() + mu.item()
@@ -237,11 +270,35 @@ class Dataset:
 
 
 # ------------------------------------------------------------------ a model that refits on a schedule
+def choose_inducing_top(Xobs, yobs, m, rng, top=0.10):
+    """Inducing points placed where the optimizer works (issue 72, 2026-12-31): half k-means++-style picks from the
+    readings in the top ``top`` share of y (the tallest forests and their neighbors), a quarter from all the data, a
+    quarter Sobol fill. ``choose_inducing`` spreads its data half over all readings, so near the best recipes, where
+    an optimizer's later runs crowd, the features stay coarse and the leftover variance stays high."""
+    n = len(Xobs)
+    if n < 8:
+        return choose_inducing(Xobs, m, rng)
+    cut = np.quantile(yobs, 1.0 - top)
+    it = np.nonzero(yobs >= cut)[0]
+    m_top = min(m // 2, len(it))
+    m_all = min(m // 4, n)
+    Zt = choose_inducing(Xobs[it], 2 * m_top, rng)[:m_top] if m_top > 0 else np.empty((0, Xobs.shape[1]))
+    Za = choose_inducing(Xobs, 2 * m_all, rng)[:m_all] if m_all > 0 else np.empty((0, Xobs.shape[1]))
+    d = Xobs.shape[1]
+    fill = qmc.Sobol(d, scramble=True, seed=int(rng.integers(1 << 30))).random(m - len(Zt) - len(Za))
+    return np.vstack([Zt, Za, fill])
+
+
 class Model:
     """The campaign's height model, refitted on a doubling schedule and updated in between. It also keeps
-    the features of every tested stripe so the posterior mean over all of them is one matrix product."""
+    the features of every tested stripe so the posterior mean over all of them is one matrix product.
 
-    def __init__(self, seed, m=M_IND):
+    Options (issue 72, 2026-12-31; the defaults are the model every row so far used): ``inducing="top"`` places
+    half the inducing points among the tallest readings (``choose_inducing_top``); ``refit_obs``: refit at least every
+    this many new readings as well as on the doubling schedule (the doubling schedule alone leaves the inducing points
+    and hyperparameters fixed for years once a campaign holds 100,000 readings)."""
+
+    def __init__(self, seed, m=M_IND, inducing="default", refit_obs=None):
         self.rng = np.random.default_rng(seed + 9173)
         self.seed = seed
         self.m = m
@@ -252,22 +309,35 @@ class Model:
         self.fit_s = 0.0
         self.F_end = None
         self.n_end = 0
+        self.inducing = inducing
+        self.refit_obs = refit_obs
+        self.n_fit = 0
+        self.force = False
 
     def update(self, U, y, Uend=None):
         """Bring the model up to date with all observations (U, y) (the dataset's full arrays)."""
         n = len(y)
         if n == 0:
             return
-        if self.gp is None or n >= self.next_refit:
+        first = self.gp is None
+        sched = n >= self.next_refit
+        due = self.refit_obs is not None and not first and n >= self.n_fit + self.refit_obs
+        if first or sched or due or self.force:
             t0 = time.time()
             idx = self.rng.choice(n, size=min(n, N_FIT), replace=False)
             self.hyp = fit_hypers(U[idx], y[idx], self.seed + n, warm=self.hyp)
-            Z = choose_inducing(U, self.m, self.rng)
+            if self.inducing == "top":
+                Z = choose_inducing_top(U, y, self.m, self.rng)
+            else:
+                Z = choose_inducing(U, self.m, self.rng)
             self.gp = SparseGP(*self.hyp, Z=Z)
             for a in range(0, n, 50000):
                 self.gp.add(U[a:a + 50000], y[a:a + 50000])
             self.n_added = n
-            self.next_refit = max(self.next_refit * 2, n + 1)
+            if first or sched:
+                self.next_refit = max(self.next_refit * 2, n + 1)
+            self.n_fit = n
+            self.force = False
             self.F_end, self.n_end = None, 0
             self.fit_s += time.time() - t0
         elif n > self.n_added:
@@ -384,7 +454,7 @@ def stripes_t(U):
 
 
 def search_batch(gp, Ucand, B, kind, Uref=None, best=None, beta_sqrt=BETA_SQRT, box=None, tie=None, post=None,
-                 cfg=None):
+                 cfg=None, scorer=None):
     """Pick B runs greedily as ``greedy_batch`` does (the variance update after each pick, the mean fixed: kriging
     believer), but optimize each pick over the continuous recipe space: the list ``Ucand`` is scored with the same
     criterion (twin/acqopt.py ``SparseRun``, float64), its best runs start L-BFGS-B (``optimize_pick``: 8 starts, the
@@ -394,7 +464,9 @@ def search_batch(gp, Ucand, B, kind, Uref=None, best=None, beta_sqrt=BETA_SQRT, 
     minutes inside the score, as ``greedy_batch`` does with ``cost``. Returns (U (B, 10), one record per pick, the
     list's values at each pick)."""
     A = acqopt()
-    sc = A.SparseRun(gp, kind, Uref=Uref, best=best, beta_sqrt=beta_sqrt, stripes=stripes_t)
+    # ``scorer``: extra SparseRun options (issue 72, 2026-12-31: ``leftover``, ``incumbents`` for kind "nei"); None
+    # scores exactly as before
+    sc = A.SparseRun(gp, kind, Uref=Uref, best=best, beta_sqrt=beta_sqrt, stripes=stripes_t, **(scorer or {}))
     fun = sc.score if tie is None else (lambda U: sc.score(tie(U)))
     Uc = np.asarray(Ucand, float)
     Uc_t = torch.as_tensor(Uc)
@@ -427,7 +499,7 @@ def search_batch(gp, Ucand, B, kind, Uref=None, best=None, beta_sqrt=BETA_SQRT, 
 
 
 def pick_batch(gp, Ucand, B, kind, search=SEARCH, Uref=None, cost=None, best=None, beta_sqrt=BETA_SQRT, box=None,
-               tie=None, post=None, cfg=None, log=None, meta=None):
+               tie=None, post=None, cfg=None, log=None, meta=None, scorer=None):
     """The next decision's B runs. ``search="list"``: the old greedy batch over the fixed list (``greedy_batch``, bit
     for bit as before the fix); ``"optimize"``: every pick optimized (``search_batch``). ``log``: a ``DecisionLog``
     (written when it is on). Returns (U (B, 10), per-pick records or None)."""
@@ -437,7 +509,7 @@ def pick_batch(gp, Ucand, B, kind, search=SEARCH, Uref=None, cost=None, best=Non
     if search != "optimize":
         raise ValueError(f"unknown search {search!r}; one of {SEARCHES}")
     U, recs, v_raws = search_batch(gp, Ucand, B, kind, Uref=Uref, best=best, beta_sqrt=beta_sqrt, box=box, tie=tie,
-                                   post=post, cfg=cfg)
+                                   post=post, cfg=cfg, scorer=scorer)
     if log is not None and log.on():
         log.write(gp, kind, Ucand, v_raws, recs, U, meta or {})
     return U, recs

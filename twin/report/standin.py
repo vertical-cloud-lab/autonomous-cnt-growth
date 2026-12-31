@@ -321,6 +321,117 @@ def slice_grid():
     return U, (i, j)
 
 
+# ------------------------------------------------------------------ fixes for the stall (issue 72, 2026-12-31)
+class LeaderSweep:
+    """One factor at a time around the leader, run beside the optimizer: a share of every log-EI decision's runs sweeps
+    one input across ``levels`` values with the others at the leader (the tested recipe with the highest posterior
+    mean, as the campaign recommends), cycling through the free inputs; the first pass spans each input's whole range,
+    later passes ``span`` either side of the leader, narrowed by ``shrink`` after each pass. ``center="measured"``
+    moves each input of the sweep's own center to its tallest measured level (as ``OFAT`` does) instead of re-reading
+    the leader. Why: the stand-in's tallest forests sit on a preheat peak about 0.1 of the range wide beside the tar
+    cliff, which the sparse GP smooths away, so log EI never tests it (twin/report/out_stall/README.md)."""
+
+    def __init__(self, free, levels=11, span=0.25, shrink=0.6, span_min=0.04, center="leader", first="full"):
+        self.free = [i for i in (V.NAMES.index(n) for n in OFAT_ORDER) if i in free]
+        self.levels, self.span, self.shrink, self.span_min = int(levels), float(span), float(shrink), float(span_min)
+        self.center_mode, self.first = center, first
+        self.k = 0
+        self.passes = 0
+        self.queue = []
+        self.c = None
+        self.cur = None          # (input, levels, runs still out)
+        self.got = []
+
+    def _start(self, leader_u):
+        i = self.free[self.k % len(self.free)]
+        if self.center_mode == "leader" or self.c is None:
+            self.c = np.array(leader_u, float).copy()
+        if self.passes == 0 and self.first == "full":
+            lv = np.linspace(0.0, 1.0, self.levels)
+        else:
+            sp = self.span * self.shrink ** max(0, self.passes - (1 if self.first == "full" else 0))
+            lv = np.unique(np.round(np.clip(self.c[i] + max(self.span_min, sp) * np.linspace(-1, 1, self.levels),
+                                            0, 1), 6))
+        U = np.repeat(self.c[None], len(lv), axis=0)
+        U[:, i] = lv
+        self.queue = list(U)
+        self.cur = (i, lv)
+        self.got = []
+        self.k += 1
+        if self.k % len(self.free) == 0:
+            self.passes += 1
+
+    def take(self, n, leader_u):
+        out = []
+        while len(out) < n:
+            if not self.queue:
+                self._start(leader_u)
+            out.append(self.queue.pop(0))
+        return np.array(out)
+
+    def update(self, U, y):
+        """Measured ln(H + 1) of the sweep runs' middle stripes (nan for a lost run); moves the center (measured mode)."""
+        if self.cur is None:
+            return
+        i, lv = self.cur
+        for u, v in zip(U, y):
+            self.got.append((float(u[i]), v))
+        if self.center_mode == "measured" and len(self.got) >= len(lv) and not self.queue:
+            best, bv = None, -np.inf
+            for x in lv:
+                vals = [v for a, v in self.got if abs(a - x) < 1e-9 and np.isfinite(v)]
+                if vals and np.mean(vals) > bv:
+                    best, bv = x, float(np.mean(vals))
+            if best is not None:
+                self.c[i] = best
+
+
+class TrustRegion:
+    """A TuRBO-style box around the leader for the log-EI search (Eriksson et al. 2019): side ``L`` in the unit cube,
+    doubled after ``succ`` decisions in a row that beat the best measured height, halved after ``fail`` that don't,
+    restarted at ``L0`` when it falls below ``L_min``."""
+
+    def __init__(self, L0=0.4, L_min=0.05, L_max=1.0, succ=3, fail=5):
+        self.L, self.L0, self.L_min, self.L_max, self.succ_t, self.fail_t = L0, L0, L_min, L_max, succ, fail
+        self.ns = self.nf = 0
+        self.best = -np.inf
+
+    def box(self, c):
+        lo = np.clip(c - self.L / 2, 0, 1)
+        hi = np.clip(c + self.L / 2, 0, 1)
+        return lo, hi
+
+    def update(self, y_batch):
+        yb = float(np.nanmax(y_batch)) if np.isfinite(y_batch).any() else -np.inf
+        if yb > self.best + 1e-3 * abs(self.best):
+            self.ns, self.nf = self.ns + 1, 0
+        else:
+            self.ns, self.nf = 0, self.nf + 1
+        self.best = max(self.best, yb)
+        if self.ns >= self.succ_t:
+            self.L, self.ns = min(self.L_max, 2 * self.L), 0
+        if self.nf >= self.fail_t:
+            self.L, self.nf = self.L / 2, 0
+            if self.L < self.L_min:
+                self.L = self.L0
+
+
+def leader_run(model, ds):
+    """The leader as a run design: the tested stripe with the highest posterior mean (``campaign.recommend``'s pick),
+    with that stripe's own Fe as the run's middle stripe."""
+    Ue = ds.get("Uend")
+    mu = model.mean_end()
+    return np.array(Ue[int(torch.argmax(mu))], float)
+
+
+def top_stripes(model, ds, n):
+    """The ``n`` tested stripes with the highest posterior mean (the incumbents of noisy EI)."""
+    Ue = ds.get("Uend")
+    mu = model.mean_end()
+    order = torch.argsort(mu, descending=True)[:n].numpy()
+    return np.array(Ue[order], float)
+
+
 # ------------------------------------------------------------------ one campaign
 def _quality(day, model, ds, Ut, tt, forest_t, Uf, tf, forest_f, frac):
     """The model's error against the hidden truth on held-out recipes, on day ``day`` (data in hand by then)."""
@@ -333,7 +444,17 @@ def _quality(day, model, ds, Ut, tt, forest_t, Uf, tf, forest_f, frac):
     return r
 
 
-def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=False, anim_seeds=None) -> dict:
+def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=False, anim_seeds=None,
+            replay=None, tag=None, stall=None) -> dict:
+    """``stall`` (issue 72, 2026-12-31; None runs the arm exactly as before): a dict of the stall fixes tested in
+    twin/report/stall/, applied to the log-EI phase of a BO arm: ``switch_days`` (qNIPV to log EI), ``acq`` ("ei" or
+    "nei", noisy EI over the ``n_inc`` top tested stripes), ``leftover`` (False: score with the variance data can
+    reduce), ``inducing`` ("top") and ``refit_obs`` (the model's inducing points and refits), ``refit_at_branch``,
+    ``tr`` (a ``TrustRegion``'s options), ``sweep`` (a ``LeaderSweep``'s options plus ``share`` of each decision).
+    ``replay``: dict(dir=<decision-log folder of this arm and seed>, until_k=K): the first K BO decisions take their
+    runs from the log (every random number is drawn as before), so a fix branches from the logged campaign's exact
+    state; ``tag`` names the row file. Rows with ``stall`` or a replay also carry ``best_tested_curve``: the noise-free
+    height of the best stripe tested so far (for the report only; no policy reads it)."""
     base, search = split_arm(arm)
     spec = ARMS[base]
     lab, pol = spec["lab"], spec["policy"]
@@ -367,6 +488,25 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
     ds = ConvDataset() if conv else E.Dataset()
     model = E.Model(s)
     ofat = OFAT(free, pol_rng) if pol == "ofat" else None
+    fx = dict(stall or {})
+    diag = stall is not None or replay is not None
+    until_k = int(replay["until_k"]) if replay is not None else 0
+    branched = until_k == 0
+    switch_days = float(fx.get("switch_days", SWITCH_DAYS))
+    sweep = None
+    tr = None
+    n_bo = 0
+    best_tested, best_tested_curve, pick_log = 0.0, [], []
+    sweep_rows = 0
+
+    def _branch():
+        # the fix's model options start here (the replayed part keeps the logged campaign's model)
+        if fx.get("inducing") or fx.get("refit_obs"):
+            model.inducing = fx.get("inducing", "default")
+            model.refit_obs = fx.get("refit_obs")
+        if fx.get("refit_at_branch") and model.gp is not None:
+            model.force = True
+            model.update(*ds.arrays("H"), Uend=ds.get("Uend"))
     init = qmc.Sobol(V.D, scramble=True, seed=99_000 + s).random(8)[:7]
     # calendar
     n_days = int(math.ceil(horizon)) + 30
@@ -422,7 +562,12 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                 U0 = init[:Bd] if len(init) >= Bd else qmc.Sobol(V.D, scramble=True, seed=99_000 + s).random(Bd)
                 Ub = fix(U0)
             else:
-                kind = "qnipv" if op_days < SWITCH_DAYS else "ei"
+                if not branched and n_bo >= until_k:
+                    branched = True
+                    _branch()
+                elif branched and n_bo == 0 and diag:
+                    _branch()
+                kind = "qnipv" if op_days < (switch_days if branched else SWITCH_DAYS) else "ei"
                 Ucand = qmc.Sobol(V.D, scramble=True, seed=int(rng.integers(1 << 30))).random(E.n_candidates(Bd))
                 best = None
                 if kind == "ei":
@@ -433,14 +578,49 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                     runs_of_best = np.repeat(ds.get("runs"), per, axis=0)[order]
                     Ucand = np.vstack([Ucand, E.local_candidates(runs_of_best, E.N_LOCAL, rng)])
                 Ucand = fix(Ucand)
-                Ub, recs_ = E.pick_batch(model.gp, Ucand, Bd, kind, search=search, Uref=Uref, best=best,
-                                         tie=tie_t, post=(fix if conv else None), log=dlog,
-                                         meta=dict(arm=arm, seed=seed, day=round(op_days, 3), n_runs=ds.n_runs,
-                                                   n_obs=int(len(ds.get("yH")))))
+                n_sw = 0
+                box = None
+                scorer = None
+                kind_q = kind
+                if branched and kind == "ei" and not conv:
+                    if fx.get("sweep"):
+                        sw = dict(fx["sweep"])
+                        share = float(sw.pop("share", 0.25))
+                        if sweep is None:
+                            sweep = LeaderSweep(free, **sw)
+                        n_sw = int(round(share * Bd))
+                    if fx.get("tr"):
+                        if tr is None:
+                            tr = TrustRegion(**fx["tr"])
+                        lo_, hi_ = tr.box(leader_run(model, ds))
+                        Ucand = lo_ + (hi_ - lo_) * Ucand
+                        box = (lo_, hi_)
+                    if fx.get("acq") == "nei":
+                        kind_q = "nei"
+                        scorer = dict(incumbents=top_stripes(model, ds, int(fx.get("n_inc", 32))))
+                    if fx.get("leftover") is False:
+                        scorer = dict(scorer or {}, leftover=False)
+                if not branched:
+                    z_ = np.load(Path(replay["dir"]) / f"d{n_bo:06d}.npz", allow_pickle=False)
+                    Ub, recs_ = np.array(z_["U_picks"], float), None
+                else:
+                    Ub, recs_ = E.pick_batch(model.gp, Ucand, Bd - n_sw, kind_q, search=search, Uref=Uref, best=best,
+                                             tie=tie_t, post=(fix if conv else None), log=dlog, box=box,
+                                             scorer=scorer,
+                                             meta=dict(arm=arm, seed=seed, day=round(op_days, 3), n_runs=ds.n_runs,
+                                                       n_obs=int(len(ds.get("yH")))))
+                    if n_sw > 0:
+                        Ub = np.vstack([Ub, sweep.take(n_sw, leader_run(model, ds))])
+                    sweep_rows = n_sw
+                    if diag and kind == "ei":
+                        pick_log.append((round(op_days, 2), len(Ub), round(float(np.median(Ub[:, V.NAMES.index("T_p")])), 3),
+                                         round(float(np.mean(Ub[:, V.NAMES.index("T_p")] >= 0.75)), 3), n_sw))
+                n_bo += 1
                 if recs_ is not None:
                     n_picks_opt += sum(r["src"] == "optimized" for r in recs_)
                     n_picks_raw += sum(r["src"] == "raw" for r in recs_)
             Ub = np.repeat(Ub, rep, axis=0)[:B]
+            sweep_rows *= rep
             acq_s += time.time() - t0
             n_dec += 1
             # ---- run the batch on the calendar
@@ -501,6 +681,20 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                 mid = 0 if conv else 1
                 yb = np.array([math.log(r["H_obs"][mid, -1] + 1.0) if r is not None else np.nan for r in recs])
                 ofat.update(Ub, yb)
+            if diag or sweep is not None or tr is not None:
+                ymid = np.array([math.log(r["H_obs"][min(1, r["H_obs"].shape[0] - 1), -1] + 1.0) if r is not None
+                                 else np.nan for r in recs])
+                if sweep is not None and sweep_rows > 0:
+                    sweep.update(Ub[-sweep_rows:], ymid[-sweep_rows:])
+                if tr is not None and branched:
+                    tr.update(ymid)
+                if diag:
+                    hs = [float(truth.targets(r["x_stripes"])["H"].max()) for r in recs if r is not None]
+                    if hs:
+                        best_tested = max(best_tested, max(hs) / Hmax)
+                    if t_end <= horizon:
+                        best_tested_curve.append((round(t_end, 3), round(best_tested, 5)))
+            sweep_rows = 0
             model.update(*ds.arrays("H"), Uend=ds.get("Uend"))
             frac, _ = C.recommend(model, ds, truth, Hmax)
             frac_prev = float(frac)
@@ -570,7 +764,12 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                             runs_U=runs_U, run_days=np.array(run_days[:len(runs_U)], np.float32),
                             slice_U=Us.astype(np.float32))
         row["anim_file"] = f"{arm}_y{years:g}_s{seed}_anim.npz"
-    (out_dir / f"{arm}_y{years:g}_s{seed}.json").write_text(json.dumps(row))
+    if diag:
+        row.update(stall=stall, replay=(None if replay is None else dict(dir=Path(replay["dir"]).name, until_k=until_k)),
+                   tag=tag, best_tested_curve=best_tested_curve, ei_picks=pick_log,
+                   tr_final=(None if tr is None else dict(L=tr.L)),
+                   sweep_state=(None if sweep is None else dict(passes=sweep.passes, k=sweep.k)))
+    (out_dir / f"{tag or arm}_y{years:g}_s{seed}.json").write_text(json.dumps(row))
     return row
 
 
