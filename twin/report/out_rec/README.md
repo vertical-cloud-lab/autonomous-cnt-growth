@@ -321,7 +321,7 @@ port's seed-0 row by 15 points from the fixed one. ORC's 16 seeds can (section 6
 
 ## 6. The ORC plan
 
-Re-cut at commit `e8035af` (code tree `d1744d5b9c1531a4`); nothing was submitted, and `FIX_PLAN.md`, its plan file and the
+Re-cut at commit `9aa5b5f` (code tree `d1744d5b9c1531a4`); nothing was submitted, and `FIX_PLAN.md`, its plan file and the
 rows running from it were left alone. Plan files: `twin/out/bench/plans/stall-standin.json` (96 stand-in rows,
 `--array=0-95`) and `twin/out/bench/plans/stall-twin.json` (36 twin rows).
 

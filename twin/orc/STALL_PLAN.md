@@ -1,7 +1,7 @@
 <!-- Written by twin/orc/stall_plan.py with its two plan files; rerun it rather than editing. -->
 # The ORC plan for the stall fixes and the recommendation rule (issue 72, 2026-12-31; not submitted)
 
-Plan files: [`stall-standin.json`](../out/bench/plans/stall-standin.json) (the stand-in rows, a Slurm array, `twin/orc/stall_standin.sbatch`) and [`stall-twin.json`](../out/bench/plans/stall-twin.json) (twin bench rows for `orc.sh`), cut at commit `e8035af` (code tree `d1744d5b9c1531a4`). Nothing here was submitted. It is separate from [`FIX_PLAN.md`](FIX_PLAN.md) and [`ENGINE_PLAN.md`](ENGINE_PLAN.md), which are pinned to their own commits; rows from those plans and from this one are kept apart (`rows_orc` there, `twin/report/out_stall/rows_orc` here).
+Plan files: [`stall-standin.json`](../out/bench/plans/stall-standin.json) (the stand-in rows, a Slurm array, `twin/orc/stall_standin.sbatch`) and [`stall-twin.json`](../out/bench/plans/stall-twin.json) (twin bench rows for `orc.sh`), cut at commit `9aa5b5f` (code tree `d1744d5b9c1531a4`). Nothing here was submitted. It is separate from [`FIX_PLAN.md`](FIX_PLAN.md) and [`ENGINE_PLAN.md`](ENGINE_PLAN.md), which are pinned to their own commits; rows from those plans and from this one are kept apart (`rows_orc` there, `twin/report/out_stall/rows_orc` here).
 
 What the runner did, and why these rows are left: [`twin/report/out_stall/README.md`](../report/out_stall/README.md) (the search) and [`twin/report/out_rec/README.md`](../report/out_rec/README.md) (the recommendation).
 
