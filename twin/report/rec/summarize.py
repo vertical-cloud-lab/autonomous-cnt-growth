@@ -91,8 +91,14 @@ def rebuild_md(tab):
          "|---|---|---|---|---|---|"]
     for e in tab:
         fp, rp, bt = e["fix_part"], e["replayed_part"], e["best_tested"]
-        L.append(f"| {e['seed']} | {e['n_runs'][0]:,} / {e['n_runs'][1]:,} | {bt.get('n_diff')} of {bt.get('n')} | "
-                 f"{fp.get('n_diff')} of {fp.get('n')} ({100 * fp.get('max_diff', 0):.2f} points) | "
+        dv = (e.get("shadow") or {}).get("diverged")
+        if dv and not fp.get("same_days"):    # the shadow stopped; the row went on with its own model and picks
+            mid = (f"diverged at decision {dv[0]} (inducing points moved); the row continued on its own model | "
+                   f"same as before |")
+        else:
+            mid = (f"{bt.get('n_diff')} of {bt.get('n')} | {fp.get('n_diff')} of {fp.get('n')} "
+                   f"({100 * fp.get('max_diff', 0):.2f} points{'; shadow stopped at decision %d' % dv[0] if dv else ''}) |")
+        L.append(f"| {e['seed']} | {e['n_runs'][0]:,} / {e['n_runs'][1]:,} | {mid} "
                  f"{rp.get('n_diff')} of {rp.get('n')} | {100 * e['year'][0]:.2f} % / {100 * e['year'][1]:.2f} % |")
     return "\n".join(L)
 

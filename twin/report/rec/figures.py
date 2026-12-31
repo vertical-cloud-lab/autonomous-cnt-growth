@@ -39,6 +39,11 @@ plt.rcParams.update({"font.size": 13, "axes.spines.top": False, "axes.spines.rig
                      "axes.titlesize": 15, "axes.titleweight": "bold", "axes.titlelocation": "left"})
 
 
+def wrap(title, width=62):
+    import textwrap
+    return "\n".join(textwrap.wrap(title, width))
+
+
 def tag(fig):
     fig.text(0.01, 0.01, "SIMULATED", color=GRAY, fontsize=10, ha="left", va="bottom")
 
@@ -59,28 +64,24 @@ def fig_gap(diag, replay_tab, rule, rule_label, title, out):
         ax.scatter([r], [i], s=45, color="black", zorder=4)
         if s in rr:
             ax.scatter([100 * rr[s]], [i], s=45, color=EMPH, marker="D", zorder=5)
+    # a key in the empty corner (left of every seed's points in the top rows)
     top = len(seeds) - 1
-    d = dg[seeds[-1]]
-    ax.annotate("best recipe tested\n(true height; no rule sees it)", (100 * d["best_tested"]["frac"], top),
-                xytext=(6, 10), textcoords="offset points", color=GRAY, fontsize=11, va="bottom")
-    d0 = dg[seeds[0]]
-    ax.annotate("recommended now\n(highest sparse-GP mean)", (100 * d0["recommended"]["frac"], 0),
-                xytext=(-8, 0), textcoords="offset points", color="black", fontsize=11, ha="right", va="center")
-    if seeds[1] in rr:
-        ax.annotate(rule_label, (100 * rr[seeds[1]], 1), xytext=(-8, 0), textcoords="offset points", color=EMPH,
-                    fontsize=11, ha="right", va="center")
-    dm = dg[seeds[len(seeds) // 2]]
-    ax.annotate("ceiling: the tested recipe with the\nhighest expected reading (infinite repeats)",
-                (100 * dm["ceiling"]["frac"], len(seeds) // 2), xytext=(10, -26), textcoords="offset points",
-                color=GRAY, fontsize=11, arrowprops=dict(arrowstyle="-", color=LIGHT))
+    keys = [(dict(s=55, facecolors="none", edgecolors=GRAY), "best recipe tested (true height, unseen)", GRAY),
+            (dict(s=22, color=GRAY), "ceiling: best expected reading", GRAY),
+            (dict(s=45, color="black"), "recommended now (highest mean)", "black"),
+            (dict(s=45, color=EMPH, marker="D"), rule_label, EMPH)]
+    for q, (kw, text, col) in enumerate(keys):
+        y = top - 1 - q
+        ax.scatter([67.6], [y], zorder=5, **kw)
+        ax.text(68.4, y, text, color=col, fontsize=11, va="center")
     ax.axvline(95, color=GRAY, lw=0.8, ls=":")
     ax.text(95.2, -0.9, "within 5 %", color=GRAY, fontsize=11, va="top")
     ax.set_yticks(range(len(seeds)))
     ax.set_yticklabels([f"seed {s}" for s in seeds], fontsize=10)
     ax.set_xlabel("True height of the recipe, % of the tallest possible (year one)")
-    ax.set_xlim(70, 101)
+    ax.set_xlim(67, 101)
     ax.set_ylim(-1.6, len(seeds))
-    ax.set_title(title, loc="left")
+    ax.set_title(wrap(title), loc="left")
     tag(fig)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     out.mkdir(parents=True, exist_ok=True)
@@ -123,7 +124,6 @@ def fig_slice(log, diag_seed, title, out, n_mc=300):
     near = np.max(np.abs(Ue[:, other] - u0[other][None]), 1) < 0.02
     fig, ax = plt.subplots(figsize=(10, 5.6))
     ax.plot(T, ln_true, color="black", lw=1.6)
-    ax.plot(T, ey, color=GRAY, lw=1.6, ls="--")
     ax.plot(T, mu, color=EMPH, lw=2.6)
     ax.fill_between(T, mu - sd, mu + sd, color=EMPH, alpha=0.15, lw=0)
     Tn = V.from_unit(Ue[near])[:, i_tp]
@@ -131,17 +131,29 @@ def fig_slice(log, diag_seed, title, out, n_mc=300):
     x_c = V.from_unit(u0[None])[0, i_tp]
     ax.axvline(x_c, color=LIGHT, lw=1, zorder=0)
     j_end = int(np.argmax(mu))
-    lab = [(ln_true, "true height", "black"), (ey, "expected reading (input scatter)", GRAY),
-           (mu, "sparse GP's mean, ±1 sd", EMPH)]
-    for y, s, c in lab:
-        ax.text(T[-1] + 8, y[-1], s, color=c, fontsize=11, va="center")
-    ax.text(x_c + 4, ax.get_ylim()[0] + 0.05, f"ceiling recipe ({100 * g['frac']:.1f} %)", color=GRAY, fontsize=11)
-    ax.text(Tn.min() if len(Tn) else T[0], np.nanmax(d["yend"][near]) + 0.05 if near.any() else ln_true.max(),
-            f"final readings within 0.02 of this line ({int(near.sum())})", color=GRAY, fontsize=11)
+    jc = int(np.argmin(np.abs(T - x_c)))
+    ax.text(T[-1] + 8, ln_true[-1], "true height", color="black", fontsize=11, va="center")
+    ax.text(T[-1] + 8, mu[-1], "sparse GP's mean, ±1 sd", color=EMPH, fontsize=11, va="center")
+    ax.scatter([x_c], [mu[jc]], s=40, color=EMPH, zorder=5)
+    ax.text(x_c - 12, mu[jc], f"model: {np.expm1(mu[jc]):,.0f} µm", color=EMPH, fontsize=11, ha="right",
+            va="center")
+    ax.text(x_c - 12, ey[jc] + 0.12, f"readings would average {np.expm1(ey[jc]):,.0f} µm", color="black",
+            fontsize=11, ha="right", va="bottom")
+    ax.text(x_c + 6, ax.get_ylim()[0] + 0.05, f"best recipe tested ({100 * g['frac']:.1f} %)", color=GRAY,
+            fontsize=11)
+    own = np.flatnonzero(np.all(np.isclose(Ue, u0[None], atol=1e-9), 1))
+    if len(own):
+        yo = d["yend"][own]
+        ax.text(x_c + 12, float(yo.mean()), f"its {'one reading' if len(own) == 1 else 'readings'}: "
+                + ", ".join(f"{np.expm1(v):,.0f}" for v in yo) + " µm", color=GRAY, fontsize=11, va="center")
+    if near.any():
+        ax.text(T[0] + 10, 7.2, f"gray dots: readings taken near this line ({int(near.sum())})", color=GRAY,
+                fontsize=11, va="top")
     ax.set_xlim(T[0], T[-1] + 230)
-    ax.set_xlabel("Preheat temperature (°C), every other input at the ceiling recipe")
+    ax.set_xticks([t for t in ax.get_xticks() if T[0] - 1e-9 <= t <= T[-1] + 1e-9])
+    ax.set_xlabel("Preheat temperature (°C), every other input at the best recipe tested")
     ax.set_ylabel("ln(height in µm + 1)")
-    ax.set_title(title, loc="left")
+    ax.set_title(wrap(title), loc="left")
     tag(fig)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     out.mkdir(parents=True, exist_ok=True)
@@ -173,7 +185,7 @@ def fig_online(online, arms, labels, title, out, day="365.25"):
     ax.set_xticklabels([labels.get(a, a) for a in arms], fontsize=11)
     ax.set_xlim(-0.5, len(arms) - 0.3)
     ax.set_ylabel("Recommended recipe's true height at year one,\n% of the tallest (one line per seed)")
-    ax.set_title(title, loc="left")
+    ax.set_title(wrap(title), loc="left")
     tag(fig)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     out.mkdir(parents=True, exist_ok=True)

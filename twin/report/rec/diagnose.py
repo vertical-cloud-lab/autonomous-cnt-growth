@@ -96,10 +96,11 @@ def diagnose(path, n_mc=400, n_top=40, near=0.05):
     frac_g = htrue[first] / Hmax
     mu_g, sd_g = mu[first], np.sqrt(vw[first] + lam[first])
     lam_share = lam[first] / np.maximum(vw[first] + lam[first], 1e-300)
-    j_rec = int(d["d_j_def"][k])
-    if int(np.argmax(mu)) != j_rec and mu[int(np.argmax(mu))] > mu[j_rec] + 1e-6:
-        raise RuntimeError(f"{path}: logged recommendation is not the highest mean")
-    g_rec = int(inv[j_rec])
+    j_def = int(d["d_j_def"][k])                       # the default pick (highest sparse-GP mean)
+    j_rec = int(d["d_j_rec"][k]) if "d_j_rec" in d else j_def   # the row's own pick (its rule's, when one is set)
+    if int(np.argmax(mu)) != j_def and mu[int(np.argmax(mu))] > mu[j_def] + 1e-6:
+        raise RuntimeError(f"{path}: logged default pick is not the highest mean")
+    g_rec, g_def = int(inv[j_rec]), int(inv[j_def])
     g_best = int(np.argmax(frac_g))
     rank = lambda v: (np.argsort(np.argsort(-v, kind="stable"), kind="stable") + 1)   # noqa: E731
     r_mu, r_y, r_c = rank(mu_g), rank(ybar), rank(cmean)
@@ -107,7 +108,7 @@ def diagnose(path, n_mc=400, n_top=40, near=0.05):
     cand = set(np.argsort(-frac_g, kind="stable")[:n_top].tolist())
     for v in (ybar, mu_g, cmean):
         cand.update(np.argsort(-v, kind="stable")[:10].tolist())
-    cand.update([g_rec, g_best])
+    cand.update([g_rec, g_best, g_def])
     truth = V.Truth()
     rng = np.random.default_rng(31_000 + seed)
     Ey, Esd = {}, {}
@@ -145,7 +146,7 @@ def diagnose(path, n_mc=400, n_top=40, near=0.05):
                sig2_pool=round(s2, 5), sig2_pool_dof=dof, sig2_model=round(s2_model, 5),
                sd_reading_mc=round(sig_read, 4), max_repeats=int(counts.max()),
                share_read_once=round(float(np.mean(counts == 1)), 3),
-               best_tested=info(g_best), recommended=info(g_rec), ceiling=info(g_ceil),
+               best_tested=info(g_best), recommended=info(g_rec), default_pick=info(g_def), ceiling=info(g_ceil),
                gap_total=round(float(frac_g[g_best] - frac_g[g_rec]), 5),
                gap_noise_floor=round(float(frac_g[g_best] - frac_g[g_ceil]), 5),
                gap_rule=round(float(frac_g[g_ceil] - frac_g[g_rec]), 5),
