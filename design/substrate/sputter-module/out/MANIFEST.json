@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-31T22:53:52Z",
-  "git_commit": "e160b560472ee8f6e168278db6ed54f425e15007",
+  "generated_utc": "2026-12-31T23:10:23Z",
+  "git_commit": "5a07c05bd3189bd0de6911dd3e7cee0e66cc8487",
   "git_dirty": false,
   "sources": [
     "design/substrate/sputter-module/build.py",
@@ -31,13 +31,13 @@
     },
     {
       "path": "argon_transfer.json",
-      "bytes": 1645,
-      "sha256": "dc8788b3ff3ac43267cd4dcd070e4d8cb342b151c9d16908d1fdeb87297d23f4"
+      "bytes": 1646,
+      "sha256": "2da2eb6a01c13caa4cd370981d9fb576e6687daefc068966b81e3f2f5875d979"
     },
     {
       "path": "argon_transfer.md",
-      "bytes": 1796,
-      "sha256": "7988e8eccea2f00e89d951bfc3a2c0fb230c80e702f2fc7eb8e04768f36046e4"
+      "bytes": 1797,
+      "sha256": "5d9882598b18b745222d497795101865369c853c22efe266b8b0342657e33008"
     },
     {
       "path": "insitu_se.json",
@@ -51,28 +51,28 @@
     },
     {
       "path": "load_lock_options.json",
-      "bytes": 10847,
-      "sha256": "696897933e2a71d8e99078680f43efc19ac2ccc3f009fcbe32cc116f3ad9ecb2"
+      "bytes": 10850,
+      "sha256": "dba35d797d8a31052dc2aae2e673f69be3f85002b502e21104ffbaf4bb93d4eb"
     },
     {
       "path": "load_lock_options.md",
-      "bytes": 6352,
-      "sha256": "3d882456f7c190056295775797587979fa59913fee879b3f9fd6f82f3da63748"
+      "bytes": 6356,
+      "sha256": "180f9e72f6f70d8a8eb888732e90d60347994c50e0eb0f9e3505faac5d702e87"
     },
     {
       "path": "load_lock_options.png",
-      "bytes": 146072,
-      "sha256": "16e16f825a1d2fe45607e09140e43fecdc9c2dfff26046ccf116b4747152880a"
+      "bytes": 146343,
+      "sha256": "e796927d017b015c45b7a0be41664eff2a611bdadc180cbdaf0b813375f85eee"
     },
     {
       "path": "options.json",
-      "bytes": 1110,
-      "sha256": "c2125e5d7f73d9facb2228e57412175ba1ce8beae8d11fa62d249425846d44e5"
+      "bytes": 1111,
+      "sha256": "d2f810ec09913f0d5a420a4f24a3bebdb52c97ac58da240ca0df63c1cbfeb886"
     },
     {
       "path": "options.md",
-      "bytes": 941,
-      "sha256": "81501d7ab31d6b11365a6c92a0494a155d6fa324aae88afd31d19b2bb6308174"
+      "bytes": 942,
+      "sha256": "68dfcde4ab1f0b95f9a7364886834b96517ae29df85e46b0178c802a9abed686"
     },
     {
       "path": "patterned.json",
@@ -87,12 +87,12 @@
     {
       "path": "results.json",
       "bytes": 17733,
-      "sha256": "60523e8452a86a26e2570b100f42b0f94509e8fd5e9c4d5ffbe49f11dfeb1f78"
+      "sha256": "140ca5da5207ec939b380e3cbe8b2cbedfaf78b7326423f7cf3fa8232d9a9764"
     },
     {
       "path": "results.md",
       "bytes": 4686,
-      "sha256": "f53e91a0220250fd36818da27ebd3dc2406e963b9802743230a90827e34a774c"
+      "sha256": "86b0f81494167d470c101955d9f38d4ea191bdad8741f21358a94ea7da0bb4d7"
     },
     {
       "path": "uniformity.json",
