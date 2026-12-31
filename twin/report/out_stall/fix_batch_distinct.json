@@ -1,0 +1,325 @@
+{
+ "tol": 0.01,
+ "rows": [
+  {
+   "folder": "standin_repel_y1_s0",
+   "ei_decisions": 24,
+   "picks": 1728,
+   "distinct": 1629,
+   "median_distinct_per_decision": 112.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 112.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_s30_sweep_rp_y1_s0",
+   "ei_decisions": 120,
+   "picks": 2020,
+   "distinct": 1822,
+   "median_distinct_per_decision": 12.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 12.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_repel_y1_s1",
+   "ei_decisions": 15,
+   "picks": 1488,
+   "distinct": 1474,
+   "median_distinct_per_decision": 112.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 112.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_s30_sweep_rp_y1_s1",
+   "ei_decisions": 115,
+   "picks": 1916,
+   "distinct": 1828,
+   "median_distinct_per_decision": 12.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 12.0,
+   "max_spread_median": 0.7858030864634706
+  },
+  {
+   "folder": "standin_repel_y1_s2",
+   "ei_decisions": 15,
+   "picks": 1584,
+   "distinct": 1581,
+   "median_distinct_per_decision": 112.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 112.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_s30_sweep_rp_y1_s2",
+   "ei_decisions": 116,
+   "picks": 1921,
+   "distinct": 1818,
+   "median_distinct_per_decision": 12.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 12.0,
+   "max_spread_median": 0.5740461027544232
+  },
+  {
+   "folder": "standin_repel_y1_s3",
+   "ei_decisions": 17,
+   "picks": 1712,
+   "distinct": 1707,
+   "median_distinct_per_decision": 112.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 112.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_s30_sweep_rp_y1_s3",
+   "ei_decisions": 118,
+   "picks": 2089,
+   "distinct": 1873,
+   "median_distinct_per_decision": 12.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 12.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_repel_y1_s4",
+   "ei_decisions": 18,
+   "picks": 1440,
+   "distinct": 1439,
+   "median_distinct_per_decision": 112.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 112.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_repel_y1_s5",
+   "ei_decisions": 29,
+   "picks": 1424,
+   "distinct": 1385,
+   "median_distinct_per_decision": 16.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 16.0,
+   "max_spread_median": 0.7270646962206418
+  },
+  {
+   "folder": "standin_repel_y1_s6",
+   "ei_decisions": 26,
+   "picks": 1664,
+   "distinct": 1653,
+   "median_distinct_per_decision": 64.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 64.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_repel_y1_s7",
+   "ei_decisions": 24,
+   "picks": 1440,
+   "distinct": 1427,
+   "median_distinct_per_decision": 16.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 16.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_repel_y1_s8",
+   "ei_decisions": 15,
+   "picks": 1680,
+   "distinct": 1626,
+   "median_distinct_per_decision": 112.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 112.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_repel_y1_s9",
+   "ei_decisions": 26,
+   "picks": 1664,
+   "distinct": 1657,
+   "median_distinct_per_decision": 64.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 64.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_repel_y1_s10",
+   "ei_decisions": 31,
+   "picks": 1456,
+   "distinct": 1403,
+   "median_distinct_per_decision": 16.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 16.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_repel_y1_s11",
+   "ei_decisions": 30,
+   "picks": 1536,
+   "distinct": 1466,
+   "median_distinct_per_decision": 16.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 16.0,
+   "max_spread_median": 0.5998845305005082
+  },
+  {
+   "folder": "standin_repel_y1_s12",
+   "ei_decisions": 31,
+   "picks": 1648,
+   "distinct": 1625,
+   "median_distinct_per_decision": 16.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 16.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_repel_y1_s13",
+   "ei_decisions": 16,
+   "picks": 1600,
+   "distinct": 1591,
+   "median_distinct_per_decision": 112.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 112.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_repel_y1_s14",
+   "ei_decisions": 17,
+   "picks": 1712,
+   "distinct": 1706,
+   "median_distinct_per_decision": 112.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 112.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_repel_y1_s15",
+   "ei_decisions": 22,
+   "picks": 1696,
+   "distinct": 1686,
+   "median_distinct_per_decision": 112.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 112.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_s30_sweep_rp_y1_s4",
+   "ei_decisions": 117,
+   "picks": 1847,
+   "distinct": 1692,
+   "median_distinct_per_decision": 12.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 12.0,
+   "max_spread_median": 0.676610828421608
+  },
+  {
+   "folder": "standin_s30_sweep_rp_y1_s5",
+   "ei_decisions": 121,
+   "picks": 1788,
+   "distinct": 1657,
+   "median_distinct_per_decision": 12.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 12.0,
+   "max_spread_median": 0.5127934647592733
+  },
+  {
+   "folder": "standin_s30_sweep_rp_y1_s6",
+   "ei_decisions": 121,
+   "picks": 1946,
+   "distinct": 1865,
+   "median_distinct_per_decision": 12.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 12.0,
+   "max_spread_median": 0.6299504314578124
+  },
+  {
+   "folder": "standin_s30_sweep_rp_y1_s7",
+   "ei_decisions": 120,
+   "picks": 1783,
+   "distinct": 1734,
+   "median_distinct_per_decision": 12.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 12.0,
+   "max_spread_median": 0.889034530865725
+  },
+  {
+   "folder": "standin_s30_sweep_rp_y1_s8",
+   "ei_decisions": 115,
+   "picks": 2074,
+   "distinct": 2002,
+   "median_distinct_per_decision": 12.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 12.0,
+   "max_spread_median": 0.7821903924274849
+  },
+  {
+   "folder": "standin_s30_sweep_rp_y1_s9",
+   "ei_decisions": 121,
+   "picks": 1946,
+   "distinct": 1747,
+   "median_distinct_per_decision": 12.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 12.0,
+   "max_spread_median": 0.7679287665439579
+  },
+  {
+   "folder": "standin_s30_sweep_rp_y1_s10",
+   "ei_decisions": 122,
+   "picks": 1714,
+   "distinct": 1592,
+   "median_distinct_per_decision": 12.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 12.0,
+   "max_spread_median": 0.8102689587822756
+  },
+  {
+   "folder": "standin_s30_sweep_rp_y1_s11",
+   "ei_decisions": 123,
+   "picks": 1798,
+   "distinct": 1702,
+   "median_distinct_per_decision": 12.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 12.0,
+   "max_spread_median": 0.7479919358539932
+  },
+  {
+   "folder": "standin_s30_sweep_rp_y1_s12",
+   "ei_decisions": 123,
+   "picks": 1877,
+   "distinct": 1763,
+   "median_distinct_per_decision": 12.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 12.0,
+   "max_spread_median": 0.9327697569420106
+  },
+  {
+   "folder": "standin_s30_sweep_rp_y1_s13",
+   "ei_decisions": 116,
+   "picks": 1921,
+   "distinct": 1738,
+   "median_distinct_per_decision": 12.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 12.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_s30_sweep_rp_y1_s14",
+   "ei_decisions": 117,
+   "picks": 2084,
+   "distinct": 1932,
+   "median_distinct_per_decision": 12.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 12.0,
+   "max_spread_median": 1.0
+  },
+  {
+   "folder": "standin_s30_sweep_rp_y1_s15",
+   "ei_decisions": 119,
+   "picks": 2015,
+   "distinct": 1876,
+   "median_distinct_per_decision": 12.0,
+   "median_distinct_share": 1.0,
+   "median_batch": 12.0,
+   "max_spread_median": 0.8287419079061673
+  }
+ ]
+}

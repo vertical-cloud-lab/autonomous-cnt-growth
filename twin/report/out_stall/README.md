@@ -6,7 +6,39 @@ question came from the ORC rows of PR 111: with each pick optimized, the cell di
 (0 of 16 seeds within 5 % of the tallest forest in ten years, against 6 of 16), and worse than one factor at a time
 (7 of 16 by year 5).
 
-<!-- RESULTS -->
+## In short
+
+**Why it stalls.** With each pick optimized, every log-EI batch is one recipe grown 16 to 112 times. The 16 seeds'
+25,360 EI picks in year one hold 258 distinct recipes, one per batch. At a pick, over 98 % of the sparse GP's
+predicted variance is its inducing-point leftover, which conditioning on the pick can't reduce, so the greedy batch
+picks the same point again. The old candidate list masked each chosen candidate, which forced distinct recipes; that
+is why it did better.
+
+The peak is also narrow. Preheat must be 815 to 910 °C, and every seed's best recipe in year one had preheat below
+620 °C. The sparse GP reads the peak 1.4 ln units low, because its 384 inducing points don't cover it, so EI stops
+exploring. The late switch to EI costs time, not the ceiling.
+
+Ruled out: picks at the edges (the optimum sits on three upper bounds), the count column (it counts one year, not a
+running total) and an unreachable optimum (one factor at a time reaches it).
+
+**Does any fix beat one factor at a time? No.** Fixes were tuned on seeds 0 to 3 and confirmed on seeds 4 to 15 for a
+year. The best one combines an earlier switch to EI, a one-factor sweep around the leader beside EI, and repulsion
+within each batch. It recommends 87.1 %, against one factor at a time's 86.3 % (paired +0.3 points, 95 % interval
+-2.0 to +2.5) and the old list's 86.7 %. It beats the unchanged cell by 5.4 points (+1.7 to +9.2). Repulsion alone, which removes the repeats, gains only
+2.5 points (-1.4 to +6.5) and stays 2.6 points below one factor at a time.
+
+Its search now tests a recipe within 5 % of the tallest on 7 of 12 seeds; the unchanged cell tested nothing above
+88 %. But its recommendation, the tested recipe with the highest sparse-GP mean, stays on the plateau: 0 of 12 seeds
+within 5 %. The recommendation is now the limit. Years 5 and 10 need ORC; the plan is cut but not submitted.
+
+**On child 2's truth** the same fix, ported to the twin's sparse arm, raises the recommended recipe on both seeds run
+(63.5 % against 55.1 %, and 74.6 % against 67.3 %, paired with ORC's rows). Its model is worse and it tests 12 %
+fewer forests a year.
+
+**The Cholesky failure** is fixed only where main raised. The test fails on main's engine and passes now. A row that
+worked (`twin_conventional+sparse_hybrid` s15) is unchanged bit for bit, and two of the failed rows now finish their
+year.
+
 
 ## 1. Diagnosis, from the logs and models already kept
 
@@ -76,9 +108,10 @@ same seeds. The full table, with half a year as well, is in [`screen.md`](screen
 What the tuning seeds show:
 - **The earlier switch is the strongest single fix** (+4.9 points, 3 of 4 seeds better), but its recommendation
   stops at 87 %. It reaches the plateau sooner and stays there, as the diagnosis predicted.
-- **Repulsion removes the mechanism.** With it, every log-EI batch holds as many distinct recipes as it has picks (112
-  of 112, against 1 unchanged; [`fix_batch_distinct.json`](fix_batch_distinct.json)). On its own that is worth
-  +2.6 points (3 of 4 better).
+- **Repulsion removes the mechanism.** With it, the median log-EI batch holds as many distinct recipes as it has picks
+  on every seed (16, 64 or 112 of as many, against 1 unchanged), and the year's EI picks are 98.4 % distinct recipes
+  (25,055 of 25,472 over 16 seeds, against 1.0 % unchanged; [`fix_batch_distinct.json`](fix_batch_distinct.json)).
+  On its own that is worth +2.6 points on the tuning seeds (3 of 4 better); section 3 checks it on the other 12.
 - **NEI** (+3.0) and the **trust region** (+0.2) do little on their own. **Better-placed inducing points** (+5.8,
   interval -0.6 to +12.1) give the only single-fix seed within 5 % (seed 1).
 - **The sweep beside EI** raises the best recipe tested (90 % against 84 %) but not the recommendation (+0.4), unless
@@ -95,7 +128,44 @@ What the tuning seeds show:
 
 ## 3. The combination on the confirmation seeds
 
-TBD_CONFIRM
+Seeds 4 to 15, held out from the choice, a year. The combination ran on this runner. The other arms are ORC's rows
+of PR 111 on the same seeds; the unchanged cell's ORC rows are the base (see "How the rows were made"). Tables:
+[`confirm.md`](confirm.md) (half a year and a year), and [`all16.md`](all16.md) for all 16 seeds.
+
+![With the three fixes the cell tests recipes within 5 % on 7 of 12 seeds, but recommends no better than one factor at a time](fig/best_recipe.png)
+
+| Arm, seeds 4 to 15, year one | Recommended recipe, median (IQR) | Within 5 % by year one | Best recipe tested, median (seeds within 5 %) | Model error, median | Paired change vs the unchanged cell, points (95 % interval); better / worse | Paired change vs one factor at a time |
+|---|---|---|---|---|---|---|
+| **the cell with the three fixes** (`s30_sweep_rp`) | **87.1 %** (86.0 to 88.0) | 0 of 12 | **95.1 % (7 of 12)** | 76 % | **+5.4 (+1.7 to +9.2); 10 / 2** | **+0.3 (-2.0 to +2.5); 6 / 6** |
+| repulsion alone (`repel`) | 85.1 % (82.8 to 85.6) | 0 of 12 | 87.7 % (0 of 12) | 61 % | +2.5 (-1.4 to +6.5); 7 / 5 | -2.6 (-4.5 to -0.9); 3 / 9 |
+| the cell, unchanged (ORC) | 82.5 % (78.7 to 84.9) | 0 of 12 | 83.3 % (0 of 12; from its logs) | 61 % | | -5.1 (-8.9 to -1.6); 4 / 8 |
+| the old candidate list (ORC) | 86.7 % (85.7 to 88.2) | 0 of 12 | | 46 % | +4.9 (+2.1 to +7.9); 10 / 2 | -0.3 (-3.6 to +2.4); 7 / 5 |
+| one factor at a time (ORC) | 86.3 % (85.1 to 87.6) | 1 of 12 | | 199 % | +5.1 (+1.6 to +8.9); 8 / 4 | |
+| random search (ORC) | 51.7 % (41.7 to 61.4) | 0 of 12 | | 41 % | -29.4 (-38.2 to -20.8); 0 / 12 | -34.5 (-43.3 to -26.2); 0 / 12 |
+
+- **The fixes restore the cell, and no more.** At year one the cell with the three fixes recommends 87.1 %, 5.4
+  points above the unchanged cell (10 of 12 seeds better). That ties the old candidate list (+0.6, interval -1.7 to
+  +2.7) and one factor at a time (+0.3, interval -2.0 to +2.5; 6 seeds better, 6 worse). It gets there sooner than the
+  list: at half a year it recommends 86.2 %, against the list's 63.5 % and the unchanged cell's 44.5 %, level with
+  one factor at a time (85.0 %).
+- **The search now finds the peak; the recommendation does not follow.** On 7 of the 12 seeds the cell tested a
+  recipe within 5 % of the tallest, first on days 138 to 250. The unchanged cell tested nothing above 88 % in year
+  one, on any of the 16 seeds. But the recommendation, the tested stripe with the highest sparse-GP mean, stays on the plateau: 0 of 12
+  seeds within 5 %, and a median gap of 7.3 points between the best recipe tested and the one recommended.
+  Across all 16 seeds, 9 tested a recipe within 5 %; only seed 0 (98.3 %) recommended one.
+- **The model's error rises** from 61 % to 76 % (median, untried recipes). Repulsion spreads each batch across the
+  cube, and the model is judged on recipes it has not tried.
+- **The recommendation is now the limit.** Keeping the local exact GP's last pick among its candidates
+  (`s30_sweep_rp_rlk`, tuning seeds 0 and 2) did not close the gap. On seed 0 it recommended within 5 % from day 127
+  (the combination alone from day 163) but ended the year at 92.2 % against 98.3 %. On seed 2 it ended at 86.0 %
+  against 86.8 %, with a recipe at 96.2 % tested. It was stopped on seeds 1 and 3 to free the runner.
+- **Repulsion on its own falls short.** On the same 12 seeds, repulsion alone (`repel`: the old switch, no sweep)
+  recommends 85.1 % (IQR 82.8 to 85.6), 2.5 points above the unchanged cell (interval -1.4 to +6.5; 7 seeds better,
+  5 worse) and 2.6 below one factor at a time (interval -4.5 to -0.9; 3 better, 9 worse). Its batches are distinct,
+  but its best recipe tested is 87.7 %, within 5 % on none of the 12 seeds: spreading the picks doesn't reach the
+  narrow peak without the earlier switch and the sweep. At half a year it is the unchanged cell (44.5 %), since it
+  acts only after the switch ([`confirm.md`](confirm.md)).
+
 
 ## 4. The sparse GP's Cholesky failure in four tier-2 rows
 
@@ -134,15 +204,60 @@ The four rows themselves are in the ORC plan.
 
 ## 5. Child 2's truth
 
-TBD_CHILD2
+The combination was ported to the twin's sparse arm (`twin/policies.py` `SparseArm`: `switch_runs=440`, the sweep
+beside EI with a quarter of each EI decision's runs, and repulsion at 0.1; tag `s30sweeprp`). It ran on the proposed
+cell for a year, seeds 0 and 2, on this runner from 4f03218 under the portable pin. Each seed is paired with ORC's
+tier-2 row of the unchanged arm. The twin rows reproduce across machines exactly (section 4), so the pairs are exact.
+The conventional cell tests about 385 forests a year and never reaches either switch, so it can't show the fix.
+
+| Child 2's truth, proposed cell, year one | Seed 0: fix / unchanged | Seed 2: fix / unchanged |
+|---|---|---|
+| Recommended recipe, share of the tallest | **63.5 % / 55.1 %** | **74.6 % / 67.3 %** |
+| Best recipe tested | 65.6 % / 53.7 % | 76.9 % / 67.2 % |
+| Within 5 % | no / no | no / no |
+| Model RMSE, ln height | 0.99 / 0.52 | 0.72 / 0.53 |
+| 90 % interval coverage | 0.64 / 0.80 | 0.59 / 0.70 |
+| Forests tested in the year | 3,109 / 3,516 | 3,531 / 3,994 |
+
+The fix does not break child 2's truth: it recommends 8.4 and 7.3 points higher. As on the stand-ins, its model is
+worse, here in RMSE and in coverage. It also tests 12 % fewer forests in the year. On the stand-ins the earlier
+switch alone cuts year-one runs by 13 %, because EI favors the longest growth time; repulsion alone doesn't change
+the run count. Two seeds can show a break, not a small effect; the ORC plan has all 16
+([`child2.json`](child2.json), rows in [`rows/twin/`](rows/twin/)).
+
 
 ## 6. Card `twin_2` of the v4 and v5 videos
 
-TBD_CARD
+No rule here beats one factor at a time, so this study changes nothing on the card. The changes that
+[`../out_engine_fix/videos.md`](../out_engine_fix/videos.md) lists from PR 111's ORC rows still stand: title "the cell
+6" becomes "the cell none", the bar "the cell" goes from 88 % to 87 %, and lines 1 and 2 go from 96 % and 157 % to
+86 % and 287 %.
+
+If the cell adopted the three fixes, which beat the unchanged cell by 5.4 points at year one, its numbers on the card
+would come from the ORC plan's five- and ten-year rows. They can't be filled from year one:
+
+| Where on card `twin_2` | Old (published, old list) | With each pick optimized (ORC, PR 111) | With the three fixes |
+|---|---|---|---|
+| Title: "the cell 6" (seeds within 5 % in ten years) | 6 of 16 | 0 of 16 | needs the ORC rows; at year one 1 of 16 (unchanged 0, old list 0, one factor at a time 2) |
+| Bar "the cell" (best recipe after five years) | 88 % | 87 % | needs the ORC rows; at year one 86.9 %, 16 seeds (unchanged 82.5 %, old list 86.2 %, one factor at a time 86.1 %) |
+| Lines 1 and 2: "another rule reaches 96 % in a year, off by 157 %" | 96 %, 157 % | 86 %, 287 % | not affected: log EI from day 0 on child 5's grid (`c70`), not rerun here |
+| Spoken: "The gap is how the cell picks recipes, so that's what we'd tune next." | | | holds: tuning the picking closed the cell's deficit, not the gap to the furnace with a bubbler (96 % at year five) |
+
 
 ## 7. Left for ORC (not submitted)
 
-TBD_ORC
+[`../../orc/STALL_PLAN.md`](../../orc/STALL_PLAN.md) has the plan, cut at 9e1d271: 207 m12 core-hours, not
+submitted. It is kept apart from `FIX_PLAN.md` and its worktrees; its rows come back to `rows_orc/` here.
+
+- **Stand-in, 16 seeds, ten years, from day 0 with the fix on.** The combination (`s30_sweep_rp`), the earlier switch,
+  repulsion, and the top-weighted inducing points; the unchanged cell on the new code, as a check (it must equal ORC's
+  `auto` rows bit for bit); and one factor at a time to ten years (ORC ran it to five). This answers the request's
+  headline, within 5 % by year 5 and year 10, ORC rows against ORC rows.
+- **Stand-in, 16 seeds, a year.** Every other screened fix (`nei`, `tr`, `sweep`, `sweep_m`, `s30_sweep`,
+  `s30_sweep_rl`, `s30_sweep_m_fit`, `s30_sweep_rp_rlk`), so that every arm has 16 paired seeds.
+- **Twin.** The four tier-2 rows that failed at the Cholesky, and the combination on child 2's truth
+  (`proposed+sparse_hybrid~s30sweeprp`), 16 seeds, a year, beside tier 2's rows of the unchanged arm.
+
 
 ## How the rows were made, and what to watch for
 
@@ -160,7 +275,23 @@ TBD_ORC
   log); every later run names its folder after the fix.
 - **Year one only.** Every runner row stops at year one (one row takes 10 to 35 minutes on this runner under the
   study's load). The request's headline is within 5 % by year 5 and year 10; those need the ORC plan.
-- **Full decision logs** of every fix row are in the pre-release TBD_RELEASE, not in git.
+- **Commands.** Rows: `CAMPAIGN_DECISION_LOG=<folder> python twin/report/stall/run_fix.py --variants <fixes> --seeds
+  <seeds> --years 1 --declog <the year-one decision logs of engine-search-decision-logs-2026-12-25> --out <rows>
+  --workers 4` (`run_fix.py` sets one thread a worker), copied into [`rows/`](rows/). Tables: `python
+  twin/report/stall/summarize.py --rows rows/screen --seeds 0-3 --days 182.625,365.25 --orc --vs orc_ofat --order
+  <arms> --out screen.json`; the same with `--rows rows/confirm --seeds 4-15 --base orc_auto` (`confirm.json`) and
+  with both folders, `--seeds 0-15 --days 365.25` (`all16.json`). Figures: `python twin/report/stall/figures.py
+  --rows rows/confirm --seeds 4-15 --show orc_random,orc_auto,orc_list,orc_ofat,s30_sweep_rp --labels <the names on
+  the plot> --title <its title> --out fig`. Batch distinctness: `python twin/report/stall/batch_distinct.py <the
+  decision-log folders of repel and s30_sweep_rp, 16 seeds each> --out fix_batch_distinct.json`.
+- **Three repulsion runs were started twice.** Seeds 12 to 14 of `repel` ran in two pools at once for a while; the
+  second pool's partial logs were deleted, and each row comes from one complete run.
+- **Full decision logs** of every stand-in fix row are in the pre-release [`stall-decision-logs-2026-12-31`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/tag/stall-decision-logs-2026-12-31)
+  (`LOGS_MANIFEST.csv` lists every file with its sha256), not in git, with the rows. Runs that were stopped before
+  a year (`s30_repel` seeds 0 and 1, `s30_sweep_rl` seeds 2 and 3, the duplicate `repel` runs) gave no row and
+  their partial logs were dropped. The twin reruns on this runner (child 2 and the Cholesky rows) kept their rows
+  ([`rows/twin/`](rows/twin/)), console logs and Cholesky fixtures (in the same release) but no decision logs; the
+  ORC plan's twin jobs record them.
 
 ## Files
 

@@ -139,6 +139,15 @@ for the furnace with a bubbler, none for random search](out_engine_fix/orc/fig/w
 furnaces](out_engine_fix/orc/fig/best_recipe_decade.png)
 <!-- engine-fix:end -->
 
+**Why the optimized picks stall, and fixes (2026-12-31).** With each pick optimized, every log-EI batch was one
+recipe repeated: the sparse GP's leftover variance doesn't shrink after a pick, so the greedy batch picked the same
+point again. The stand-in's peak is also narrow in preheat, and the sparse GP reads it low. The best fix is an
+earlier switch to EI, a one-factor sweep around the leader beside EI, and repulsion within each batch. On 12 held-out
+seeds at year one it recommends 87.1 %, +5.4 points over the unchanged cell, which ties the old list (86.7 %) and one
+factor at a time (86.3 %). It does not beat them. Its search tests a recipe within 5 % on 7 of 12 seeds, but the
+recommendation stays on the plateau. Years 5 and 10 are in an ORC plan, not submitted. The report:
+[`out_stall/README.md`](out_stall/README.md).
+
 ## What is compared
 
 - The autonomous lab is the proposed cell. It is ready on a day drawn from 60 to 100, then runs day and night at the

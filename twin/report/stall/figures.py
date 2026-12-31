@@ -109,7 +109,7 @@ def fig_best(arms: dict, show: list, labels: dict, title: str, out: Path, end_da
                 ends.append((100 * bt[-1], "its best recipe tested (judged by the truth)", col))
     for yv, (_, lab, col) in zip(spread([e[0] for e in ends]), ends):
         ax.text(days[-1] + 4, yv, lab, color=col, va="center", fontsize=11)
-    ax.axhline(95, color=GRAY, lw=0.8, ls=":")
+    ax.hlines(95, days[0], days[-1], color=GRAY, lw=0.8, ls=":")   # stops where the end labels start
     ax.text(days[0], 95.5, "within 5 % of the tallest", color=GRAY, fontsize=11, va="bottom")
     ax.set_xlim(days[0], days[-1] + 150)
     ax.set_ylim(30, 100)
