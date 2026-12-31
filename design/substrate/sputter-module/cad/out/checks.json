@@ -2,27 +2,27 @@
  {
   "check": "interference, depositing at 200 mm, shutter open",
   "ok": true,
-  "detail": "72 touching pairs checked; no overlap"
+  "detail": "43 parts, all valid solids; 69 touching pairs checked; no overlap"
  },
  {
   "check": "interference, depositing, shutter closed",
   "ok": true,
-  "detail": "72 touching pairs checked; no overlap"
+  "detail": "43 parts, all valid solids; 69 touching pairs checked; no overlap"
  },
  {
   "check": "interference, loading (lid open, gate shut)",
   "ok": true,
-  "detail": "66 touching pairs checked; no overlap"
+  "detail": "43 parts, all valid solids; 64 touching pairs checked; no overlap"
  },
  {
   "check": "interference, gun at 150 mm",
   "ok": true,
-  "detail": "71 touching pairs checked; no overlap"
+  "detail": "43 parts, all valid solids; 68 touching pairs checked; no overlap"
  },
  {
   "check": "interference, gun at 250 mm",
   "ok": true,
-  "detail": "71 touching pairs checked; no overlap"
+  "detail": "43 parts, all valid solids; 68 touching pairs checked; no overlap"
  },
  {
   "check": "gun fits the 6 in. nipple and the reducer (pins at 3.53 in.)",

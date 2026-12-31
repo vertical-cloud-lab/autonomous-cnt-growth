@@ -1,14 +1,14 @@
 # Sputter module: model checks
 
-Built from commit `01c409e` by `design/substrate/sputter-module/cad/model.py`. Agent-proposed layout; catalog parts drawn from their makers' drawings and pages (sources below), made parts as drawn. **Render** and calculation, nothing built.
+Built from commit `3dff035` by `design/substrate/sputter-module/cad/model.py`. Agent-proposed layout; catalog parts drawn from their makers' drawings and pages (sources below), made parts as drawn. **Render** and calculation, nothing built.
 
 | Check | Result | Detail |
 |---|---|---|
-| interference, depositing at 200 mm, shutter open | pass | 72 touching pairs checked; no overlap |
-| interference, depositing, shutter closed | pass | 72 touching pairs checked; no overlap |
-| interference, loading (lid open, gate shut) | pass | 66 touching pairs checked; no overlap |
-| interference, gun at 150 mm | pass | 71 touching pairs checked; no overlap |
-| interference, gun at 250 mm | pass | 71 touching pairs checked; no overlap |
+| interference, depositing at 200 mm, shutter open | pass | 43 parts, all valid solids; 69 touching pairs checked; no overlap |
+| interference, depositing, shutter closed | pass | 43 parts, all valid solids; 69 touching pairs checked; no overlap |
+| interference, loading (lid open, gate shut) | pass | 43 parts, all valid solids; 64 touching pairs checked; no overlap |
+| interference, gun at 150 mm | pass | 43 parts, all valid solids; 68 touching pairs checked; no overlap |
+| interference, gun at 250 mm | pass | 43 parts, all valid solids; 68 touching pairs checked; no overlap |
 | gun fits the 6 in. nipple and the reducer (pins at 3.53 in.) | pass | radial gap 3.86 mm in the nipple, 5.97 mm in the reducer's bore (bores measured on Lesker's VacuCAD files in the private cache: FN-0600 97.38 mm over 269.75 mm (sha256 7c4003869538), RF1000X600 101.6 mm (sha256 aaa2d1cba03c)); CAD distance at 200 mm 3.86 mm; limit 2.0 mm |
 | gun settings 150, 200 and 250 mm: chimney, head and stem fit | pass | 150 mm: chimney 6.5 above the shutter, head 207.0 below the nipple top, stem block 66.3 above the coupler; 200 mm: chimney 56.5 above the shutter, head 157.0 below the nipple top, stem block 116.3 above the coupler; 250 mm: chimney 106.5 above the shutter, head 107.0 below the nipple top, stem block 166.3 above the coupler |
 | target change: gun and mount lift straight out of the nipple | pass | lift 293 mm in 9 steps, closest 3.86 mm to the nipple or reducer (chimney included; limit 1 mm while guided by hand); top of the gun 2.08 m above the floor (ceiling 2.44 m, 150 mm kept for hands); lifting the nipple with it instead: 1.81 m; running at 250 mm: 1.83 m |
@@ -70,6 +70,7 @@ Built from commit `01c409e` by `design/substrate/sputter-module/cad/model.py`. A
 | shutter_stroke | 80.0 | pneumatic linear drive along -x from the -x flange (agent-proposed; replaces the rotary drive SB23, whose swing hits the chimney or the sled) |
 | qcm_c | (-35.0, 38.0, 20.0) | head center x, y and height above the coupon (agent-proposed) |
 | qcm_box | (27.0, 61.5, 17.5) | sensor head, x by y by z (e-beam model's source note) |
+| qcm_tube_r | 4.8 | water and signal tube radius, 3/8 in. (ESTIMATE; INFICON's bent feedthrough tubes) |
 | carrier | (44.0, 32.0, 1.6) | growth carrier, fused quartz (DEC-201); turned 90 deg: 44 along y, 32 along x |
 | pocket | (15.6, 0.3) | pocket side and depth (DEC-201) |
 | rib_w | 1.0 | PR 114: a 1 mm rib down the pocket holds each piece to about 0.3 mm (DEC-208) |
