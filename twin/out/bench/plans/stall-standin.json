@@ -1,19 +1,19 @@
 {
  "name": "stall-standin",
- "made_utc": "2026-12-31T03:20:21Z",
- "code_tree": "2d5aa62b8a78e94c",
- "commit": "9e1d271e783b34fbac70361108f169bd74087fcc",
+ "made_utc": "2026-12-31T19:28:15Z",
+ "code_tree": "d1744d5b9c1531a4",
+ "commit": "e8035af22cf06015e317328175d1934689874af1",
  "script": "twin/orc/stall_standin.sbatch",
  "rows_out": "twin/report/out_stall/rows_orc",
  "est": {
-  "m12_hours": 189.9,
+  "m12_hours": 97.9,
   "orc_factor": 1.73,
   "longest_row_m12_h": 2.11
  },
  "tasks": [
   {
    "task": 0,
-   "variant": "s30_sweep_rp",
+   "variant": "rp_c8_top2",
    "seed": 0,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -21,7 +21,7 @@
   },
   {
    "task": 1,
-   "variant": "s30_sweep_rp",
+   "variant": "rp_c8_top2",
    "seed": 1,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -29,7 +29,7 @@
   },
   {
    "task": 2,
-   "variant": "s30_sweep_rp",
+   "variant": "rp_c8_top2",
    "seed": 2,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -37,7 +37,7 @@
   },
   {
    "task": 3,
-   "variant": "s30_sweep_rp",
+   "variant": "rp_c8_top2",
    "seed": 3,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -45,7 +45,7 @@
   },
   {
    "task": 4,
-   "variant": "s30_sweep_rp",
+   "variant": "rp_c8_top2",
    "seed": 4,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -53,7 +53,7 @@
   },
   {
    "task": 5,
-   "variant": "s30_sweep_rp",
+   "variant": "rp_c8_top2",
    "seed": 5,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -61,7 +61,7 @@
   },
   {
    "task": 6,
-   "variant": "s30_sweep_rp",
+   "variant": "rp_c8_top2",
    "seed": 6,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -69,7 +69,7 @@
   },
   {
    "task": 7,
-   "variant": "s30_sweep_rp",
+   "variant": "rp_c8_top2",
    "seed": 7,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -77,7 +77,7 @@
   },
   {
    "task": 8,
-   "variant": "s30_sweep_rp",
+   "variant": "rp_c8_top2",
    "seed": 8,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -85,7 +85,7 @@
   },
   {
    "task": 9,
-   "variant": "s30_sweep_rp",
+   "variant": "rp_c8_top2",
    "seed": 9,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -93,7 +93,7 @@
   },
   {
    "task": 10,
-   "variant": "s30_sweep_rp",
+   "variant": "rp_c8_top2",
    "seed": 10,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -101,7 +101,7 @@
   },
   {
    "task": 11,
-   "variant": "s30_sweep_rp",
+   "variant": "rp_c8_top2",
    "seed": 11,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -109,7 +109,7 @@
   },
   {
    "task": 12,
-   "variant": "s30_sweep_rp",
+   "variant": "rp_c8_top2",
    "seed": 12,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -117,7 +117,7 @@
   },
   {
    "task": 13,
-   "variant": "s30_sweep_rp",
+   "variant": "rp_c8_top2",
    "seed": 13,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -125,7 +125,7 @@
   },
   {
    "task": 14,
-   "variant": "s30_sweep_rp",
+   "variant": "rp_c8_top2",
    "seed": 14,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -133,7 +133,7 @@
   },
   {
    "task": 15,
-   "variant": "s30_sweep_rp",
+   "variant": "rp_c8_top2",
    "seed": 15,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -141,7 +141,7 @@
   },
   {
    "task": 16,
-   "variant": "switch30",
+   "variant": "s30_sweep_rp",
    "seed": 0,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -149,7 +149,7 @@
   },
   {
    "task": 17,
-   "variant": "switch30",
+   "variant": "s30_sweep_rp",
    "seed": 1,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -157,7 +157,7 @@
   },
   {
    "task": 18,
-   "variant": "switch30",
+   "variant": "s30_sweep_rp",
    "seed": 2,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -165,7 +165,7 @@
   },
   {
    "task": 19,
-   "variant": "switch30",
+   "variant": "s30_sweep_rp",
    "seed": 3,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -173,7 +173,7 @@
   },
   {
    "task": 20,
-   "variant": "switch30",
+   "variant": "s30_sweep_rp",
    "seed": 4,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -181,7 +181,7 @@
   },
   {
    "task": 21,
-   "variant": "switch30",
+   "variant": "s30_sweep_rp",
    "seed": 5,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -189,7 +189,7 @@
   },
   {
    "task": 22,
-   "variant": "switch30",
+   "variant": "s30_sweep_rp",
    "seed": 6,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -197,7 +197,7 @@
   },
   {
    "task": 23,
-   "variant": "switch30",
+   "variant": "s30_sweep_rp",
    "seed": 7,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -205,7 +205,7 @@
   },
   {
    "task": 24,
-   "variant": "switch30",
+   "variant": "s30_sweep_rp",
    "seed": 8,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -213,7 +213,7 @@
   },
   {
    "task": 25,
-   "variant": "switch30",
+   "variant": "s30_sweep_rp",
    "seed": 9,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -221,7 +221,7 @@
   },
   {
    "task": 26,
-   "variant": "switch30",
+   "variant": "s30_sweep_rp",
    "seed": 10,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -229,7 +229,7 @@
   },
   {
    "task": 27,
-   "variant": "switch30",
+   "variant": "s30_sweep_rp",
    "seed": 11,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -237,7 +237,7 @@
   },
   {
    "task": 28,
-   "variant": "switch30",
+   "variant": "s30_sweep_rp",
    "seed": 12,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -245,7 +245,7 @@
   },
   {
    "task": 29,
-   "variant": "switch30",
+   "variant": "s30_sweep_rp",
    "seed": 13,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -253,7 +253,7 @@
   },
   {
    "task": 30,
-   "variant": "switch30",
+   "variant": "s30_sweep_rp",
    "seed": 14,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -261,7 +261,7 @@
   },
   {
    "task": 31,
-   "variant": "switch30",
+   "variant": "s30_sweep_rp",
    "seed": 15,
    "years": 10.0,
    "est_m12_h": 2.11,
@@ -269,1539 +269,515 @@
   },
   {
    "task": 32,
-   "variant": "repel",
+   "variant": "default",
    "seed": 0,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 1.41,
+   "basis": "ORC's auto rows"
   },
   {
    "task": 33,
-   "variant": "repel",
+   "variant": "default",
    "seed": 1,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 1.41,
+   "basis": "ORC's auto rows"
   },
   {
    "task": 34,
-   "variant": "repel",
+   "variant": "default",
    "seed": 2,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 1.41,
+   "basis": "ORC's auto rows"
   },
   {
    "task": 35,
-   "variant": "repel",
+   "variant": "default",
    "seed": 3,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 1.41,
+   "basis": "ORC's auto rows"
   },
   {
    "task": 36,
-   "variant": "repel",
+   "variant": "default",
    "seed": 4,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 1.41,
+   "basis": "ORC's auto rows"
   },
   {
    "task": 37,
-   "variant": "repel",
+   "variant": "default",
    "seed": 5,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 1.41,
+   "basis": "ORC's auto rows"
   },
   {
    "task": 38,
-   "variant": "repel",
+   "variant": "default",
    "seed": 6,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 1.41,
+   "basis": "ORC's auto rows"
   },
   {
    "task": 39,
-   "variant": "repel",
+   "variant": "default",
    "seed": 7,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 1.41,
+   "basis": "ORC's auto rows"
   },
   {
    "task": 40,
-   "variant": "repel",
+   "variant": "default",
    "seed": 8,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 1.41,
+   "basis": "ORC's auto rows"
   },
   {
    "task": 41,
-   "variant": "repel",
+   "variant": "default",
    "seed": 9,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 1.41,
+   "basis": "ORC's auto rows"
   },
   {
    "task": 42,
-   "variant": "repel",
+   "variant": "default",
    "seed": 10,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 1.41,
+   "basis": "ORC's auto rows"
   },
   {
    "task": 43,
-   "variant": "repel",
+   "variant": "default",
    "seed": 11,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 1.41,
+   "basis": "ORC's auto rows"
   },
   {
    "task": 44,
-   "variant": "repel",
+   "variant": "default",
    "seed": 12,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 1.41,
+   "basis": "ORC's auto rows"
   },
   {
    "task": 45,
-   "variant": "repel",
+   "variant": "default",
    "seed": 13,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 1.41,
+   "basis": "ORC's auto rows"
   },
   {
    "task": 46,
-   "variant": "repel",
+   "variant": "default",
    "seed": 14,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 1.41,
+   "basis": "ORC's auto rows"
   },
   {
    "task": 47,
-   "variant": "repel",
+   "variant": "default",
    "seed": 15,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 1.41,
+   "basis": "ORC's auto rows"
   },
   {
    "task": 48,
-   "variant": "ind_top",
+   "variant": "ofat",
    "seed": 0,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 0.13,
+   "basis": "ORC's auto_ofat rows scaled to 10 years"
   },
   {
    "task": 49,
-   "variant": "ind_top",
+   "variant": "ofat",
    "seed": 1,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 0.13,
+   "basis": "ORC's auto_ofat rows scaled to 10 years"
   },
   {
    "task": 50,
-   "variant": "ind_top",
+   "variant": "ofat",
    "seed": 2,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 0.13,
+   "basis": "ORC's auto_ofat rows scaled to 10 years"
   },
   {
    "task": 51,
-   "variant": "ind_top",
+   "variant": "ofat",
    "seed": 3,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 0.13,
+   "basis": "ORC's auto_ofat rows scaled to 10 years"
   },
   {
    "task": 52,
-   "variant": "ind_top",
+   "variant": "ofat",
    "seed": 4,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 0.13,
+   "basis": "ORC's auto_ofat rows scaled to 10 years"
   },
   {
    "task": 53,
-   "variant": "ind_top",
+   "variant": "ofat",
    "seed": 5,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 0.13,
+   "basis": "ORC's auto_ofat rows scaled to 10 years"
   },
   {
    "task": 54,
-   "variant": "ind_top",
+   "variant": "ofat",
    "seed": 6,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 0.13,
+   "basis": "ORC's auto_ofat rows scaled to 10 years"
   },
   {
    "task": 55,
-   "variant": "ind_top",
+   "variant": "ofat",
    "seed": 7,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 0.13,
+   "basis": "ORC's auto_ofat rows scaled to 10 years"
   },
   {
    "task": 56,
-   "variant": "ind_top",
+   "variant": "ofat",
    "seed": 8,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 0.13,
+   "basis": "ORC's auto_ofat rows scaled to 10 years"
   },
   {
    "task": 57,
-   "variant": "ind_top",
+   "variant": "ofat",
    "seed": 9,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 0.13,
+   "basis": "ORC's auto_ofat rows scaled to 10 years"
   },
   {
    "task": 58,
-   "variant": "ind_top",
+   "variant": "ofat",
    "seed": 10,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 0.13,
+   "basis": "ORC's auto_ofat rows scaled to 10 years"
   },
   {
    "task": 59,
-   "variant": "ind_top",
+   "variant": "ofat",
    "seed": 11,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 0.13,
+   "basis": "ORC's auto_ofat rows scaled to 10 years"
   },
   {
    "task": 60,
-   "variant": "ind_top",
+   "variant": "ofat",
    "seed": 12,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 0.13,
+   "basis": "ORC's auto_ofat rows scaled to 10 years"
   },
   {
    "task": 61,
-   "variant": "ind_top",
+   "variant": "ofat",
    "seed": 13,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 0.13,
+   "basis": "ORC's auto_ofat rows scaled to 10 years"
   },
   {
    "task": 62,
-   "variant": "ind_top",
+   "variant": "ofat",
    "seed": 14,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 0.13,
+   "basis": "ORC's auto_ofat rows scaled to 10 years"
   },
   {
    "task": 63,
-   "variant": "ind_top",
+   "variant": "ofat",
    "seed": 15,
    "years": 10.0,
-   "est_m12_h": 2.11,
-   "basis": "ORC's auto rows (1.41 h at 10 years) x 1.50 (runner ratio of this fix over the unchanged arm)"
+   "est_m12_h": 0.13,
+   "basis": "ORC's auto_ofat rows scaled to 10 years"
   },
   {
    "task": 64,
-   "variant": "default",
+   "variant": "ofat_c8_top2",
    "seed": 0,
    "years": 10.0,
-   "est_m12_h": 1.41,
-   "basis": "ORC's auto rows"
+   "est_m12_h": 0.27,
+   "basis": "ORC's auto_ofat rows scaled to 10 years x 2.00 (runner ratio with the rule over without)"
   },
   {
    "task": 65,
-   "variant": "default",
+   "variant": "ofat_c8_top2",
    "seed": 1,
    "years": 10.0,
-   "est_m12_h": 1.41,
-   "basis": "ORC's auto rows"
+   "est_m12_h": 0.27,
+   "basis": "ORC's auto_ofat rows scaled to 10 years x 2.00 (runner ratio with the rule over without)"
   },
   {
    "task": 66,
-   "variant": "default",
+   "variant": "ofat_c8_top2",
    "seed": 2,
    "years": 10.0,
-   "est_m12_h": 1.41,
-   "basis": "ORC's auto rows"
+   "est_m12_h": 0.27,
+   "basis": "ORC's auto_ofat rows scaled to 10 years x 2.00 (runner ratio with the rule over without)"
   },
   {
    "task": 67,
-   "variant": "default",
+   "variant": "ofat_c8_top2",
    "seed": 3,
    "years": 10.0,
-   "est_m12_h": 1.41,
-   "basis": "ORC's auto rows"
+   "est_m12_h": 0.27,
+   "basis": "ORC's auto_ofat rows scaled to 10 years x 2.00 (runner ratio with the rule over without)"
   },
   {
    "task": 68,
-   "variant": "default",
+   "variant": "ofat_c8_top2",
    "seed": 4,
    "years": 10.0,
-   "est_m12_h": 1.41,
-   "basis": "ORC's auto rows"
+   "est_m12_h": 0.27,
+   "basis": "ORC's auto_ofat rows scaled to 10 years x 2.00 (runner ratio with the rule over without)"
   },
   {
    "task": 69,
-   "variant": "default",
+   "variant": "ofat_c8_top2",
    "seed": 5,
    "years": 10.0,
-   "est_m12_h": 1.41,
-   "basis": "ORC's auto rows"
+   "est_m12_h": 0.27,
+   "basis": "ORC's auto_ofat rows scaled to 10 years x 2.00 (runner ratio with the rule over without)"
   },
   {
    "task": 70,
-   "variant": "default",
+   "variant": "ofat_c8_top2",
    "seed": 6,
    "years": 10.0,
-   "est_m12_h": 1.41,
-   "basis": "ORC's auto rows"
+   "est_m12_h": 0.27,
+   "basis": "ORC's auto_ofat rows scaled to 10 years x 2.00 (runner ratio with the rule over without)"
   },
   {
    "task": 71,
-   "variant": "default",
+   "variant": "ofat_c8_top2",
    "seed": 7,
    "years": 10.0,
-   "est_m12_h": 1.41,
-   "basis": "ORC's auto rows"
+   "est_m12_h": 0.27,
+   "basis": "ORC's auto_ofat rows scaled to 10 years x 2.00 (runner ratio with the rule over without)"
   },
   {
    "task": 72,
-   "variant": "default",
+   "variant": "ofat_c8_top2",
    "seed": 8,
    "years": 10.0,
-   "est_m12_h": 1.41,
-   "basis": "ORC's auto rows"
+   "est_m12_h": 0.27,
+   "basis": "ORC's auto_ofat rows scaled to 10 years x 2.00 (runner ratio with the rule over without)"
   },
   {
    "task": 73,
-   "variant": "default",
+   "variant": "ofat_c8_top2",
    "seed": 9,
    "years": 10.0,
-   "est_m12_h": 1.41,
-   "basis": "ORC's auto rows"
+   "est_m12_h": 0.27,
+   "basis": "ORC's auto_ofat rows scaled to 10 years x 2.00 (runner ratio with the rule over without)"
   },
   {
    "task": 74,
-   "variant": "default",
+   "variant": "ofat_c8_top2",
    "seed": 10,
    "years": 10.0,
-   "est_m12_h": 1.41,
-   "basis": "ORC's auto rows"
+   "est_m12_h": 0.27,
+   "basis": "ORC's auto_ofat rows scaled to 10 years x 2.00 (runner ratio with the rule over without)"
   },
   {
    "task": 75,
-   "variant": "default",
+   "variant": "ofat_c8_top2",
    "seed": 11,
    "years": 10.0,
-   "est_m12_h": 1.41,
-   "basis": "ORC's auto rows"
+   "est_m12_h": 0.27,
+   "basis": "ORC's auto_ofat rows scaled to 10 years x 2.00 (runner ratio with the rule over without)"
   },
   {
    "task": 76,
-   "variant": "default",
+   "variant": "ofat_c8_top2",
    "seed": 12,
    "years": 10.0,
-   "est_m12_h": 1.41,
-   "basis": "ORC's auto rows"
+   "est_m12_h": 0.27,
+   "basis": "ORC's auto_ofat rows scaled to 10 years x 2.00 (runner ratio with the rule over without)"
   },
   {
    "task": 77,
-   "variant": "default",
+   "variant": "ofat_c8_top2",
    "seed": 13,
    "years": 10.0,
-   "est_m12_h": 1.41,
-   "basis": "ORC's auto rows"
+   "est_m12_h": 0.27,
+   "basis": "ORC's auto_ofat rows scaled to 10 years x 2.00 (runner ratio with the rule over without)"
   },
   {
    "task": 78,
-   "variant": "default",
+   "variant": "ofat_c8_top2",
    "seed": 14,
    "years": 10.0,
-   "est_m12_h": 1.41,
-   "basis": "ORC's auto rows"
+   "est_m12_h": 0.27,
+   "basis": "ORC's auto_ofat rows scaled to 10 years x 2.00 (runner ratio with the rule over without)"
   },
   {
    "task": 79,
-   "variant": "default",
+   "variant": "ofat_c8_top2",
    "seed": 15,
    "years": 10.0,
-   "est_m12_h": 1.41,
-   "basis": "ORC's auto rows"
+   "est_m12_h": 0.27,
+   "basis": "ORC's auto_ofat rows scaled to 10 years x 2.00 (runner ratio with the rule over without)"
   },
   {
    "task": 80,
-   "variant": "ofat",
+   "variant": "random_c8_top2",
    "seed": 0,
    "years": 10.0,
-   "est_m12_h": 0.13,
-   "basis": "ORC's auto_ofat rows scaled to 10 years"
+   "est_m12_h": 0.09,
+   "basis": "ORC's auto_random rows scaled to 10 years x 1.20 (runner ratio with the rule over without)"
   },
   {
    "task": 81,
-   "variant": "ofat",
+   "variant": "random_c8_top2",
    "seed": 1,
    "years": 10.0,
-   "est_m12_h": 0.13,
-   "basis": "ORC's auto_ofat rows scaled to 10 years"
+   "est_m12_h": 0.09,
+   "basis": "ORC's auto_random rows scaled to 10 years x 1.20 (runner ratio with the rule over without)"
   },
   {
    "task": 82,
-   "variant": "ofat",
+   "variant": "random_c8_top2",
    "seed": 2,
    "years": 10.0,
-   "est_m12_h": 0.13,
-   "basis": "ORC's auto_ofat rows scaled to 10 years"
+   "est_m12_h": 0.09,
+   "basis": "ORC's auto_random rows scaled to 10 years x 1.20 (runner ratio with the rule over without)"
   },
   {
    "task": 83,
-   "variant": "ofat",
+   "variant": "random_c8_top2",
    "seed": 3,
    "years": 10.0,
-   "est_m12_h": 0.13,
-   "basis": "ORC's auto_ofat rows scaled to 10 years"
+   "est_m12_h": 0.09,
+   "basis": "ORC's auto_random rows scaled to 10 years x 1.20 (runner ratio with the rule over without)"
   },
   {
    "task": 84,
-   "variant": "ofat",
+   "variant": "random_c8_top2",
    "seed": 4,
    "years": 10.0,
-   "est_m12_h": 0.13,
-   "basis": "ORC's auto_ofat rows scaled to 10 years"
+   "est_m12_h": 0.09,
+   "basis": "ORC's auto_random rows scaled to 10 years x 1.20 (runner ratio with the rule over without)"
   },
   {
    "task": 85,
-   "variant": "ofat",
+   "variant": "random_c8_top2",
    "seed": 5,
    "years": 10.0,
-   "est_m12_h": 0.13,
-   "basis": "ORC's auto_ofat rows scaled to 10 years"
+   "est_m12_h": 0.09,
+   "basis": "ORC's auto_random rows scaled to 10 years x 1.20 (runner ratio with the rule over without)"
   },
   {
    "task": 86,
-   "variant": "ofat",
+   "variant": "random_c8_top2",
    "seed": 6,
    "years": 10.0,
-   "est_m12_h": 0.13,
-   "basis": "ORC's auto_ofat rows scaled to 10 years"
+   "est_m12_h": 0.09,
+   "basis": "ORC's auto_random rows scaled to 10 years x 1.20 (runner ratio with the rule over without)"
   },
   {
    "task": 87,
-   "variant": "ofat",
+   "variant": "random_c8_top2",
    "seed": 7,
    "years": 10.0,
-   "est_m12_h": 0.13,
-   "basis": "ORC's auto_ofat rows scaled to 10 years"
+   "est_m12_h": 0.09,
+   "basis": "ORC's auto_random rows scaled to 10 years x 1.20 (runner ratio with the rule over without)"
   },
   {
    "task": 88,
-   "variant": "ofat",
+   "variant": "random_c8_top2",
    "seed": 8,
    "years": 10.0,
-   "est_m12_h": 0.13,
-   "basis": "ORC's auto_ofat rows scaled to 10 years"
+   "est_m12_h": 0.09,
+   "basis": "ORC's auto_random rows scaled to 10 years x 1.20 (runner ratio with the rule over without)"
   },
   {
    "task": 89,
-   "variant": "ofat",
+   "variant": "random_c8_top2",
    "seed": 9,
    "years": 10.0,
-   "est_m12_h": 0.13,
-   "basis": "ORC's auto_ofat rows scaled to 10 years"
+   "est_m12_h": 0.09,
+   "basis": "ORC's auto_random rows scaled to 10 years x 1.20 (runner ratio with the rule over without)"
   },
   {
    "task": 90,
-   "variant": "ofat",
+   "variant": "random_c8_top2",
    "seed": 10,
    "years": 10.0,
-   "est_m12_h": 0.13,
-   "basis": "ORC's auto_ofat rows scaled to 10 years"
+   "est_m12_h": 0.09,
+   "basis": "ORC's auto_random rows scaled to 10 years x 1.20 (runner ratio with the rule over without)"
   },
   {
    "task": 91,
-   "variant": "ofat",
+   "variant": "random_c8_top2",
    "seed": 11,
    "years": 10.0,
-   "est_m12_h": 0.13,
-   "basis": "ORC's auto_ofat rows scaled to 10 years"
+   "est_m12_h": 0.09,
+   "basis": "ORC's auto_random rows scaled to 10 years x 1.20 (runner ratio with the rule over without)"
   },
   {
    "task": 92,
-   "variant": "ofat",
+   "variant": "random_c8_top2",
    "seed": 12,
    "years": 10.0,
-   "est_m12_h": 0.13,
-   "basis": "ORC's auto_ofat rows scaled to 10 years"
+   "est_m12_h": 0.09,
+   "basis": "ORC's auto_random rows scaled to 10 years x 1.20 (runner ratio with the rule over without)"
   },
   {
    "task": 93,
-   "variant": "ofat",
+   "variant": "random_c8_top2",
    "seed": 13,
    "years": 10.0,
-   "est_m12_h": 0.13,
-   "basis": "ORC's auto_ofat rows scaled to 10 years"
+   "est_m12_h": 0.09,
+   "basis": "ORC's auto_random rows scaled to 10 years x 1.20 (runner ratio with the rule over without)"
   },
   {
    "task": 94,
-   "variant": "ofat",
+   "variant": "random_c8_top2",
    "seed": 14,
    "years": 10.0,
-   "est_m12_h": 0.13,
-   "basis": "ORC's auto_ofat rows scaled to 10 years"
+   "est_m12_h": 0.09,
+   "basis": "ORC's auto_random rows scaled to 10 years x 1.20 (runner ratio with the rule over without)"
   },
   {
    "task": 95,
-   "variant": "ofat",
+   "variant": "random_c8_top2",
    "seed": 15,
    "years": 10.0,
-   "est_m12_h": 0.13,
-   "basis": "ORC's auto_ofat rows scaled to 10 years"
-  },
-  {
-   "task": 96,
-   "variant": "nei",
-   "seed": 0,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 97,
-   "variant": "nei",
-   "seed": 1,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 98,
-   "variant": "nei",
-   "seed": 2,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 99,
-   "variant": "nei",
-   "seed": 3,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 100,
-   "variant": "nei",
-   "seed": 4,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 101,
-   "variant": "nei",
-   "seed": 5,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 102,
-   "variant": "nei",
-   "seed": 6,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 103,
-   "variant": "nei",
-   "seed": 7,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 104,
-   "variant": "nei",
-   "seed": 8,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 105,
-   "variant": "nei",
-   "seed": 9,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 106,
-   "variant": "nei",
-   "seed": 10,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 107,
-   "variant": "nei",
-   "seed": 11,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 108,
-   "variant": "nei",
-   "seed": 12,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 109,
-   "variant": "nei",
-   "seed": 13,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 110,
-   "variant": "nei",
-   "seed": 14,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 111,
-   "variant": "nei",
-   "seed": 15,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 112,
-   "variant": "tr",
-   "seed": 0,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 113,
-   "variant": "tr",
-   "seed": 1,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 114,
-   "variant": "tr",
-   "seed": 2,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 115,
-   "variant": "tr",
-   "seed": 3,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 116,
-   "variant": "tr",
-   "seed": 4,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 117,
-   "variant": "tr",
-   "seed": 5,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 118,
-   "variant": "tr",
-   "seed": 6,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 119,
-   "variant": "tr",
-   "seed": 7,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 120,
-   "variant": "tr",
-   "seed": 8,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 121,
-   "variant": "tr",
-   "seed": 9,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 122,
-   "variant": "tr",
-   "seed": 10,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 123,
-   "variant": "tr",
-   "seed": 11,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 124,
-   "variant": "tr",
-   "seed": 12,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 125,
-   "variant": "tr",
-   "seed": 13,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 126,
-   "variant": "tr",
-   "seed": 14,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 127,
-   "variant": "tr",
-   "seed": 15,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 128,
-   "variant": "sweep",
-   "seed": 0,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 129,
-   "variant": "sweep",
-   "seed": 1,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 130,
-   "variant": "sweep",
-   "seed": 2,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 131,
-   "variant": "sweep",
-   "seed": 3,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 132,
-   "variant": "sweep",
-   "seed": 4,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 133,
-   "variant": "sweep",
-   "seed": 5,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 134,
-   "variant": "sweep",
-   "seed": 6,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 135,
-   "variant": "sweep",
-   "seed": 7,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 136,
-   "variant": "sweep",
-   "seed": 8,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 137,
-   "variant": "sweep",
-   "seed": 9,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 138,
-   "variant": "sweep",
-   "seed": 10,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 139,
-   "variant": "sweep",
-   "seed": 11,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 140,
-   "variant": "sweep",
-   "seed": 12,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 141,
-   "variant": "sweep",
-   "seed": 13,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 142,
-   "variant": "sweep",
-   "seed": 14,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 143,
-   "variant": "sweep",
-   "seed": 15,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 144,
-   "variant": "sweep_m",
-   "seed": 0,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 145,
-   "variant": "sweep_m",
-   "seed": 1,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 146,
-   "variant": "sweep_m",
-   "seed": 2,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 147,
-   "variant": "sweep_m",
-   "seed": 3,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 148,
-   "variant": "sweep_m",
-   "seed": 4,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 149,
-   "variant": "sweep_m",
-   "seed": 5,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 150,
-   "variant": "sweep_m",
-   "seed": 6,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 151,
-   "variant": "sweep_m",
-   "seed": 7,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 152,
-   "variant": "sweep_m",
-   "seed": 8,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 153,
-   "variant": "sweep_m",
-   "seed": 9,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 154,
-   "variant": "sweep_m",
-   "seed": 10,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 155,
-   "variant": "sweep_m",
-   "seed": 11,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 156,
-   "variant": "sweep_m",
-   "seed": 12,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 157,
-   "variant": "sweep_m",
-   "seed": 13,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 158,
-   "variant": "sweep_m",
-   "seed": 14,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 159,
-   "variant": "sweep_m",
-   "seed": 15,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 160,
-   "variant": "s30_sweep",
-   "seed": 0,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 161,
-   "variant": "s30_sweep",
-   "seed": 1,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 162,
-   "variant": "s30_sweep",
-   "seed": 2,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 163,
-   "variant": "s30_sweep",
-   "seed": 3,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 164,
-   "variant": "s30_sweep",
-   "seed": 4,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 165,
-   "variant": "s30_sweep",
-   "seed": 5,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 166,
-   "variant": "s30_sweep",
-   "seed": 6,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 167,
-   "variant": "s30_sweep",
-   "seed": 7,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 168,
-   "variant": "s30_sweep",
-   "seed": 8,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 169,
-   "variant": "s30_sweep",
-   "seed": 9,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 170,
-   "variant": "s30_sweep",
-   "seed": 10,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 171,
-   "variant": "s30_sweep",
-   "seed": 11,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 172,
-   "variant": "s30_sweep",
-   "seed": 12,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 173,
-   "variant": "s30_sweep",
-   "seed": 13,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 174,
-   "variant": "s30_sweep",
-   "seed": 14,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 175,
-   "variant": "s30_sweep",
-   "seed": 15,
-   "years": 1.0,
-   "est_m12_h": 0.21,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 1.50"
-  },
-  {
-   "task": 176,
-   "variant": "s30_sweep_rl",
-   "seed": 0,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 177,
-   "variant": "s30_sweep_rl",
-   "seed": 1,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 178,
-   "variant": "s30_sweep_rl",
-   "seed": 2,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 179,
-   "variant": "s30_sweep_rl",
-   "seed": 3,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 180,
-   "variant": "s30_sweep_rl",
-   "seed": 4,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 181,
-   "variant": "s30_sweep_rl",
-   "seed": 5,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 182,
-   "variant": "s30_sweep_rl",
-   "seed": 6,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 183,
-   "variant": "s30_sweep_rl",
-   "seed": 7,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 184,
-   "variant": "s30_sweep_rl",
-   "seed": 8,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 185,
-   "variant": "s30_sweep_rl",
-   "seed": 9,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 186,
-   "variant": "s30_sweep_rl",
-   "seed": 10,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 187,
-   "variant": "s30_sweep_rl",
-   "seed": 11,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 188,
-   "variant": "s30_sweep_rl",
-   "seed": 12,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 189,
-   "variant": "s30_sweep_rl",
-   "seed": 13,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 190,
-   "variant": "s30_sweep_rl",
-   "seed": 14,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 191,
-   "variant": "s30_sweep_rl",
-   "seed": 15,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 192,
-   "variant": "s30_sweep_m_fit",
-   "seed": 0,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 193,
-   "variant": "s30_sweep_m_fit",
-   "seed": 1,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 194,
-   "variant": "s30_sweep_m_fit",
-   "seed": 2,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 195,
-   "variant": "s30_sweep_m_fit",
-   "seed": 3,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 196,
-   "variant": "s30_sweep_m_fit",
-   "seed": 4,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 197,
-   "variant": "s30_sweep_m_fit",
-   "seed": 5,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 198,
-   "variant": "s30_sweep_m_fit",
-   "seed": 6,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 199,
-   "variant": "s30_sweep_m_fit",
-   "seed": 7,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 200,
-   "variant": "s30_sweep_m_fit",
-   "seed": 8,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 201,
-   "variant": "s30_sweep_m_fit",
-   "seed": 9,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 202,
-   "variant": "s30_sweep_m_fit",
-   "seed": 10,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 203,
-   "variant": "s30_sweep_m_fit",
-   "seed": 11,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 204,
-   "variant": "s30_sweep_m_fit",
-   "seed": 12,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 205,
-   "variant": "s30_sweep_m_fit",
-   "seed": 13,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 206,
-   "variant": "s30_sweep_m_fit",
-   "seed": 14,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 207,
-   "variant": "s30_sweep_m_fit",
-   "seed": 15,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 208,
-   "variant": "s30_sweep_rp_rlk",
-   "seed": 0,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 209,
-   "variant": "s30_sweep_rp_rlk",
-   "seed": 1,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 210,
-   "variant": "s30_sweep_rp_rlk",
-   "seed": 2,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 211,
-   "variant": "s30_sweep_rp_rlk",
-   "seed": 3,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 212,
-   "variant": "s30_sweep_rp_rlk",
-   "seed": 4,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 213,
-   "variant": "s30_sweep_rp_rlk",
-   "seed": 5,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 214,
-   "variant": "s30_sweep_rp_rlk",
-   "seed": 6,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 215,
-   "variant": "s30_sweep_rp_rlk",
-   "seed": 7,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 216,
-   "variant": "s30_sweep_rp_rlk",
-   "seed": 8,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 217,
-   "variant": "s30_sweep_rp_rlk",
-   "seed": 9,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 218,
-   "variant": "s30_sweep_rp_rlk",
-   "seed": 10,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 219,
-   "variant": "s30_sweep_rp_rlk",
-   "seed": 11,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 220,
-   "variant": "s30_sweep_rp_rlk",
-   "seed": 12,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 221,
-   "variant": "s30_sweep_rp_rlk",
-   "seed": 13,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 222,
-   "variant": "s30_sweep_rp_rlk",
-   "seed": 14,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
-  },
-  {
-   "task": 223,
-   "variant": "s30_sweep_rp_rlk",
-   "seed": 15,
-   "years": 1.0,
-   "est_m12_h": 0.28,
-   "basis": "ORC's auto rows (0.14 h at 1 year) x 2.00"
+   "est_m12_h": 0.09,
+   "basis": "ORC's auto_random rows scaled to 10 years x 1.20 (runner ratio with the rule over without)"
   }
  ]
 }

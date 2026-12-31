@@ -4,16 +4,16 @@
   "fix_child6",
   "stall_twin"
  ],
- "n_runs": 20,
+ "n_runs": 36,
  "chain": false,
  "workers": 1,
  "job_time": "1-00:00:00",
  "mem": "8G",
- "code_tree": "2d5aa62b8a78e94c",
- "commit": "9e1d271e783b34fbac70361108f169bd74087fcc",
- "made_utc": "2026-12-31T03:20:21Z",
+ "code_tree": "d1744d5b9c1531a4",
+ "commit": "e8035af22cf06015e317328175d1934689874af1",
+ "made_utc": "2026-12-31T19:28:15Z",
  "est": {
-  "core_h": 17.4,
+  "core_h": 32.8,
   "orc_factor": 1.73
  },
  "jobs": [
@@ -59,7 +59,7 @@
    "est_wall_h": 0.96,
    "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
    "runs": [
-    "twin_proposed+sparse_hybrid~s30sweeprp_s0_1y"
+    "twin_proposed+sparse_hybrid~s30sweeprpc8_s0_1y"
    ]
   },
   {
@@ -68,7 +68,7 @@
    "est_wall_h": 0.96,
    "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
    "runs": [
-    "twin_proposed+sparse_hybrid~s30sweeprp_s1_1y"
+    "twin_proposed+sparse_hybrid~s30sweeprpc8_s1_1y"
    ]
   },
   {
@@ -77,7 +77,7 @@
    "est_wall_h": 0.96,
    "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
    "runs": [
-    "twin_proposed+sparse_hybrid~s30sweeprp_s2_1y"
+    "twin_proposed+sparse_hybrid~s30sweeprpc8_s2_1y"
    ]
   },
   {
@@ -86,7 +86,7 @@
    "est_wall_h": 0.96,
    "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
    "runs": [
-    "twin_proposed+sparse_hybrid~s30sweeprp_s3_1y"
+    "twin_proposed+sparse_hybrid~s30sweeprpc8_s3_1y"
    ]
   },
   {
@@ -95,7 +95,7 @@
    "est_wall_h": 0.96,
    "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
    "runs": [
-    "twin_proposed+sparse_hybrid~s30sweeprp_s4_1y"
+    "twin_proposed+sparse_hybrid~s30sweeprpc8_s4_1y"
    ]
   },
   {
@@ -104,7 +104,7 @@
    "est_wall_h": 0.96,
    "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
    "runs": [
-    "twin_proposed+sparse_hybrid~s30sweeprp_s5_1y"
+    "twin_proposed+sparse_hybrid~s30sweeprpc8_s5_1y"
    ]
   },
   {
@@ -113,7 +113,7 @@
    "est_wall_h": 0.96,
    "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
    "runs": [
-    "twin_proposed+sparse_hybrid~s30sweeprp_s6_1y"
+    "twin_proposed+sparse_hybrid~s30sweeprpc8_s6_1y"
    ]
   },
   {
@@ -122,7 +122,7 @@
    "est_wall_h": 0.96,
    "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
    "runs": [
-    "twin_proposed+sparse_hybrid~s30sweeprp_s7_1y"
+    "twin_proposed+sparse_hybrid~s30sweeprpc8_s7_1y"
    ]
   },
   {
@@ -131,7 +131,7 @@
    "est_wall_h": 0.96,
    "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
    "runs": [
-    "twin_proposed+sparse_hybrid~s30sweeprp_s8_1y"
+    "twin_proposed+sparse_hybrid~s30sweeprpc8_s8_1y"
    ]
   },
   {
@@ -140,7 +140,7 @@
    "est_wall_h": 0.96,
    "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
    "runs": [
-    "twin_proposed+sparse_hybrid~s30sweeprp_s9_1y"
+    "twin_proposed+sparse_hybrid~s30sweeprpc8_s9_1y"
    ]
   },
   {
@@ -149,7 +149,7 @@
    "est_wall_h": 0.96,
    "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
    "runs": [
-    "twin_proposed+sparse_hybrid~s30sweeprp_s10_1y"
+    "twin_proposed+sparse_hybrid~s30sweeprpc8_s10_1y"
    ]
   },
   {
@@ -158,7 +158,7 @@
    "est_wall_h": 0.96,
    "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
    "runs": [
-    "twin_proposed+sparse_hybrid~s30sweeprp_s11_1y"
+    "twin_proposed+sparse_hybrid~s30sweeprpc8_s11_1y"
    ]
   },
   {
@@ -167,7 +167,7 @@
    "est_wall_h": 0.96,
    "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
    "runs": [
-    "twin_proposed+sparse_hybrid~s30sweeprp_s12_1y"
+    "twin_proposed+sparse_hybrid~s30sweeprpc8_s12_1y"
    ]
   },
   {
@@ -176,7 +176,7 @@
    "est_wall_h": 0.96,
    "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
    "runs": [
-    "twin_proposed+sparse_hybrid~s30sweeprp_s13_1y"
+    "twin_proposed+sparse_hybrid~s30sweeprpc8_s13_1y"
    ]
   },
   {
@@ -185,11 +185,155 @@
    "est_wall_h": 0.96,
    "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
    "runs": [
-    "twin_proposed+sparse_hybrid~s30sweeprp_s14_1y"
+    "twin_proposed+sparse_hybrid~s30sweeprpc8_s14_1y"
    ]
   },
   {
    "job": 19,
+   "est_core_h": 0.96,
+   "est_wall_h": 0.96,
+   "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
+   "runs": [
+    "twin_proposed+sparse_hybrid~s30sweeprpc8_s15_1y"
+   ]
+  },
+  {
+   "job": 20,
+   "est_core_h": 0.96,
+   "est_wall_h": 0.96,
+   "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
+   "runs": [
+    "twin_proposed+sparse_hybrid~s30sweeprp_s0_1y"
+   ]
+  },
+  {
+   "job": 21,
+   "est_core_h": 0.96,
+   "est_wall_h": 0.96,
+   "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
+   "runs": [
+    "twin_proposed+sparse_hybrid~s30sweeprp_s1_1y"
+   ]
+  },
+  {
+   "job": 22,
+   "est_core_h": 0.96,
+   "est_wall_h": 0.96,
+   "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
+   "runs": [
+    "twin_proposed+sparse_hybrid~s30sweeprp_s2_1y"
+   ]
+  },
+  {
+   "job": 23,
+   "est_core_h": 0.96,
+   "est_wall_h": 0.96,
+   "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
+   "runs": [
+    "twin_proposed+sparse_hybrid~s30sweeprp_s3_1y"
+   ]
+  },
+  {
+   "job": 24,
+   "est_core_h": 0.96,
+   "est_wall_h": 0.96,
+   "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
+   "runs": [
+    "twin_proposed+sparse_hybrid~s30sweeprp_s4_1y"
+   ]
+  },
+  {
+   "job": 25,
+   "est_core_h": 0.96,
+   "est_wall_h": 0.96,
+   "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
+   "runs": [
+    "twin_proposed+sparse_hybrid~s30sweeprp_s5_1y"
+   ]
+  },
+  {
+   "job": 26,
+   "est_core_h": 0.96,
+   "est_wall_h": 0.96,
+   "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
+   "runs": [
+    "twin_proposed+sparse_hybrid~s30sweeprp_s6_1y"
+   ]
+  },
+  {
+   "job": 27,
+   "est_core_h": 0.96,
+   "est_wall_h": 0.96,
+   "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
+   "runs": [
+    "twin_proposed+sparse_hybrid~s30sweeprp_s7_1y"
+   ]
+  },
+  {
+   "job": 28,
+   "est_core_h": 0.96,
+   "est_wall_h": 0.96,
+   "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
+   "runs": [
+    "twin_proposed+sparse_hybrid~s30sweeprp_s8_1y"
+   ]
+  },
+  {
+   "job": 29,
+   "est_core_h": 0.96,
+   "est_wall_h": 0.96,
+   "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
+   "runs": [
+    "twin_proposed+sparse_hybrid~s30sweeprp_s9_1y"
+   ]
+  },
+  {
+   "job": 30,
+   "est_core_h": 0.96,
+   "est_wall_h": 0.96,
+   "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
+   "runs": [
+    "twin_proposed+sparse_hybrid~s30sweeprp_s10_1y"
+   ]
+  },
+  {
+   "job": 31,
+   "est_core_h": 0.96,
+   "est_wall_h": 0.96,
+   "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
+   "runs": [
+    "twin_proposed+sparse_hybrid~s30sweeprp_s11_1y"
+   ]
+  },
+  {
+   "job": 32,
+   "est_core_h": 0.96,
+   "est_wall_h": 0.96,
+   "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
+   "runs": [
+    "twin_proposed+sparse_hybrid~s30sweeprp_s12_1y"
+   ]
+  },
+  {
+   "job": 33,
+   "est_core_h": 0.96,
+   "est_wall_h": 0.96,
+   "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
+   "runs": [
+    "twin_proposed+sparse_hybrid~s30sweeprp_s13_1y"
+   ]
+  },
+  {
+   "job": 34,
+   "est_core_h": 0.96,
+   "est_wall_h": 0.96,
+   "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
+   "runs": [
+    "twin_proposed+sparse_hybrid~s30sweeprp_s14_1y"
+   ]
+  },
+  {
+   "job": 35,
    "est_core_h": 0.96,
    "est_wall_h": 0.96,
    "basis": "the longest tier-2 proposed row (0.64 h) x 1.5 (the fix's search)",
