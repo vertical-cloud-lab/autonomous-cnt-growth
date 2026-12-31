@@ -293,3 +293,26 @@ def test_a_collapsed_first_fit_does_not_persist():
     f = 6.0 * np.exp(-3.0 * ((X - 0.6) ** 2).sum(1)) + 0.05 * np.random.default_rng(0).standard_normal(len(X))
     m.update(np.vstack([_S1_U, X]), np.concatenate([_S1_Y, f]))     # past the next scheduled refit (60 readings)
     assert share(m.gp) > 0.05, (share(m.gp), np.round(np.sort(m.hyp[0])[:3], 5).tolist())
+
+
+@pytest.mark.xfail(strict=True, reason="finding W: Conventional._close_sweep matches a sweep's runs by the recorded recipe, "
+                                       "so once the baseline film runs out it finds none of them and the baseline stops "
+                                       "moving; " + PATCHES + "conventional-sweep-by-tag.patch")
+def test_conventional_sweeps_find_their_runs_on_another_film():
+    """The twin's conventional lab (child 1's facility with its clock, so fill runs are on, as in the decade rows), seed
+    0, one year: count the sweeps whose close moves the baseline. As coded, 4 of 38 (the baseline film is gone from
+    about day 150, and the sweeps then adopt stale baseline rows); found by tag, 28 of 38. About 5 s."""
+    from twin import campaign as TC, policies as P
+    from twin.seeding import SeedRecord
+    from twin.truth import Truth
+    pol = P.make("conventional", seed=0, seed_record=SeedRecord(0, arm="conventional+conventional"))
+    orig, moved = pol._close_sweep, []
+
+    def close():
+        before = pol.base.copy()
+        orig()
+        moved.append(bool(np.any(np.abs(pol.base - before) > 1e-12)))
+    pol._close_sweep = close
+    TC.run_one(case="conventional", policy=pol, seed=0, years=1.0, truth=Truth(seed=0), score=False)
+    assert len(moved) >= 30, len(moved)
+    assert sum(moved) >= 15, (sum(moved), len(moved))

@@ -62,3 +62,7 @@ for seed in seeds:
           f"lengthscales {np.round(first['ls'], 4).tolist()}, features hold {first['expl']:.3g} of the prior variance; "
           f"flat fits {len(flat)} of {len(fits)}"
           + (f", last flat at {flat[-1]['n_runs']} runs" if flat else "") + f"  ({time.time() - t0:.0f} s)", flush=True)
+    E_ = sys.modules.get("engine")                     # what the engine's fixes did at this seed (floor, jitter, cold)
+    if E_ is not None and getattr(E_, "FIX_LOG", None):
+        print(f"    engine FIX_LOG: {[(k[0], k[1]) for k in E_.FIX_LOG]}", flush=True)
+        E_.FIX_LOG.clear()

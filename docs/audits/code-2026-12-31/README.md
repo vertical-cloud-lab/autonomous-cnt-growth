@@ -43,9 +43,9 @@ confirmed 43, called 13 overstated (corrected below) and 2 already documented, a
    The stand-in's model starts healthy at all 16 seeds.
 3. **The conventional lab costs about 22 % more per tested forest than published (L-A).** The cost-by-year run tests
    every conventional forest, but the weekly shared indenter caps testing at 10 a week. With half tested, as the
-   docs define the conventional lab, $204.98 becomes about $251. "11 times as many forests for 1.7 times the cost"
-   (worklog.md:1184) becomes about 15 times for about 2.0 times. The autonomous cell's case gets stronger. The
-   two-cell throughput is also 5 to 7 % high (L-B).
+   docs define the conventional lab, $204.98 becomes about $251. "11 times as many tested forests for 1.7 times the
+   cost" (worklog.md:1184, and card `twin_3` of the v4 and v5 narrated videos) becomes about 15 times for about 2.0
+   times. The autonomous cell's case gets stronger. The two-cell throughput is also 5 to 7 % high (L-B).
 4. **The twin's decade rows for the conventional lab show an arm that stopped learning (W).** In all 16 seeds of
    `conventional+conventional` (`full_twin`, 10 years), the best recipe tested stops improving between days 100 and
    135 and stays at a median 11.8 % of the maximum for ten years. The sweep-matching bug the twin report documents for
@@ -120,7 +120,7 @@ trying to disprove it (section 4 has the details).
 |---|---|---|---|---|---|
 | Q | Twin sparse model collapses on its first fit; warm-started refits keep it flat (the scores carry no information about height) | `simulation/campaign/engine.py:396-430`, `:132-165`, `:57-62` | C | confirmed under the pin (details corrected); reaches the 1-year ORC rows at seeds 4 and 8 | STALL_PLAN twin part; DEC-626; the 1-year tier-2 `proposed+sparse_hybrid` rows at seeds 4 and 8; twin sparse rows without the window |
 | O2 | Twin sparse arm ignores runs in flight; its initial design is indexed by landed runs | `twin/policies.py:1482-1485`, `:1554-1570` | C | confirmed | STALL_PLAN twin part; DEC-629 (seeds 0 and 2); every twin sparse row |
-| L-A | Conventional cost per tested forest computed with every forest tested ($204.98; about $251 with half) | `twin/econ_campaign.py:40` | C | confirmed ($252.29 on 3 seeds; also in the v4 and v5 video scripts) | `twin/econ_out/facility_cost_by_year.*`; worklog.md:1184 |
+| L-A | Conventional cost per tested forest computed with every forest tested ($204.98; about $251 with half) | `twin/econ_campaign.py:40` | C | confirmed ($252.29 on 3 seeds) | `twin/econ_out/facility_cost_by_year.*`; worklog.md:1184; card `twin_3` of the v4 and v5 videos |
 | W | Twin conventional arm stops learning in the decade rows: once the baseline film runs out, the exact-recipe match finds none of a sweep's runs | `twin/policies.py:1368-1388` (`_close_sweep`); `:448` (`snap`); fill runs (`fill_idle="auto"`) | C | confirmed (mechanism restated: fill runs act by using up the baseline film; median 11.8 %) | the twin report's planned decade comparison (`conventional+conventional`, `full_twin`, 16 seeds); its 1-year column (documented) |
 | B | `--declog -` turns model options and local recommendation on from the first decision, not at the switch | `twin/report/standin.py:497`, `:506-514`, `:570-574`, `:708`; `stall/run_fix.py:11-14` | C | confirmed (latent; no published row) | STALL_PLAN `ind_top`, `s30_sweep_m_fit`, `s30_sweep_rl`, `s30_sweep_rp_rlk`; DEC-627, DEC-628 |
 | R3 | DONE.json written before the row exists; a failed scoring step loses the row and the chain calls it done | `twin/checkpoint.py:622`; `twin/bench.py:584-588`; `twin/orc/twin_orc.py:375`, `:426-427`, `:501` | C | overstated (the row shows as left; deleting DONE.json or `CHAIN=0` remakes it) | chained ORC plans (DEC-691, DEC-692) |
@@ -272,9 +272,11 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   - `random`: $204.94 per tested forest, reproducing the published $204.98.
   - `random_mixed`: $250.90; $253.8 averaged over years 2 to 5.
 - **What it touches.** `twin/econ_out/facility_cost_by_year.{md,csv,png}` (the conventional rows) and worklog.md:1184:
-  "11 times as many forests for 1.7 times the cost" becomes about 15 times for about 2.0 times. The $205 also
-  appears in the narrated scripts (`media/narrated/2026-12-13-v4/script.md:230`, `2026-12-16-v5/script.md:262`) and
-  `factcheck.md:33`. Not fixed here: a one-word change, but it remakes a published table, so it is left for the owner
+  "11 times as many forests for 1.7 times the cost" becomes about 15 times for about 2.0 times. The same sentence,
+  with "31 dollars a tested forest against 205", is card `twin_3` and the spoken `[twin_3]` of the v4 and v5 narrated
+  videos (`media/narrated/2026-12-13-v4/script.md:230`, `2026-12-16-v5/script.md:262`, their `twin_numbers.json:65`
+  and `media/narrated/2026-12-13-v4/README.md:52`). `twin/report/out_engine_fix/videos.md` lists that card as "not
+  affected" by the engine fix, which is true, but this finding does affect it. Not fixed here: a one-word change, but it remakes a published table, so it is left for the owner
   of that table.
 - **Second agent: confirmed.** Its own rerun at HEAD (3 seeds, 10 years): $204.93 with `random`, $252.29 with
   `random_mixed`, from the same 7,279 runs; 14.9 times the forests for 1.96 times the cost. The worklog's steady-year
@@ -322,8 +324,12 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   row made at today's code: the committed one-year seed-0 row in `twin/out/bench/runs/initial_twin.jsonl` (`3e989d2`)
   already reads 12.1 %. No decade summary is committed yet, and the second agent found no published number, decision
   or script that uses these rows.
-- **Fix (a proposal; `policies.py` is frozen for issue 72).** Match sweep runs by tag, as `diag_sweeps.py` does, and
-  restock or wait for the baseline film. Then remake the conventional decade rows.
+- **Fix (a patch, since `policies.py` is frozen for issue 72).**
+  [`conventional-sweep-by-tag.patch`](patches/conventional-sweep-by-tag.patch) tags each planned run's request with its
+  sweep and level and finds a sweep's runs by that tag, as `diag_sweeps.py` does. At seed 0 (one year, fill runs on)
+  the best tested recipe goes from 12.1 to 22.6 % and the baseline moves in 28 of 38 sweeps instead of 4; without fill
+  runs it gives `diag_sweeps.py`'s 39.1 %. Test `test_conventional_sweeps_find_their_runs_on_another_film`. Whether to
+  restock the baseline film, or let a sweep wait for it, is a method choice. Then remake the conventional rows.
 
 ### B. A fix run from day 0 is not the fix that was screened (confirmed; also found independently by the records reader)
 
@@ -677,10 +683,11 @@ changes, and which rows it would change.
 | `engine-record-failed-fits.patch` | D | None (adds a record) |
 | `campaign-share-forest.patch` | G | The `share_runs_forest` field of new bench rows |
 | `surrogates-exactgp-lengthscales.patch` | K | None |
+| `conventional-sweep-by-tag.patch` | W | Every twin `conventional+conventional` row (decade and one-year) |
 
 - Tests: `python -m pytest twin/tests/test_audit_2026_12_31.py twin/tests/test_campaign_diagnostics.py -q` gives
-  15 xfailed at `c0fa957`.
-- With the four new patches applied (Q, O1, O2, N2), their five tests pass with `--runxfail`, and the two
+  16 xfailed at `c0fa957`.
+- With the five new patches applied together (Q, O1, O2, N2, W), their six tests pass with `--runxfail`; the three
   `policies.py` patches apply one after the other.
 
 ### Where a library built-in would be safer
@@ -796,7 +803,7 @@ So nobody has to repeat these:
 
 ```bash
 export OMP_NUM_THREADS=1 PYTHONPYCACHEPREFIX=/tmp/pyc
-python -m pytest twin/tests/test_audit_2026_12_31.py twin/tests/test_campaign_diagnostics.py -q   # 15 xfailed
+python -m pytest twin/tests/test_audit_2026_12_31.py twin/tests/test_campaign_diagnostics.py -q   # 16 xfailed
 cd docs/audits/code-2026-12-31/scripts
 python q_collapse.py                      # finding Q, about 1 min
 python twin_first_fit.py 450 0 1 2 3      # finding Q across seeds, 1 to 5 min a seed

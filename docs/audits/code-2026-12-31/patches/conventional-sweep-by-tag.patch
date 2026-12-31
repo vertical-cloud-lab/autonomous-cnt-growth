@@ -1,0 +1,93 @@
+# Finding W (code audit 2026-12-31, issue 116). twin/policies.py, Conventional: _close_sweep found a sweep's results by
+# matching each recorded recipe to the sweep's base on every other input. Once the cabinet runs out of the baseline film
+# (Fe 3 nm on 30 nm Al2O3; sooner with the fill runs a facility with a clock adds), the facility grows each run on the
+# nearest film in stock, so the match found none of the sweep's own runs (0 of 10 in 34 of seed 0's 38 sweeps) and
+# adopted stale baseline rows, which match only the middle level. The baseline then stops moving, and the decade rows'
+# conventional lab stays at a median 11.8 % of the maximum from about day 118 for ten years. This tags each planned run's
+# request with its sweep and level ("[sweep k, level i]") and finds a sweep's runs by that tag in the history, as
+# twin/report/diag_sweeps.py did for the one-year report (whose rows it reproduces: seed 0, no fill, 39.1 %).
+# Seed 0, one year, fill runs on: best tested 12.1 % -> 22.6 %, the baseline moves in 28 of 38 sweeps instead of 4. The
+# second agent's 16 seeds: median 11.8 % -> 30.3 %, every seed up. The film itself still runs out (a separate question:
+# restock it or let a sweep wait), so even with this the decade arm nearly stops after year 1 or 2.
+# Rows it changes: every twin conventional+conventional row (full_twin decade rows, initial_twin), and the one-year
+# report's furnace column if remade. Not run here: no published row was remade.
+# Test: twin/tests/test_audit_2026_12_31.py::test_conventional_sweeps_find_their_runs_on_another_film (expected failure
+# until applied).
+diff --git a/twin/policies.py b/twin/policies.py
+index 72f0a177..b7141ecb 100644
+--- a/twin/policies.py
++++ b/twin/policies.py
+@@ -1361,22 +1361,38 @@ class Conventional(Policy):
+         self._fill = False
+         self.n_fill = 0
+         self._fill_landed = 0
++        self._sweep_k = -1         # each sweep's number, in its runs' tags (audit 2026-12-31, finding W)
++        self._hist = []            # the history entries, with what each run requested
+ 
+     def weekly_budget(self):
+         return self.RUNS_PER_DAY * self.DAYS_PER_WEEK
+ 
+     def _close_sweep(self):
+-        """Adopt the best level of the finished sweep (mean final height over replicates and stripes)."""
++        """Adopt the best level of the finished sweep (mean final height over replicates and stripes).
++
++        The sweep's runs are found by the tag each request carries (``[sweep k, level i]``), not by the recorded
++        recipe: once the cabinet runs out of the baseline film the facility grows a run on the nearest film in stock,
++        and an exact match on the recorded recipe then finds none of the sweep's runs and adopts stale baseline rows
++        (audit 2026-12-31, finding W; ``twin/report/diag_sweeps.py`` did the same for the report)."""
+         sw = self.sweep
+         j = NAMES.index(sw["factor"])
+-        runs = self.data.get("runs")
+-        yrun = self.data.get("yrun")
++        tag = f"[sweep {sw['k']}, level "
++        ys = {i: [] for i in range(len(sw["levels"]))}
++        for e in self._hist:
++            why = str((e.get("request") or {}).get("why", "")) if isinstance(e, dict) else ""
++            if tag not in why:
++                continue
++            _, rec = S.entry(e)
++            if rec is None:                      # a lost run
++                continue
++            Hf = np.asarray(rec["H_obs"], float)[:, -1]
++            if np.isfinite(Hf).any():
++                i = int(why.rsplit(tag, 1)[1].split("]")[0])
++                ys[i].append(float(np.mean(np.log(np.clip(Hf[np.isfinite(Hf)], 0, None) + 1.0))))
+         best, best_v = None, -np.inf
+-        for lv in sw["levels"]:
+-            m = np.isclose(runs[:, j], lv) & np.all(np.isclose(np.delete(runs, j, 1), np.delete(sw["base"], j)), 1)
+-            m &= np.isfinite(yrun)
+-            if m.any():
+-                v = float(yrun[m].mean())
++        for i, lv in enumerate(sw["levels"]):
++            if ys[i]:
++                v = float(np.mean(ys[i]))
+                 if v > best_v:
+                     best, best_v = lv, v
+         if best is not None:
+@@ -1393,14 +1409,15 @@ class Conventional(Policy):
+         span = self.SPAN0 / 2 ** self.round
+         c = float(np.clip(self.base[j], span / 2, 1 - span / 2))
+         levels = np.linspace(c - span / 2, c + span / 2, self.LEVELS)
+-        self.sweep = dict(factor=f, levels=levels, base=self.base.copy(), planned=0)
+-        for lv in levels:
++        self._sweep_k += 1
++        self.sweep = dict(factor=f, levels=levels, base=self.base.copy(), planned=0, k=self._sweep_k)
++        for i, lv in enumerate(levels):
+             for r in range(self.REPS):
+                 u = self.base.copy()
+                 u[j] = lv
+                 ind = [r == self.REPS // 2 and self.INDENT_PER_LEVEL > 0] * S.N_STRIPES
+                 self.pending.append((u, ind, f"one factor at a time: {f} at level {lv:.2f} of the unit range, "
+-                                             f"round {self.round + 1}, replicate {r + 1}"))
++                                             f"round {self.round + 1}, replicate {r + 1} [sweep {self._sweep_k}, level {i}]"))
+         self.sweep["n_runs"] = len(levels) * self.REPS
+         # the sweep's runs land after every run proposed before them (one furnace, first in, first out), fill runs
+         # still out included; without fill this equals the runs landed so far
+@@ -1433,6 +1450,7 @@ class Conventional(Policy):
+     def propose(self, history, budget, rng=None):
+         # a sweep closes only on results: sync first so that a finished sweep is adopted before planning the next
+         self.data.sync(history)
++        self._hist = history
+         has_clock = isinstance(budget, dict) and budget.get("t_now_h") is not None
+         self._fill = has_clock if self.fill_idle == "auto" else bool(self.fill_idle)
+         if self._fill:                     # fill runs back, from the requests the facility returns with results
