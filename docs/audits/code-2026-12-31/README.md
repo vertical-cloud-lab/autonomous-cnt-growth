@@ -36,13 +36,12 @@ confirmed 43, called 14 overstated (corrected below) and 2 already documented, a
    - **O2: EI re-picks runs still in flight.** The arm ignores runs it has asked for that haven't landed, and its
      repulsion acts only within one call. In the facility, which asks for one or two runs at a time, 66 % and 68 % of
      the EI picks at seeds 0 and 2 landed within 0.01 of a run still in flight. DEC-629's twin check of the chosen
-     fix (seeds 0 and 2, +8.4 and +7.3 points) ran this way. Rerun with the patch on both arms, under the same pin
-     and seeds, the fix leads by 9.9 points at seed 0 and trails by 2.4 at seed 2, and each of the four rows moves
-     by 5 to 15 points. The check still shows no large break on child 2's truth, but it no longer shows the fix
-     ahead on both seeds. Either patch alone moves DEC-629's rows by 2 to 17 points, more than the 7 to 8 points the
-     check reports, so its two seeds can't size the fix's effect; the plan's 16 seeds, run with both patches, can.
-     With both patches applied, the fix leads by 9.9 and 3.0 points
-     ([`out/dec629_variants.txt`](out/dec629_variants.txt)).
+     fix (seeds 0 and 2, +8.4 and +7.3 points) ran this way. I reran both arms under the same pin and seeds
+     ([`out/dec629_variants.txt`](out/dec629_variants.txt)). With this patch, the fix leads by 9.9 points at seed 0
+     and trails by 2.4 at seed 2. With the cold-refit patch (Q) alone, it leads at seed 2 by 15.1. With both, it leads
+     by 9.9 and 3.0. Each patch moves the rows by 2 to 17 points, more than the 7 to 8 points the check reports, so
+     its two seeds can't size the fix's effect. The check still shows no large break on child 2's truth, and with
+     both patches the fix stays ahead on both seeds. The plan's 16 seeds, run with both patches, can size it.
    - **O1: qNIPV stops being optimized** past about 1,000 runs, because the arm doesn't scale the values the way the
      engine does.
 
