@@ -1,0 +1,203 @@
+[
+ {
+  "key": "a",
+  "name": "A. In the growth tube, with a burn-off after every infiltration",
+  "steps": [
+   "ramp",
+   "infiltrate",
+   "cool",
+   "burn"
+  ],
+  "next_growth": "Every growth starts from the same burned-clean tube: tube history is reset each run, which may narrow the spread (SQ-08) or lose the seasoning some groups rely on. The air step leaves an O2 and moisture transient that the purge must remove.",
+  "windows": "The burn-off also clears option C's fused windows.",
+  "risk": "Air and flammable gas in one tube: needs an interlock that opens air only after an Ar purge, and a BYU EHS review.",
+  "add_min": [
+   31.5,
+   67.0
+  ],
+  "cycle_min": [
+   65.5,
+   124.0
+  ],
+  "runs_day": [
+   11.612903225806452,
+   21.984732824427482
+  ],
+  "cost_usd": [
+   4041,
+   8141
+  ],
+  "note": "",
+  "parts": [
+   [
+    "Dry-air mass flow controller, 2 SLPM (as G26)",
+    1841,
+    1841,
+    "Alicat MC-2SLPM-D-DB9M, fetched 2026-12-09 (design/growth/bom.csv G26)"
+   ],
+   [
+    "Air supply: zero-air cylinder and regulator, or the house air line with a dryer",
+    400,
+    1500,
+    "estimate"
+   ],
+   [
+    "Normally closed valve and check valve on the air line, interlocked off unless the tube holds only Ar",
+    300,
+    800,
+    "estimate (Swagelok, as G32)"
+   ],
+   [
+    "Oxygen sensor on the exhaust to end the purge (below 1 ppm before C2H4)",
+    1500,
+    4000,
+    "estimate"
+   ]
+  ]
+ },
+ {
+  "key": "a0",
+  "name": "A0. In the growth tube, no burn-off (BYU's practice)",
+  "steps": [
+   "ramp",
+   "infiltrate",
+   "cool"
+  ],
+  "next_growth": "Wall carbon builds up run by run, so every growth sees a different tube: the history the instrument is meant to control.",
+  "windows": "Option C's windows darken run by run; the height camera loses contrast.",
+  "risk": "none new",
+  "add_min": [
+   14.5,
+   35.0
+  ],
+  "cycle_min": [
+   48.5,
+   92.0
+  ],
+  "runs_day": [
+   15.652173913043478,
+   29.690721649484537
+  ],
+  "cost_usd": [
+   0,
+   0
+  ],
+  "note": "",
+  "parts": []
+ },
+ {
+  "key": "b",
+  "name": "B. In the growth tube, inside a removable liner",
+  "steps": [
+   "ramp",
+   "infiltrate",
+   "cool",
+   "liner_swap"
+  ],
+  "next_growth": "Between changes the liner's carbon builds up as in A0; a fresh liner is a step change in history.",
+  "windows": "A liner needs a slot or its own window for the camera; deposits still reach the windows through it.",
+  "risk": "A person opens the tube every 30 to 40 runs.",
+  "add_min": [
+   16.9,
+   41.0
+  ],
+  "cycle_min": [
+   50.9,
+   98.0
+  ],
+  "runs_day": [
+   14.693877551020408,
+   28.290766208251473
+  ],
+  "cost_usd": [
+   1000,
+   2700
+  ],
+  "note": "",
+  "parts": [
+   [
+    "Quartz liner, 45 mm OD in the 50 mm tube, with a slot for the camera's line of sight (6 spares)",
+    900,
+    2400,
+    "150 to 400 each, estimate"
+   ],
+   [
+    "Liner puller and stand for a person",
+    100,
+    300,
+    "estimate"
+   ]
+  ]
+ },
+ {
+  "key": "c",
+  "name": "C. A second furnace for infiltration only",
+  "steps": [
+   "robot"
+  ],
+  "next_growth": "The growth tube never sees infiltration; only the forest's minutes in air between the tubes are new (untested, POC item).",
+  "windows": "Unaffected.",
+  "risk": "A second point of flammable-gas use: gas lines, detection, interlocks, room space (RISK-343).",
+  "add_min": [
+   3.0,
+   5.0
+  ],
+  "cycle_min": [
+   34.0,
+   57.0
+  ],
+  "runs_day": [
+   25.263157894736842,
+   42.35294117647059
+  ],
+  "cost_usd": [
+   22078,
+   40078
+  ],
+  "note": "growth cycle unchanged; the second furnace's own cycle (15 to 30 min) keeps up",
+  "parts": [
+   [
+    "Tube furnace for infiltration (as G1)",
+    3396,
+    3396,
+    "MTI OTF-1200X-S, fetched 2026-12-09 (G1)"
+   ],
+   [
+    "Quartz tube 50 mm and flanges",
+    500,
+    1500,
+    "estimate"
+   ],
+   [
+    "Load lock and magnetic transfer arm for one carrier, hot loading",
+    10000,
+    20000,
+    "estimate, the same parts as option C's load lock (design/growth/options/)"
+   ],
+   [
+    "C2H4 and H2 mass flow controllers (as G24, G25)",
+    3682,
+    3682,
+    "2 x 1,841, fetched 2026-12-09"
+   ],
+   [
+    "Valves, fittings, filters, lines from the gas cabinet",
+    1500,
+    3500,
+    "estimate"
+   ],
+   [
+    "Exhaust tie-in and a second flammable-gas detector",
+    1500,
+    4000,
+    "estimate"
+   ],
+   [
+    "Controller I/O, thermocouples, enclosure and bench",
+    1500,
+    4000,
+    "estimate"
+   ]
+  ]
+ }
+]
