@@ -36,8 +36,8 @@ SCALE = {  # share of the e-beam module's line still needed
 NEW = [  # id, item, spec, unit, vendor, pn, link, low, high, basis, note
     ("SP01", "Magnetron sputter gun, 3 in. target, magnets for iron, axial mount, no shutter (KJLC TORUS Mag Keeper 3)",
      "3 in. target; iron up to 0.100 in. thick; 0.5 to 50 mTorr; 3.35 in. body, 3.53 in. over its pins, fits a 4 in. tube", "EA",
-     "Kurt J. Lesker", "TMK3HAANNN", "https://www.lesker.com/newweb/deposition_sources/torus_sputtercathodes_circularmagkeeper.cfm", 3620, 3620,
-     "fetched", "List price from the maker's configurator, read 2026-12-31, with a 10 in. stem; the stem length is to be confirmed"),
+     "Kurt J. Lesker", "TMK3HABNNN", "https://www.lesker.com/newweb/deposition_sources/torus_sputtercathodes_circularmagkeeper.cfm", 3620, 3620,
+     "fetched", "List price from the maker's configurator, read 2026-12-31, with a 14 in. stem (same price as 10 in.), which reaches 150 to 250 mm; to be confirmed"),
     ("SP02", "DC sputter supply, 1 kW (KJLC PD500X2)", "0 to 1000 V, 0 to 3 A, listed for 3 in. guns", "EA", "Kurt J. Lesker",
      "PD500X2", "https://www.lesker.com/newweb/process_instruments/dc_powersupply_kjlc_series.cfm", 6570, 6570,
      "fetched", "The 500 W PD500X1 stops at 500 V; the maker ran iron on this gun at 520 to 593 V. Series is stated stable down to 20 W"),

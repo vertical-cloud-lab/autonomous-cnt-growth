@@ -19,7 +19,7 @@ six-way cross.
 
 Please send an itemized budgetary quote, valid through at least 2027-06-30, for:
 
-- one TMK3HAANNN gun (3 in., high-strength magnets, axial mount, no shutter), or the version you suggest
+- one TMK3HABNNN gun (3 in., high-strength magnets, axial mount, 14 in. stem, no shutter), or the version you suggest
 - one PD500X2 supply and an EJCBL3HN cable
 - two EJTFEXX353A.09 iron targets
 - one RF1000X600 reducer, one FN-0600 nipple and a 6 in. CF flange with a quick coupler for the gun's stem

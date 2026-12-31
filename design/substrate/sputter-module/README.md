@@ -61,7 +61,7 @@ the 24 mm opening. The crystal monitor sets the dose. The ellipsometer reads the
 (section 4).
 
 **The gun (Rob's choice: a 3 in. Kurt J. Lesker gun).** The model is the TORUS Mag Keeper 3 with high-strength magnets
-([maker's page](https://www.lesker.com/newweb/deposition_sources/torus_sputtercathodes_circularmagkeeper.cfm), read 2026-12-31), part TMK3HAANNN, list price $3,620.
+([maker's page](https://www.lesker.com/newweb/deposition_sources/torus_sputtercathodes_circularmagkeeper.cfm), read 2026-12-31), part TMK3HABNNN, list price $3,620.
 
 | Check | 3 in. (TMK3) | 2 in. (TMK2) |
 |---|---|---|
@@ -73,7 +73,8 @@ the 24 mm opening. The crystal monitor sets the dose. The ellipsometer reads the
 
 - **It fits, 200 mm above the coupon, with one change.** The top port grows from 4.5 to 6 in. CF. The gun sits in a 6 in. CF nipple above the
   cross, with its target just inside the reducer, so the tray, the ellipsometer beam (69 mm above the coupon where it leaves the cross) and the
-  windows stay clear. The gap between gun and nipple is only about 4 mm. The stem slides, so the distance can be set from 150 to 250 mm.
+  windows stay clear. The gap between gun and nipple is only about 4 mm. The 14 in. stem slides, so the distance can be set from 150 to 250 mm;
+  the 10 in. stem would be too short for 150 mm.
 - **The shutter is a small disk low down.** 40 mm above the coupon a 50 mm disk hides the whole target from the opening. The maker's own dome shutter
   widens the gun to 4.4 in. on the drawing of the tilting version, too wide for the 4 in. tube.
 - **The 500 W supply first drafted is not enough.** It stops at 500 V. The maker ran iron on this gun at 520 V (0.080 in. target, 0.7 mTorr) and
@@ -82,6 +83,10 @@ the 24 mm opening. The crystal monitor sets the dose. The ellipsometer reads the
   50 s at 20 W, the lowest power the supply is stated to hold. Whether iron holds a steady plasma that low on a 3 in. target is a question for the maker.
 - **Target changes are rare.** One target lasts about 45 days at 40 runs a day around the clock, or over a year at 4 a day. At 8 nm it lasts half as
   many runs. A change means venting the process chamber, which is not in the simulated runs a day. The parts list has two targets.
+- **Height and floor space (hand calculation from the drawings; hoses and the stem coupler are allowances).** With the cross axis 1.00 m above the floor, the top of the gun
+  is at 1.83 m at its highest setting, or 2.0 m with 150 mm for hoses. For a target change the gun lifts out to 2.1 m, or to 1.8 m if the
+  nipple comes off with it. An 8 ft (2.44 m) ceiling therefore leaves about 0.35 m at worst. The turbo pump hangs below the cross and ends about 0.58 m above the
+  floor. The module is about 2.4 m long, mostly load lock and transfer arm, and about 1.0 m wide with the ellipsometer heads (their size is assumed).
 - **Cooling:** the gun needs water. The page gives no minimum flow, so the vendor draft asks.
 
 **Rate control:** deposition is slow enough to stop on a measurement. The crystal monitor watches the rate, the
