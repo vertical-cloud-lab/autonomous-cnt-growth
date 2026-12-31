@@ -37,8 +37,12 @@ twin of the lab, and the gas safety and facility plan. Start with
 fit, and every open question for Rob and Brian.
 
 - Animated assembly, rendered from the CAD with every bought part drawn from our reconstructions, each step filmed from the view that shows it best and measured frame by frame (issue 41; it shows the cold-wall cell, not option C): [YouTube (unlisted)](https://www.youtube.com/watch?v=UNrAEQ3AlH4) or [`design/integrated/out/assembly.mp4`](design/integrated/out/assembly.mp4); per-step visibility in [`design/integrated/out/visibility.md`](design/integrated/out/visibility.md)
-- Baseline parts $358,974 to $570,662 ([`bom/cost.md`](bom/cost.md), rolled up on 2026-12-18); the science-case MRI
-  request is about $0.85M to $1.28M with placeholder personnel rates
+- Catalyst (2026-12-31): a small sputter gun on the instrument adds the iron to alumina coupons made beforehand in BYU's
+  cleanroom, replacing the e-beam evaporator (DEC-210, proposed by Rob and agreed by Sterling). Its CAD, checks, lab fit
+  and costs are in [`design/substrate/sputter-module/`](design/substrate/sputter-module/README.md)
+- Baseline parts $456,950 to $707,653 ([`bom/cost.md`](bom/cost.md), rolled up on 2026-12-31 with the sputter module);
+  with the hot-wall tube (option C), the MRI request is $950,144 to $1,408,151 with placeholder personnel rates, $8,151
+  over $1.4M at the high end
 - Interfaces between the subsystems, 17 still open (8 checked by script, 9 noted) and one proposed: [`docs/interfaces.md`](docs/interfaces.md)
 - Every check: `python .claude/skills/autonomous-prototyping/scripts/check_all.py`
 
@@ -53,7 +57,7 @@ fit, and every open question for Rob and Brian.
 | `proposal/` | The MRI proposal; [`national-priorities.md`](proposal/national-priorities.md) maps the memo to the instrument |
 | `requirements/` | Science questions, requirements and risks, one file each for the whole instrument (requirements-and-risks skill) |
 | `science/` | The science case: driving questions, precedent, bibliography |
-| `design/` | One folder per subsystem (`growth`, `in-situ`, `mechanical`, `robotics`, `safety`) with its CAD model, checks, BOM and review; `integrated/` holds the interface check and the animated assembly |
+| `design/` | One folder per subsystem (`growth`, `in-situ`, `mechanical`, `robotics`, `safety`, and `substrate` for the coupons and the sputter module) with its CAD model, checks, BOM and review; `integrated/` holds the interface check and the animated assembly |
 | `control/` | Instrument control (`cntctl`): recipes, operating envelope, supervisor, simulated devices, interlock check |
 | `simulation/` | Growth-kinetics model, reactor hand calculations, supercomputer job scripts |
 | `twin/` | The lab's digital twin (issue 72): facility, truth models, policies, economics and the autonomous-versus-conventional comparison; start at [`twin/INTERFACES.md`](twin/INTERFACES.md) |

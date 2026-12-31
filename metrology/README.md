@@ -1,5 +1,13 @@
 # Catalyst layer thickness: what to measure it with
 
+> **Changed 2026-12-31 (DEC-210, DEC-211; issue 119).** The catalyst is now sputtered Fe on Al2O3 made in BYU's
+> cleanroom ([`design/substrate/sputter-module/`](../design/substrate/sputter-module/README.md)). The one FS-8 head
+> (MTR1) moves into the sputter chamber at 70 degrees and reads each coupon's Al2O3 and then its Fe as metal before
+> air (REQ-205), which removes the oxide bias described below. Each wafer lot's Al2O3 is mapped on the cleanroom's
+> own ellipsometer before dicing (REQ-251). The at-line station (MTR2 to MTR13: stage, nest, cover, camera) becomes an
+> option at qty 0: what is lost is maps of finished coupons and of thickness wedges (REQ-202). The rest of this page
+> is the 2026-12-12 survey, kept as it was.
+
 **Status:** agent-proposed (ping F-metrology on PR 70, 2026-12-12). Nothing here is decided. The choice is
 logged as DEC-251 and DEC-252 for Rob and Sterling to accept or change.
 
@@ -224,8 +232,9 @@ growth model's 44 x 32 mm quartz plate, the cell's 60 x 30 mm one), so the nest 
    ellipsometry work find on oxide constants, and can its model be reused?
 2. Rob and Brian: is RBS at a send-out lab acceptable as the accuracy reference, or is there a BYU or Utah
    source? (The research did not verify XRR, XRF or XPS at BYU.)
-3. Sterling: send the Film Sense quote request ([`../outreach/vendors/film-sense-2026-12-12.md`](../outreach/vendors/film-sense-2026-12-12.md),
-   a draft). It asks for the price, lead time, focusing-option spot size and FS-API documentation.
+3. Sterling: send the Film Sense quote request. Since DEC-211 that is the in-situ one,
+   [`../outreach/vendors/film-sense-insitu-2026-12-30.md`](../outreach/vendors/film-sense-insitu-2026-12-30.md) (a draft);
+   the earlier at-line request ([`film-sense-2026-12-12.md`](../outreach/vendors/film-sense-2026-12-12.md)) is superseded.
 4. Layout run: where the station sits (see [`cell-layout-notes.md`](cell-layout-notes.md)).
 5. Edison: the literature query (`literature/edison/`) was not run, because the API key returned 403 at about
    21:00 UTC on 2026-12-12, as on 2026-12-09. The key needs to be regenerated.

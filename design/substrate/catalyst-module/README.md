@@ -1,5 +1,11 @@
 # E-beam catalyst deposition as a robot-served module of the closed loop (call of 2026-12-28)
 
+> **Superseded (2026-12-31, DEC-210).** The instrument's catalyst module is now the small sputter gun for Fe on
+> cleanroom Al2O3 in [`../sputter-module/`](../sputter-module/README.md), proposed by Rob in PR 114 and agreed by
+> Sterling. This e-beam module (DEC-204), its fit, schedule and twin studies stay as a record; their numbers are not
+> updated. The twin-lots study ([`twin-lots/`](twin-lots/README.md)) still informs DEC-212. The sputter module's lab
+> fit imports [`fit/fit.py`](fit/fit.py) and [`fit/arrangements.py`](fit/arrangements.py), so keep them running.
+
 Issue 84, run of 2026-12-29. Agent-proposed throughout; nothing here is accepted. DEC-202 carries the robot-loaded
 evaporator ([`design/substrate/`](../README.md)) as a budget option today, and DEC-304 has people make coupons in
 BYU's cleanroom.

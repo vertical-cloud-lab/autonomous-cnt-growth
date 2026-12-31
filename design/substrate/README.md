@@ -1,5 +1,11 @@
 # Substrate and catalyst supply: buy coated coupons, or build an evaporator; and the coupon size
 
+> **Superseded for the catalyst (2026-12-31, DEC-210).** Rob proposed in PR 114, and Sterling agreed, that the
+> cleanroom makes the Al2O3 (blanket or patterned) and a small sputter gun on the instrument adds only the Fe. The live
+> design is [`sputter-module/`](sputter-module/README.md). This folder's e-beam evaporator (DEC-203), its CAD, BOM and
+> reports, and the robot-served module in [`catalyst-module/`](catalyst-module/README.md) (DEC-204) stay as a record.
+> The coupon format (DEC-201) and the supply survey (DEC-202) still apply; this BOM is no longer in the roll-up.
+
 Ping I on PR 70, answering three of Sterling's comments on the v3 status video (8:55, 10:46 and 10:49): the
 instrument needs catalyst-coated coupons, the catalyst thickness should be a variable the loop can tune, and
 the coupon size and coupons per run have to be chosen. Everything here is **agent-proposed** until Sterling

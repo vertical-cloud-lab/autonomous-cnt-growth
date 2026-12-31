@@ -120,6 +120,13 @@ pusher, on an XY stage); REQ-402's three substrates become three 4 mm stripes or
 catalyst evaporator's deposition carriers share the outline and notches
 ([`design/substrate/README.md`](../design/substrate/README.md) section 6).
 
+**Catalyst switch (issue 119, 2026-12-31; DEC-210, DEC-213):** the e-beam evaporator and its deposition carriers are
+gone. The sputter module coats the coupon face up in its own growth carrier, which sits turned 90 degrees in the
+sled's pocket under a fixed mask, so one carrier now serves every station. For patterned runs the carrier's pocket
+gets a 1 mm rib that holds the patterned sample and its plain twin, two 7 x 15 mm pieces, to about 0.3 mm each
+(DEC-208); the CAD check of the rib, the mask and the robot's blades in the load lock is in
+[`design/substrate/sputter-module/cad/out/report.md`](../design/substrate/sputter-module/cad/out/report.md).
+
 ### IF-02 and IF-03 Transfer into the cell, and its height
 
 The growth model's checks move a fork 520 mm along +Y through the gate valve and set the carrier on
