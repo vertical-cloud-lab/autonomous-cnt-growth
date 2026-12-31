@@ -1,0 +1,9 @@
+ready_day      62.335 | 62.335 SAME
+n_runs         238 | 238 SAME
+n_decisions    34 | 34 SAME
+hits           {} | {} SAME
+by_year        {} | {} SAME
+search_picks   {'optimized': 231, 'raw': 0} | {'optimized': 161, 'raw': 0} DIFF
+best_curve: 33 vs 33 points, 33 identical; first diff: None
+quality identical: True [(30, None), (61, None)] | [(30, None), (61, None)]
+op days at horizon: 18.0
