@@ -280,6 +280,8 @@ factor at a time with the same rule (−1.2, −3.6 to +1.2). Its best recipe te
 so 8.2 points are left. The rule helps one factor at a time by 1.2 points (−0.6 to +3.1; 14 better, 6 worse), and
 random search recommends 68.0 % with it against 51.8 % without. Table: [`compare_s4-23.md`](compare_s4-23.md).
 
+![All 20 confirmation seeds](fig/online_s4-23.png)
+
 ## 5. Child 2's truth
 
 The rule and confirmation runs, ported to the twin's sparse arm (`twin/policies.py` `SparseArm` `rec`, `confirm`; tag
@@ -400,6 +402,8 @@ python twin/report/rec/compare.py twin/report/out_rec/online_s4-15.json twin/rep
     --out twin/report/out_rec/compare_s4-23.md
 python twin/report/rec/child2.py --rows twin/report/out_rec/rows/twin --out twin/report/out_rec/child2.json
 python twin/report/rec/figures.py --which gap,slice,online --rule lcb1 ...   # titles as in the figures
+python twin/report/rec/figures.py --which online --online-src online_s4-15.json,online_s16-23.json \
+    --online-name online_s4-23.png --online-arms ofat,ofat_c8_top2,s30_sweep_rp,rp_c8_top2 ...   # labels and title as in the figure
 ```
 
 The stand-in rows reproduce on one machine; across CPUs the float32 near-ties in the sparse GP's mean make rows
@@ -420,7 +424,7 @@ compare rows made on one machine, or rows that branch from the same log, as here
   [`compare_s16-23.md`](compare_s16-23.md), [`online_s16-23.md`](online_s16-23.md): the fresh seeds 16 to 23;
   [`compare_s4-23.md`](compare_s4-23.md): all 20 confirmation seeds pooled.
 - [`child2.md`](child2.md), [`child2.json`](child2.json): child 2's truth.
-- `fig/`: [`gap.png`](fig/gap.png), [`slice.png`](fig/slice.png) (with `slice.json`), [`online.png`](fig/online.png).
+- `fig/`: [`gap.png`](fig/gap.png), [`slice.png`](fig/slice.png) (with `slice.json`), [`online.png`](fig/online.png) (seeds 4 to 15), [`online_s4-23.png`](fig/online_s4-23.png) (all 20).
 - `rows/`: every row this study made (`rebuilt/`, `screen/`, `confirm/`, `fresh/`, `twin/`; the first, unmatched twin
   rows kept as `*.first_port.json`).
 - Full data logs and decision logs of every row: the pre-release

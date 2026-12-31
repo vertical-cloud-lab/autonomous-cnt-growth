@@ -163,7 +163,18 @@ def fig_slice(log, diag_seed, title, out, n_mc=300):
                 ey_at=float(ey[np.argmin(np.abs(T - x_c))]), T_mu_max=float(T[j_end]), n_near=int(near.sum()))
 
 
-def fig_online(online, arms, labels, title, out, day="365.25"):
+def pool_online(parts, day="365.25"):
+    """summarize.py's online tables of several seed sets in one (seeds and recommendations joined per arm)."""
+    tab = {}
+    for on in parts:
+        for a, e in on[day].items():
+            t = tab.setdefault(a, {"seeds": [], "rec": []})
+            t["seeds"] += list(e["seeds"])
+            t["rec"] += list(e["rec"])
+    return {day: tab}
+
+
+def fig_online(online, arms, labels, title, out, day="365.25", name="online.png"):
     tab = online[day]
     seeds = tab[arms[0]]["seeds"]
     fig, ax = plt.subplots(figsize=(10, 5.6))
@@ -189,7 +200,7 @@ def fig_online(online, arms, labels, title, out, day="365.25"):
     tag(fig)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     out.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out / "online.png", dpi=150)
+    fig.savefig(out / name, dpi=150)
     plt.close(fig)
 
 
@@ -206,6 +217,8 @@ if __name__ == "__main__":
     ap.add_argument("--online-arms", default="ofat,s30_sweep_rp,rp_c8m_top2")
     ap.add_argument("--online-labels", default="{}")
     ap.add_argument("--online-title", default="")
+    ap.add_argument("--online-src", default="online_s4-15.json", help="online tables to pool, comma-separated")
+    ap.add_argument("--online-name", default="online.png")
     ap.add_argument("--which", default="gap,slice,online")
     a = ap.parse_args()
     src, out = Path(a.src), Path(a.out)
@@ -222,5 +235,6 @@ if __name__ == "__main__":
         (out / "slice.json").write_text(json.dumps(info, indent=1) + "\n")
         print(info)
     if "online" in which:
-        on = json.loads((src / "online_s4-15.json").read_text())
-        fig_online(on, a.online_arms.split(","), json.loads(a.online_labels), a.online_title, out)
+        on = pool_online([json.loads((src / f).read_text()) for f in a.online_src.split(",")])
+        fig_online(on, a.online_arms.split(","), json.loads(a.online_labels), a.online_title, out,
+                   name=a.online_name)
