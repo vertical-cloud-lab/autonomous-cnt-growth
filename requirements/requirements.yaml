@@ -2182,7 +2182,7 @@
     after infiltration on most forests (the liquid front damages bare ones; Zhao et al. 2016, doi:10.1021/acs.langmuir.6b03661).
   standard: null
   verification: test
-  verified_by: "POC-PS-01 (the cheap first test), then 10 drops on twins from one run (instrument noise) and SEM cross sections of 6 twins per forest type (calibration)"
+  verified_by: "POC-261 (the cheap first test), then 10 drops on twins from one run (instrument noise) and SEM cross sections of 6 twins per forest type (calibration)"
   result: null
   result_note: null
   evidence: "metrology/pore-structure/droplet/out/error_budget.md"
