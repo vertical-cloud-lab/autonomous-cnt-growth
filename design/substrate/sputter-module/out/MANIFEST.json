@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-31T21:34:30Z",
-  "git_commit": "93d68f617cf2ae01db3b948ae948ba35d002d22e",
+  "generated_utc": "2026-12-31T22:53:52Z",
+  "git_commit": "e160b560472ee8f6e168278db6ed54f425e15007",
   "git_dirty": false,
   "sources": [
     "design/substrate/sputter-module/build.py",
@@ -9,12 +9,15 @@
     "design/substrate/sputter-module/argon_transfer.py",
     "design/substrate/sputter-module/patterned.py",
     "design/substrate/sputter-module/uniformity.py",
-    "design/substrate/sputter-module/alumina_supply.py"
+    "design/substrate/sputter-module/alumina_supply.py",
+    "design/substrate/sputter-module/load_lock_options.py"
   ],
-  "command": "build.py, options.py, insitu_se.py, argon_transfer.py, patterned.py, uniformity.py and alumina_supply.py in design/substrate/sputter-module/",
-  "python": "3.14.4",
+  "command": "build.py, options.py, insitu_se.py, argon_transfer.py, patterned.py, uniformity.py, alumina_supply.py and load_lock_options.py in design/substrate/sputter-module/",
+  "python": "3.12.16",
   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
-  "packages": {},
+  "packages": {
+    "matplotlib": "3.11.2"
+  },
   "files": [
     {
       "path": "alumina_supply.json",
@@ -45,6 +48,21 @@
       "path": "insitu_se.md",
       "bytes": 7239,
       "sha256": "73277a8e345825534e60a2cd9568a84850525d9df653a01d533ee66c9ba76305"
+    },
+    {
+      "path": "load_lock_options.json",
+      "bytes": 10847,
+      "sha256": "696897933e2a71d8e99078680f43efc19ac2ccc3f009fcbe32cc116f3ad9ecb2"
+    },
+    {
+      "path": "load_lock_options.md",
+      "bytes": 6352,
+      "sha256": "3d882456f7c190056295775797587979fa59913fee879b3f9fd6f82f3da63748"
+    },
+    {
+      "path": "load_lock_options.png",
+      "bytes": 146072,
+      "sha256": "16e16f825a1d2fe45607e09140e43fecdc9c2dfff26046ccf116b4747152880a"
     },
     {
       "path": "options.json",
