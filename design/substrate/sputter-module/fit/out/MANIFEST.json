@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-31T21:34:30Z",
-  "git_commit": "93d68f617cf2ae01db3b948ae948ba35d002d22e",
+  "generated_utc": "2026-12-31T22:22:41Z",
+  "git_commit": "b36627adaa409c480cb562abef96a24cd124f423",
   "git_dirty": false,
   "sources": [
     "design/substrate/sputter-module/fit/fit.py",
@@ -32,17 +32,17 @@
     {
       "path": "fit.json",
       "bytes": 15444,
-      "sha256": "1cd73b8caaaaa410880f84485f7cce0b1fddece79d987ee4ab08378a9be3e7c5"
+      "sha256": "83581d8cd5eca623cd6acabf38000333df83716d06a62ea1ac44d5a82b84416d"
     },
     {
       "path": "fit.md",
       "bytes": 8523,
-      "sha256": "1dc590cfd5699a506d6802dabc1b90b696eed589dad6d320ac6118e8ef887a78"
+      "sha256": "ed5debf0ca4dd3fc45e986bb9887b43e616fac456f9adce474a67ec0564b03fb"
     },
     {
       "path": "lab_render.png",
-      "bytes": 242277,
-      "sha256": "3ef9e371e3c57e51ec3a6050d9cf626a2887369d344a57dad906ef3eb4daff52"
+      "bytes": 241110,
+      "sha256": "2f8ceeef89a8cb8ba0b2f1eca5b268cbf679a981a2f3d242f528da33f72d1fba"
     },
     {
       "path": "plan_fit.json",
@@ -57,12 +57,12 @@
     {
       "path": "reach.json",
       "bytes": 42938,
-      "sha256": "a1a09208203b1f6cd4dc777befd2c836ecfcc0aef2e638c5fabd8817906f9bf5"
+      "sha256": "2c9a9fa8f060f0a8a4f2284312b82454fea1fbfb48bc7afa57f7aa2492bec9c0"
     },
     {
       "path": "reach.md",
       "bytes": 8443,
-      "sha256": "b949b3e1839eb559202e4584cb0d16a45d2805b0dabd5ce6d361752ffb35c1b5"
+      "sha256": "66ab30c6a879a759a1b71d37c24888c5c75b79dec231cb0d15add046490bcd6e"
     }
   ]
 }
