@@ -13,7 +13,7 @@ portable pin, once unchanged and once with `patches/engine-cold-refit-after-coll
 
 The unchanged rerun shows whether c0fa957 reproduces the published row (so that the change is the patch's); the row's
 `best_curve` is the best recipe tested so far, as a share of the tallest. A half-year horizon has no model report
-(those come at whole years), so the year-end recommendation with the patch isn't measured here.
+(those come at whole years); seed 8 was also run for the full year with the patch (`patched_s8_1y.json`).
 
     python q_rows_s4_s8.py > ../out/q_rows_s4_s8.txt
 """
@@ -57,3 +57,13 @@ for s in (4, 8):
         same = all(at(q["best_curve"], d) == at(p["best_curve"], d) for d in DAYS)
         print(f"  {tag:<20} " + "  ".join(f"{at(q['best_curve'], d):6.3f}" for d in DAYS)
               + f"   {[(k[0], k[1]) for k in q['rerun']['fix_log']]}" + ("   (equal to published)" if same else ""))
+    y1 = ROWS / f"patched_s{s}_1y.json"
+    if y1.exists():
+        q = json.loads(y1.read_text())
+        assert q["env"]["pin"] == "portable" and q["code"]["dirty_files"] == ["simulation/campaign/engine.py"]
+        r = q["reports"]["1y"]
+        print(f"  one year with the Q patch: best tested {q['best_curve'][-1][1]:.3f} (published "
+              f"{p['best_curve'][-1][1]:.3f}), recommended {r['model_rec_frac']:.3f} (published "
+              f"{p['reports']['1y']['model_rec_frac']:.3f}), model RMSE {r['model_rmse_logH']:.3f} (published "
+              f"{p['reports']['1y']['model_rmse_logH']:.3f}), results {r['results']} (published "
+              f"{p['reports']['1y']['results']}); fix log {[(k[0], k[1]) for k in q['rerun']['fix_log']]}")

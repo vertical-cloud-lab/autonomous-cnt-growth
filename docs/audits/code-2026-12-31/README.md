@@ -31,8 +31,8 @@ confirmed 43, called 14 overstated (corrected below) and 2 already documented, a
      rows of `proposed+sparse_hybrid` at seeds 4 and 8 were flat for their first few hundred runs. They end the year
      inside the other seeds' range (0.64 and 0.75 of the tallest, against 0.50 to 0.75), since the flat stretch fell
      in the mapping phase, where arbitrary picks cost little. With the cold-refit patch, their best recipe tested by
-     mid-year rises from 0.337 to 0.413 and from 0.296 to 0.420. The patch also acts once at DEC-629's seed 2, where
-     it moves the fix's lead from +7.2 to +15.1 points.
+     mid-year rises from 0.337 to 0.413 and from 0.296 to 0.420, but seed 8's full year ends lower (0.61 against
+     0.75). The patch also acts once at DEC-629's seed 2, where it moves the fix's lead from +7.2 to +15.1 points.
    - **O2: EI re-picks runs still in flight.** The arm ignores runs it has asked for that haven't landed, and its
      repulsion acts only within one call. In the facility, which asks for one or two runs at a time, 66 % and 68 % of
      the EI picks at seeds 0 and 2 landed within 0.01 of a run still in flight. DEC-629's twin check of the chosen
@@ -247,8 +247,10 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
     c0fa957 under the pin, the unchanged code gives the published best curves exactly at seeds 4 and 8. With the
     patch, the best recipe tested by day 182.6 goes from 0.337 to 0.413 of the tallest at seed 4 and from 0.296 to
     0.420 at seed 8. At seed 8 one cold refit (66 readings) is enough. At seed 4 the first cold refit (84 readings)
-    collapses again and the floor acts; the second (156 readings) holds for the rest of the half year. The year-end
-    values with the patch weren't measured.
+    collapses again and the floor acts; the second (156 readings) holds for the rest of the half year. Over the full
+    year at seed 8, though, the patched row ends lower: best tested 0.613 and recommended 0.614 of the tallest,
+    against the published 0.750 and 0.755 (still inside the other seeds' 0.50 to 0.75). A change in the path moves a
+    seed's year-end by this much either way, so one seed's difference doesn't say which code is better.
   - DEC-626's choice to leave factorizable collapsed models alone.
   - Any twin sparse row run without the decision window. Those include the twin-fix-chain reruns of the four
     Cholesky-failure rows (`stall_plan.py:45`: `proposed+sparse_hybrid` s1 and s15, `conventional+sparse_hybrid` s4
@@ -738,7 +740,7 @@ changes, and which rows it would change.
 
 | Patch | Finding | Changes published rows? |
 |---|---|---|
-| `engine-cold-refit-after-collapse.patch` | Q | No stand-in row; the 1-year ORC rows at seeds 4 and 8 (best tested by day 182.6: 0.337 → 0.413 and 0.296 → 0.420) and any twin sparse row at a collapsed seed; DEC-629's seed-2 rows (one cold refit at 123 readings; the fix's lead +7.2 → +15.1 points), not its seed-0 rows |
+| `engine-cold-refit-after-collapse.patch` | Q | No stand-in row; the 1-year ORC rows at seeds 4 and 8 (best tested by day 182.6: 0.337 → 0.413 and 0.296 → 0.420; seed 8's year end 0.750 → 0.613) and any twin sparse row at a collapsed seed; DEC-629's seed-2 rows (one cold refit at 123 readings; the fix's lead +7.2 → +15.1 points), not its seed-0 rows |
 | `policies-sparse-pending.patch` | O2 | Every twin sparse row in the facility. DEC-629's four rows move by 5 to 15 points; the fix's lead goes from +8.4 and +7.2 to +9.9 and −2.4 points (`out/o2_dec629.txt`) |
 | `policies-sparse-qnipv-scale.patch` | O1 | Twin sparse rows past about 1,000 runs in the qNIPV phase |
 | `standin-branch-by-day.patch` | B | None (published rows are replayed) |

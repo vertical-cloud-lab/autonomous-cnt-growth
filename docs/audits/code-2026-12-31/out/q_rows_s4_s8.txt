@@ -8,3 +8,4 @@ seed 8: published fix_child6.slice-twin-fix-chain-45.jsonl (commit 5efdedb); yea
   published             0.000   0.000   0.000   0.202   0.296   0.296
   c0fa957, unchanged    0.000   0.000   0.000   0.202   0.296   0.296   []   (equal to published)
   c0fa957 + Q patch     0.000   0.000   0.000   0.409   0.409   0.420   [('cold', 66)]
+  one year with the Q patch: best tested 0.613 (published 0.750), recommended 0.614 (published 0.755), model RMSE 0.533 (published 0.474), results 3449 (published 3595); fix log [('cold', 66)]
