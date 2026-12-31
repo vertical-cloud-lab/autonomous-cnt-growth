@@ -273,6 +273,13 @@ submitted. It is kept apart from `FIX_PLAN.md` and its worktrees; its rows come 
   the logs of the 1-year rows of `switch30`, `sweep`, `s30_sweep`, `ind_top`, `tr` (off), `nei`, `sweep_m` and
   `s30_sweep_m_fit` overwrote one another in `declog_screen/`. Their rows are unaffected (a row never reads its own
   log); every later run names its folder after the fix.
+- **Forty tuning rows predate the fix log.** The rows of `base`, `switch30`, `repel`, `nei`, `ind_top`, `sweep`,
+  `sweep_m`, `s30_sweep`, `s30_sweep_m_fit` and `s30_sweep_rl` on seeds 0 to 3, and the trust region's four rows while
+  it was off, were made before 4f03218 added the fix log, some of them while the first, broader version of the fix
+  was in the code. That version refitted any fit with a lengthscale below 0.01. As far as the logs show, it never
+  acted on the stand-ins: of the models logged every tenth decision, the smallest lengthscale is 0.25 in the 16
+  logged campaigns on main's code, 0.54 in the first batch's logs and 0.035 in the confirmation rows. The conclusions
+  rest on the confirmation rows, which all ran on 4f03218's code with empty fix logs.
 - **Year one only.** Every runner row stops at year one (one row takes 10 to 35 minutes on this runner under the
   study's load). The request's headline is within 5 % by year 5 and year 10; those need the ORC plan.
 - **Commands.** Rows: `CAMPAIGN_DECISION_LOG=<folder> python twin/report/stall/run_fix.py --variants <fixes> --seeds
