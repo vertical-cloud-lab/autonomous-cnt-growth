@@ -114,11 +114,15 @@ P = {
     "mask_t": (0.1, "304 sheet (PR 114)"),
     "mask_gap": (0.3, "mask underside above the coupon face: fixed in the chamber, the coupon slides under it"),
     "plate": ((1.0, 2.5, 24.0, 36.0), "aperture plate: thickness, underside above the coupon, opening x and y (the beam's lowest ray is 4.5 mm up at the opening's y edge, 1 mm over the plate)"),
-    "z_face": (11.8, "coupon face: sled top at z = 10, carrier 1.6, pocket 0.3, piece 0.5"),
+    "z_face": (11.8, "coupon face: the carrier's seat floor at z = 10 (sled top 10.8), carrier 1.6, pocket 0.3, piece 0.5"),
     # sled, rails, load lock, gate valve, transfer (agent-proposed sizes; vendor parts as in the e-beam model)
     "sled": ((200.0, 60.0, 8.0), "sled length x, width y, thickness: its center stays over the rails across the "
                                  "79 mm gap at the gate valve, with 10 mm on the far rails"),
     "pocket_x": (-60.0, "carrier center from the sled's center (toward -x, the chamber end)"),
+    "seat_d": (0.8, "carrier seat in the sled's top: depth; 1 mm a side larger than the carrier (agent-proposed)"),
+    "relief": ((5.0, 16.0), "finger reliefs beside the carrier's x sides: from 5 mm inside to 16 mm outside its edges, "
+                            "|y| < 14, floor 2 mm above the sled's underside (fit/reach.py: at 4 and 14 the open Hand-E "
+                            "blades come within 0.45 mm of the relief walls at release; at 5 and 16, 2.0 mm)"),
     "rail_y": (31.5, "rails' inner edge from the axis"),
     "rail_w": (10.0, "rail width"),
     "spool_len": (50.8, "6 in. CF spool, 2.0 in. (e-beam model, SB07)"),
@@ -127,7 +131,9 @@ P = {
     "gv_h": (459.0, "SG0400PVCF height with actuator (e-beam model)"),
     "gv_below": (76.2, "valve body below the bore axis (UNCONFIRMED, e-beam model)"),
     "gv_bore": (100.0, "4 in. gate valve bore (101.6 nominal, taken smaller)"),
-    "ll_in": ((232.0, 110.0, 40.0), "load-lock cavity x, y, z: the sled plus 16 mm at each end (agent-proposed)"),
+    "ll_in": ((232.0, 110.0, 34.0), "load-lock cavity x, y, z: the sled plus 16 mm at each end (agent-proposed); 34 mm "
+                                    "tall, not 40: at 40 the wrist camera (D405) hits the -y wall as the hand comes "
+                                    "down to the pocket (fit/reach.py; 36 or less clears it)"),
     "ll_wall": (16.0, "6061 wall"),
     "ll_lid_t": (19.05, "3/4 in. 6061 lid"),
     "arm_stroke": (457.2, "transfer arm stroke, 18 in. (SB32; PR 114)"),
@@ -371,12 +377,13 @@ def sled_shape(sx):
     along x, PEEK pads under it (drawn as part of the plate)."""
     L, W, T = V["sled"]
     cl, cw, ct = V["carrier"]
-    top = FACE - V["piece"][2] - (ct - V["pocket"][1])
+    sd, (r_in, r_out) = V["seat_d"], V["relief"]
+    top = FACE - V["piece"][2] - (ct - V["pocket"][1]) + sd    # the carrier rests on the seat's floor
     s = _box(sx - L / 2, sx + L / 2, -W / 2, W / 2, top - T, top)
     px = sx + V["pocket_x"]
-    s = s.cut(_box(px - cw / 2 - 1.0, px + cw / 2 + 1.0, -cl / 2 - 1.0, cl / 2 + 1.0, top - 0.8, top + 1))
+    s = s.cut(_box(px - cw / 2 - 1.0, px + cw / 2 + 1.0, -cl / 2 - 1.0, cl / 2 + 1.0, top - sd, top + 1))
     for sg in (1, -1):                            # finger reliefs: the blades come down beside the carrier's x sides
-        x0, x1 = sorted((px + sg * (cw / 2 - 4.0), px + sg * (cw / 2 + 14.0)))
+        x0, x1 = sorted((px + sg * (cw / 2 - r_in), px + sg * (cw / 2 + r_out)))
         s = s.cut(_box(x0, x1, -14.0, 14.0, top - T + 2.0, top + 1))
     return s, top
 
@@ -562,7 +569,7 @@ def build(sled_x=None, lid_open=False, gate_open=True, throw=None, shutter_open=
         "Transfer arm rod", moving=True)
     cx = sled_x + V["pocket_x"]
     car, _ = carrier_shape(cx)
-    add("carrier", car, "quartz", COLORS["quartz"], "SP20", "Growth carrier, turned 90 deg, with the rib", moving=True,
+    add("carrier", car, "quartz", COLORS["quartz"], "SP19", "Growth carrier, turned 90 deg, with the rib", moving=True,
         opacity=0.7)
     pc = pieces(cx, piece_dx)
     add("piece_sample", pc[0], "silicon", COLORS["alumina"], "SP11", "Patterned sample, 7 x 15 mm", moving=True)
@@ -1055,7 +1062,7 @@ def main() -> int:
             config="depositing at 200 mm, gate open; loading boxes for the sled and lid in 'loading'",
             frame="x along the sled's travel (+x toward the load lock), z up, origin at the cross's center",
             z_center_above_floor=V["z_center"], sled_load_x=round(load, 2), sled_dep_x=round(dep, 2),
-            pocket_x_load=round(load + V["pocket_x"], 2), carrier_bottom_z=round(FACE - 2.1 + 0.3 - 0.0, 2),
+            pocket_x_load=round(load + V["pocket_x"], 2), carrier_bottom_z=round(FACE - V["piece"][2] - (V["carrier"][2] - V["pocket"][1]), 2),
             parts=plan_boxes(parts),
             loading=plan_boxes(build(sled_x=load, lid_open=True, gate_open=False))), indent=1) + "\n")
     else:
