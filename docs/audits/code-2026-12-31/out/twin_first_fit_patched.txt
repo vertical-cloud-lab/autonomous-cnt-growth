@@ -1,0 +1,4 @@
+# c0fa957 with only patches/engine-cold-refit-after-collapse.patch applied (a worktree); python twin_first_fit.py 450 1 4 8 (unpinned)
+proposed+sparse_hybrid~s30sweeprp seed  1: 8 fits to 450 runs; first fit (after 2 runs, 6 final readings): smallest lengthscales [0.0001, 0.0001, 0.0003], features hold 0 of the prior variance; flat fits 1 of 8, last flat at 2 runs  (234 s)
+proposed+sparse_hybrid~s30sweeprp seed  4: 8 fits to 450 runs; first fit (after 8 runs, 12 final readings): smallest lengthscales [0.01, 0.01, 0.01], features hold 1.21e-78 of the prior variance; flat fits 1 of 8, last flat at 8 runs  (36 s)
+proposed+sparse_hybrid~s30sweeprp seed  8: 8 fits to 450 runs; first fit (after 2 runs, 6 final readings): smallest lengthscales [0.01, 0.01, 0.01], features hold 5.56e-66 of the prior variance; flat fits 1 of 8, last flat at 2 runs  (121 s)

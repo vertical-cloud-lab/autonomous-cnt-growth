@@ -1,0 +1,6 @@
+row returned: ['cfg', 'error', 'run_id'] | error tail: RuntimeError: simulated failure (or kill) while scoring, after Journal.finish()
+DONE.json exists: True {'run_id': 'twin_proposed+sobol_s1_104d', 'n_calls': 1252, 'cum_cpu_s': 5.56, 'segments': 1}
+rows files: ['adhoc.errors.jsonl']
+run id in done_ids(rows): False
+twin_orc.row_progress: {'n_calls': 1252, 'day': None, 'done': True, 'file': 'DONE.json'}
+twin_orc.chain_verdict: done

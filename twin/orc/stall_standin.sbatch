@@ -7,8 +7,10 @@
 #   sbatch --array=0-<n-1>%32 --export=ALL,REPO_DIR="$PWD",PLAN=twin/out/bench/plans/stall-standin.json,\
 #          OUT_DIR=<run folder>/standin twin/orc/stall_standin.sbatch
 #
-# Each task writes OUT_DIR/rows/<variant>_y<years>_s<seed>.json, every decision's log under OUT_DIR/declogs/ and
-# OUT_DIR/prov/task-<k>.json (job, node, start and end UTC, commit, command, environment lock hash, outputs' sha256).
+# Each task writes OUT_DIR/rows/<variant>_y<years>_s<seed>.json, every decision's log under OUT_DIR/declogs/, the
+# row's full data log under OUT_DIR/full/ (twin/report/recrules.py FullLog, capped at the stripes a rule could pick:
+# enough to replay recommendation rules afterward, twin/report/rec/replay.py) and OUT_DIR/prov/task-<k>.json (job,
+# node, start and end UTC, commit, command, environment lock hash, outputs' sha256).
 
 #SBATCH --job-name=cnt-standin-stall
 #SBATCH --time=12:00:00
@@ -16,6 +18,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=4G
+#SBATCH --constraint=zen3
 #SBATCH --output=logs/%x_%A_%a.out
 
 set -eo pipefail
@@ -26,7 +29,8 @@ eval "$(conda shell.bash hook)"
 conda activate "${TWIN_ENV:-cnt-twin}"
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONWARNINGS=ignore
 export CAMPAIGN_DECISION_LOG="$OUT_DIR/declogs"
-mkdir -p "$OUT_DIR/rows" "$OUT_DIR/declogs" "$OUT_DIR/prov"
+export STANDIN_FULL_LOG="$OUT_DIR/full" STANDIN_FULL_LOG_TOP=2048
+mkdir -p "$OUT_DIR/rows" "$OUT_DIR/declogs" "$OUT_DIR/full" "$OUT_DIR/prov"
 cd "$REPO_DIR"
 read -r VARIANT SEED YEARS < <(python -c 'import json, sys
 t = json.load(open(sys.argv[1]))["tasks"][int(sys.argv[2])]
@@ -49,6 +53,7 @@ def sha(p):
     return h.hexdigest()
 files = [p for p in (out / "rows").glob(f"{variant}_y*_s{seed}.json")]
 files += [p for d in (out / "declogs").glob(f"standin_{variant}_y*_s{seed}") for p in sorted(d.rglob("*"))]
+files += sorted((out / "full").glob(f"{variant}_y*_s{seed}.npz"))
 lock = subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True).stdout
 cpu = next((l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), "")
 prov = dict(job_id=os.environ.get("SLURM_ARRAY_JOB_ID"), task=int(k), partition=os.environ.get("SLURM_JOB_PARTITION"),

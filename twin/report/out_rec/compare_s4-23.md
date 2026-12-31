@@ -1,0 +1,8 @@
+| Arm | Seeds | Recommended recipe, median (IQR) | Within 5 % | Best recipe tested, median (within 5 %) | Paired change vs one factor at a time, points (95 % interval), seeds better / worse | Paired change vs one factor at a time with the rule and confirmation runs, points (95 % interval), seeds better / worse | Paired change vs the fix as kept, points (95 % interval), seeds better / worse | Pick changes in the last quarter, median |
+|---|---|---|---|---|---|---|---|---|
+| the fix as kept (`s30_sweep_rp`) | 20 | 86.7 % (85.7 to 88.0) | 1 of 20 | 95.9 % (13) | +0.2 (-1.7 to +2.1), 9 / 11 | -1.0 (-3.0 to +0.8), 8 / 12 |  | 7 |
+| the fix with the rule and confirmation runs (`rp_c8_top2`) | 20 | 87.7 % (84.0 to 89.0) | 2 of 20 | 95.9 % (11) | -0.0 (-3.0 to +2.9), 11 / 9 | -1.2 (-3.6 to +1.2), 10 / 10 | -0.2 (-2.5 to +2.2), 10 / 10 | 5 |
+| one factor at a time (`ofat`) | 20 | 86.5 % (85.4 to 87.6) | 1 of 20 | 87.8 % (2) |  | -1.2 (-3.1 to +0.6), 6 / 14 | -0.2 (-2.1 to +1.7), 11 / 9 | 4 |
+| one factor at a time with the rule and confirmation runs (`ofat_c8_top2`) | 20 | 86.8 % (86.3 to 88.7) | 2 of 20 | 87.8 % (2) | +1.2 (-0.6 to +3.1), 14 / 6 |  | +1.0 (-0.8 to +3.0), 12 / 8 | 7.5 |
+| random search (`random`) | 20 | 51.8 % (45.1 to 64.1) | 0 of 20 | 65.7 % (0) | -32.7 (-39.3 to -26.3), 0 / 20 | -33.9 (-39.9 to -27.8), 0 / 20 | -32.9 (-39.5 to -26.1), 0 / 20 | 2 |
+| random search with the rule and confirmation runs (`random_c8_top2`) | 20 | 68.0 % (62.3 to 72.5) | 0 of 20 | 68.1 % (0) | -19.2 (-22.5 to -15.8), 0 / 20 | -20.4 (-24.1 to -16.7), 0 / 20 | -19.3 (-23.4 to -15.1), 0 / 20 | 0 |

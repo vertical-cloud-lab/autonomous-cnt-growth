@@ -1,0 +1,26 @@
+DEC-629's twin check (child 2's truth, one year) with and without the O2 patch (pending runs)
+arm order in child2.json: [fix (~s30sweeprp), unchanged]
+
+seed 0
+  field      fix, published  fix, O2 patch   change   unchanged, pub.  unchanged, O2   change
+  rec                0.6346         0.7648 +13.0 pt            0.5506         0.6660 +11.5 pt
+  tested             0.6563         0.7531  +9.7 pt            0.5369         0.6661 +12.9 pt
+  rmse               0.9869         0.6662   -0.321            0.5218         0.4896   -0.032
+  cover90            0.6367         0.7598 +12.3 pt            0.8047         0.7832  -2.1 pt
+  results              3109           3175      +66              3516           3532      +16
+  fits                 5041           5127      +86              6368           6410      +42
+
+seed 2
+  field      fix, published  fix, O2 patch   change   unchanged, pub.  unchanged, O2   change
+  rec                0.7457         0.5987 -14.7 pt            0.6735         0.6222  -5.1 pt
+  tested             0.7693         0.5958 -17.3 pt            0.6721         0.6227  -4.9 pt
+  rmse               0.7205         0.4190   -0.302            0.5262         0.3783   -0.148
+  cover90            0.5938         0.8418 +24.8 pt            0.6992         0.8145 +11.5 pt
+  results              3531           4242     +711              3994           4728     +734
+  fits                 5942           7048    +1106              7256           8828    +1572
+
+The fix's lead over the unchanged arm (points of the tallest):
+  seed 0: recommended +8.4 published -> +9.9 with O2;   best tested +11.9 -> +8.7
+  seed 2: recommended +7.2 published -> -2.4 with O2;   best tested +9.7 -> -2.7
+
+Control: the fix arm at seed 0 rerun at c0fa957 without the patch (dirty=False): recommended 0.634578, best tested 0.656333; equal to the published row field by field: {'best_curve': True, 'reports': True, 'within_years': True, 'H_max_um': True, 'n_fits': True}

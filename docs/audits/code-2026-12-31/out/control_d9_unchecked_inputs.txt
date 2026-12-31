@@ -1,0 +1,5 @@
+doors_closed=False from SAFE_TO_OPEN+0: exit=0 fault=None; robot moves made with doors_closed false: 3 [('furnace-boat', 'balance', False), ('balance', 'indenter', False), ('indenter', 'magazine-out', False)]
+purge_supply_ok=False from SAFE_TO_OPEN+0: exit=0 fault=None; robot moves made with purge_supply_ok false: 3 [('furnace-boat', 'balance', False), ('balance', 'indenter', False), ('indenter', 'magazine-out', False)]
+doors_closed=False from HEAT+60: exit=1 fault=F06 WATCHDOG; robot moves made with doors_closed false: 0 []
+purge_supply_ok=False from HEAT+60: exit=1 fault=F19 CHAIN_OPEN; robot moves made with purge_supply_ok false: 0 []
+supply_ok=False from GROW+30: exit=1 fault=F19 CHAIN_OPEN; robot moves made with supply_ok false: 0 []

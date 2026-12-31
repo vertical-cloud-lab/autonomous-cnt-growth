@@ -1,0 +1,23 @@
+conventional+conventional, year-1 report, the same seeds in two committed row sets
+  report rows  (twin/report/out/twin/rows): ['db56787'] horizon [1.0]
+  decade rows  (twin/out/bench/runs/full_twin.*): ['ea5858e'] horizon [10.0]
+  seed: grown, tested, best tested % (report rows) | grown, tested, best tested % at 1y, and at 10y (decade rows)
+  s 0:  368  183  30.2 |  554  193  12.1  -> 10y  12.1
+  s 1:  408  203  29.1 |  614  213  11.6  -> 10y  11.6
+  s 2:  388  193  30.7 |  583  203  14.3  -> 10y  14.3
+  s 3:  398  198  36.3 |  599  208  14.0  -> 10y  14.0
+  s 4:  378  188  29.9 |  569  198  12.2  -> 10y  12.2
+  s 5:  378  188   2.1 |  566  193   3.9  -> 10y   3.9
+  s 6:  378  188  31.9 |  569  198  13.3  -> 10y  13.3
+  s 7:  368  183   2.1 |  542  188   4.3  -> 10y   4.3
+  s 8:  368  183  37.6 |  545  188   8.1  -> 10y   8.1
+  s 9:  388  193  30.5 |  583  203  12.8  -> 10y  12.8
+  s10:  378  188  36.2 |  569  198  13.6  -> 10y  13.6
+  s11:  368  183   2.7 |  542  188   5.7  -> 10y   5.7
+  medians on the common seeds: report rows grown 378.0 best 30.4 | decade rows grown 569.0 best 12.1 ; decade rows whose best tested recipe does not improve between year 1 and year 10: 16 of 16
+
+last day the truth-judged best tested recipe improved (best_curve), conventional+conventional:
+  report rows (1 year, db56787): [89, 101, 101, 156, 163, 171, 171, 177, 177, 177, 185, 185]
+  decade rows (10 years, ea5858e): [100, 107, 110, 114, 114, 117, 117, 117, 121, 121, 121, 128, 128, 128, 135, 135]
+  decade row seed 0: ready day 90.83 ; best_curve points: 11 ; first/last: [91.646, 0.003678] [127.539, 0.12076]
+  decade row seed 0 forests grown by year: {'1y': 554, '2y': 1296, '5y': 3522, '10y': 7242}

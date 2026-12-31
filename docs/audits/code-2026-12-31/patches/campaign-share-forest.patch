@@ -1,0 +1,113 @@
+--- a/simulation/campaign/campaign.py
++++ b/simulation/campaign/campaign.py
+@@ -101,6 +101,28 @@
+     j = int(torch.argmax(mu))
+     H = float(truth.targets(V.from_unit(Ue[j][None]))["H"][0])
+     return H / Hmax, float(mu[j])
++
++
++def final_reading_rows(ds):
++    """Row of each tested stripe's last in-situ reading in ``ds.get("yH")`` (one a stripe, in ``Uend``'s order).
++    ``engine.Dataset.add`` keeps a reading only from the first minute of growth on, so a run shorter than 4 min has
++    fewer than four readings a stripe and the last one is not every fourth row."""
++    runs = ds.get("runs")
++    if not len(runs):
++        return np.empty(0, int)
++    tg = V.from_unit(runs)[:, V.I_TG]
++    kept = (V.INSITU_FRAC[None, :] * tg[:, None] >= V.DIMS[V.I_TG][3] - 1e-9).sum(1)
++    return np.cumsum(np.repeat(kept, V.N_STRIPES)) - 1
++
++
++def share_forest(ds):
++    """Share of the tested stripes whose last in-situ reading is over 50 um (the rows' ``share_runs_forest``).
++    Until the code audit of 2026-12-31 (issue 116) this read every fourth height reading, which is a stripe's last
++    reading only when no reading was dropped: rows written before then hold a mix of early and last readings."""
++    yH = ds.get("yH")
++    if not len(yH):
++        return 0.0
++    return float(np.mean(np.exp(yH[final_reading_rows(ds)]) - 1 > 50))
+ 
+ 
+ def prop_model_error(ds, which, Ut, tt_key, tt, forest, seed):
+@@ -184,8 +206,7 @@
+                      n_fault=ds.n_fault, cell_min=ds.cell_min,
+                      years_5854=float(V.years_from_minutes(ds.cell_min)), rec_frac=frac)
+             r.update(evaluate(model, Ut, tt, forest))
+-            yr = ds.get("yH")
+-            r["share_runs_forest"] = float(np.mean(np.exp(ds.get("yH")[3::4]) - 1 > 50)) if len(yr) else 0.0
++            r["share_runs_forest"] = share_forest(ds)
+             runs = V.from_unit(ds.get("runs"))
+             r["runs_T_q10_50_90"] = [float(q) for q in np.percentile(runs[:, 0], [10, 50, 90])]
+             r["runs_tg_mean_min"] = float(runs[:, V.I_TG].mean())
+--- a/twin/tests/test_campaign_diagnostics.py
++++ b/twin/tests/test_campaign_diagnostics.py
+@@ -2,13 +2,12 @@
+ 
+     python -m pytest twin/tests/test_campaign_diagnostics.py -q        # about half a minute
+ 
+-``share_runs_forest`` should be the share of tested stripes whose LAST in-situ reading is over 50 um. A stripe keeps
+-one to four readings (``engine.Dataset.add`` drops those before the first minute), so the last one is not every fourth
+-row of the height readings: ``campaign.py``'s ``yH[3::4]`` mixes early readings into the share (0.2782 for 0.2891 on
+-the 98 Sobol runs below). The test is an expected failure until the fix lands. The fix is not in this change because
+-it alters one field of every campaign row, and with it the row hashes that the GP check at the start of each ORC job
+-compares (twin/out/checks/gpcheck.json): docs/audits/code-2026-12-31/patches/campaign-share-forest.patch holds the
+-fix and the tests that go with it, to apply when the reference rows are next remade.
++What it checks:
++  - ``share_runs_forest`` is the share of tested stripes whose LAST in-situ reading is over 50 um. A stripe keeps one
++    to four readings (``engine.Dataset.add`` drops those before the first minute), so the last one is not every
++    fourth row of the height readings: the old ``yH[3::4]`` mixed early readings into the share (0.242 for 0.283 on
++    the 400 Sobol runs below). ``test_a_campaign_row_reports_the_share_of_forests`` fails on the code before the fix
++    (the row says 0.2782, the lab's records 0.2891).
+ """
+ from __future__ import annotations
+ 
+@@ -25,11 +24,47 @@
+ warnings.filterwarnings("ignore")
+ 
+ import campaign as C  # noqa: E402
++import engine as E  # noqa: E402
+ import virtual_lab as V  # noqa: E402
+ 
+ 
+-@pytest.mark.xfail(strict=True, reason="campaign.py reads every fourth height reading, not each stripe's last one "
+-                                       "(code audit 2026-12-31, finding G); see the module docstring")
++def _dataset(n=400, seed=0):
++    U = qmc.Sobol(V.D, scramble=True, seed=seed).random(n)
++    recs = V.Lab(seed=10_000 + seed).run(V.from_unit(U))
++    ds = E.Dataset()
++    ds.add(U, recs)
++    return ds, recs
++
++
++def test_share_of_forests_reads_each_stripes_last_reading():
++    ds, recs = _dataset()
++    kept = [r for r in recs if r is not None]
++    # the reference, from the lab's own records: every stripe's reading at the end of growth
++    last = np.array([r["H_obs"][s, -1] for r in kept for s in range(V.N_STRIPES)])
++    want = float(np.mean(np.exp(np.log(last + 1.0)) - 1 > 50))
++    # some runs here are shorter than 4 minutes, so their first readings were dropped (else the test shows nothing)
++    assert sum(int((r["t_read"] < V.DIMS[V.I_TG][3] - 1e-9).any()) for r in kept) > 50
++    rows = C.final_reading_rows(ds)
++    assert len(rows) == len(last) == len(ds.get("Uend"))
++    assert np.allclose(np.exp(ds.get("yH")[rows]) - 1.0, last)
++    assert C.share_forest(ds) == want
++
++
++def test_share_of_forests_with_every_reading_kept_is_every_fourth_row():
++    """Runs of 4 minutes or longer keep all four readings, where the old every-fourth-row rule was right."""
++    U = qmc.Sobol(V.D, scramble=True, seed=3).random(64)
++    U[:, V.I_TG] = 0.5 + 0.5 * U[:, V.I_TG]                    # 6.7 to 45 min
++    recs = V.Lab(seed=10_003).run(V.from_unit(U))
++    ds = E.Dataset()
++    ds.add(U, recs)
++    assert np.array_equal(C.final_reading_rows(ds), np.arange(3, len(ds.get("yH")), 4))
++    assert C.share_forest(ds) == float(np.mean(np.exp(ds.get("yH")[3::4]) - 1 > 50))
++
++
++def test_share_of_forests_of_an_empty_dataset_is_zero():
++    assert C.share_forest(E.Dataset()) == 0.0
++
++
+ def test_a_campaign_row_reports_the_share_of_forests(tmp_path):
+     """The field as a campaign writes it, against the lab's own records of the same runs (the Sobol policy's recipes
+     and the lab's noise are functions of the seed, so the runs can be made again outside the campaign)."""

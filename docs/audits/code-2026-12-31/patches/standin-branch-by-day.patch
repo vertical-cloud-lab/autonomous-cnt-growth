@@ -1,0 +1,48 @@
+# Finding B (code audit 2026-12-31, issue 116). twin/report/standin.py, run_arm with ``stall`` and no ``replay`` (what
+# twin/report/stall/run_fix.py runs for ``--declog -``, the ORC plan): the fix's model options (inducing="top",
+# refit_obs, fit_subset, refit_at_branch) and its local recommendation started at the first BO decision, not at the
+# fix's switch, so those rows were a different experiment from the screened one (run_fix.py says "both ways give the
+# same rows"). Branch at the first BO decision on or after the fix's switch day, as the replayed rows do. Fixes that act
+# only on log-EI decisions (switch30, repel, sweep, s30_sweep, s30_sweep_rp, nei, tr) and the unchanged arm make the
+# same rows as before; ind_top, fit_top, rec_local and every combination holding one of them change.
+# Test: twin/tests/test_audit_2026_12_31.py::test_a_fix_run_from_day_0_leaves_the_model_alone_before_its_switch
+# (expected failure until applied).
+--- a/twin/report/standin.py
++++ b/twin/report/standin.py
+@@ -493,8 +493,8 @@
+     fx = dict(stall or {})
+     diag = stall is not None or replay is not None
+     n_fix0 = len(E.FIX_LOG)        # the Cholesky fix's actions during this row (engine.FIX_LOG, per process)
+-    until_k = int(replay["until_k"]) if replay is not None else 0
+-    branched = until_k == 0
++    until_k = int(replay["until_k"]) if replay is not None else None   # None: branch by the day, not the log
++    branched = False
+     switch_days = float(fx.get("switch_days", SWITCH_DAYS))
+     sweep = None
+     tr = None
+@@ -567,12 +567,12 @@
+                 U0 = init[:Bd] if len(init) >= Bd else qmc.Sobol(V.D, scramble=True, seed=99_000 + s).random(Bd)
+                 Ub = fix(U0)
+             else:
+-                if not branched and n_bo >= until_k:
++                # the fix starts at its switch: the logged decision the replay ends on, or (a row run from day 0)
++                # the first decision on or after the switch day, read as the log records it (to 0.001 day)
++                if not branched and (n_bo >= until_k if until_k is not None else round(op_days, 3) >= switch_days):
+                     branched = True
+                     _branch()
+-                elif branched and n_bo == 0 and diag:
+-                    _branch()
+-                kind = "qnipv" if op_days < (switch_days if branched else SWITCH_DAYS) else "ei"
++                kind = "qnipv" if op_days < (switch_days if branched or until_k is None else SWITCH_DAYS) else "ei"
+                 Ucand = qmc.Sobol(V.D, scramble=True, seed=int(rng.integers(1 << 30))).random(E.n_candidates(Bd))
+                 best = None
+                 if kind == "ei":
+@@ -607,7 +607,7 @@
+                         scorer = dict(scorer or {}, leftover=False)
+                     if fx.get("repel"):
+                         scorer = dict(scorer or {}, repel=float(fx["repel"]))
+-                if not branched:
++                if not branched and replay is not None:
+                     z_ = np.load(Path(replay["dir"]) / f"d{n_bo:06d}.npz", allow_pickle=False)
+                     Ub, recs_ = np.array(z_["U_picks"], float), None
+                 else:

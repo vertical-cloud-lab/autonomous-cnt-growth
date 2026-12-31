@@ -1,0 +1,19 @@
+seed 0, 0.4 years, sparse_hybrid~s30sweeprp: 204 EI picks, 142 s
+  share of the raw list at the floor log(1e-300): median 0.01 (min 0.00, max 0.02)
+  picks whose whole list is at the floor: 0 of 204
+  best z on the list: median 0.01, min -1.41, max 2.22
+  L-BFGS-B iterations at the pick: median 25, zero in 0 of 204
+  pick taken from: optimized 204, raw 0
+  pick value (log EI): median -1.52
+    {'n_runs': 441, 'n_list': 768, 'v_max': -0.346, 'at_floor': 0.004, 'n_unique': 766, 'z_max': 2.223, 'z_lt_m8': 0.616, 'src': 'optimized', 'nit': 46, 'joint_nit': 45, 'value': 0.488, 'start_values': [-0.346, -0.353, -0.447], 'end_max': 0.488}
+    {'n_runs': 462, 'n_list': 768, 'v_max': -1.653, 'at_floor': 0.009, 'n_unique': 762, 'z_max': -0.036, 'z_lt_m8': 0.628, 'src': 'optimized', 'nit': 45, 'joint_nit': 44, 'value': -1.648, 'start_values': [-1.653, -1.661, -1.662], 'end_max': -1.648}
+    {'n_runs': 485, 'n_list': 768, 'v_max': -1.569, 'at_floor': 0.008, 'n_unique': 763, 'z_max': 0.003, 'z_lt_m8': 0.638, 'src': 'optimized', 'nit': 43, 'joint_nit': 42, 'value': -1.569, 'start_values': [-1.569, -1.571, -1.581], 'end_max': -1.569}
+    {'n_runs': 508, 'n_list': 768, 'v_max': -1.863, 'at_floor': 0.001, 'n_unique': 768, 'z_max': -0.126, 'z_lt_m8': 0.645, 'src': 'optimized', 'nit': 7, 'joint_nit': 7, 'value': -1.609, 'start_values': [-1.863, -1.865, -1.868], 'end_max': -1.609}
+    {'n_runs': 530, 'n_list': 768, 'v_max': -1.873, 'at_floor': 0.009, 'n_unique': 760, 'z_max': -0.107, 'z_lt_m8': 0.643, 'src': 'optimized', 'nit': 15, 'joint_nit': 15, 'value': -1.873, 'start_values': [-1.873, -1.873, -1.873], 'end_max': -1.873}
+    {'n_runs': 553, 'n_list': 768, 'v_max': -1.502, 'at_floor': 0.01, 'n_unique': 761, 'z_max': 0.094, 'z_lt_m8': 0.639, 'src': 'optimized', 'nit': 40, 'joint_nit': 40, 'value': -1.5, 'start_values': [-1.502, -1.506, -1.507], 'end_max': -1.5}
+    {'n_runs': 576, 'n_list': 768, 'v_max': -1.498, 'at_floor': 0.009, 'n_unique': 762, 'z_max': 0.065, 'z_lt_m8': 0.647, 'src': 'optimized', 'nit': 12, 'joint_nit': 12, 'value': -1.498, 'start_values': [-1.498, -1.5, -1.501], 'end_max': -1.498}
+    {'n_runs': 598, 'n_list': 768, 'v_max': -1.519, 'at_floor': 0.013, 'n_unique': 759, 'z_max': -0.012, 'z_lt_m8': 0.645, 'src': 'optimized', 'nit': 22, 'joint_nit': 22, 'value': -1.511, 'start_values': [-1.519, -1.527, -1.534], 'end_max': -1.511}
+    {'n_runs': 621, 'n_list': 768, 'v_max': -1.559, 'at_floor': 0.007, 'n_unique': 763, 'z_max': 0.007, 'z_lt_m8': 0.648, 'src': 'optimized', 'nit': 5, 'joint_nit': 5, 'value': -1.52, 'start_values': [-1.559, -1.563, -1.599], 'end_max': -1.52}
+    {'n_runs': 644, 'n_list': 768, 'v_max': -1.518, 'at_floor': 0.004, 'n_unique': 766, 'z_max': -0.023, 'z_lt_m8': 0.642, 'src': 'optimized', 'nit': 30, 'joint_nit': 30, 'value': -1.499, 'start_values': [-1.518, -1.522, -1.527], 'end_max': -1.499}
+    {'n_runs': 666, 'n_list': 768, 'v_max': -1.858, 'at_floor': 0.007, 'n_unique': 764, 'z_max': 0.02, 'z_lt_m8': 0.645, 'src': 'optimized', 'nit': 41, 'joint_nit': 41, 'value': -1.521, 'start_values': [-1.858, -1.911, -1.916], 'end_max': -1.521}
+    {'n_runs': 689, 'n_list': 768, 'v_max': -1.938, 'at_floor': 0.01, 'n_unique': 761, 'z_max': 0.808, 'z_lt_m8': 0.642, 'src': 'optimized', 'nit': 41, 'joint_nit': 40, 'value': -1.778, 'start_values': [-1.938, -1.959, -2.189], 'end_max': -1.778}

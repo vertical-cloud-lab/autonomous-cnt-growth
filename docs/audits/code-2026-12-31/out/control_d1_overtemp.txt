@@ -1,0 +1,2 @@
+[STABILIZE] exit=1 fault=F04 OVERTEMP_TRIP | max world T=900.0 C | process records with T>850 C: 45 | message: overtemp_ok is false
+[GROW] exit=1 fault=F13 FLAMMABLE_PRECONDITION | max world T=755.0 C | process records with T>850 C: 0 | message: flammable gas without ['furnace_in_band']

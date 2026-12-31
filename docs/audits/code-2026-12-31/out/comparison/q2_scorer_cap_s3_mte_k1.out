@@ -1,0 +1,8 @@
+truth seed 3, dataset map_then_exploit: 10344 stripes; tallest reading 13225 um [30 s]
+   scorer seed 1 as_coded      conditioned  3000: error over all inputs   48.6 % (RMSE ln H 0.396), forests   46.8 %, inside 90 % 88 % [61 s]
+   scorer seed 1 uniform       conditioned  3000: error over all inputs   47.0 % (RMSE ln H 0.385), forests   48.8 %, inside 90 % 84 % [90 s]
+   scorer seed 1 uniform_6000  conditioned  6000: error over all inputs   43.5 % (RMSE ln H 0.361), forests   46.3 %, inside 90 % 75 % [153 s]
+mean over scorer seeds:
+   as_coded      all inputs   48.6 %  forests   46.8 %  inside 90 % 88 %  (n = 1)
+   uniform       all inputs   47.0 %  forests   48.8 %  inside 90 % 84 %  (n = 1)
+   uniform_6000  all inputs   43.5 %  forests   46.3 %  inside 90 % 75 %  (n = 1)

@@ -1,0 +1,18 @@
+Lu 2012 (215 um, 100 um flat punch): plateau 0.55 MPa (band 0.50 to 0.60) from d/2a 0.18-0.20; P_m 0.56; P_m / sigma_y 1.15
+G x1 at d/2a 0.10: 0.5788 MPa (the videos' 0.58); Lu's curve there about 0.36 MPa, so the model is 1.6 times Lu at that depth
+G x1 first reaches 0.55 MPa at d/2a 0.090; Lu reaches its plateau at 0.18-0.20
+
+The case script's own reading (mean and P_m over 0.15-0.30), and narrower windows:
+  G x1                       d/2a 0.15-0.297: mean 0.608 MPa, P_m 0.662, P_m/sigma_y 1.40, slope -0.24
+  G x1                       d/2a 0.15-0.259: mean 0.615 MPa, P_m 0.608, P_m/sigma_y 1.29, slope +0.03
+  G x1                       d/2a 0.18-0.259: mean 0.616 MPa, P_m 0.617, P_m/sigma_y 1.31, slope -0.00
+  G x1 past d/2a 0.26: largest step between samples 0.091 MPa (the run's end oscillates; the case was flagged stable to full depth)
+
+Mean pressure at Lu's plateau depths (from 0.18, or 0.15 for the finer mesh, to each case's end):
+  G x1                       d/2a 0.18-0.259: 0.616 MPa (+12 % against 0.55)
+  G x0.3                     stops at d/2a 0.143, before Lu's plateau depths
+  G x3                       d/2a 0.18-0.297: 0.653 MPa (+19 % against 0.55)
+  G x1, mesh h/2             d/2a 0.15-0.174: 0.576 MPa (+5 % against 0.55)
+  G x1, 2x loading time      d/2a 0.18-0.234: 0.569 MPa (+4 % against 0.55)
+  G x1, wider domain (10a)   d/2a 0.18-0.271: 0.600 MPa (+9 % against 0.55)
+  G x3, mesh h/2             d/2a 0.18-0.200: 0.618 MPa (+12 % against 0.55)

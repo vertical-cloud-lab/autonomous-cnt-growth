@@ -1,0 +1,17 @@
+# Finding K (code audit 2026-12-31, issue 116). twin/surrogates.py, ExactGP.lengthscales(): BoTorch 0.18.1's
+# dimension-scaled covariance is a bare MaternKernel (no ScaleKernel), so ``covar_module.base_kernel`` raised
+# AttributeError. Nothing in the repo calls the method; no row changes.
+# Test: twin/tests/test_audit_2026_12_31.py::test_exact_gp_reports_its_lengthscales (expected failure until applied).
+--- a/twin/surrogates.py
++++ b/twin/surrogates.py
+@@ -358,7 +358,9 @@
+         return float(self.model.likelihood.noise.detach().reshape(-1)[0])
+ 
+     def lengthscales(self):
+-        return self.model.covar_module.base_kernel.lengthscale.detach().reshape(-1).numpy()
++        k = self.model.covar_module
++        k = getattr(k, "base_kernel", k)             # a bare kernel (BoTorch 0.18's default) or one inside a ScaleKernel
++        return k.lengthscale.detach().reshape(-1).numpy()
+ 
+ 
+ # ------------------------------------------------------------------ one joint posterior per decision

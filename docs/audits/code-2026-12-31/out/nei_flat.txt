@@ -1,0 +1,5 @@
+# python scripts/nei_flat.py  (runner, 2026-12-31)
+150 runs leftover=True: 858 of 1024 Sobol runs at the floor -690.8 (grad norm max there 0.0e+00); noisy log EI range of the rest [-690.1, -0.4]; plain log EI of the flat ones [-690.8, -10.5]
+150 runs leftover=False: 908 of 1024 Sobol runs at the floor -690.8 (grad norm max there 0.0e+00); noisy log EI range of the rest [-686.1, -0.6]; plain log EI of the flat ones [-690.8, -14.9]
+600 runs leftover=True: 916 of 1024 Sobol runs at the floor -690.8 (grad norm max there 0.0e+00); noisy log EI range of the rest [-686.4, -0.6]; plain log EI of the flat ones [-335.2, -9.5]
+600 runs leftover=False: 978 of 1024 Sobol runs at the floor -690.8 (grad norm max there 0.0e+00); noisy log EI range of the rest [-656.3, -0.5]; plain log EI of the flat ones [-690.8, -47.7]
