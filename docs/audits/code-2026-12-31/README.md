@@ -4,7 +4,8 @@ Pinned to `main` at `c0fa957`. Every line number below is at that commit. Everyt
 run on hardware or on ORC, and no published row was replaced. Two runs did the work. The first attempt (on fable,
 commits `0adbe63` to `fb9a7da`, draft PR 117) checked the sparse GP against BoTorch and wrote the first 10 tests and
 7 patches. This run (the retry, on Opus) carried on from there. Each confirmed finding was then handed to a second
-agent, with the code and scripts, to try to disprove; its verdict is in the table.
+agent, with the code and scripts, to try to disprove; its verdict is in the table. Of the 57 findings it checked, it
+confirmed 42, called 13 overstated (corrected below) and 2 already documented, and refuted none.
 
 ## 1. Does any conclusion change?
 
@@ -47,14 +48,11 @@ agent, with the code and scripts, to try to disprove; its verdict is in the tabl
    two-cell throughput is also 5 to 7 % high (L-B).
 4. **The twin's decade rows for the conventional lab show an arm that stopped learning (W).** In all 16 seeds of
    `conventional+conventional` (`full_twin`, 10 years), the best recipe tested stops improving between days 100 and
-   135 and stays at a median 12.1 % of the maximum for ten years. Two things stall it:
-   - The sweep-matching bug the twin report documents for its one-year rows (30 % as run, 37 % fixed) is much worse
-     with the fill runs these later rows use. Only 2 of a sweep's 10 runs are found in 35 of seed 0's 38 sweeps, and
-     the baseline moves 4 times.
-   - When the cabinet runs out of the baseline film, sweeps run on another film and are dropped.
-
-   The decade summary isn't published, but any decade comparison with the conventional lab drawn from these rows is
-   wrong.
+   135 and stays at a median 11.8 % of the maximum for ten years. The sweep-matching bug the twin report documents for
+   its one-year rows is much worse here: once the baseline film runs out (sooner with the fill runs these rows use),
+   the exact-recipe match finds none of a sweep's own runs and adopts the baseline every time. Matching by tag lifts
+   the one-year median to 30.3 %, at every seed. The decade summary isn't published, but any decade comparison with
+   the conventional lab drawn from these rows is wrong.
 5. **The decade table's model error is capped by its scorer (S1).** The scorer conditions on at most 3,000 stripes,
    half of them the newest (stated in the code). So random and Sobol search's error stays at 46 to 48 % despite 12
    times more data, and the column can't be read as improving with data. Whether the rule also causes the rise for
@@ -120,10 +118,10 @@ trying to disprove it (section 4 has the details).
 
 | | Finding | Where (c0fa957) | | Challenged | Touches |
 |---|---|---|---|---|---|
-| Q | Twin sparse model collapses on its first fit; warm-started refits keep it flat (every candidate scores the same) | `simulation/campaign/engine.py:396-430`, `:132-165`, `:57-62` | C | confirmed under the pin (details corrected); reaches the 1-year ORC rows at seeds 4 and 8 | STALL_PLAN twin part; DEC-626; the 1-year tier-2 `proposed+sparse_hybrid` rows at seeds 4 and 8; twin sparse rows without the window |
+| Q | Twin sparse model collapses on its first fit; warm-started refits keep it flat (the scores carry no information about height) | `simulation/campaign/engine.py:396-430`, `:132-165`, `:57-62` | C | confirmed under the pin (details corrected); reaches the 1-year ORC rows at seeds 4 and 8 | STALL_PLAN twin part; DEC-626; the 1-year tier-2 `proposed+sparse_hybrid` rows at seeds 4 and 8; twin sparse rows without the window |
 | O2 | Twin sparse arm ignores runs in flight; its initial design is indexed by landed runs | `twin/policies.py:1482-1485`, `:1554-1570` | C | confirmed | STALL_PLAN twin part; DEC-629 (seeds 0 and 2); every twin sparse row |
 | L-A | Conventional cost per tested forest computed with every forest tested ($204.98; about $251 with half) | `twin/econ_campaign.py:40` | C | confirmed ($252.29 on 3 seeds; also in the v4 and v5 video scripts) | `twin/econ_out/facility_cost_by_year.*`; worklog.md:1184 |
-| W | Twin conventional arm stops learning in the decade rows: sweeps matched by exact recipe lose fill-run and off-film runs | `twin/policies.py:1368-1388` (`_close_sweep`); `:448` (`snap`); fill runs (`fill_idle="auto"`) | C | pending | the twin report's planned decade comparison (`conventional+conventional`, `full_twin`, 16 seeds); its 1-year column (documented) |
+| W | Twin conventional arm stops learning in the decade rows: once the baseline film runs out, the exact-recipe match finds none of a sweep's runs | `twin/policies.py:1368-1388` (`_close_sweep`); `:448` (`snap`); fill runs (`fill_idle="auto"`) | C | pending | the twin report's planned decade comparison (`conventional+conventional`, `full_twin`, 16 seeds); its 1-year column (documented) |
 | B | `--declog -` turns model options and local recommendation on from the first decision, not at the switch | `twin/report/standin.py:497`, `:506-514`, `:570-574`, `:708`; `stall/run_fix.py:11-14` | C | confirmed (latent; no published row) | STALL_PLAN `ind_top`, `s30_sweep_m_fit`, `s30_sweep_rl`, `s30_sweep_rp_rlk`; DEC-627, DEC-628 |
 | R3 | DONE.json written before the row exists; a failed scoring step loses the row and the chain calls it done | `twin/checkpoint.py:622`; `twin/bench.py:584-588`; `twin/orc/twin_orc.py:375`, `:426-427`, `:501` | C | overstated (the row shows as left; deleting DONE.json or `CHAIN=0` remakes it) | chained ORC plans (DEC-691, DEC-692) |
 | R2 | Rows aren't tied to the code that made them; tools take the first or the last row of a name | `standin.py:741-768`; `run_fix.py:89-91`; `summarize.py:173-176`; `twin/repro.py:296-299`; `twin/bench.py:723` | C | overstated (the 12 duplicate bench rows are identical in their results; the tr pair is documented) | all stall rows; 12 bench run ids with two different rows |
@@ -133,7 +131,7 @@ trying to disprove it (section 4 has the details).
 | C | Percentile bootstrap intervals under-cover at 4 seeds (0.81) | `twin/report/stall/summarize.py:73` | C | confirmed (0.78 to 0.81 at n = 4) | stall README tuning-seed intervals |
 | L-B | Two-cell runs draw per-use robot faults on cell 0 only | `twin/facility.py:346`, `:864-870` | C | confirmed (-6.7 % and -5.4 %; about 1.86 times one cell) | FACILITY.md two-cell table |
 | J | "Measured" sweep center moves only when a decision ends on an input's last level | `simulation/campaign/engine.py:322-337` | C | confirmed | `sweep_m`, `s30_sweep_m_fit` (screen and plan) |
-| N2 | Noisy log EI underflows to a flat floor 0.75 ln units below the incumbent | `twin/acqopt.py:569-572` | C | confirmed (floor from about -0.68) | `nei` (4 screen rows, 16 plan rows) |
+| N2 | Noisy log EI underflows to a flat floor about 0.7 ln units below the incumbent | `twin/acqopt.py:569-572` | C | confirmed (floor from about -0.68) | `nei` (4 screen rows, 16 plan rows) |
 | A | One factor at a time decides every 10 runs; the optimizer every 7 to 224; unstated | `twin/report/standin.py:559-563`; `engine.py:657-667` | C | confirmed (a documentation gap) | stall READMEs |
 | S2 | "Within 5 % by then" counts the first crossing, not the day's recommendation | `twin/report/stall/summarize.py:95-97` | C | documented (`summarize.py:94-95`); the flattering effect is real | stall README, all16 |
 | T1 | Stand-in input scatter drawn per stripe, documented per run | `simulation/campaign/virtual_lab.py:287-298`, `:319` | C | confirmed (run-to-run CV unchanged, 0.141 vs 0.142) | cell stand-in rows (negligible near the optimum) |
@@ -282,40 +280,46 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   `random_mixed`, from the same 7,279 runs; 14.9 times the forests for 1.96 times the cost. The worklog's steady-year
   estimate by hand ("$250", worklog.md:1180-1181) matches the half-tested figure.
 
-### W. The twin's conventional arm stops learning in its decade rows (confirmed)
+### W. The twin's conventional arm stops learning in its decade rows (confirmed; second agent: confirmed)
 
 - **What the code does.** `twin/policies.py` `Conventional` runs one factor at a time: 5 levels, 2 replicates, a span
   halved each round. `_close_sweep` (1368-1388) finds a sweep's results by matching each recorded recipe to the
-  sweep's base on every other input (`np.isclose`). Two things break the match:
-  - **Fill runs.** With `fill_idle="auto"` (the default whenever the budget has a clock, as in the `full_twin` decade
-    rows), idle slots get baseline replicates. They land between a sweep's runs.
-  - **Other films.** When the cabinet has no wafer of the baseline film (Fe 3 nm on 30 nm Al2O3), the facility snaps a
-    run to the nearest film in stock (`snap`, line 448). The recorded Fe or Al2O3 then differs from the base, and the
-    run is dropped. At seed 0 that is 196 runs outside the Fe sweeps.
-
-  A sweep with missing runs closes on what it found, often 2 of its 10 runs, and the baseline stops moving.
+  sweep's base on every other input (`np.isclose`). That match fails once the baseline film runs out:
+  - When the cabinet has no wafer of the baseline film (Fe 3 nm on 30 nm Al2O3), the facility snaps a run to the
+    nearest film in stock (`snap`, line 448). The sweep's own runs then differ from the base in Fe or Al2O3, and the
+    match finds none of them: 0 of 10 in 34 of seed 0's 38 sweeps.
+  - It matches older rows instead: baseline runs from before the stock-out and fill runs, which equal the base and so
+    match only the middle level. So nearly every sweep "adopts" the base (37 of 38), and the baseline moves only 4
+    times in the year.
+  - Fill runs (`fill_idle="auto"`, the default whenever the budget has a clock, as in the `full_twin` decade rows)
+    are baseline replicates in idle slots. At seed 0, 166 of them use up the baseline film about 50 days sooner (no
+    request is on it after day 150, against day 180 without them), and the film isn't remade within the year.
 - **What it should do.** Find a sweep's runs by what it asked for, not by the recorded recipe. The twin report's
-  `diag_sweeps.py` already does this: it tags each planned run with its sweep and level. A sweep should also wait for,
-  or reorder, the baseline film rather than lose its runs.
-- **Evidence.** From the first attempt's checks, rerun here at `c0fa957` with the same numbers:
+  `diag_sweeps.py` already does this: it tags each planned run with its sweep and level. Restocking the baseline film,
+  or holding a sweep until it is back, would also stop the drift onto other films.
+- **Evidence.**
   - [`scripts/comparison/q4_twin_conventional.py`](scripts/comparison/q4_twin_conventional.py), seed 0, fill runs on
-    ([`out/comparison/q4_twin_conventional_s0_auto.out`](out/comparison/q4_twin_conventional_s0_auto.out)): 38
-    sweeps closed. Only 3 found all their runs, 35 found 2 or fewer, and the baseline moved 4 times. The best tested
-    recipe reached 12.1 % of the maximum on day 128 and never improved again.
+    ([`out/comparison/q4_twin_conventional_s0_auto.out`](out/comparison/q4_twin_conventional_s0_auto.out)), rerun
+    here at `c0fa957` with the first attempt's numbers: the best tested recipe reached 12.1 % of the maximum on day
+    128 and never improved again.
   - The committed decade rows (`ea5858e`, `full_twin`; [`out/comparison/q6_conv_arm_two_commits.out`](out/comparison/q6_conv_arm_two_commits.out)):
-    the best tested recipe at year 10 equals year 1's in 16 of 16 seeds, at a median of 12.1 % (3.9 to 14.3 %). The
+    the best tested recipe at year 10 equals year 1's in 16 of 16 seeds, at a median of 11.8 % (3.8 to 14.3 %). The
     last improvement is on days 100 to 135.
+  - The second agent, with its own harness (which reproduces the decade rows' year-one curves at 16 of 16 seeds):
+    matching sweep runs by tag lifts the median best tested recipe at one year from 11.8 % to 30.3 % (22.6 to 43.6 %),
+    with fill runs on. Every seed improves; the lowest tagged seed beats the highest coded one. Without fill runs, the
+    one-year report's setting, tagging gives 37.3 % against 30.1 %.
   - [`scripts/comparison/q4_twin_conventional_wafers.py`](scripts/comparison/q4_twin_conventional_wafers.py) (one
-    year; [`out/comparison/q4_twin_conventional_wafers_0_5.out`](out/comparison/q4_twin_conventional_wafers_0_5.out)).
-    Keeping the baseline film in stock lifts seeds 0 to 2 from 30.2, 29.1 and 30.7 % to 38.9, 38.0 and 45.0 % (no fill
+    year; [`out/comparison/q4_twin_conventional_wafers_0_5.out`](out/comparison/q4_twin_conventional_wafers_0_5.out)):
+    keeping the baseline film in stock lifts seeds 0 to 2 from 30.2, 29.1 and 30.7 % to 38.9, 38.0 and 45.0 % (no fill
     runs), or 38.2, 40.1 and 47.2 % (fill runs).
-- **What it touches.** The twin report's one-year conventional column already carries the documented sweep bug (30 %
-  as run, 37 % fixed; `twin/report/README.md:284-300`). The decade comparison the report plans
-  (`compare.py --bench full_twin*`, README:484-492) would take `conventional+conventional` as the conventional lab.
-  There it would be a lab that stops learning after its fourth month. No decade summary is committed yet, so nothing
-  published changes.
+- **What it touches.** The twin report's one-year conventional column (rows made at `db56787`, before the fill code)
+  already carries the documented sweep bug (30 % as run, 37 % fixed; `twin/report/README.md:284-300`). The decade
+  comparison the report plans (`compare.py --bench full_twin*`, README:484-492) would take `conventional+conventional`
+  as the conventional lab, and there it would be a lab that stops learning in its fourth month. No decade summary is
+  committed yet, so nothing published changes.
 - **Fix (a proposal; `policies.py` is frozen for issue 72).** Match sweep runs by tag, as `diag_sweeps.py` does, and
-  hold a sweep's runs until the baseline film is back in stock. Then remake the conventional decade rows.
+  restock or wait for the baseline film. Then remake the conventional decade rows.
 
 ### B. A fix run from day 0 is not the fix that was screened (confirmed; also found independently by the records reader)
 
