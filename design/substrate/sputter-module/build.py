@@ -23,6 +23,7 @@ OUT = HERE / "out"
 
 # --- parts: lines kept from the e-beam module (design/substrate/bom.csv), scaled lines, and new lines -------------
 DROP = {
+    "SB02": "no tray over-travel with one carrier; a blank flange closes that arm",
     "SB15": "X-ray shield, no e-beam", "SB16": "e-beam gun", "SB17": "10 kV supply", "SB18": "beam sweep",
     "SB19": "HV feedthroughs", "SB20": "HV cover", "SB21": "replaced by SP06", "SB22": "pocket indexer",
     "SB24": "e-beam liners", "SB25": "e-beam liners", "SB26": "Fe pellets, replaced by SP03",
@@ -32,6 +33,14 @@ DROP = {
 SCALE = {  # share of the e-beam module's line still needed
     "SB01": (0.5, "one cross, the source cross is gone"),
     "SB03": (2 / 3, "two multiport flanges: process +y and bottom"),
+}
+ONE = {  # item and spec for a tray of one carrier (README section 2, floor space); price ranges kept until quoted
+    "SB32": ("Motorized magnetically coupled linear transfer arm, 457 mm stroke, 2.75 in. CF (UHV Design LPP40)",
+             "linear, 457 mm (18 in.) stroke, stepper with gearbox, 2.75 in. CF (CF40); pushes the one-carrier tray"),
+    "SB47": ("Load lock body, 6061, with rails and a 6 in. CF stainless flange insert",
+             "120 x 110 x 40 mm cavity, 16 mm walls, O-ring lid groove, KF ports, rails for the tray"),
+    "SB49": ("Tray, rails and aperture plate",
+             "6061 tray for 1 carrier turned 90 degrees, PEEK pads, two stainless rails, 304 aperture plate with a 24 mm opening"),
 }
 NEW = [  # id, item, spec, unit, vendor, pn, link, low, high, basis, note
     ("SP01", "Magnetron sputter gun, 3 in. target, magnets for iron, axial mount, no shutter (KJLC TORUS Mag Keeper 3)",
@@ -124,6 +133,11 @@ def main():
         if why:
             q["item"] = r["item"].split(", set of")[0] + (" (one)" if r["id"] == "SB01" else ", set of 2")
             q["unit"] = "EA" if r["id"] == "SB01" else "set of 2"
+        if r["id"] in ONE:
+            q["item"], q["spec"] = ONE[r["id"]]
+            q["notes"] = "Sputter module draft: made smaller, for one carrier; price kept from the larger part. " + q["notes"]
+            if r["id"] == "SB32":
+                q["vendor_pn"] = "LPP40 (457 mm stroke, stepper; per quote)"
         q["qty"] = "1"
         rows.append(q)
     for i, item, spec, unit, ven, pn, link, lo, hi, basis, note in NEW:

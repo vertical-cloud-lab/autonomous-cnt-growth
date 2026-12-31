@@ -12,9 +12,9 @@ e-beam design, its CAD and the instrument BOM are unchanged. Nothing here has be
   simulation with one robot, the tube makes 40 or more runs a day, against 40.3 with a ready stock of cleanroom coupons.
 - **Ellipsometry in the chamber is a core requirement** (REQ-205): iron is measured as metal, before it sees
   air, on every blanket coupon and on the plain twin of every patterned sample (sections 4 and 5). It is in the parts, the times and the layout below.
-- **Cost:** parts of **$106,480 to $139,630**, which is $30,244 to $41,744 less than the e-beam module. This counts the
+- **Cost:** parts of **$105,280 to $138,430**, which is $31,444 to $42,944 less than the e-beam module. This counts the
   ports and windows; the ellipsometer head is the one the instrument already plans to buy (MTR1), moved into this chamber.
-  With the hot-wall tube, the request's high end is $23,754 over $1.4M (placeholder personnel rates).
+  With the hot-wall tube, the request's high end is $22,554 over $1.4M (placeholder personnel rates).
 - **Patterned coupons are the main case** (section 4). Walls of 3 to 4 um need lithography. Each run pairs a sample, with
   one pattern and nothing else, with a plain twin on which the iron is read. Whether the openings stay clear of nanotubes is
   untested; resist and lift-off is the fallback.
@@ -56,7 +56,7 @@ It reuses the e-beam module's process cross, load lock, tray, transfer arm, gate
 | Films | Al2O3 and Fe | Fe only |
 
 **One coupon's path:** the robot loads carriers into the load lock, which pumps down and opens to a process chamber that
-stays under vacuum. Argon is set, the target is cleaned behind a closed shutter, and the tray steps each coupon under
+stays under vacuum. Argon is set, the target is cleaned behind a closed shutter, and the tray brings the coupon under
 the 24 mm opening. The crystal monitor sets the dose. The ellipsometer reads the plain twin beside each sample
 (section 4).
 
@@ -86,7 +86,22 @@ the 24 mm opening. The crystal monitor sets the dose. The ellipsometer reads the
 - **Height and floor space (hand calculation from the drawings; hoses and the stem coupler are allowances).** With the cross axis 1.00 m above the floor, the top of the gun
   is at 1.83 m at its highest setting, or 2.0 m with 150 mm for hoses. For a target change the gun lifts out to 2.1 m, or to 1.8 m if the
   nipple comes off with it. An 8 ft (2.44 m) ceiling therefore leaves about 0.35 m at worst. The turbo pump hangs below the cross and ends about 0.58 m above the
-  floor. The module is about 2.4 m long, mostly load lock and transfer arm, and about 1.0 m wide with the ellipsometer heads (their size is assumed).
+  floor.
+- **One carrier at a time keeps it short.** The e-beam module's tray holds eight carriers, and that sets its length. This module needs one, because one at a
+  time keeps up with the tube (section 3):
+
+| Part, along the tray | Tray of 8 | Tray of 1 (proposed) |
+|---|---|---|
+| Room past the cross for the rest of the tray, and its end flange | 0.23 m | 0.02 m |
+| Cross | 0.38 m | 0.38 m |
+| Gate valve and adapters | 0.15 m | 0.15 m |
+| Load lock | 0.46 m | 0.15 m |
+| Transfer arm outside the vacuum (a 9 cm tube, about 1 m above the floor) | 1.13 m | 0.67 m |
+| **Total** | **2.35 m** | **1.4 m** |
+
+  The arm's stroke drops from 914 to 457 mm; 417 mm is needed. Its length is scaled from another maker's drawing. The module is about 1.0 m wide only at the cross, where the
+  ellipsometer heads stick out (their size is assumed). The load lock is 0.14 m wide. Service needs about 0.75 m on one long side, which can be an aisle shared with other equipment.
+  What is lost is a stock of seven coated coupons for unattended hours without the module, and the smaller parts are not drawn yet.
 - **Cooling:** the gun needs water. The page gives no minimum flow, so the vendor draft asks.
 
 **Rate control:** deposition is slow enough to stop on a measurement. The crystal monitor watches the rate, the
@@ -210,8 +225,8 @@ on the gun holding steady between two pieces, and no witness is needed. That tak
 - **Turn the carrier 90 degrees in the sputter tray.** The beam crosses the tray, because the tray's rails and gate valve take the other
   two arms of the cross. As drawn, the carrier's long side, which is the gas-flow direction in the tube, runs along the tray. The
   11 mm spot would then lie across the twin's 6 mm opening and miss most of it. Turned, the spot lies along the twin, with 1 mm to
-  spare on each side. The tray is a made part and not yet drawn for this module. Its pitch grows from 48 to 64 mm, so it holds 6
-  carriers, not 8. The robot's reach and grip at the load lock with the carrier turned have not been checked.
+  spare on each side. The tray is a made part and not yet drawn for this module. It holds one
+  carrier (section 2). The robot's reach and grip at the load lock with the carrier turned have not been checked.
 - **Aim the beam 4 mm off the gun's axis,** along the tray, by placing the two ports there. A blanket 15 mm coupon can be read at the
   same place, so the aim never moves.
 - **Use a thin border mask.** At 70 degrees, a mask hides 2.7 times its own thickness at each end of the spot. On a 13 mm opening the
@@ -362,8 +377,8 @@ metallic. The options add to it:
   nitrogen is the cheaper choice there, with argon in the lock. In a closed 126 m3 room that is enough to approach the
   19.5 % oxygen limit in a day, so the room oxygen monitor (SF16, already planned) should shut it off. The lock needs a
   relief valve for the refill.
-- **Budget.** With dry loading, the request is $956,907 to $1,423,754, so its high end is $23,754 over $1.4M. The sealed carrier
-  would make that $36,954 and the vacuum link $86,734. These totals leave out the in-situ balance (C20), which fits only the
+- **Budget.** With dry loading, the request is $955,706 to $1,422,554, so its high end is $22,554 over $1.4M. The sealed carrier
+  would make that $35,754 and the vacuum link $85,534. These totals leave out the in-situ balance (C20), which fits only the
   cold-wall cell; earlier versions counted it and read $45,000 too high.
 - **To keep the vacuum link possible,** leave the port that faces the tube free ([`options.py`](options.py)).
 
@@ -389,9 +404,9 @@ test would be sprayed and sputtered iron of equal amount per area, grown side by
 ## 8. Open points
 
 1. Is fixed alumina right for the first build? REQ-201 now asks for both films per coupon, and would change to iron only.
-2. Does scattered iron reach the neighboring coupons in the tray? A witness beside the opening would show it.
+2. How small can the load lock and transfer arm be? The one-carrier version needs a drawing and a quote for a 457 mm arm.
 3. Pump-down time, rate at 20 to 100 W, target drift and the match between a twin and its sample need the real gun.
-4. Nineteen of the 56 prices are estimates. The gun, supply, cable and targets are list prices; a request for a formal quote is
+4. Nineteen of the 55 prices are estimates. The gun, supply, cable and targets are list prices; a request for a formal quote is
    drafted in [`outreach/vendors/kurt-j-lesker-sputter-2026-12-31.md`](../../../outreach/vendors/kurt-j-lesker-sputter-2026-12-31.md).
 5. Whether openings of 5 to 200 um stay clear: POC-204.
 6. Film Sense's price, in situ angle, beam size and working distance: a request is drafted in
