@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-31T14:09:37Z",
-  "git_commit": "5a3e0c84b9369f48fd7028aa28133a173db26e20",
-  "git_dirty": false,
+  "generated_utc": "2026-12-31T20:28:58Z",
+  "git_commit": "7334d4b90b3d1454c60e1444e39f5f52088e1eb3",
+  "git_dirty": true,
   "sources": [
     "design/substrate/sputter-module/build.py",
     "design/substrate/sputter-module/options.py",
@@ -11,19 +11,19 @@
     "design/substrate/sputter-module/uniformity.py"
   ],
   "command": "build.py, options.py, insitu_se.py, argon_transfer.py, patterned.py and uniformity.py in design/substrate/sputter-module/",
-  "python": "3.13.18",
-  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {},
   "files": [
     {
       "path": "argon_transfer.json",
-      "bytes": 1646,
-      "sha256": "03aa6722bf2fee91e2e8b7ea2f19ad7f1c4b1d59cb624c136d15a8e460572e61"
+      "bytes": 1644,
+      "sha256": "2a6f2bb72a2b5bef425dec133fd864f73e5939892ff160b1fc2455a5f0e722cd"
     },
     {
       "path": "argon_transfer.md",
-      "bytes": 1796,
-      "sha256": "e6c33cf0682b8cdf84641a2e3946e07b6536896c2b8428e14a94dda4ce6e8cdd"
+      "bytes": 1795,
+      "sha256": "4928014452395512be6d37e9566ad1d2cd02f047b3185cd6d98f483cde7e3006"
     },
     {
       "path": "insitu_se.json",
@@ -37,13 +37,13 @@
     },
     {
       "path": "options.json",
-      "bytes": 1111,
-      "sha256": "d04462e074aa500c4f77e3d92fa2b770a229946b29642167c97585507ab48592"
+      "bytes": 1109,
+      "sha256": "3a0b05d8f51c4223e2cfd7f5a9ee65fce549eb6b51ee3e7b41447e20043131b8"
     },
     {
       "path": "options.md",
-      "bytes": 941,
-      "sha256": "a2d2a159ba5f12250535fe4b4acd050398be62883446da9d238bdb217ddc4315"
+      "bytes": 940,
+      "sha256": "fbd9514624a8ec3a081755342db1f388116e54126798f9adee54af1a40c09085"
     },
     {
       "path": "patterned.json",
@@ -57,13 +57,13 @@
     },
     {
       "path": "results.json",
-      "bytes": 17742,
-      "sha256": "13131dfca93692a7057c8911ba6a0d70c09131e7d108bf2c39914db1e535c032"
+      "bytes": 17732,
+      "sha256": "82b09d858e698083444cfc2fc3fe3eb10154b2c808e0113bd63d7ac8827f6660"
     },
     {
       "path": "results.md",
-      "bytes": 4617,
-      "sha256": "57c8e5bab1c9a3a62adb58a6c41f2e44dffc012c24948310571af870dda15196"
+      "bytes": 4685,
+      "sha256": "0f31a6852e523f93a4900f8503481bb7e8c42e0efb72779a4de32c413bd9fa22"
     },
     {
       "path": "uniformity.json",

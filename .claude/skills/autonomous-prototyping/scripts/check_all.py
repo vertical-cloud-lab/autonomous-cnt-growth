@@ -74,6 +74,8 @@ def main() -> int:
         run("BOM", [py, str(SKILLS / "bom-and-sourcing/scripts/bom_check.py"), "bom/bom.csv",
                     "--md", "bom/summary.md"], root, results, a.tail)
     sub_boms = sorted(root.glob("design/*/bom.csv")) + sorted(root.glob("control/bom*.csv"))
+    # a module inside a subsystem (design/substrate/sputter-module/) keeps its own BOM and model the same way
+    sub_boms += sorted(root.glob("design/*/*/bom.csv"))
     # the cross-cutting BOMs (electronics, fab shop hours, tools and consumables) are checked the same way
     sub_boms += [b for b in sorted(root.glob("*/bom-*.csv")) if b not in sub_boms]
     for sb in sub_boms:
@@ -87,7 +89,7 @@ def main() -> int:
             results, a.tail)
 
     with tempfile.TemporaryDirectory() as tmp:
-        for model in sorted(root.glob("design/*/cad/model.py")):
+        for model in sorted(root.glob("design/*/cad/model.py")) + sorted(root.glob("design/*/*/cad/model.py")):
             sub = model.parents[1].name
             if cad:
                 run(f"CAD checks: {sub}", [cad, str(model.relative_to(root)), "--out", f"{tmp}/{sub}"],
