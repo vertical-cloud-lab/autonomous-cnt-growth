@@ -1,0 +1,7 @@
+# python scripts/exact_qnipv_scale.py  (runner, 2026-12-31): the exact-GP path is not affected
+  390 readings | unscaled (twin GPArm)  | list best 1.99e-03 | (joint iterations, pick/list best) [(14, 1.689), (21, 1.523), (20, 1.506)]
+  390 readings | scaled                 | list best 1.99e-03 | (joint iterations, pick/list best) [(20, 1.689), (28, 1.523), (25, 1.506)]
+ 1500 readings | unscaled (twin GPArm)  | list best 5.02e-04 | (joint iterations, pick/list best) [(37, 1.952), (43, 1.811), (50, 1.734)]
+ 1500 readings | scaled                 | list best 5.02e-04 | (joint iterations, pick/list best) [(49, 1.952), (54, 1.811), (38, 1.734)]
+ 4017 readings | unscaled (twin GPArm)  | list best 2.53e-04 | (joint iterations, pick/list best) [(49, 3.263), (62, 2.989), (45, 2.686)]
+ 4017 readings | scaled                 | list best 2.53e-04 | (joint iterations, pick/list best) [(80, 3.263), (39, 2.989), (42, 2.686)]

@@ -1,0 +1,12 @@
+# where a seed-design set is passed to a policy (make(..., seeding=...)) in the code that made the published rows:
+(no match in twin/bench.py, twin/campaign.py, twin/policy_loop.py, twin/report/*.py, twin/orc/*.py)
+# what the GP arms start from:
+683:        self.init = qmc.Sobol(D, scramble=True, seed=99_000 + self.seed).random(8)[:self.N_INIT]
+1458:        self.init = qmc.Sobol(D, scramble=True, seed=99_000 + self.seed).random(8)[:7]
+# what the module docstring says:
+2. **Seed designs** (byu-vcl's ``twin/seeding.py``: DAL issue 275, "Initialization trials (seeding data) for
+   BOFN"). Every policy in a benchmark starts from the same designs, so that a policy's lead is not only a warm
+   start: known baselines, agent picks from the literature, and space-filling picks (greedy IMSE). ``designs(name)``
+   returns them as physical recipes in ``twin.recipe.NAMES`` order.
+# 6 to 7, not 3 + 3 + 3). Every policy's first batch is these seven, in this order; one coupon each (the facility's
+# first evaporator batch is 7 coupons, simulation/campaign/engine.py schedule()). Literature picks are mapped onto

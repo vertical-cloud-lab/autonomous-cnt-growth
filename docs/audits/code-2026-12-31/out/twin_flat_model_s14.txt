@@ -1,0 +1,13 @@
+# python twin_flat_model.py 14 0.45   (sparse_hybrid~s30sweeprp, no decision window, unpinned, c0fa957)
+seed 14, 0.45 years, sparse_hybrid~s30sweeprp: 1104 decisions, 560 s
+  n_runs     2 (qnipv, 6 readings, M=384): ls [1.2776, 0.9078, 2.1396, 4.8425, 5.7994, 0.9822, 1.0893, 3.0649, 2.7293, 1.2487], os 2.49, noise 0.00179, mean 1.485; list: features hold median 0.987 (max 0.997) of the prior variance, 512 distinct scores
+  n_runs     6 (qnipv, 18 readings, M=384): ls [29.3471, 2.9154, 0.0673, 7.3172, 10.0427, 20.7544, 2.9526, 7.5312, 0.4393, 2.3537], os 9.38, noise 0.0171, mean 3.166; list: features hold median 0.978 (max 0.997) of the prior variance, 512 distinct scores
+  n_runs    11 (qnipv, 33 readings, M=384): ls [29.3252, 1.7646, 0.0303, 7.4721, 10.3273, 20.7055, 22.1241, 6.8692, 0.8317, 2.9953], os 15.2, noise 0.00452, mean 1.313; list: features hold median 0.977 (max 0.998) of the prior variance, 512 distinct scores
+  n_runs    27 (qnipv, 78 readings, M=384): ls [29.3254, 1.6065, 0.0008, 6.9717, 9.6399, 20.7166, 21.8674, 6.8282, 0.8626, 2.7469], os 11.5, noise 0.0161, mean 2.208; list: features hold median 0.401 (max 0.943) of the prior variance, 512 distinct scores
+  n_runs    53 (qnipv, 144 readings, M=384): ls [29.3259, 0.9974, 0.0004, 6.3588, 9.4958, 20.5534, 21.8318, 6.3856, 0.018, 1.4076], os 3.6, noise 0.0231, mean 2.493; list: features hold median 5.65e-18 (max 0.759) of the prior variance, 54 distinct scores
+  n_runs   106 (qnipv, 300 readings, M=384): ls [29.3255, 0.9918, 0.0003, 6.3394, 9.4913, 20.5529, 21.8312, 6.3625, 0.0044, 0.9264], os 3.21, noise 0.0142, mean 2.740; list: features hold median 7.29e-53 (max 0.821) of the prior variance, 8 distinct scores
+  n_runs   191 (qnipv, 555 readings, M=384): ls [29.3251, 0.5925, 0.0005, 6.2663, 9.4877, 20.5506, 21.8312, 6.3329, 0.0007, 0.8446], os 2.22, noise 0.00269, mean 3.018; list: features hold median 1.9e-67 (max 0.000788) of the prior variance, 1 distinct scores
+  n_runs   390 (qnipv, 1149 readings, M=384): ls [29.325, 0.8998, 0.0001, 6.2155, 9.4829, 20.5505, 21.8308, 6.3282, 0.0001, 0.6647], os 2.34, noise 0.024, mean 3.357; list: features hold median 7.41e-311 (max 0.000963) of the prior variance, 1 distinct scores
+  n_runs   830 (ei   , 2442 readings, M=384): ls [29.3212, 1.8994, 0.0, 6.1528, 9.4552, 20.5488, 21.8287, 6.2731, 0.0001, 0.7144], os 2.85, noise 0.00918, mean 3.787; list: features hold median 0 (max 5.73e-250) of the prior variance, 1 distinct scores
+  decisions whose whole list scores the same: 698 of 1104 (n_runs 113 to 1376; kinds ['ei', 'qnipv'])
+  engine FIX_LOG kinds: []

@@ -1,0 +1,10 @@
+non-blocking tasks with a part price, done vs priced by econ (year 2):
+  MT-38 Fire extinguishers, annual maintenance (MT-38 done 2 in 2 y; ledger parts.MT-38 = 0.0; $70 a task
+  MT-39 Fire extinguishers, hydrostatic test (MT-39)  done 1 in 2 y; ledger parts.MT-39 = 0.0; $150 a task
+  MT-56 Torque screwdriver and torque wrench (tools.c done 2 in 2 y; ledger parts.MT-56 = 0.0; $120 a task
+  MT-57 Thermocouple calibrator (tools.csv TL-37) (MT done 2 in 2 y; ledger parts.MT-57 = 0.0; $225 a task
+  missing from the facility path: about $490 a year
+  F15 gas supply fault (regulator creep or low: faults 4 in 2 y, needs_part False, parts $(0.0, 200.0), ledger parts.F15 = 0.0, counts fault.F15 = 4.0
+  F16 carrier broken at a transfer: faults 17 in 2 y, needs_part False, parts $(40.0, 120.0), ledger parts.F16 = 0.0, counts fault.F16 = 17.0
+econ year 2: maintenance parts, spares, calibration, filters, gaskets and quartz lines $15,669
+engine parts_usd drawn over 2 y (its own tally): 26824 {'F08': 4122, 'F09': 456, 'F10': 1841, 'F13': 907, 'F14': 3725, 'F15': 464, 'F16': 1241, 'F17': 720, 'F18': 1155, 'F19': 175, 'maint:MT-02': 564, 'maint:MT-03': 1601, 'maint:MT-05': 331, 'maint:MT-07': 4098, 'maint:MT-08': 460, 'maint:MT-12': 955, 'maint:MT-13': 673, 'maint:MT-15': 230, 'maint:MT-16': 62, 'maint:MT-19': 24, 'maint:MT-22': 622, 'maint:MT-51': 2160, 'maint:MT-55': 238}

@@ -1,0 +1,30 @@
+
+rows_truth2_140.jsonl: 84 rows; (commit, python, runs, batch, lab) -> rows: {('cdc6116', '3.14.4', 140, 7, 'truth2'): 4, ('d69ec72', '3.14.4', 140, 7, 'truth2'): 25, ('c1cecf2', '3.14.4', 140, 7, 'truth2'): 29, ('38cfa6f', '3.14.4', 140, 7, 'truth2'): 11, ('577483a', '3.14.4', 140, 7, 'truth2'): 15}
+  arm                          n  seeds        rec % median (np q25-q75) [nanpercentile as the repo]   rmse   cover  within5 first/held   decisions   H_max distinct
+  qlognei                      12 0-11         79.7 (71.5-84.8)   1.43   0.83   1/0   20   12
+  nipv_then_lognei             12 0-11         77.1 (70.4-81.3)   0.94   0.90   0/0   20   12
+  ucb                          12 0-11         72.4 (64.1-78.0)   1.03   0.83   0/0   20   12
+  conventional                 12 0-11         28.7 (26.1-32.6)   1.88   0.67   0/0   14   12
+  sobol                        12 0-11         16.1 (12.6-17.4)   0.69   0.83   0/0   20   12
+  random                       12 0-11         15.3 (13.7-18.0)   0.68   0.85   0/0   20   12
+  qnipv                        12 0-11         15.2 (9.6-22.5)   0.68   0.85   0/0   20   12
+
+rows_virtual_140.jsonl: 204 rows; (commit, python, runs, batch, lab) -> rows: {('no code', '3.12.16', 140, 7, 'virtual'): 204}
+  arm                          n  seeds        rec % median (np q25-q75) [nanpercentile as the repo]   rmse   cover  within5 first/held   decisions   H_max distinct
+  qlognei                      12 0-11         91.4 (85.6-92.3)   1.16   0.82   1/0   20   1
+  cost_aware                   12 0-11         89.5 (84.1-92.5)   1.33   0.76   1/1   20   1
+  sparse_ei                    12 0-11         86.4 (81.6-90.9)   0.86   0.89   1/1   20   1
+  nipv_then_lognei             12 0-11         85.8 (83.7-89.9)   0.70   0.87   3/2   20   1
+  pigp_qlognei                 12 0-11         85.3 (82.2-88.0)   1.16   0.77   3/2   20   1
+  hybrid_ucb                   12 0-11         84.9 (81.6-87.2)   1.12   0.82   0/0   20   1
+  ucb                          12 0-11         84.6 (81.7-87.1)   0.73   0.88   1/1   20   1
+  heuristic                    12 0-11         70.7 (58.0-74.2)   1.48   0.63   0/0   20   1
+  tiered_mis                   12 0-11         56.0 (44.5-64.3)   0.94   0.79   0/0   20   1
+  tiered                       12 0-11         52.7 (41.2-60.9)   0.91   0.82   0/0   20   1
+  grid                         12 0-11         42.3 (35.8-49.6)   0.64   0.81   0/0   20   1
+  sparse_qnipv                 12 0-11         40.6 (31.1-51.0)   0.56   0.87   0/0   20   1
+  conventional                 12 0-11         34.7 (31.9-36.4)   1.66   0.57   0/0   14   1
+  random                       12 0-11         28.6 (21.1-47.3)   0.60   0.86   0/0   20   1
+  qnipv                        12 0-11         27.8 (23.4-36.1)   0.55   0.87   0/0   20   1
+  sobol                        12 0-11         27.2 (20.3-30.7)   0.58   0.85   0/0   20   1
+  mf_qnipv                     12 0-11         22.9 (15.8-24.4)   0.64   0.83   0/0   20   1

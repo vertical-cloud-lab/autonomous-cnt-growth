@@ -1,0 +1,255 @@
+experiments: {'calib_asis': 1, 'calib_gp': 1, 'engine_opt_1y': 15, 'fix_child6': 28, 'full': 4, 'full_twin': 13, 'gpcheck': 1, 'horizon': 1, 'initial': 13, 'initial_twin': 1, 'initial_twin_window': 12, 'scaling': 1, 'smoke_model': 1, 'smoke_orc': 1, 'tiny': 1, 'tiny_twin': 1}
+  duplicate initial ('ei', 1.0) 0
+  duplicate initial ('ei', 1.0) 1
+  duplicate initial ('ei', 1.0) 2
+  duplicate initial ('ei', 1.0) 3
+  duplicate initial ('ei', 1.0) 4
+  duplicate initial ('ei', 1.0) 5
+  duplicate initial ('ei', 1.0) 6
+  duplicate initial ('ei', 1.0) 7
+  duplicate initial ('ei', 1.0) 8
+  duplicate initial ('ei', 1.0) 9
+  duplicate initial ('ei', 1.0) 10
+  duplicate initial ('ei', 1.0) 11
+
+=== initial: 50 c70 rows
+  ('ei', 1.0): n=12 seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+     made by: [('901fc19', '3.14.4', 'AMD EPYC 9V45 96-Core Processor'), ('a65aaad', '3.14.4', 'AMD EPYC 7763 64-Core Processor')]
+     '1y' report taken at n_runs [5854]; cell time for those runs on the engine's clock: median 1.51 years (min 1.47, max 1.52)
+     best recipe (recommended), % of max: np.median 96.0 (88.2 to 97.3); nearest rank 96.8 (88.4 to 97.0)
+     model error all inputs %: np.median 157 (143 to 181); nearest rank 160 (145 to 176); cover90 median 43 %
+     within 5 %: row's within_years['5pct'] not None in 7 of 12 (whole row); first crossing at or before 5,854 runs on the kept curve in 7; of the row's crossings, within 1.0 year of cell time: 7; recommendation at or above 95 % at the '1y' report: 7 of 12
+     seed, first crossing (cell-time years), first crossing (runs), last kept point by 5,854 runs %, '1y' report %, years_5854:
+        (0, None, None, 85.4, 85.4, 1.51)
+        (1, None, None, 87.8, 87.8, 1.52)
+        (2, 0.21919, 880, 98.9, 98.9, 1.51)
+        (3, 0.05107, 224, 95.2, 95.2, 1.5)
+        (4, None, None, 88.4, 88.4, 1.52)
+        (5, 0.03293, 147, 98.1, 98.1, 1.47)
+        (6, 0.19169, 752, 99.2, 99.2, 1.49)
+        (7, None, None, 84.2, 84.2, 1.51)
+        (8, None, None, 88.7, 88.7, 1.52)
+        (9, 0.0869, 350, 97.0, 97.0, 1.47)
+        (10, 0.05441, 224, 97.0, 97.0, 1.51)
+        (11, 0.02598, 105, 96.8, 96.8, 1.49)
+  ('grid', 1.0): 1 seed(s) [0] (skipped)
+  ('hybrid', 1.0): 1 seed(s) [0] (skipped)
+  ('qnipv', 1.0): n=12 seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+     made by: [('901fc19', '3.14.4', 'AMD EPYC 9V45 96-Core Processor')]
+     '1y' report taken at n_runs [5854]; cell time for those runs on the engine's clock: median 1.08 years (min 1.07, max 1.08)
+     best recipe (recommended), % of max: np.median 51.9 (41.2 to 60.8); nearest rank 53.1 (43.4 to 60.1)
+     model error all inputs %: np.median 42 (41 to 42); nearest rank 42 (41 to 42); cover90 median 88 %
+     within 5 %: row's within_years['5pct'] not None in 0 of 12 (whole row); first crossing at or before 5,854 runs on the kept curve in 0; of the row's crossings, within 1.0 year of cell time: 0; recommendation at or above 95 % at the '1y' report: 0 of 12
+     seed, first crossing (cell-time years), first crossing (runs), last kept point by 5,854 runs %, '1y' report %, years_5854:
+        (0, None, None, 27.5, 27.5, 1.08)
+        (1, None, None, 57.8, 57.8, 1.08)
+        (2, None, None, 60.1, 60.1, 1.08)
+        (3, None, None, 53.1, 53.1, 1.08)
+        (4, None, None, 62.9, 62.9, 1.08)
+        (5, None, None, 67.4, 67.4, 1.07)
+        (6, None, None, 45.5, 45.5, 1.07)
+        (7, None, None, 34.5, 34.5, 1.08)
+        (8, None, None, 27.0, 27.0, 1.08)
+        (9, None, None, 63.1, 63.1, 1.07)
+        (10, None, None, 43.4, 43.4, 1.08)
+        (11, None, None, 50.8, 50.8, 1.08)
+  ('ucb', 1.0): n=12 seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+     made by: [('901fc19', '3.14.4', 'AMD EPYC 9V45 96-Core Processor')]
+     '1y' report taken at n_runs [5854]; cell time for those runs on the engine's clock: median 1.52 years (min 1.48, max 1.52)
+     best recipe (recommended), % of max: np.median 89.0 (87.4 to 97.0); nearest rank 89.0 (87.6 to 96.7)
+     model error all inputs %: np.median 159 (137 to 224); nearest rank 162 (138 to 224); cover90 median 46 %
+     within 5 %: row's within_years['5pct'] not None in 7 of 12 (whole row); first crossing at or before 5,854 runs on the kept curve in 7; of the row's crossings, within 1.0 year of cell time: 6; recommendation at or above 95 % at the '1y' report: 5 of 12
+     seed, first crossing (cell-time years), first crossing (runs), last kept point by 5,854 runs %, '1y' report %, years_5854:
+        (0, None, None, 87.6, 87.6, 1.52)
+        (1, 0.19423, 768, 85.9, 85.9, 1.48)
+        (2, None, None, 89.0, 89.0, 1.52)
+        (3, None, None, 77.3, 77.3, 1.52)
+        (4, 0.03867, 161, 95.3, 95.3, 1.51)
+        (5, 0.13154, 525, 97.7, 97.7, 1.52)
+        (6, 0.10245, 406, 98.8, 98.8, 1.51)
+        (7, 0.24342, 976, 96.7, 96.7, 1.51)
+        (8, None, None, 88.9, 88.9, 1.52)
+        (9, 0.51248, 1984, 98.8, 98.8, 1.52)
+        (10, 1.21701, 5024, 88.0, 88.0, 1.52)
+        (11, None, None, 86.9, 86.9, 1.52)
+  duplicate engine_opt_1y ('ei~opt', 1.0) 0
+  duplicate engine_opt_1y ('ei~opt', 1.0) 1
+  duplicate engine_opt_1y ('ei~opt', 1.0) 3
+
+=== engine_opt_1y: 15 c70 rows
+  ('ei~opt', 1.0): n=12 seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+     made by: [('25f7db3', '3.14.4', 'AMD EPYC 7763 64-Core Processor'), ('a65aaad', '3.14.4', 'AMD EPYC 7763 64-Core Processor'), ('d890d14', '3.14.4', 'AMD EPYC 7763 64-Core Processor')]
+     '1y' report taken at n_runs [5854]; cell time for those runs on the engine's clock: median 1.49 years (min 1.24, max 1.53)
+     best recipe (recommended), % of max: np.median 86.1 (83.9 to 88.6); nearest rank 86.9 (84.4 to 88.6)
+     model error all inputs %: np.median 287 (220 to 1055); nearest rank 303 (225 to 709); cover90 median 43 %
+     within 5 %: row's within_years['5pct'] not None in 0 of 12 (whole row); first crossing at or before 5,854 runs on the kept curve in 0; of the row's crossings, within 1.0 year of cell time: 0; recommendation at or above 95 % at the '1y' report: 0 of 12
+     seed, first crossing (cell-time years), first crossing (runs), last kept point by 5,854 runs %, '1y' report %, years_5854:
+        (0, None, None, 88.6, 88.6, 1.53)
+        (1, None, None, 82.4, 82.4, 1.47)
+        (2, None, None, 59.7, 59.7, 1.24)
+        (3, None, None, 84.4, 84.4, 1.43)
+        (4, None, None, 84.7, 84.7, 1.44)
+        (5, None, None, 88.6, 88.6, 1.51)
+        (6, None, None, 94.8, 94.8, 1.45)
+        (7, None, None, 86.9, 86.9, 1.51)
+        (8, None, None, 85.2, 85.2, 1.52)
+        (9, None, None, 89.6, 89.6, 1.47)
+        (10, None, None, 73.3, 73.3, 1.5)
+        (11, None, None, 87.4, 87.4, 1.51)
+
+=== full: 106 c70 rows
+  ('ei', 10.0): n=16 seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+     made by: [('27da30b', '3.14.4', 'AMD EPYC 7763 64-Core Processor')]
+     '1y' report taken at n_runs [5920]; cell time for those runs on the engine's clock: median 1.53 years (min 1.49, max 1.54)
+     best recipe (recommended), % of max: np.median 92.0 (87.7 to 97.2); nearest rank 95.2 (88.0 to 97.0)
+     model error all inputs %: np.median 159 (136 to 200); nearest rank 162 (137 to 194); cover90 median 43 %
+     within 5 %: row's within_years['5pct'] not None in 10 of 16 (whole row); first crossing at or before 5,854 runs on the kept curve in 8; of the row's crossings, within 1.0 year of cell time: n/a; recommendation at or above 95 % at the '1y' report: 8 of 16
+     seed, first crossing (cell-time years), first crossing (runs), last kept point by 5,854 runs %, '1y' report %, years_5854:
+        (0, None, None, 89.3, 88.7, 1.53)
+        (1, None, None, 88.0, 88.0, 1.54)
+        (2, 0.21919, 880, 99.7, 98.9, 1.53)
+        (3, 0.05107, 224, 97.6, 95.2, 1.52)
+        (4, 2.2323, None, 89.2, 87.1, 1.53)
+        (5, 0.03293, 147, 98.2, 97.7, 1.49)
+        (6, 0.19169, 752, 98.5, 99.2, 1.51)
+        (7, None, None, 84.2, 84.2, 1.53)
+        (8, None, None, 88.7, 88.7, 1.54)
+        (9, 0.0869, 350, 97.1, 97.0, 1.49)
+        (10, 0.05441, 224, 98.1, 97.0, 1.53)
+        (11, 0.02598, 105, 97.0, 95.7, 1.51)
+        (12, None, None, 89.0, 88.0, 1.53)
+        (13, 3.74445, None, 86.7, 86.5, 1.53)
+        (14, None, None, 86.5, 85.7, 1.53)
+        (15, 0.05618, 224, 98.8, 99.1, 1.52)
+  ('grid', 10.0): n=13 seeds [0, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15]
+     made by: [('27da30b', '3.14.4', 'AMD EPYC 7763 64-Core Processor')]
+     '1y' report taken at n_runs [5920]; cell time for those runs on the engine's clock: median 1.02 years (min 1.02, max 1.03)
+     best recipe (recommended), % of max: np.median 60.3 (54.0 to 61.0); nearest rank 60.3 (54.0 to 61.0)
+     model error all inputs %: np.median 102 (83 to 126); nearest rank 102 (83 to 126); cover90 median 64 %
+     within 5 %: row's within_years['5pct'] not None in 0 of 13 (whole row); first crossing at or before 5,854 runs on the kept curve in 0; of the row's crossings, within 1.0 year of cell time: n/a; recommendation at or above 95 % at the '1y' report: 0 of 13
+     seed, first crossing (cell-time years), first crossing (runs), last kept point by 5,854 runs %, '1y' report %, years_5854:
+        (0, None, None, 61.9, 61.9, 1.03)
+        (3, None, None, 55.7, 55.7, 1.02)
+        (4, None, None, 64.9, 64.9, 1.02)
+        (5, None, None, 49.7, 52.5, 1.03)
+        (6, None, None, 65.7, 61.0, 1.02)
+        (7, None, None, 62.4, 62.4, 1.02)
+        (8, None, None, 60.3, 60.3, 1.02)
+        (9, None, None, 60.3, 60.3, 1.02)
+        (11, None, None, 54.0, 54.0, 1.03)
+        (12, None, None, 53.2, 53.2, 1.02)
+        (13, None, None, 58.9, 58.9, 1.02)
+        (14, None, None, 61.0, 61.0, 1.03)
+        (15, None, None, 61.9, 53.2, 1.02)
+  ('hybrid', 10.0): n=16 seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+     made by: [('27da30b', '3.14.4', 'AMD EPYC 7763 64-Core Processor')]
+     '1y' report taken at n_runs [5920]; cell time for those runs on the engine's clock: median 1.38 years (min 1.35, max 1.39)
+     best recipe (recommended), % of max: np.median 86.7 (85.6 to 87.8); nearest rank 86.9 (85.8 to 87.8)
+     model error all inputs %: np.median 47 (45 to 49); nearest rank 47 (46 to 49); cover90 median 88 %
+     within 5 %: row's within_years['5pct'] not None in 9 of 16 (whole row); first crossing at or before 5,854 runs on the kept curve in 2; of the row's crossings, within 1.0 year of cell time: n/a; recommendation at or above 95 % at the '1y' report: 1 of 16
+     seed, first crossing (cell-time years), first crossing (runs), last kept point by 5,854 runs %, '1y' report %, years_5854:
+        (0, 7.44364, None, 84.8, 85.1, 1.38)
+        (1, None, None, 85.1, 85.1, 1.38)
+        (2, None, None, 84.1, 84.2, 1.38)
+        (3, 8.16646, None, 87.5, 87.3, 1.38)
+        (4, None, None, 85.7, 85.8, 1.38)
+        (5, None, None, 86.0, 85.9, 1.38)
+        (6, 0.95567, 4576, 93.7, 94.2, 1.36)
+        (7, 0.95082, 4576, 95.9, 95.9, 1.35)
+        (8, None, None, 87.0, 86.5, 1.38)
+        (9, 6.50951, None, 85.0, 84.7, 1.38)
+        (10, 3.11697, None, 87.4, 87.8, 1.37)
+        (11, 6.33195, None, 85.8, 85.8, 1.38)
+        (12, None, None, 87.9, 88.2, 1.38)
+        (13, 10.02223, None, 87.1, 86.9, 1.38)
+        (14, 3.77548, None, 87.0, 87.0, 1.39)
+        (15, None, None, 88.4, 88.0, 1.38)
+  ('qnipv', 10.0): n=15 seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+     made by: [('27da30b', '3.14.4', 'AMD EPYC 7763 64-Core Processor')]
+     '1y' report taken at n_runs [5920]; cell time for those runs on the engine's clock: median 1.09 years (min 1.08, max 1.09)
+     best recipe (recommended), % of max: np.median 53.9 (44.4 to 61.6); nearest rank 53.9 (45.5 to 60.1)
+     model error all inputs %: np.median 42 (40 to 43); nearest rank 42 (41 to 42); cover90 median 88 %
+     within 5 %: row's within_years['5pct'] not None in 0 of 15 (whole row); first crossing at or before 5,854 runs on the kept curve in 0; of the row's crossings, within 1.0 year of cell time: n/a; recommendation at or above 95 % at the '1y' report: 0 of 15
+     seed, first crossing (cell-time years), first crossing (runs), last kept point by 5,854 runs %, '1y' report %, years_5854:
+        (1, None, None, 57.8, 56.4, 1.09)
+        (2, None, None, 60.1, 60.1, 1.09)
+        (3, None, None, 53.1, 53.1, 1.09)
+        (4, None, None, 66.5, 66.5, 1.09)
+        (5, None, None, 67.4, 67.4, 1.09)
+        (6, None, None, 45.5, 45.5, 1.09)
+        (7, None, None, 43.9, 34.5, 1.09)
+        (8, None, None, 27.0, 27.0, 1.09)
+        (9, None, None, 63.1, 63.1, 1.09)
+        (10, None, None, 43.4, 43.4, 1.09)
+        (11, None, None, 62.5, 50.8, 1.09)
+        (12, None, None, 56.4, 54.2, 1.09)
+        (13, None, None, 53.9, 53.9, 1.09)
+        (14, None, None, 69.7, 69.7, 1.08)
+        (15, None, None, 34.8, 34.8, 1.09)
+  ('qnipv_cost', 10.0): n=15 seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+     made by: [('27da30b', '3.14.4', 'AMD EPYC 7763 64-Core Processor')]
+     '1y' report taken at n_runs [5920]; cell time for those runs on the engine's clock: median 1.04 years (min 1.03, max 1.05)
+     best recipe (recommended), % of max: np.median 51.9 (44.0 to 64.9); nearest rank 51.9 (44.9 to 64.2)
+     model error all inputs %: np.median 43 (42 to 44); nearest rank 43 (42 to 43); cover90 median 85 %
+     within 5 %: row's within_years['5pct'] not None in 0 of 15 (whole row); first crossing at or before 5,854 runs on the kept curve in 0; of the row's crossings, within 1.0 year of cell time: n/a; recommendation at or above 95 % at the '1y' report: 0 of 15
+     seed, first crossing (cell-time years), first crossing (runs), last kept point by 5,854 runs %, '1y' report %, years_5854:
+        (1, None, None, 39.3, 39.3, 1.04)
+        (2, None, None, 63.2, 63.2, 1.04)
+        (3, None, None, 64.2, 64.2, 1.04)
+        (4, None, None, 50.6, 44.9, 1.04)
+        (5, None, None, 67.3, 73.2, 1.03)
+        (6, None, None, 82.3, 82.4, 1.05)
+        (7, None, None, 65.7, 65.7, 1.04)
+        (8, None, None, 36.9, 36.9, 1.03)
+        (9, None, None, 49.5, 49.5, 1.04)
+        (10, None, None, 39.3, 39.3, 1.03)
+        (11, None, None, 57.1, 57.1, 1.04)
+        (12, None, None, 51.9, 51.9, 1.05)
+        (13, None, None, 49.1, 49.1, 1.04)
+        (14, None, None, 69.7, 69.7, 1.04)
+        (15, None, None, 43.1, 43.1, 1.04)
+  ('sobol', 10.0): n=15 seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+     made by: [('27da30b', '3.14.4', 'AMD EPYC 7763 64-Core Processor')]
+     '1y' report taken at n_runs [5920]; cell time for those runs on the engine's clock: median 1.04 years (min 1.04, max 1.04)
+     best recipe (recommended), % of max: np.median 47.7 (31.1 to 59.8); nearest rank 47.7 (31.2 to 57.4)
+     model error all inputs %: np.median 40 (39 to 43); nearest rank 40 (40 to 43); cover90 median 88 %
+     within 5 %: row's within_years['5pct'] not None in 0 of 15 (whole row); first crossing at or before 5,854 runs on the kept curve in 0; of the row's crossings, within 1.0 year of cell time: n/a; recommendation at or above 95 % at the '1y' report: 0 of 15
+     seed, first crossing (cell-time years), first crossing (runs), last kept point by 5,854 runs %, '1y' report %, years_5854:
+        (1, None, None, 64.7, 64.7, 1.04)
+        (2, None, None, 47.7, 47.7, 1.04)
+        (3, None, None, 29.2, 29.2, 1.04)
+        (4, None, None, 38.0, 31.2, 1.04)
+        (5, None, None, 18.1, 18.1, 1.04)
+        (6, None, None, 62.2, 62.1, 1.04)
+        (7, None, None, 33.5, 33.5, 1.04)
+        (8, None, None, 64.8, 64.8, 1.04)
+        (9, None, None, 29.3, 29.3, 1.04)
+        (10, None, None, 53.8, 53.8, 1.04)
+        (11, None, None, 57.4, 57.4, 1.04)
+        (12, None, None, 69.2, 33.2, 1.04)
+        (13, None, None, 49.7, 49.7, 1.04)
+        (14, None, None, 44.9, 64.6, 1.04)
+        (15, None, None, 31.0, 31.0, 1.04)
+  ('ucb', 10.0): n=16 seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+     made by: [('27da30b', '3.14.4', 'AMD EPYC 7763 64-Core Processor')]
+     '1y' report taken at n_runs [5920]; cell time for those runs on the engine's clock: median 1.53 years (min 1.50, max 1.54)
+     best recipe (recommended), % of max: np.median 94.2 (88.4 to 98.4); nearest rank 95.3 (88.7 to 98.3)
+     model error all inputs %: np.median 148 (133 to 187); nearest rank 156 (133 to 174); cover90 median 47 %
+     within 5 %: row's within_years['5pct'] not None in 12 of 16 (whole row); first crossing at or before 5,854 runs on the kept curve in 11; of the row's crossings, within 1.0 year of cell time: n/a; recommendation at or above 95 % at the '1y' report: 8 of 16
+     seed, first crossing (cell-time years), first crossing (runs), last kept point by 5,854 runs %, '1y' report %, years_5854:
+        (0, None, None, 87.6, 87.6, 1.54)
+        (1, 0.19423, 768, 96.4, 87.4, 1.5)
+        (2, None, None, 89.3, 88.7, 1.54)
+        (3, None, None, 88.5, 87.4, 1.54)
+        (4, 0.03867, 161, 97.4, 95.3, 1.52)
+        (5, 0.13154, 525, 97.7, 97.7, 1.53)
+        (6, 0.10245, 406, 98.9, 98.8, 1.53)
+        (7, 0.24342, 976, 96.0, 96.7, 1.52)
+        (8, 2.30555, None, 88.9, 88.9, 1.54)
+        (9, 0.51248, 1984, 98.8, 98.8, 1.53)
+        (10, 1.21701, 5024, 92.2, 89.3, 1.54)
+        (11, None, None, 88.7, 87.2, 1.54)
+        (12, 0.28038, 1120, 95.2, 93.1, 1.5)
+        (13, 0.05412, 231, 88.4, 98.3, 1.53)
+        (14, 0.10865, 469, 99.0, 99.0, 1.52)
+        (15, 0.06315, 252, 96.1, 98.8, 1.53)

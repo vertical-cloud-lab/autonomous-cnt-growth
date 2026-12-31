@@ -1,0 +1,3 @@
+seed 3: oracle perf 0.8862; 30 random L-BFGS-B + DE best 0.8849; ratio 0.9985 [40s]
+seed 4: oracle perf 0.8213; 30 random L-BFGS-B + DE best 0.8213; ratio 1.0000 [67s]
+seed 5: oracle perf 0.8274; 30 random L-BFGS-B + DE best 0.8274; ratio 1.0000 [83s]

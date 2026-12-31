@@ -1,0 +1,7 @@
+as coded [(10425, 68, 27, 1, 18439, 2170, 12), (11785, 58, 43, 0, 21703, 2010, 14), (11841, 47, 40, 2, 21353, 1542, 14)]
+patched [(9839, 111, 70, 1, 17457, 2805, 12), (10785, 107, 97, 0, 19920, 2667, 13), (11179, 84, 76, 1, 20201, 1896, 13)]
+two_cells_hotel144, 2 y, seeds [0, 1, 2]: tested per operating year as coded 11350, patched 10601, paired difference -749 (-6.6 %)
+  F01 faults over 2 y: as coded 57.7, patched 100.7
+  F02 faults over 2 y: as coded 36.7, patched 81.0
+  F13 faults over 2 y: as coded 1.0, patched 0.7
+  F14 faults over 2 y: as coded 10.3, patched 9.3

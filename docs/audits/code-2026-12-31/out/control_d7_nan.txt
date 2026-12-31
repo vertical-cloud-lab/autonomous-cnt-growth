@@ -1,0 +1,9 @@
+(a) yaml.safe_load('x: .nan') -> {'x': nan}
+    purge tube_volumes=NaN : violations = []
+    purge tube_volumes=0.01: violations = ['steps[3]: [purge-before-flammable] 0.01 inert tube volumes since the tube was closed; at l', 'steps[4]: [purge-before-flammable] 0.01 inert tube volumes since the tube was closed; at l']
+    heat c2h4_sccm=NaN     : violations = []
+(b) check_setpoint('furnace.setpoint_C', NaN) -> None
+(b) check_setpoint('gases.c2h4_sccm', NaN) -> None
+(b) check_setpoint('furnace.ramp_C_per_min', NaN) -> None
+(c) NaN tube pressure from PURGE entry: 9 NaN readings accepted by _check before the stop; exit=3 fault=F20 INTERNAL_ERROR: ValueError: non-finite number in a record: a lost signal must be a fault, not a value
+(d) exit=3 fault=F20 INTERNAL_ERROR; robot moves after the reheat (from, to, true T): []

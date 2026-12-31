@@ -56,8 +56,8 @@ release notes).
   child-2 rows match the earlier fixed reruns field for field apart from one more model fit; the three re-stamped
   manifests pass; seed 18's duplicated decision log lines removed and every `.npz` of it checked; both log bundles
   checked with `zstd -t` and their sizes after upload.
-- **Decided (working):** the rule for confirmation (DEC-630), the default pick stays (DEC-631), the ORC re-cut
-  (DEC-632); the kept rows serve as the base on seeds 4 to 15 (they and the rule's rows replay the same first 30
+- **Decided (working):** the rule for confirmation (DEC-630), the default pick stays (DEC-638), the ORC re-cut
+  (DEC-639); the kept rows serve as the base on seeds 4 to 15 (they and the rule's rows replay the same first 30
   days); two near-diverged rebuilds (seeds 11 and 15) kept as hybrids, said so.
 - **Unsure / blocked:** `twin/tests/test_sparse_cholesky.py::test_failing_fit_completes[proposed_s1]` fails on this
   Intel runner at c0fa957 too (its fixture factorizes here without the fix), so the stall study's test is

@@ -1,0 +1,6 @@
+tc_disagree with 0.0 s per device read: fault=F08 at t=689; time from injection to fault = 9 s
+tc_disagree with 0.1 s per device read: fault=F08 at t=1241; time from injection to fault = 20 s
+tc_disagree with 0.3 s per device read: never reached the injection point: F17 purge did not reach 6.0 tube volumes
+mfc_stuck with 0.0 s per device read: fault=F09 at t=3302; time from setpoint change to fault = 21 s
+mfc_stuck with 0.1 s per device read: fault=F09 at t=3865; time from setpoint change to fault = 40 s
+mfc_stuck with 0.3 s per device read: never reached the injection point: F17 purge did not reach 6.0 tube volumes

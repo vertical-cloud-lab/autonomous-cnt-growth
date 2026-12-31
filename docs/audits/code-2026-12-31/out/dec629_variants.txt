@@ -1,0 +1,9 @@
+Recommended recipe at day 365, share of the tallest (best recipe tested in brackets); lead = fix minus unchanged
+variant    seed            fix arm      unchanged arm   lead, points   engine fixes (fix / unchanged)
+published     0   0.635 (0.656)   0.551 (0.537)           +8.4
+O2 only       0   0.765 (0.753)   0.666 (0.666)           +9.9   - / -
+Q and O2      0   0.765 (0.753)   0.666 (0.666)           +9.9   - / -
+published     2   0.746 (0.769)   0.673 (0.672)           +7.2
+O2 only       2   0.599 (0.596)   0.622 (0.623)           -2.4   - / -
+Q only        2   0.725 (0.942)   0.574 (0.635)          +15.1   ['cold'] / ['cold']
+Q and O2      2   0.764 (0.859)   0.735 (0.735)           +3.0   ['cold'] / ['cold']

@@ -1,0 +1,4 @@
+the engine's fit (no prior), warm-started refits; readings: share of the prior variance the features hold
+   18: 0 (smallest ls [0.0001, 0.0001, 0.0003]); 36: 0; 72: 0; 288: 0; 1200: 0
+with the LogNormal lengthscale prior, warm-started refits; readings: share of the prior variance the features hold
+   18: 0.577 (smallest ls [0.5324, 0.5401, 0.5526]); 36: 0.577; 72: 0.915; 288: 0.947; 1200: 0.953

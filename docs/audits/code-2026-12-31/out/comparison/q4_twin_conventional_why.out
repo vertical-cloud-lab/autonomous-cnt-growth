@@ -1,0 +1,46 @@
+sweep  1 (T_s, round 1, span 0.5000): results on record 10 (start 0, needs 10); planned runs with an exact twin on record: 10 of 10
+      inputs where the nearest recorded run differs from each planned run: ['-', '-', '-', '-', '-', '-', '-', '-', '-', '-']
+      baseline in unit terms: Fe 0.768622, AlOx 0.888937; recorded Fe values (unit) so far: [np.float64(0.768622)]
+sweep  4 (Fe, round 1, span 0.5000): results on record 40 (start 30, needs 40); planned runs with an exact twin on record: 0 of 10
+      inputs where the nearest recorded run differs from each planned run: ['Fe', 'Fe', 'Fe', 'Fe', 'Fe', 'Fe', 'Fe', 'Fe', 'Fe', 'Fe']
+      baseline in unit terms: Fe 0.768622, AlOx 0.888937; recorded Fe values (unit) so far: [np.float64(0.401896), np.float64(0.633274), np.float64(0.768622), np.float64(0.903969)]
+      sweep 6 planned water levels (unit): [0.08333, 0.08333, 0.20833, 0.20833, 0.33333, 0.33333, 0.45833, 0.45833, 0.58333, 0.58333]
+      the last 10 runs on record, water (unit): [0.08333, 0.20833, 0.33333, 0.45833, 0.58333, 0.08333, 0.20833, 0.33333, 0.45833, 0.58333]
+      physical: planned [1.778, 1.778, 4.217, 4.217, 10.0, 10.0, 23.714, 23.714, 56.234, 56.234]
+      physical: on record [1.778, 4.217, 10.0, 23.714, 56.234, 1.778, 4.217, 10.0, 23.714, 56.234]
+      Fe (nm) on record for those runs: [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0]; AlOx (nm): [30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0]
+      planned Fe 3.00 nm, AlOx 30.0 nm
+sweep 11 (Fe, round 2, span 0.2500): results on record 110 (start 100, needs 110); planned runs with an exact twin on record: 2 of 10
+      inputs where the nearest recorded run differs from each planned run: ['Fe', 'Fe', 'Fe', 'Fe', '-', '-', 'Fe', 'Fe', 'Fe', 'Fe']
+      baseline in unit terms: Fe 0.768622, AlOx 0.888937; recorded Fe values (unit) so far: [np.float64(0.401896), np.float64(0.633274), np.float64(0.768622), np.float64(0.903969)]
+sweep 12 (t_g, round 2, span 0.2500): results on record 120 (start 110, needs 120); planned runs with an exact twin on record: 10 of 10
+      inputs where the nearest recorded run differs from each planned run: ['-', '-', '-', '-', '-', '-', '-', '-', '-', '-']
+      baseline in unit terms: Fe 0.768622, AlOx 0.888937; recorded Fe values (unit) so far: [np.float64(0.401896), np.float64(0.633274), np.float64(0.768622), np.float64(0.903969)]
+sweep 13 (water, round 2, span 0.2500): results on record 130 (start 120, needs 130); planned runs with an exact twin on record: 2 of 10
+      inputs where the nearest recorded run differs from each planned run: ['water', 'water', 'water', 'water', '-', '-', 'water', 'water', 'water', 'water']
+      baseline in unit terms: Fe 0.768622, AlOx 0.888937; recorded Fe values (unit) so far: [np.float64(0.401896), np.float64(0.633274), np.float64(0.768622), np.float64(0.903969)]
+      sweep 13 planned water levels (unit): [0.45833, 0.45833, 0.52083, 0.52083, 0.58333, 0.58333, 0.64583, 0.64583, 0.70833, 0.70833]
+      the last 10 runs on record, water (unit): [0.45833, 0.52083, 0.58333, 0.64583, 0.70833, 0.45833, 0.52083, 0.58333, 0.64583, 0.70833]
+      physical: planned [23.714, 23.714, 36.517, 36.517, 56.234, 56.234, 86.596, 86.596, 133.352, 133.352]
+      physical: on record [23.714, 36.517, 56.234, 86.596, 133.352, 23.714, 36.517, 56.234, 86.596, 133.352]
+      Fe (nm) on record for those runs: [4.5, 4.5, 4.5, 2.0, 2.0, 4.5, 4.5, 4.5, 2.0, 2.0]; AlOx (nm): [30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0]
+      planned Fe 3.00 nm, AlOx 30.0 nm
+sweep 14 (Q, round 2, span 0.2500): results on record 140 (start 130, needs 140); planned runs with an exact twin on record: 2 of 10
+      inputs where the nearest recorded run differs from each planned run: ['Q', 'Q', 'Q', 'Q', '-', '-', 'Q', 'Q', 'Q', 'Q']
+      baseline in unit terms: Fe 0.768622, AlOx 0.888937; recorded Fe values (unit) so far: [np.float64(0.401896), np.float64(0.633274), np.float64(0.768622), np.float64(0.903969)]
+sweep 21 (Q, round 3, span 0.1250): results on record 210 (start 200, needs 210); planned runs with an exact twin on record: 2 of 10
+      inputs where the nearest recorded run differs from each planned run: ['Q', 'Q', 'Q', 'Q', '-', '-', 'Q', 'Q', 'Q', 'Q']
+      baseline in unit terms: Fe 0.768622, AlOx 0.888937; recorded Fe values (unit) so far: [np.float64(0.170518), np.float64(0.401896), np.float64(0.633274), np.float64(0.768622), np.float64(0.903969)]
+
+whole year, 368 results: runs flagged snapped 16; runs whose recorded film (Fe or AlOx) differs from the film requested: 16 (4 %); by block of 40 results: [0, 0, 0, 8, 1, 0, 2, 2, 3, 0]
+lots in the facility at the end (Fe nm, AlOx nm): [(0.5, 10.0), (0.5, 30.0), (1.0, 10.0), (1.0, 30.0), (2.0, 10.0), (2.0, 30.0), (3.0, 10.0), (3.0, 30.0), (4.5, 10.0), (4.5, 30.0)]
+requested film -> recorded film, the ten most common pairs:
+   requested Fe 4.50 AlOx 30.0 -> recorded Fe 4.50 AlOx 30.0 : 204 runs
+   requested Fe 3.00 AlOx 30.0 -> recorded Fe 3.00 AlOx 30.0 : 108 runs
+   requested Fe 3.00 AlOx 10.0 -> recorded Fe 3.00 AlOx 10.0 : 22 runs
+   requested Fe 1.00 AlOx 30.0 -> recorded Fe 1.00 AlOx 30.0 : 10 runs
+   requested Fe 2.00 AlOx 30.0 -> recorded Fe 2.00 AlOx 30.0 : 8 runs
+   requested Fe 4.50 AlOx 30.0 -> recorded Fe 4.50 AlOx 10.0 : 8 runs
+   requested Fe 4.50 AlOx 30.0 -> recorded Fe 2.00 AlOx 30.0 : 4 runs
+   requested Fe 2.00 AlOx 30.0 -> recorded Fe 1.00 AlOx 30.0 : 2 runs
+   requested Fe 1.00 AlOx 30.0 -> recorded Fe 0.50 AlOx 30.0 : 2 runs

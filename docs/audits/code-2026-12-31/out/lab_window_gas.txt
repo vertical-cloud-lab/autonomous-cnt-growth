@@ -1,0 +1,7 @@
+window 1y ends at 8766 h: ledger 'carrier' (runs) 4353, runs started before 8766 h 4353, extra 0 (+0.00 %); results counted 4352
+window 2y ends at 17532 h: ledger 'carrier' (runs) 10075, runs started before 17532 h 10075, extra 0 (+0.00 %); results counted 10037
+aborted runs in 2 y: 162 of 10075
+  argon    : ledger    644494 sL =  71.3 cylinders' usable gas; cylinders changed   71 (+2 connected at the start)
+  hydrogen : ledger     36360 sL =  22.5 cylinders' usable gas; cylinders changed   25 (+1 connected at the start)
+  ethylene : ledger     17424 sL =   6.3 cylinders' usable gas; cylinders changed    6 (+1 connected at the start)
+  helium   : ledger     23259 sL =   3.0 cylinders' usable gas; cylinders changed    3 (+1 connected at the start)

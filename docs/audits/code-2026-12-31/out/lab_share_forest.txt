@@ -1,0 +1,24 @@
+Sobol seed 0: share of runs with t_g < 4 min (a reading dropped) 0.364
+  runs    98: code yH[3::4] 0.2782 (n=248)  last reading 0.2891 (n=294)  diff -0.0109
+  runs   400: code yH[3::4] 0.2207 (n=1015)  last reading 0.2627 (n=1203)  diff -0.0420
+  runs  1600: code yH[3::4] 0.2331 (n=4007)  last reading 0.2676 (n=4749)  diff -0.0345
+  runs  5854: code yH[3::4] 0.2341 (n=14586)  last reading 0.2666 (n=17292)  diff -0.0325
+Sobol seed 1: share of runs with t_g < 4 min (a reading dropped) 0.364
+  runs    98: code yH[3::4] 0.2634 (n=243)  last reading 0.3053 (n=285)  diff -0.0419
+  runs   400: code yH[3::4] 0.2411 (n=1008)  last reading 0.2848 (n=1194)  diff -0.0437
+  runs  1600: code yH[3::4] 0.2326 (n=4019)  last reading 0.2641 (n=4752)  diff -0.0315
+  runs  5854: code yH[3::4] 0.2392 (n=14655)  last reading 0.2695 (n=17337)  diff -0.0303
+Sobol seed 2: share of runs with t_g < 4 min (a reading dropped) 0.364
+  runs    98: code yH[3::4] 0.2764 (n=246)  last reading 0.2680 (n=291)  diff +0.0084
+  runs   400: code yH[3::4] 0.2395 (n=1019)  last reading 0.2587 (n=1206)  diff -0.0193
+  runs  1600: code yH[3::4] 0.2466 (n=4003)  last reading 0.2717 (n=4734)  diff -0.0251
+  runs  5854: code yH[3::4] 0.2412 (n=14595)  last reading 0.2694 (n=17277)  diff -0.0283
+init seed 0: 3 of the 7 starts have t_g < 4 min
+  runs   400: code 0.3542  last reading 0.3541  diff +0.0001
+  runs  2007: code 0.3534  last reading 0.3533  diff +0.0000
+init seed 1: 3 of the 7 starts have t_g < 4 min
+  runs   400: code 0.2860  last reading 0.3585  diff -0.0725
+  runs  2007: code 0.2802  last reading 0.3576  diff -0.0773
+init seed 2: 2 of the 7 starts have t_g < 4 min
+  runs   400: code 0.3441  last reading 0.3433  diff +0.0009
+  runs  2007: code 0.3542  last reading 0.3540  diff +0.0002

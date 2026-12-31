@@ -1,0 +1,1 @@
+stop 60 3 3.4 s {"run_id": "twin_proposed+ucb-w24_s0_103d", "why": "stop after 60 calls (test)", "n_calls": 60, "day": 100.2152, "checkpoint": "/tmp/audit/records/r2/resume/ckpt_proposed_ucb-w24_0_103/twin_proposed+ucb-w24_s0_103d/ckpt.bin", "cpu_s": 0.5}

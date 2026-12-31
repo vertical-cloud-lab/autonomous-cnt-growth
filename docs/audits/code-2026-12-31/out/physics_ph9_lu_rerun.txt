@@ -1,0 +1,13 @@
+G x1: 1161 elements, 52 s, stable to full depth: True
+  pressure at d/2a = 0.10: 0.5788 MPa (the figure's and video's 0.58)
+  peak 0.6774 MPa at d/2a = 0.276
+  plateau, mean over d/2a 0.15-0.30 (the script's definition of Lu's plateau): 0.6070 MPa; Lu 0.55 (0.50-0.60)
+  P_m, the plateau's zero-depth extrapolation: 0.6655 MPa; Lu 0.56
+  P_m / model sigma_y: 1.412; Lu 1.15
+    d/2a 0.05: 0.3566 MPa
+    d/2a 0.10: 0.5788 MPa
+    d/2a 0.12: 0.6147 MPa
+    d/2a 0.15: 0.6116 MPa
+    d/2a 0.20: 0.6151 MPa
+    d/2a 0.25: 0.6015 MPa
+    d/2a 0.30: 0.5402 MPa

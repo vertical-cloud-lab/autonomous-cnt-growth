@@ -1,0 +1,9 @@
+(1) penalty vs sum_j log(1 - exp(-d^2/2r^2)): max|diff| = 4.44e-16; at d = 0.095 from a pick -1.015, at d = 3e-4 -12.21, far runs 8.5e-12
+(2) gradient near a pick: max|autograd - central diff| = 4.13e-09 (|grad| 3.24)
+(3) repel=None: 4 greedy log-EI picks from one list, distinct 2, smallest pairwise distance 0.000
+(3) repel=0.1: 4 greedy log-EI picks from one list, distinct 4, smallest pairwise distance 0.563
+(4) d = 0.05: EI multiplied by 0.118 (fixed radius r = 0.1, independent of the pick's mean or sd)
+(4) d = 0.10: EI multiplied by 0.393 (fixed radius r = 0.1, independent of the pick's mean or sd)
+(4) d = 0.20: EI multiplied by 0.865 (fixed radius r = 0.1, independent of the pick's mean or sd)
+(4) d = 0.30: EI multiplied by 0.989 (fixed radius r = 0.1, independent of the pick's mean or sd)
+(4) d = 0.50: EI multiplied by 1.000 (fixed radius r = 0.1, independent of the pick's mean or sd)

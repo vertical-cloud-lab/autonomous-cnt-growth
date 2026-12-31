@@ -1,0 +1,18 @@
+# Finding F (code audit 2026-12-31, issue 116). twin/acqopt.py, SparseRun(kind="nei"): the number of quasi-random
+# columns was 3 + the incumbents, so a lab with one stripe a coupon (standin.OneStripe, the furnace) raised a size
+# mismatch at the first score. Take the stripe count from the stripe map. With three stripes the draws are the same
+# as before, so no row of the cell changes.
+# Test: twin/tests/test_audit_2026_12_31.py::test_noisy_ei_scores_a_one_stripe_lab (expected failure until applied).
+--- a/twin/acqopt.py
++++ b/twin/acqopt.py
+@@ -500,7 +500,9 @@
+                 self.mu_b = self.gp.mean + self.Fb @ self.w_mu
+                 self.left_b = (self.os - (self.Fb * self.Fb).sum(-1)).clamp(min=0.0) if self.leftover else 0.0 * self.mu_b
+             from scipy.stats import qmc, norm
+-            q = 3 + len(self.Fb)
++            # the stripes a run has in this lab (3 in the cell, 1 in a furnace), from the stripe map itself
++            n_str = int(self.stripes(torch.full((1, D), 0.5, dtype=torch.float64)).shape[-2])
++            q = n_str + len(self.Fb)
+             u = qmc.Sobol(q, scramble=True, seed=12345).random(int(n_mc))
+             self.Zmc = torch.as_tensor(norm.ppf(np.clip(u, 1e-6, 1 - 1e-6)), dtype=torch.float64)   # (S, 3 + nb)
+ 
