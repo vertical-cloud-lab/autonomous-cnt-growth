@@ -2,22 +2,22 @@
 
 Liquid hexadecane; 1500 Monte Carlo draws per case; seed 122. Errors are 1 sigma of the log, so 0.10 is about 10 %. SIMULATED: no droplet test has been run on these forests.
 
-**Instrument only** is the random error with the per-run model error set to zero. **Random (run to run)** holds only what differs between runs: drop volume, the front's edge, the height at the drop, the balance and a per-run model error of 8 %. **Absolute** adds what every run of a campaign shares: the cylinder model's constant (30 % before SEM calibration, 10 % after), the liquid's viscosity and surface tension, and the tubes' envelope density (12 %).
+**Instrument only** is the random error with the per-run model error set to zero. **Random (run to run)** holds only what differs between runs: drop volume, the front's edge, the height at the drop, the balance and a per-run model error of 8 %. **Absolute** adds what every run of a campaign shares: the cylinder model's constant (10 % after SEM calibration; before it, 1.5 in the log for bare forests and 0.7 for coated ones, because published capillary-pressure forms differ 12 to 40 times on bare forests and 3 to 5 times on coated ones, literature/droplet-physics.md), the liquid's viscosity and surface tension, and the tubes' envelope density (12 %).
 
 | Forest | Balance | Drop (uL) | Forest mass (mg) | Solid fraction | Spacing s (nm) | Gap g (nm) | Test (s) | g, instrument only | s random | g random | g after SEM cal. | g before | phi by weighing, random | phi by drop area, random | phi combined, random |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Chromatography twin, as grown (50 um) | 0.02 mg | 0.62 | 0.037 | 0.0060 | 91 | 83 | 44 | 0.158 | 0.144 | 0.180 | 0.212 | 0.367 | 0.520 | 8.619 | 1.084 |
-| Chromatography twin, as grown (50 um) | 0.003 mg | 0.62 | 0.037 | 0.0060 | 91 | 83 | 45 | 0.038 | 0.089 | 0.091 | 0.148 | 0.312 | 0.093 | 8.633 | 0.091 |
-| Chromatography twin, partly infiltrated (50 um, 10 nm C) | 0.02 mg | 0.56 | 0.540 | 0.0739 | 91 | 63 | 27 | 0.034 | 0.086 | 0.088 | 0.140 | 0.323 | 0.058 | 0.657 | 0.050 |
-| Chromatography twin, partly infiltrated (50 um, 10 nm C) | 0.003 mg | 0.56 | 0.540 | 0.0739 | 91 | 63 | 27 | 0.033 | 0.086 | 0.085 | 0.141 | 0.318 | 0.045 | 0.613 | 0.043 |
-| Collimator twin, as grown (500 um) | 0.02 mg | 6.22 | 0.370 | 0.0060 | 91 | 83 | 44 | 0.034 | 0.085 | 0.085 | 0.144 | 0.310 | 0.057 | 5.453 | 0.056 |
-| Collimator twin, as grown (500 um) | 0.003 mg | 6.22 | 0.370 | 0.0060 | 91 | 83 | 44 | 0.032 | 0.083 | 0.082 | 0.139 | 0.309 | 0.022 | 5.291 | 0.021 |
-| Collimator twin, partly infiltrated (500 um, 10 nm C) | 0.02 mg | 5.66 | 5.399 | 0.0739 | 91 | 63 | 26 | 0.035 | 0.086 | 0.088 | 0.144 | 0.308 | 0.021 | 0.392 | 0.020 |
-| Collimator twin, partly infiltrated (500 um, 10 nm C) | 0.003 mg | 5.66 | 5.399 | 0.0739 | 91 | 63 | 27 | 0.033 | 0.087 | 0.086 | 0.136 | 0.323 | 0.021 | 0.411 | 0.020 |
-| Collimator twin, heavily infiltrated (500 um, 25 nm C) | 0.02 mg | 5.66 | 23.417 | 0.3170 | 91 | 33 | 55 | 0.026 | 0.087 | 0.085 | 0.140 | 0.310 | 0.020 | 0.070 | 0.016 |
-| Collimator twin, heavily infiltrated (500 um, 25 nm C) | 0.003 mg | 5.66 | 23.417 | 0.3170 | 91 | 33 | 55 | 0.026 | 0.086 | 0.085 | 0.136 | 0.318 | 0.021 | 0.070 | 0.016 |
-| Ultra-black twin, as grown (700 um) | 0.02 mg | 8.71 | 0.365 | 0.0042 | 82 | 76 | 68 | 0.044 | 0.089 | 0.090 | 0.142 | 0.308 | 0.056 | 7.554 | 0.057 |
-| Ultra-black twin, as grown (700 um) | 0.003 mg | 8.71 | 0.365 | 0.0042 | 82 | 76 | 68 | 0.041 | 0.086 | 0.087 | 0.143 | 0.311 | 0.021 | 7.739 | 0.021 |
+| Chromatography twin, as grown (50 um) | 0.02 mg | 0.62 | 0.037 | 0.0060 | 91 | 83 | 44 | 0.158 | 0.144 | 0.180 | 0.212 | 1.540 | 0.520 | 8.619 | 1.084 |
+| Chromatography twin, as grown (50 um) | 0.003 mg | 0.62 | 0.037 | 0.0060 | 91 | 83 | 45 | 0.038 | 0.089 | 0.091 | 0.148 | 1.494 | 0.093 | 8.633 | 0.091 |
+| Chromatography twin, partly infiltrated (50 um, 10 nm C) | 0.02 mg | 0.56 | 0.540 | 0.0739 | 91 | 63 | 27 | 0.034 | 0.086 | 0.088 | 0.140 | 0.720 | 0.058 | 0.657 | 0.050 |
+| Chromatography twin, partly infiltrated (50 um, 10 nm C) | 0.003 mg | 0.56 | 0.540 | 0.0739 | 91 | 63 | 27 | 0.033 | 0.086 | 0.085 | 0.141 | 0.708 | 0.045 | 0.613 | 0.043 |
+| Collimator twin, as grown (500 um) | 0.02 mg | 6.22 | 0.370 | 0.0060 | 91 | 83 | 44 | 0.034 | 0.085 | 0.085 | 0.144 | 1.427 | 0.057 | 5.453 | 0.056 |
+| Collimator twin, as grown (500 um) | 0.003 mg | 6.22 | 0.370 | 0.0060 | 91 | 83 | 44 | 0.032 | 0.083 | 0.082 | 0.139 | 1.511 | 0.022 | 5.291 | 0.021 |
+| Collimator twin, partly infiltrated (500 um, 10 nm C) | 0.02 mg | 5.66 | 5.399 | 0.0739 | 91 | 63 | 26 | 0.035 | 0.086 | 0.088 | 0.144 | 0.682 | 0.021 | 0.392 | 0.020 |
+| Collimator twin, partly infiltrated (500 um, 10 nm C) | 0.003 mg | 5.66 | 5.399 | 0.0739 | 91 | 63 | 27 | 0.033 | 0.087 | 0.086 | 0.136 | 0.724 | 0.021 | 0.411 | 0.020 |
+| Collimator twin, heavily infiltrated (500 um, 25 nm C) | 0.02 mg | 5.66 | 23.417 | 0.3170 | 91 | 33 | 55 | 0.026 | 0.087 | 0.085 | 0.140 | 0.704 | 0.020 | 0.070 | 0.016 |
+| Collimator twin, heavily infiltrated (500 um, 25 nm C) | 0.003 mg | 5.66 | 23.417 | 0.3170 | 91 | 33 | 55 | 0.026 | 0.086 | 0.085 | 0.136 | 0.714 | 0.021 | 0.070 | 0.016 |
+| Ultra-black twin, as grown (700 um) | 0.02 mg | 8.71 | 0.365 | 0.0042 | 82 | 76 | 68 | 0.044 | 0.089 | 0.090 | 0.142 | 1.440 | 0.056 | 7.554 | 0.057 |
+| Ultra-black twin, as grown (700 um) | 0.003 mg | 8.71 | 0.365 | 0.0042 | 82 | 76 | 68 | 0.041 | 0.086 | 0.087 | 0.143 | 1.534 | 0.021 | 7.739 | 0.021 |
 
 ## How long one test takes
 

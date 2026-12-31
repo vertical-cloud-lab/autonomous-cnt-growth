@@ -147,7 +147,8 @@ NOISE = dict(
     T_K=0.5,              # liquid temperature, logged (mu moves about 2 %/K)
     fps=10.0,             # top-camera frames per second
     # systematic, per campaign (1 sigma, log or relative)
-    model_sys_before=0.30,  # the cylinder model's constant before SEM calibration (Happel, Carman; assumed)
+    model_sys_before_bare=1.5,    # model constant before SEM calibration, bare forests: published capillary-pressure
+    model_sys_before_coated=0.7,  # forms differ 12 to 40 times (bare) and 3 to 5 times (coated) (literature/droplet-physics.md)
     model_sys_after=0.10,   # after SEM calibration on 5 samples (assumed; README section 4)
     mu_sys=0.03,          # liquid lot viscosity
     gamma_sys=0.01,       # liquid surface tension
@@ -281,7 +282,8 @@ def simulate(f: Forest, liq_name: str, rng, n=NOISE, n_draws=2000, sys_kind="aft
     rows = {k: [] for k in keys}
     for _ in range(n_draws):
         # --- systematic offsets (one campaign)
-        sys_model = rng.normal(0, n["model_sys_after"] if sys_kind == "after" else n["model_sys_before"])
+        sys_model = rng.normal(0, n["model_sys_after"] if sys_kind == "after" else
+                               n["model_sys_before_bare"] if f.coat_nm == 0 else n["model_sys_before_coated"])
         mu_true = liq0["mu"] * math.exp(rng.normal(0, n["mu_sys"]))
         g_true_liq = liq0["gamma"] * (1 + rng.normal(0, n["gamma_sys"]))
         rho_env_assumed = rho_env * math.exp(rng.normal(0, n["rho_env_sys"]))
@@ -417,7 +419,9 @@ def main(argv=None):
           "**Instrument only** is the random error with the per-run model error set to zero. "
           "**Random (run to run)** holds only what differs between runs: drop volume, the front's edge, the height at "
           "the drop, the balance and a per-run model error of 8 %. **Absolute** adds what every run of a campaign "
-          "shares: the cylinder model's constant (30 % before SEM calibration, 10 % after), the liquid's viscosity and "
+          "shares: the cylinder model's constant (10 % after SEM calibration; before it, 1.5 in the log for bare forests and "
+          "0.7 for coated ones, because published capillary-pressure forms differ 12 to 40 times on bare forests and 3 to "
+          "5 times on coated ones, literature/droplet-physics.md), the liquid's viscosity and "
           "surface tension, and the tubes' envelope density (12 %).", "",
           "| Forest | Balance | Drop (uL) | Forest mass (mg) | Solid fraction | Spacing s (nm) | Gap g (nm) | Test (s) | "
           "g, instrument only | s random | g random | g after SEM cal. | g before | phi by weighing, random | "

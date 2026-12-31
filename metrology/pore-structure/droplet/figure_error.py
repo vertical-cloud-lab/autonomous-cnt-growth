@@ -21,12 +21,12 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 ORDER = ["tlc", "tlc_inf", "coll", "coll_inf", "coll_inf2", "black"]
 SHORT = {
-    "tlc": "Chromatography, as grown\n50 um, solid 0.6 %",
+    "tlc": "Chromatography, as grown*\n50 um, solid 0.6 %",
     "tlc_inf": "Chromatography, infiltrated\n50 um, 10 nm C, solid 7 %",
-    "coll": "Collimator, as grown\n500 um, solid 0.6 %",
+    "coll": "Collimator, as grown*\n500 um, solid 0.6 %",
     "coll_inf": "Collimator, infiltrated\n500 um, 10 nm C, solid 7 %",
     "coll_inf2": "Collimator, heavily infiltrated\n500 um, 25 nm C, solid 32 %",
-    "black": "Ultra-black, as grown\n700 um, solid 0.4 %",
+    "black": "Ultra-black, as grown*\n700 um, solid 0.4 %",
 }
 EMPH = "#0072B2"      # one emphasis color (colorblind-safe blue)
 GRAY = "#555555"
@@ -51,11 +51,10 @@ def main():
         r = by[k]["0.003 mg"]
         inst, rand = 100 * float(r["g_inst"]), 100 * float(r["g_rand"])
         after, before = 100 * float(r["g_abs_after"]), 100 * float(r["g_abs_before"])
-        ax1.plot([inst, before], [yi, yi], color=LIGHT, lw=1.5, zorder=1)
+        ax1.plot([inst, after], [yi, yi], color=LIGHT, lw=1.5, zorder=1)
         ax1.plot(inst, yi, "o", color=GRAY, ms=8, zorder=3)
         ax1.plot(rand, yi, "o", color=EMPH, ms=12, zorder=4)
         ax1.plot(after, yi, "s", color=GRAY, ms=8, mfc="white", zorder=3)
-        ax1.plot(before, yi, "s", color=LIGHT, ms=8, zorder=2)
         ax1.text(rand + 1.0, yi - 0.12, f"{rand:.0f} %", color=EMPH, ha="left", va="top", fontsize=13, weight="bold")
         r2 = by[k].get("0.02 mg")
         if k == "tlc" and r2 is not None:
@@ -68,8 +67,7 @@ def main():
     # two tiers of direct labels above the top row, so neighbors never overlap
     tiers = [(100 * float(r["g_inst"]), 0.95, "instrument\nnoise only", GRAY, "normal"),
              (100 * float(r["g_abs_after"]), 0.95, "absolute, after\nSEM calibration", GRAY, "normal"),
-             (100 * float(r["g_rand"]), 0.55, "run to run", EMPH, "bold"),
-             (100 * float(r["g_abs_before"]), 0.55, "absolute,\nbefore", LIGHT, "normal")]
+             (100 * float(r["g_rand"]), 0.55, "run to run", EMPH, "bold")]
     for x, dy, t, c, wt in tiers:
         ax1.text(x, top + dy, t, color=c, ha="center", va="bottom", fontsize=11, weight=wt)
         ax1.plot([x, x], [top + 0.12, top + dy - 0.02], color=c, lw=0.6, alpha=0.6)
@@ -113,8 +111,8 @@ def main():
                  x=0.01, ha="left", fontsize=16, weight="bold")
     liquid = next(iter(by.values()))["0.003 mg"]["liquid"]
     fig.text(0.01, 0.01, f"SIMULATED  |  metrology/pore-structure/droplet/model.py, {liquid}, 1,500 draws per case; "
-             "per-run model error 8 % (assumed)", color=GRAY, fontsize=10)
-    fig.subplots_adjust(left=0.20, right=0.98, top=0.86, bottom=0.12)
+             "per-run model error 8 % (assumed)\n* only if the liquid front leaves a bare forest intact, which Zhao et al. 2016 did not see: infiltrate first.\nBefore SEM calibration the absolute error is a factor of about 2 (coated) to 4.5 (bare), because published models of the capillary pressure disagree.", color=GRAY, fontsize=10)
+    fig.subplots_adjust(left=0.20, right=0.98, top=0.86, bottom=0.17)
     fig.savefig(OUT / "fig_error.png", dpi=150)
     print("wrote", OUT / "fig_error.png")
 
