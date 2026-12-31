@@ -450,6 +450,49 @@ metallic. The options add to it:
   module's script reads.
 - **To keep the vacuum link possible,** leave the port that faces the tube free ([`options.py`](options.py)).
 
+**One shared load lock (Rob's suggestion; Sterling's follow-up, 2026-12-31).** Rob mentioned a load lock between CNT growth
+and sputter deposition. Concept level, with priced parts and a block layout but no CAD:
+[`load_lock_options.py`](load_lock_options.py), [`out/load_lock_options.md`](out/load_lock_options.md). In B, option C's
+tube load lock gets a third gate valve, to the sputter chamber. The robot puts bare coupons in and takes forests out at that
+one door, and the tube's x arm, lengthened to about 1.4 m, moves the sled through the sputter chamber and into the tube.
+The sputter module's own load lock, lid and arm go.
+
+| | Parts against A | High end over $1.4M | Runs a day, fast tube | Robot moves a run | Iron metallic | What it costs instead |
+|---|---|---|---|---|---|---|
+| **A, as drawn** (dry loading) | $0 | $10,067 | 40 | 4, at 2 docks | no | room air between the modules |
+| A + sealed argon carrier | $6,700 to $13,200 | $23,267 | 39 | 4 | mostly | lid lifters in both locks |
+| **B, one shared lock** | $5,716 to $8,916 less | $4,351 | 34 to 38 | 2, at 1 dock | yes | the tube's gas, soot and forests one gate from the sputter chamber; the two modules tied together |
+| C, vacuum link | $42,480 to $62,980 | $73,047 | 26 to 31 | 2, at 2 docks | yes | a third turbo-pumped chamber |
+
+- **B's price depends on one arm.** If no magnetically coupled arm has about 1.4 m of stroke, B keeps the sputter arm and
+  adds a hand-off in the lock: $1,084 to $12,284 more than A, about the cost of the sealed carrier.
+- **B's pace** assumes the next coupon is sputtered during the current growth and waits in the sputter chamber. If it is
+  sputtered while the tube waits, B makes 28 to 29 runs a day.
+- **Moisture and soot.** B's lock opens to room air every run, as A's sputter lock does. Unlike A, every finished forest and the
+  tube's carbon-coated sled also pass through it, and with one sled the carbon-coated sled enters the sputter chamber
+  every run. A second sled and a hand-off in the lock, a soft-start roughing valve, a baffle at the sputter gate and a
+  cleaning interval would limit it; nobody has measured how much a forest sheds.
+- **Hydrogen and ethylene.** In B they are one gate from the sputter chamber. A hardwired interlock would open the sputter
+  gate only with the tube's gate closed and the lock pumped down after an argon purge, and the tube's gate only with the
+  sputter gate closed and the lock full of argon. The gun and its 1 kV lead would sit inside the growth module's
+  ventilated enclosure beside the flammable lines, which is a question for BYU EHS.
+- **Room and reach.** Not drawn for B. The sputter cross goes in line between the tube's load lock and its x arm, so the
+  growth module grows about 1 m east and the gas cabinet moves with it. The sputter module's place on the south wall and its
+  dock go away, and the robot's reach at the one door is option C's existing check.
+- **If one module is down.** In A the other keeps running: the tube on a stock of coated coupons (40 runs a day), the gun
+  coating for stock. In B the sputter chamber can vent for a target change behind its closed gate while the tube runs on
+  stock coupons, but a fault in the shared lock or the long arm stops both.
+
+**Recommendation: keep A in the request.** Sterling said separate modules with robotic transfer are fine and maybe
+better, and A shows why. Each module runs, vents and is serviced on its own, the tube can run on stock coupons while
+a target is changed, and a later spray module (section 7) can join the robot's route without opening a vacuum joint.
+A is also the only arrangement drawn and checked. If Rob wants iron that never meets air, B is the way to get it, not C:
+with one long arm it costs less than A, with two about as much as the sealed carrier, and it loses at most 6 of 40 runs
+a day. Before the request goes in, B would need a CAD check
+of the long arm, the soot path and the room. **For Rob on January 7:** must the iron reach the tube without meeting air?
+If not, A. If so, B, provided BYU EHS accepts the gun inside the growth enclosure and the forests don't shed much in
+a load lock.
+
 ## 7. Compared with depositing iron from solution (ultrasonic spray)
 
 An ultrasonic nozzle sprays an iron salt solution, which is dried and heated. No source was found that measured the
@@ -620,9 +663,10 @@ says e-beam, and the one status video that would need a new version, is listed i
 2. Which patterns come first, and at what sizes? (Section 4; POC-204.)
 3. Who in your group makes the coupons each week? (7 to 11 wafers at full pace.)
 4. May coupons wait up to 4 weeks after the alumina? (RISK-211.)
-5. Can the at-line ellipsometer station become an option? It loses maps of finished coupons and wedges (DEC-211).
-6. Is a fixed 0.1 mm mask, 0.3 mm above the coupon, acceptable? (DEC-213.)
-7. Can the cleanroom's ellipsometer map every lot before dicing? (REQ-251.)
+5. Must the iron reach the tube without meeting air? (No: two load locks, as drawn. Yes: one shared load lock; section 6, DEC-214.)
+6. Can the at-line ellipsometer station become an option? It loses maps of finished coupons and wedges (DEC-211).
+7. Is a fixed 0.1 mm mask, 0.3 mm above the coupon, acceptable? (DEC-213.)
+8. Can the cleanroom's ellipsometer map every lot before dicing? (REQ-251.)
 
 **For the vendors and the build:**
 

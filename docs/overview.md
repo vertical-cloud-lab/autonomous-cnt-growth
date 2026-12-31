@@ -884,4 +884,10 @@ and stays as a record. Rob's own choices are quoted in DEC-205 to DEC-209; every
   the iron stays free per coupon (DEC-212).
 - **Ultrasonic spray** stays a candidate add-on for catalysts of more than one metal. Its iron cannot be measured as
   metal before air, so the base keeps sputtering.
-- **Rob:** the seven short questions in the module's README, section 11.
+- **Rob's shared load lock** (Sterling's follow-up, 2026-12-31; DEC-214, open): one load lock for both the tube and the
+  sputter chamber (B) keeps the iron metallic at 34 to 38 runs a day. With one long transfer arm it costs $5,716 to $8,916
+  less in parts than the two drawn load locks (A); with two arms it costs about as much as the sealed carrier. The vacuum
+  link (C) adds $42,480 to $62,980. A stays the drawn baseline, because B brings the tube's gas, soot and forests one gate
+  from the sputter chamber and ties the two modules together
+  ([comparison](../design/substrate/sputter-module/out/load_lock_options.md)).
+- **Rob:** the eight short questions in the module's README, section 11.
