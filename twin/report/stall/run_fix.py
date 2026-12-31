@@ -67,9 +67,29 @@ VARIANTS["s30_sweep_rp_rl"] = {**VARIANTS["s30_sweep_rp"], **VARIANTS["rec_local
 # ... with the last local recommendation kept among the candidates (s30_sweep_rl seed 0 found the peak, recommended
 # it from day 150 to 270, then lost it when it fell out of the 32 tallest readings); tuning seeds 0 and 2
 VARIANTS["s30_sweep_rp_rlk"] = {**VARIANTS["s30_sweep_rp"], "rec_local": dict(k=32, n=300, every=4, keep_last=True)}
+# issue 72, 2026-12-31 (second request): how the cell chooses its final recipe (twin/report/recrules.py,
+# twin/report/out_rec/). A share of each log-EI decision's runs repeats the leading recipes (``confirm``), and the
+# recommendation reads each recipe's own repeats (``rec``: the corrected posterior's mean minus 1 sd, noise variance
+# pooled from the repeats); the leader sweep follows that recommendation.
+REC = {"rec": "corr_lcb", "rec_opts": dict(kappa=1.0, sig2="pool")}
+CONF = dict(share=0.125, k=6, alloc="top2", sig2="pool", pool_by="ucb", kappa=1.0)
+VARIANTS["rp_c8_top2"] = {**VARIANTS["s30_sweep_rp"], **REC, "confirm": dict(CONF)}
+VARIANTS["rp_c8_kg"] = {**VARIANTS["s30_sweep_rp"], **REC, "confirm": dict(CONF, alloc="kg")}
+VARIANTS["rp_c16_top2"] = {**VARIANTS["s30_sweep_rp"], **REC, "confirm": dict(CONF, share=0.0625)}
+VARIANTS["rp_c25_top2"] = {**VARIANTS["s30_sweep_rp"], **REC, "confirm": dict(CONF, share=0.25)}
+VARIANTS["rp_rec"] = {**VARIANTS["s30_sweep_rp"], **REC}          # the rule alone (no runs spent), sweep following it
+# the same rule and confirmation runs for one factor at a time and random search, from day 30 of operation as the
+# cell's log-EI phase (``switch_days`` only gates the confirmation runs in those arms)
+VARIANTS["c8_top2_only"] = {"switch_days": 30.0, **REC, "confirm": dict(CONF)}
+VARIANTS["c8_kg_only"] = {"switch_days": 30.0, **REC, "confirm": dict(CONF, alloc="kg")}
+VARIANTS["c16_top2_only"] = {"switch_days": 30.0, **REC, "confirm": dict(CONF, share=0.0625)}
+VARIANTS["c25_top2_only"] = {"switch_days": 30.0, **REC, "confirm": dict(CONF, share=0.25)}
 SCRATCH = {"list": "auto~list", "ofat": "auto_ofat", "random": "auto_random", "default": "auto"}
 # arms run from day 0 with a fix that is not about the search: one factor at a time with the local recommendation
 SCRATCH_FIX = {"ofat_rl": ("auto_ofat", "rec_local"), "random_rl": ("auto_random", "rec_local")}
+for _c in ("c8_top2", "c8_kg", "c16_top2", "c25_top2"):
+    SCRATCH_FIX[f"ofat_{_c}"] = ("auto_ofat", f"{_c}_only")
+    SCRATCH_FIX[f"random_{_c}"] = ("auto_random", f"{_c}_only")
 
 
 def branch_k(declog: Path, seed: int, switch_days: float | None) -> int:
