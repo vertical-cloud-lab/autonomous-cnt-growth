@@ -18,6 +18,7 @@
 #   REQ-801..808 autonomy, control and data (issue 24, PR 32), moved from requirements/requirements.yaml
 #   REQ-901..941 safety, facility and shared use (issue 25, PR 34), moved from design/safety/
 #   REQ-951..    integration (issue 9): interfaces between subsystems (docs/interfaces.md)
+#   REQ-261..263 pore structure and run-to-run repeatability (issue 122), beside REQ-206
 # Every number is agent-proposed unless its source names a person, a code clause or a measurement.
 
 # ===== National priorities and NSF 27-500 (issue 11, PR 15) =====
@@ -2156,6 +2157,82 @@
   result: null
   result_note: null
   evidence: "design/substrate/sputter-module/out/patterned.md"
+  pass_fail: true
+
+# ===== Pore structure and run-to-run repeatability (issue 122, 2026-12-31), beside REQ-206 =====
+# REQ-261 to REQ-263: metrology/pore-structure/README.md. Every number is agent-proposed until Rob sets it.
+
+- id: REQ-261
+  statement: >-
+    Read the pore structure of every run's plain twin without a person. Weigh the carrier with both pieces after growth
+    (and after infiltration when the run has one); then put one drop of n-hexadecane (0.5 to 10 uL, volume known to
+    2 %) on the twin and film the drop from the side and the wetted spot from above for up to 3 min. Report the flow
+    spacing (the tube spacing that the soak-in rate implies, given the solid fraction from weighing) with a run-to-run
+    random error of 10 % or less (one standard deviation), and the gap between tubes within 15 % once the reading is
+    calibrated against SEM cross sections of the same forest type. Finish within 10 min of the carrier reaching the
+    station.
+  traces_to: [SQ-02, SQ-07, SQ-08]
+  enabling: null
+  subsystem: metrology
+  source: >-
+    Sterling (issue 122, 2026-12-31): "We'd use cross-sectional SEM to verify pore sizes on a few samples but use a
+    droplet measurement device"; Rob (PR 114): patterned, partly infiltrated forests need "reproducible geometry and
+    pore structure". Numbers agent-proposed from metrology/pore-structure/droplet/model.py (simulated, hexadecane: 8 to
+    9 % run to run with a 0.003 mg balance, about 14 % absolute after SEM calibration). The drop reads spacing only
+    after infiltration on most forests (the liquid front damages bare ones; Zhao et al. 2016, doi:10.1021/acs.langmuir.6b03661).
+  standard: null
+  verification: test
+  verified_by: "POC-PS-01 (the cheap first test), then 10 drops on twins from one run (instrument noise) and SEM cross sections of 6 twins per forest type (calibration)"
+  result: null
+  result_note: null
+  evidence: "metrology/pore-structure/droplet/out/error_budget.md"
+  pass_fail: true
+
+- id: REQ-262
+  statement: >-
+    Make forests repeatable from run to run, beside REQ-206's catalyst limits: for repeat runs of one recipe, keep the
+    coefficient of variation across runs, after the measurement's own noise is removed, at or below 5 % for forest
+    height, 10 % for wall width, 5 % for opening width, 10 % for areal density (forest mass per area and height), 10 %
+    for flow spacing (REQ-261) and 10 % for the carbon added by infiltration. Show each with a one-sided 95 % upper
+    confidence bound from repeat runs: 20 repeat runs show every limit for a process whose true spread is half the
+    limit (80 % power), except the density of 50 um forests, which needs about 50 because weighing noise is 9 % there.
+  traces_to: [SQ-08, SQ-02, SQ-07]
+  enabling: null
+  subsystem: metrology
+  source: >-
+    Rob (PR 114, relayed 2026-12-30): "reproducible geometry and pore structure"; Sterling (issue 122 follow-up,
+    2026-12-31): make reproducibility a main science theme. Limits agent-proposed until Rob sets them; published
+    run-to-run spreads are 15 % (height) and 23 % (density) in an automated furnace (Oliver et al. 2013), 4 % height
+    with moisture controlled (Li et al. 2016) (metrology/pore-structure/literature/spreads-and-sem.md). Repeat counts
+    from metrology/pore-structure/repeatability/n_runs.py.
+  standard: null
+  verification: test
+  verified_by: "the repeatability study (metrology/pore-structure/README.md section 7): 20 to 30 repeat runs of one recipe over two weeks, plus deliberate changes"
+  result: null
+  result_note: null
+  evidence: "metrology/pore-structure/repeatability/out/n_runs.md"
+  pass_fail: true
+
+- id: REQ-263
+  statement: >-
+    Keep the test liquid out of everything that goes back into vacuum or heat: the station lifts the twin out of the
+    carrier before the drop and strips the oiled twin into a closed waste box; no piece that has met the liquid enters
+    the carrier, the hotel, a load lock, the sputter chamber or a furnace tube; the station's box is exhausted, and a
+    witness piece kept beside the hotel for a week gains under 0.001 mg.
+  traces_to: [SQ-08]
+  enabling: null
+  subsystem: metrology
+  source: >-
+    design/substrate/sputter-module/README.md section 4 ("An oiled twin never goes back into the tube, the sputter
+    chamber or the load lock"); the witness limit is agent-proposed from the hexadecane vapor estimate in
+    metrology/pore-structure/README.md section 3 (about 70 ng a test at the station, about 50 ug a day if an oiled
+    twin rode with the sample).
+  standard: null
+  verification: inspection
+  verified_by: "station/cad/model.py (30 poses, the twin never returns to the carrier); supervisor routing rule; a weighed witness piece after a week of runs"
+  result: null
+  result_note: null
+  evidence: "metrology/pore-structure/station/cad/out/checks.md"
   pass_fail: true
 
 - id: REQ-204
