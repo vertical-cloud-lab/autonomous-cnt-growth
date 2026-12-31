@@ -1,0 +1,79 @@
+{
+  "generated_utc": "2026-12-31T14:09:37Z",
+  "git_commit": "5a3e0c84b9369f48fd7028aa28133a173db26e20",
+  "git_dirty": false,
+  "sources": [
+    "design/substrate/sputter-module/build.py",
+    "design/substrate/sputter-module/options.py",
+    "design/substrate/sputter-module/insitu_se.py",
+    "design/substrate/sputter-module/argon_transfer.py",
+    "design/substrate/sputter-module/patterned.py",
+    "design/substrate/sputter-module/uniformity.py"
+  ],
+  "command": "build.py, options.py, insitu_se.py, argon_transfer.py, patterned.py and uniformity.py in design/substrate/sputter-module/",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "packages": {},
+  "files": [
+    {
+      "path": "argon_transfer.json",
+      "bytes": 1646,
+      "sha256": "03aa6722bf2fee91e2e8b7ea2f19ad7f1c4b1d59cb624c136d15a8e460572e61"
+    },
+    {
+      "path": "argon_transfer.md",
+      "bytes": 1796,
+      "sha256": "e6c33cf0682b8cdf84641a2e3946e07b6536896c2b8428e14a94dda4ce6e8cdd"
+    },
+    {
+      "path": "insitu_se.json",
+      "bytes": 22409,
+      "sha256": "22aa8e6040a571a59bb154bd583c17cfc0e8591e262925bf00558096d3e0ff38"
+    },
+    {
+      "path": "insitu_se.md",
+      "bytes": 7239,
+      "sha256": "73277a8e345825534e60a2cd9568a84850525d9df653a01d533ee66c9ba76305"
+    },
+    {
+      "path": "options.json",
+      "bytes": 1111,
+      "sha256": "d04462e074aa500c4f77e3d92fa2b770a229946b29642167c97585507ab48592"
+    },
+    {
+      "path": "options.md",
+      "bytes": 941,
+      "sha256": "a2d2a159ba5f12250535fe4b4acd050398be62883446da9d238bdb217ddc4315"
+    },
+    {
+      "path": "patterned.json",
+      "bytes": 1772,
+      "sha256": "e590ded3f970ed326a2a942265267d7ca7684767a1dcb2540f84b2d511b6ec69"
+    },
+    {
+      "path": "patterned.md",
+      "bytes": 1344,
+      "sha256": "73ced0a146f9334a013f25b0d23f5e0bc2ff58415adec3567fdb2bce53adff99"
+    },
+    {
+      "path": "results.json",
+      "bytes": 17742,
+      "sha256": "13131dfca93692a7057c8911ba6a0d70c09131e7d108bf2c39914db1e535c032"
+    },
+    {
+      "path": "results.md",
+      "bytes": 4617,
+      "sha256": "57c8e5bab1c9a3a62adb58a6c41f2e44dffc012c24948310571af870dda15196"
+    },
+    {
+      "path": "uniformity.json",
+      "bytes": 16591,
+      "sha256": "2aaf5b83a72cad62c69e95573f265e676a2ca946e8e7d91add6cae3609e88ce2"
+    },
+    {
+      "path": "uniformity.md",
+      "bytes": 2019,
+      "sha256": "c8a4bb8d1b3623f2f68abd1a224ccc1cf76ba4762c05c5052add86e1c416c7d1"
+    }
+  ]
+}

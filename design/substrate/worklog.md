@@ -96,3 +96,25 @@ quoted in `decisions/decisions.csv`).
   the repo's rule on student information).
 - **Next:** Rob's answers (`outreach/substrate/rob-questions-2026-12-12.md`); Sterling's call on DEC-201 to
   DEC-203; vendor drawings for the catalog parts; POC-201 (thickness calibration) and POC-203 (100 flips).
+
+## 2026-12-30: sputter-gun alternative (agent)
+
+- **Did:** drafted `sputter-module/` (concept, 51-line BOM, time per coupon, one-robot schedule), POC-204, a quote
+  request (not sent) and DEC-205. The e-beam design and the instrument BOM are unchanged.
+- **Found:** with a fast load lock, one coupon at a time keeps up with the hot-wall tube (42.6 against 42.8 runs a day).
+- **Unsure:** gun price, load-lock pump time, iron rate at low power; no CAD of the gun's fit.
+- **Next:** Rob's review; then CAD, and REQ-201 changed to iron only if DEC-205 is accepted.
+- **Added the same day:** in-situ ellipsometry and an air-free link as priced add-ons (`options.py`, DEC-206). Then ellipsometry before air became a core requirement (REQ-205, Allen et al. 2026) and the link a later option.
+- **After Rob's comments:** no thick silica layer, one angle, a few wavelengths, Film Sense (FS-8 proposed, 370 nm matters
+  most). `insitu_se.py` uses its real wavelengths; a quote request is drafted, not sent.
+- **Patterned, infiltrated forests are the main case** (Rob): REQ-206, one simple pattern a sample with the iron read on a plain twin
+  beside it (DEC-208; pads on the coupon and a separate witness were tried first and dropped), and POC-204 rewritten as a gate
+  (clear openings).
+- **Dry loading of the tube** (DEC-207) is in the base design; a sealed argon carrier is a priced option. The request totals no
+  longer count C20, the cold-wall cell's balance, which had made them $12,000 to $45,000 too high.
+- **Patterned alumina test is optional before the deadline** (Rob, 2026-12-30): listed in `proposal/optional-experiments.md`; the design does not assume
+  its result.
+- **Sputtering is the choice for iron** (Rob, 2026-12-30: "Sputtering is better I think"); no comparison with evaporated iron is planned.
+- **Gun changed to a 3 in. Kurt J. Lesker** (Rob; DEC-209), 200 mm above the coupon: about 1,800 runs a target at 4 nm, against 290 for the small gun
+  first drafted. `uniformity.py` compares guns, distances, centering, wear and mask edges.
+- **Iron range** (Rob, 2026-12-31: 2 nm is reasonable, probably less than 1 nm to over 4 nm): the gun already covered 0.3 to 10 nm; REQ-205 and the Film Sense draft now start at 0.3 nm, not 0.5, with calibration films below 1 nm.

@@ -1,0 +1,59 @@
+{
+ "cost_usd": {
+  "link": [
+   38479.67,
+   49979.67
+  ],
+  "dose": [
+   4000,
+   13000
+  ],
+  "air_free": [
+   42479.67,
+   62979.67
+  ]
+ },
+ "high_end_over_line": {
+  "base: sputter module, in-chamber ellipsometry, dry loading": 22553.909999999683,
+  "+ air-free link": 85533.57999999968
+ },
+ "beam": {
+  "65": {
+   "height_at_flange_mm": 88.83160887852723,
+   "fits": false,
+   "max_plate_gap_mm": 5.595691897859983
+  },
+  "70": {
+   "height_at_flange_mm": 69.33632962771155,
+   "fits": true,
+   "max_plate_gap_mm": 4.367642811194428
+  },
+  "75": {
+   "height_at_flange_mm": 51.044321158128874,
+   "fits": true,
+   "max_plate_gap_mm": 3.2153903091734723
+  }
+ },
+ "pace": {
+  "fast": {
+   "now": 40.26428571428571,
+   "linked": [
+    25.823248711586178,
+    31.465984416792647
+   ]
+  },
+  "slow": {
+   "now": 24.907142857142855,
+   "linked": [
+    18.505491265570868,
+    21.234321478411637
+   ]
+  }
+ },
+ "exposure_langmuir": {
+  "5 min at 1e-6 Torr": 300.0,
+  "Oida 2011: 0.3 nm Fe fully oxidized": 5000.0,
+  "1 s in 1 atm argon with 1 ppm O2": 760.0000000000001,
+  "1 s in room air (O2)": 159600000.0
+ }
+}
