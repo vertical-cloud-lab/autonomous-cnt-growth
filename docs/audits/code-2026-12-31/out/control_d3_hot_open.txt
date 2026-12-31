@@ -1,0 +1,6 @@
+[control TC ok (baseline behavior)] exit=1 fault=F18 TOO_HOT_TO_OPEN: furnace at 399 C
+    robot moves executed (t, from, to, true furnace T): []
+    sample location now: magazine-in, sample temperature 22 C; handling.open_below_C=100, robot_pick_below_C=60
+[control TC reads low] exit=1 fault=F08 TC_DISAGREE: control 15.5 C vs monitor 395.5 C
+    robot moves executed (t, from, to, true furnace T): [(2.0, 'magazine-in', 'furnace-boat', 399.2)]
+    sample location now: furnace-boat, sample temperature 384 C; handling.open_below_C=100, robot_pick_below_C=60

@@ -1,0 +1,5 @@
+(a) gas_ok=True  reset stuck=True -> latched=True flammable_enable=True heater_enable=True
+(a) gas_ok=False reset stuck=True -> latched=False flammable_enable=False heater_enable=False
+(a) gas_ok=True  reset stuck=True -> latched=True flammable_enable=True heater_enable=True
+(b) kinds: ['load', 'purge', 'heat', 'reduce', 'heat', 'grow', 'cool'] | envelope violations: []
+    run: exit=3 fault=F20 INTERNAL_ERROR: RuntimeError: transition REDUCE -> HEAT not allowed

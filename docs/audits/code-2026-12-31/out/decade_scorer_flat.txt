@@ -1,0 +1,51 @@
+rows without reports (failed or other): {}
+conventional+conventional  [16 seeds, horizon [10.0]]
+      1y:    1702 stripes (100 % used), error   630 %, rec 11.8 %, best tested 11.8 % (n=16)
+      2y:    3928 stripes ( 76 % used), error   709 %, rec 11.8 %, best tested 11.8 % (n=16)
+      5y:   10606 stripes ( 28 % used), error  1032 %, rec  9.5 %, best tested 11.8 % (n=16)
+      10y:   21766 stripes ( 14 % used), error  1233 %, rec  9.0 %, best tested 11.8 % (n=16)
+conventional+heuristic  [16 seeds, horizon [10.0]]
+      1y:    1156 stripes (100 % used), error   289 %, rec 38.9 %, best tested 37.9 % (n=16)
+      2y:    2686 stripes (100 % used), error   285 %, rec 54.5 %, best tested 54.7 % (n=16)
+      5y:    7096 stripes ( 42 % used), error   507 %, rec 61.6 %, best tested 63.0 % (n=16)
+      10y:   14596 stripes ( 21 % used), error   897 %, rec 61.5 %, best tested 65.0 % (n=16)
+proposed+conventional  [16 seeds, horizon [10.0]]
+      1y:   13674 stripes ( 22 % used), error   526 %, rec  2.3 %, best tested  2.5 % (n=16)
+      2y:   31700 stripes (  9 % used), error   549 %, rec  1.9 %, best tested  2.5 % (n=16)
+      5y:   86162 stripes (  3 % used), error   612 %, rec  1.5 %, best tested  2.5 % (n=16)
+      10y:  176002 stripes (  2 % used), error   600 %, rec  1.3 %, best tested  2.5 % (n=16)
+proposed+heuristic  [16 seeds, horizon [10.0]]
+      1y:    9324 stripes ( 32 % used), error  1367 %, rec 69.1 %, best tested 69.5 % (n=16)
+      2y:   21225 stripes ( 14 % used), error  1670 %, rec 69.9 %, best tested 71.4 % (n=16)
+      5y:   55146 stripes (  5 % used), error  2346 %, rec 69.7 %, best tested 73.8 % (n=16)
+      10y:  112683 stripes (  3 % used), error  2605 %, rec 69.1 %, best tested 74.2 % (n=16)
+proposed+random  [16 seeds, horizon [10.0]]
+      1y:   12702 stripes ( 24 % used), error    47 %, rec 37.4 %, best tested 42.2 % (n=16)
+      2y:   28746 stripes ( 10 % used), error    48 %, rec 39.8 %, best tested 43.6 % (n=16)
+      5y:   77730 stripes (  4 % used), error    48 %, rec 37.6 %, best tested 53.1 % (n=16)
+      10y:  158372 stripes (  2 % used), error    48 %, rec 45.6 %, best tested 55.0 % (n=16)
+proposed+sobol  [16 seeds, horizon [10.0]]
+      1y:   12584 stripes ( 24 % used), error    46 %, rec 37.1 %, best tested 44.0 % (n=16)
+      2y:   28542 stripes ( 11 % used), error    47 %, rec 41.1 %, best tested 45.6 % (n=16)
+      5y:   76700 stripes (  4 % used), error    46 %, rec 37.6 %, best tested 53.2 % (n=16)
+      10y:  158854 stripes (  2 % used), error    46 %, rec 40.8 %, best tested 55.0 % (n=16)
+proposed+sparse_hybrid-w24  [16 seeds, horizon [10.0]]
+      1y:   10246 stripes ( 29 % used), error    61 %, rec 66.4 %, best tested 65.6 % (n=16)
+      2y:   21960 stripes ( 14 % used), error    84 %, rec 69.9 %, best tested 75.4 % (n=16)
+      5y:   56690 stripes (  5 % used), error   131 %, rec 80.5 %, best tested 87.1 % (n=16)
+      10y:  117270 stripes (  3 % used), error   159 %, rec 82.1 %, best tested 88.0 % (n=16)
+proposed+sparse_qnipv-w24  [16 seeds, horizon [10.0]]
+      1y:   11936 stripes ( 25 % used), error    49 %, rec 42.8 %, best tested 50.4 % (n=16)
+      2y:   27374 stripes ( 11 % used), error    49 %, rec 41.5 %, best tested 56.2 % (n=16)
+      5y:   73275 stripes (  4 % used), error    50 %, rec 49.4 %, best tested 61.8 % (n=16)
+      10y:  151846 stripes (  2 % used), error    50 %, rec 45.9 %, best tested 64.3 % (n=16)
+proposed+sparse_ucb-w24  [16 seeds, horizon [10.0]]
+      1y:    9494 stripes ( 32 % used), error   375 %, rec 84.9 %, best tested 81.9 % (n=16)
+      2y:   21072 stripes ( 14 % used), error   873 %, rec 76.7 %, best tested 84.3 % (n=16)
+      5y:   56584 stripes (  5 % used), error  2908 %, rec 77.9 %, best tested 91.5 % (n=16)
+      10y:  118824 stripes (  3 % used), error  4170 %, rec 75.4 %, best tested 94.1 % (n=16)
+proposed+tiered  [16 seeds, horizon [10.0]]
+      1y:   11282 stripes ( 27 % used), error   116 %, rec 37.6 %, best tested 48.6 % (n=16)
+      2y:   25608 stripes ( 12 % used), error   112 %, rec 38.0 %, best tested 50.9 % (n=16)
+      5y:   68452 stripes (  4 % used), error   118 %, rec 40.9 %, best tested 56.1 % (n=16)
+      10y:  141234 stripes (  2 % used), error   119 %, rec 43.3 %, best tested 60.9 % (n=16)

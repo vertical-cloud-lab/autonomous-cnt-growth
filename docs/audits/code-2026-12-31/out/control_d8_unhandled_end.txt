@@ -1,0 +1,5 @@
+envelope violations: []
+submit raised: RuntimeError transition STABILIZE -> DONE not allowed
+after: supervisor state=STABILIZE, awaiting_ack=None, requested=(True, False, True) (heat, flam, purge_close); world heater_enable=True, furnace setpoint=90.0 C
+record has a stop document: False | summary.json exists: False
+next submit raised: RuntimeError transition STABILIZE -> CHECK not allowed
