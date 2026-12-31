@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-31T01:04:13Z",
-  "git_commit": "790c9a8686748cd72c3a155beb507f60f21c2232",
+  "generated_utc": "2026-12-31T14:09:37Z",
+  "git_commit": "5a3e0c84b9369f48fd7028aa28133a173db26e20",
   "git_dirty": false,
   "sources": [
     "design/substrate/sputter-module/build.py",
@@ -27,13 +27,13 @@
     },
     {
       "path": "insitu_se.json",
-      "bytes": 20048,
-      "sha256": "cd5e339d0233634dd1cb996246add924151c99c99ad0cdaf23fbba8fa08f980a"
+      "bytes": 22409,
+      "sha256": "22aa8e6040a571a59bb154bd583c17cfc0e8591e262925bf00558096d3e0ff38"
     },
     {
       "path": "insitu_se.md",
-      "bytes": 6350,
-      "sha256": "0da66daec49047507a50ea35124369fc811044155155aee97d065fce249d82aa"
+      "bytes": 7239,
+      "sha256": "73277a8e345825534e60a2cd9568a84850525d9df653a01d533ee66c9ba76305"
     },
     {
       "path": "options.json",
