@@ -28,8 +28,8 @@ release notes).
     A confirmation request carries its leader, because the twin learns each run's measured film and two runs of one
     request don't match by value (the first child-2 rows matched 0 of 364).
   - New `twin/report/rec/`: `rebuild.py`, `diagnose.py`, `replay.py`, `lrec_trace.py`, `run_rows.py`,
-    `summarize.py`, `screen.py`, `compare.py`, `child2.py`, `figures.py`, `cliff.py`. New `twin/tests/test_recrules.py`
-    (8 tests).
+    `summarize.py`, `screen.py`, `compare.py`, `child2.py`, `figures.py`, `cliff.py`, `model_probe.py`. New
+    `twin/tests/test_recrules.py` (8 tests).
   - New `twin/report/out_rec/`: README (the report), diagnosis, rebuild, replay, screen, comparison (seeds 4 to 15,
     fresh seeds 16 to 23, pooled) and child-2 tables, three figures, every row (`rows/`).
   - Manifests re-stamped without regenerating, with spot checks in their commands: `twin/out/policies`,
@@ -44,7 +44,8 @@ release notes).
   tested (95.9 %) and the recommended one. On the 16 kept rows the noise floor is 0.2 points on average; the best
   recipe a rule could find was read once on every seed, sits at the preheat cliff (805 to 860 °C) on 14, and the sparse
   GP predicts it 0.26 to 1.53 ln too low on 13, ranking it 879th to 7,654th. The same on the 8 fresh seeds (read once on all 8 with the fix,
-  at the preheat cliff on 7). None of 14 rules that spend no runs
+  at the preheat cliff on 7). Refitting the year-end model with 1,024 inducing points moves the pick +0.4 points
+  (the cliff recipe still ranks around 3,500th); a peak-weighted fit does worse. None of 14 rules that spend no runs
   beats the default (the lower bound ties, −0.5, and changes the pick less). The local exact GP lost seed 0's peak
   because the peak recipe left its candidates after day 154. Child 2, seeds 0 and 2: the rule's own pick 63.0 % and
   70.8 %, equal to or 0.5 below the highest sparse-GP mean. The twin bench had never scored a policy's own pick; the

@@ -1,0 +1,670 @@
+{
+ "configs": {
+  "default": {
+   "m": 384
+  },
+  "m1024": {
+   "m": 1024
+  },
+  "fit_top": {
+   "m": 384,
+   "fit_subset": "top"
+  },
+  "m1024_top": {
+   "m": 1024,
+   "fit_subset": "top",
+   "inducing": "top"
+  }
+ },
+ "summary": {
+  "default": {
+   "pick_median": 0.8641,
+   "within5": 1,
+   "ceiling_rank_median": 4933.5,
+   "ceiling_error_median": -0.312
+  },
+  "m1024": {
+   "pick_median": 0.8699,
+   "within5": 1,
+   "ceiling_rank_median": 3539.0,
+   "ceiling_error_median": -0.27,
+   "vs_default_mean": 0.0039,
+   "better_worse": [
+    12,
+    4
+   ]
+  },
+  "fit_top": {
+   "pick_median": 0.856,
+   "within5": 1,
+   "ceiling_rank_median": 3852.5,
+   "ceiling_error_median": -0.277,
+   "vs_default_mean": -0.0103,
+   "better_worse": [
+    5,
+    10
+   ]
+  },
+  "m1024_top": {
+   "pick_median": 0.8585,
+   "within5": 1,
+   "ceiling_rank_median": 4736.5,
+   "ceiling_error_median": -0.346,
+   "vs_default_mean": -0.0124,
+   "better_worse": [
+    5,
+    10
+   ]
+  }
+ },
+ "seeds": [
+  {
+   "seed": 0,
+   "n_obs": 36159,
+   "n_stripes": 9240,
+   "ceiling_frac": 0.98448,
+   "default": {
+    "pick_frac": 0.98283,
+    "ceiling_rank": 24,
+    "ceiling_error": -0.079,
+    "ls_Tp": 6.7861,
+    "noise": 0.02003,
+    "fit_s": 5.1
+   },
+   "m1024": {
+    "pick_frac": 0.96469,
+    "ceiling_rank": 83,
+    "ceiling_error": -0.057,
+    "ls_Tp": 6.7861,
+    "noise": 0.02003,
+    "fit_s": 12.4
+   },
+   "fit_top": {
+    "pick_frac": 0.95068,
+    "ceiling_rank": 54,
+    "ceiling_error": -0.052,
+    "ls_Tp": 0.6775,
+    "noise": 0.01314,
+    "fit_s": 4.3
+   },
+   "m1024_top": {
+    "pick_frac": 0.96186,
+    "ceiling_rank": 51,
+    "ceiling_error": -0.021,
+    "ls_Tp": 0.6775,
+    "noise": 0.01314,
+    "fit_s": 8.3
+   }
+  },
+  {
+   "seed": 1,
+   "n_obs": 34758,
+   "n_stripes": 8907,
+   "ceiling_frac": 0.88258,
+   "default": {
+    "pick_frac": 0.84676,
+    "ceiling_rank": 5363,
+    "ceiling_error": -0.325,
+    "ls_Tp": 5.7033,
+    "noise": 0.01815,
+    "fit_s": 5.0
+   },
+   "m1024": {
+    "pick_frac": 0.85564,
+    "ceiling_rank": 2160,
+    "ceiling_error": -0.159,
+    "ls_Tp": 5.7033,
+    "noise": 0.01815,
+    "fit_s": 12.1
+   },
+   "fit_top": {
+    "pick_frac": 0.85307,
+    "ceiling_rank": 1898,
+    "ceiling_error": -0.148,
+    "ls_Tp": 5.7926,
+    "noise": 0.01318,
+    "fit_s": 4.1
+   },
+   "m1024_top": {
+    "pick_frac": 0.83671,
+    "ceiling_rank": 3379,
+    "ceiling_error": -0.219,
+    "ls_Tp": 5.7926,
+    "noise": 0.01318,
+    "fit_s": 7.7
+   }
+  },
+  {
+   "seed": 2,
+   "n_obs": 34689,
+   "n_stripes": 8865,
+   "ceiling_frac": 0.96469,
+   "default": {
+    "pick_frac": 0.85233,
+    "ceiling_rank": 4789,
+    "ceiling_error": -0.407,
+    "ls_Tp": 3.0643,
+    "noise": 0.01688,
+    "fit_s": 4.0
+   },
+   "m1024": {
+    "pick_frac": 0.88917,
+    "ceiling_rank": 2952,
+    "ceiling_error": -0.289,
+    "ls_Tp": 3.0643,
+    "noise": 0.01688,
+    "fit_s": 7.7
+   },
+   "fit_top": {
+    "pick_frac": 0.85484,
+    "ceiling_rank": 4029,
+    "ceiling_error": -0.349,
+    "ls_Tp": 9.0126,
+    "noise": 0.01315,
+    "fit_s": 4.0
+   },
+   "m1024_top": {
+    "pick_frac": 0.87927,
+    "ceiling_rank": 4267,
+    "ceiling_error": -0.364,
+    "ls_Tp": 9.0126,
+    "noise": 0.01315,
+    "fit_s": 7.6
+   }
+  },
+  {
+   "seed": 3,
+   "n_obs": 37536,
+   "n_stripes": 9582,
+   "ceiling_frac": 0.94936,
+   "default": {
+    "pick_frac": 0.85718,
+    "ceiling_rank": 1581,
+    "ceiling_error": -0.102,
+    "ls_Tp": 15.3531,
+    "noise": 0.01761,
+    "fit_s": 4.2
+   },
+   "m1024": {
+    "pick_frac": 0.86964,
+    "ceiling_rank": 2318,
+    "ceiling_error": -0.146,
+    "ls_Tp": 15.3531,
+    "noise": 0.01761,
+    "fit_s": 8.1
+   },
+   "fit_top": {
+    "pick_frac": 0.83822,
+    "ceiling_rank": 263,
+    "ceiling_error": -0.072,
+    "ls_Tp": 11.5967,
+    "noise": 0.01436,
+    "fit_s": 4.0
+   },
+   "m1024_top": {
+    "pick_frac": 0.85928,
+    "ceiling_rank": 2492,
+    "ceiling_error": -0.166,
+    "ls_Tp": 11.5967,
+    "noise": 0.01436,
+    "fit_s": 7.9
+   }
+  },
+  {
+   "seed": 4,
+   "n_obs": 33381,
+   "n_stripes": 8556,
+   "ceiling_frac": 0.9599,
+   "default": {
+    "pick_frac": 0.87086,
+    "ceiling_rank": 1506,
+    "ceiling_error": -0.162,
+    "ls_Tp": 4.7314,
+    "noise": 0.01433,
+    "fit_s": 4.0
+   },
+   "m1024": {
+    "pick_frac": 0.88046,
+    "ceiling_rank": 1240,
+    "ceiling_error": -0.141,
+    "ls_Tp": 4.7314,
+    "noise": 0.01433,
+    "fit_s": 7.7
+   },
+   "fit_top": {
+    "pick_frac": 0.8479,
+    "ceiling_rank": 886,
+    "ceiling_error": -0.118,
+    "ls_Tp": 7.3917,
+    "noise": 0.01583,
+    "fit_s": 4.2
+   },
+   "m1024_top": {
+    "pick_frac": 0.84747,
+    "ceiling_rank": 1452,
+    "ceiling_error": -0.152,
+    "ls_Tp": 7.3917,
+    "noise": 0.01583,
+    "fit_s": 7.3
+   }
+  },
+  {
+   "seed": 5,
+   "n_obs": 32505,
+   "n_stripes": 8238,
+   "ceiling_frac": 0.89627,
+   "default": {
+    "pick_frac": 0.87295,
+    "ceiling_rank": 5671,
+    "ceiling_error": -0.6,
+    "ls_Tp": 4.8714,
+    "noise": 0.01335,
+    "fit_s": 4.1
+   },
+   "m1024": {
+    "pick_frac": 0.88573,
+    "ceiling_rank": 5392,
+    "ceiling_error": -0.475,
+    "ls_Tp": 4.8714,
+    "noise": 0.01335,
+    "fit_s": 7.6
+   },
+   "fit_top": {
+    "pick_frac": 0.8728,
+    "ceiling_rank": 5452,
+    "ceiling_error": -0.478,
+    "ls_Tp": 4.9435,
+    "noise": 0.01103,
+    "fit_s": 4.3
+   },
+   "m1024_top": {
+    "pick_frac": 0.87915,
+    "ceiling_rank": 5183,
+    "ceiling_error": -0.431,
+    "ls_Tp": 4.9435,
+    "noise": 0.01103,
+    "fit_s": 7.5
+   }
+  },
+  {
+   "seed": 6,
+   "n_obs": 34896,
+   "n_stripes": 8904,
+   "ceiling_frac": 0.95204,
+   "default": {
+    "pick_frac": 0.85897,
+    "ceiling_rank": 2274,
+    "ceiling_error": -0.177,
+    "ls_Tp": 9.7271,
+    "noise": 0.01406,
+    "fit_s": 3.9
+   },
+   "m1024": {
+    "pick_frac": 0.86237,
+    "ceiling_rank": 4126,
+    "ceiling_error": -0.278,
+    "ls_Tp": 9.7271,
+    "noise": 0.01406,
+    "fit_s": 8.2
+   },
+   "fit_top": {
+    "pick_frac": 0.86285,
+    "ceiling_rank": 2352,
+    "ceiling_error": -0.188,
+    "ls_Tp": 7.4512,
+    "noise": 0.01249,
+    "fit_s": 3.7
+   },
+   "m1024_top": {
+    "pick_frac": 0.75511,
+    "ceiling_rank": 5891,
+    "ceiling_error": -0.419,
+    "ls_Tp": 7.4512,
+    "noise": 0.01249,
+    "fit_s": 7.5
+   }
+  },
+  {
+   "seed": 7,
+   "n_obs": 32064,
+   "n_stripes": 8223,
+   "ceiling_frac": 0.81832,
+   "default": {
+    "pick_frac": 0.81478,
+    "ceiling_rank": 3,
+    "ceiling_error": 0.014,
+    "ls_Tp": 0.8133,
+    "noise": 0.01208,
+    "fit_s": 3.9
+   },
+   "m1024": {
+    "pick_frac": 0.81842,
+    "ceiling_rank": 35,
+    "ceiling_error": -0.003,
+    "ls_Tp": 0.8133,
+    "noise": 0.01208,
+    "fit_s": 7.1
+   },
+   "fit_top": {
+    "pick_frac": 0.73669,
+    "ceiling_rank": 119,
+    "ceiling_error": -0.017,
+    "ls_Tp": 1.3275,
+    "noise": 0.0085,
+    "fit_s": 3.8
+   },
+   "m1024_top": {
+    "pick_frac": 0.78825,
+    "ceiling_rank": 69,
+    "ceiling_error": -0.013,
+    "ls_Tp": 1.3275,
+    "noise": 0.0085,
+    "fit_s": 6.8
+   }
+  },
+  {
+   "seed": 8,
+   "n_obs": 37407,
+   "n_stripes": 9561,
+   "ceiling_frac": 0.98204,
+   "default": {
+    "pick_frac": 0.87506,
+    "ceiling_rank": 3276,
+    "ceiling_error": -0.262,
+    "ls_Tp": 10.0672,
+    "noise": 0.01844,
+    "fit_s": 4.2
+   },
+   "m1024": {
+    "pick_frac": 0.87887,
+    "ceiling_rank": 2587,
+    "ceiling_error": -0.237,
+    "ls_Tp": 10.0672,
+    "noise": 0.01844,
+    "fit_s": 8.1
+   },
+   "fit_top": {
+    "pick_frac": 0.87887,
+    "ceiling_rank": 4637,
+    "ceiling_error": -0.313,
+    "ls_Tp": 8.9765,
+    "noise": 0.01236,
+    "fit_s": 4.2
+   },
+   "m1024_top": {
+    "pick_frac": 0.85637,
+    "ceiling_rank": 5043,
+    "ceiling_error": -0.328,
+    "ls_Tp": 8.9765,
+    "noise": 0.01236,
+    "fit_s": 6.6
+   }
+  },
+  {
+   "seed": 9,
+   "n_obs": 34914,
+   "n_stripes": 8919,
+   "ceiling_frac": 0.944,
+   "default": {
+    "pick_frac": 0.86693,
+    "ceiling_rank": 7548,
+    "ceiling_error": -1.314,
+    "ls_Tp": 2.428,
+    "noise": 0.01642,
+    "fit_s": 5.9
+   },
+   "m1024": {
+    "pick_frac": 0.85939,
+    "ceiling_rank": 7513,
+    "ceiling_error": -1.15,
+    "ls_Tp": 2.428,
+    "noise": 0.01642,
+    "fit_s": 9.7
+   },
+   "fit_top": {
+    "pick_frac": 0.86434,
+    "ceiling_rank": 6832,
+    "ceiling_error": -0.769,
+    "ls_Tp": 0.6017,
+    "noise": 0.0124,
+    "fit_s": 4.0
+   },
+   "m1024_top": {
+    "pick_frac": 0.86434,
+    "ceiling_rank": 6331,
+    "ceiling_error": -0.687,
+    "ls_Tp": 0.6017,
+    "noise": 0.0124,
+    "fit_s": 5.5
+   }
+  },
+  {
+   "seed": 10,
+   "n_obs": 31167,
+   "n_stripes": 7917,
+   "ceiling_frac": 0.97478,
+   "default": {
+    "pick_frac": 0.85506,
+    "ceiling_rank": 5442,
+    "ceiling_error": -0.495,
+    "ls_Tp": 5.8578,
+    "noise": 0.01505,
+    "fit_s": 4.9
+   },
+   "m1024": {
+    "pick_frac": 0.85961,
+    "ceiling_rank": 5491,
+    "ceiling_error": -0.53,
+    "ls_Tp": 5.8578,
+    "noise": 0.01505,
+    "fit_s": 12.1
+   },
+   "fit_top": {
+    "pick_frac": 0.85506,
+    "ceiling_rank": 4440,
+    "ceiling_error": -0.349,
+    "ls_Tp": 13.4579,
+    "noise": 0.01578,
+    "fit_s": 3.9
+   },
+   "m1024_top": {
+    "pick_frac": 0.85506,
+    "ceiling_rank": 5372,
+    "ceiling_error": -0.452,
+    "ls_Tp": 13.4579,
+    "noise": 0.01578,
+    "fit_s": 7.1
+   }
+  },
+  {
+   "seed": 11,
+   "n_obs": 32427,
+   "n_stripes": 8256,
+   "ceiling_frac": 0.92433,
+   "default": {
+    "pick_frac": 0.89152,
+    "ceiling_rank": 6074,
+    "ceiling_error": -0.653,
+    "ls_Tp": 1.0242,
+    "noise": 0.01487,
+    "fit_s": 4.8
+   },
+   "m1024": {
+    "pick_frac": 0.86422,
+    "ceiling_rank": 5901,
+    "ceiling_error": -0.566,
+    "ls_Tp": 1.0242,
+    "noise": 0.01487,
+    "fit_s": 12.2
+   },
+   "fit_top": {
+    "pick_frac": 0.88862,
+    "ceiling_rank": 6039,
+    "ceiling_error": -0.634,
+    "ls_Tp": 4.3307,
+    "noise": 0.01319,
+    "fit_s": 4.1
+   },
+   "m1024_top": {
+    "pick_frac": 0.87561,
+    "ceiling_rank": 6867,
+    "ceiling_error": -0.904,
+    "ls_Tp": 4.3307,
+    "noise": 0.01319,
+    "fit_s": 7.7
+   }
+  },
+  {
+   "seed": 12,
+   "n_obs": 33645,
+   "n_stripes": 8583,
+   "ceiling_frac": 0.96902,
+   "default": {
+    "pick_frac": 0.87503,
+    "ceiling_rank": 6608,
+    "ceiling_error": -0.778,
+    "ls_Tp": 1.5706,
+    "noise": 0.01789,
+    "fit_s": 4.0
+   },
+   "m1024": {
+    "pick_frac": 0.87613,
+    "ceiling_rank": 5430,
+    "ceiling_error": -0.406,
+    "ls_Tp": 1.5706,
+    "noise": 0.01789,
+    "fit_s": 7.9
+   },
+   "fit_top": {
+    "pick_frac": 0.85692,
+    "ceiling_rank": 3676,
+    "ceiling_error": -0.291,
+    "ls_Tp": 9.2071,
+    "noise": 0.01431,
+    "fit_s": 3.9
+   },
+   "m1024_top": {
+    "pick_frac": 0.85778,
+    "ceiling_rank": 6326,
+    "ceiling_error": -0.728,
+    "ls_Tp": 9.2071,
+    "noise": 0.01431,
+    "fit_s": 7.2
+   }
+  },
+  {
+   "seed": 13,
+   "n_obs": 34635,
+   "n_stripes": 8883,
+   "ceiling_frac": 0.94531,
+   "default": {
+    "pick_frac": 0.84152,
+    "ceiling_rank": 3359,
+    "ceiling_error": -0.247,
+    "ls_Tp": 6.785,
+    "noise": 0.01805,
+    "fit_s": 4.0
+   },
+   "m1024": {
+    "pick_frac": 0.87006,
+    "ceiling_rank": 2200,
+    "ceiling_error": -0.214,
+    "ls_Tp": 6.785,
+    "noise": 0.01805,
+    "fit_s": 7.8
+   },
+   "fit_top": {
+    "pick_frac": 0.87396,
+    "ceiling_rank": 4259,
+    "ceiling_error": -0.299,
+    "ls_Tp": 0.8855,
+    "noise": 0.01543,
+    "fit_s": 4.0
+   },
+   "m1024_top": {
+    "pick_frac": 0.89096,
+    "ceiling_rank": 3125,
+    "ceiling_error": -0.251,
+    "ls_Tp": 0.8855,
+    "noise": 0.01543,
+    "fit_s": 7.7
+   }
+  },
+  {
+   "seed": 14,
+   "n_obs": 37419,
+   "n_stripes": 9579,
+   "ceiling_frac": 0.91457,
+   "default": {
+    "pick_frac": 0.86517,
+    "ceiling_rank": 6901,
+    "ceiling_error": -0.553,
+    "ls_Tp": 7.5298,
+    "noise": 0.01556,
+    "fit_s": 4.1
+   },
+   "m1024": {
+    "pick_frac": 0.84538,
+    "ceiling_rank": 7451,
+    "ceiling_error": -0.718,
+    "ls_Tp": 7.5298,
+    "noise": 0.01556,
+    "fit_s": 8.3
+   },
+   "fit_top": {
+    "pick_frac": 0.85,
+    "ceiling_rank": 5192,
+    "ceiling_error": -0.263,
+    "ls_Tp": 16.5608,
+    "noise": 0.01497,
+    "fit_s": 4.5
+   },
+   "m1024_top": {
+    "pick_frac": 0.8069,
+    "ceiling_rank": 6930,
+    "ceiling_error": -0.575,
+    "ls_Tp": 16.5608,
+    "noise": 0.01497,
+    "fit_s": 8.3
+   }
+  },
+  {
+   "seed": 15,
+   "n_obs": 35985,
+   "n_stripes": 9189,
+   "ceiling_frac": 0.90155,
+   "default": {
+    "pick_frac": 0.86302,
+    "ceiling_rank": 5078,
+    "ceiling_error": -0.3,
+    "ls_Tp": 3.0167,
+    "noise": 0.0164,
+    "fit_s": 4.1
+   },
+   "m1024": {
+    "pick_frac": 0.87251,
+    "ceiling_rank": 4331,
+    "ceiling_error": -0.262,
+    "ls_Tp": 3.0167,
+    "noise": 0.0164,
+    "fit_s": 7.9
+   },
+   "fit_top": {
+    "pick_frac": 0.84015,
+    "ceiling_rank": 2904,
+    "ceiling_error": -0.18,
+    "ls_Tp": 6.7475,
+    "noise": 0.01444,
+    "fit_s": 4.0
+   },
+   "m1024_top": {
+    "pick_frac": 0.87784,
+    "ceiling_rank": 4430,
+    "ceiling_error": -0.271,
+    "ls_Tp": 6.7475,
+    "noise": 0.01444,
+    "fit_s": 7.8
+   }
+  }
+ ]
+}

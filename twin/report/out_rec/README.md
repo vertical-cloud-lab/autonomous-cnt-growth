@@ -28,7 +28,10 @@ seeds, and nothing points the repeats at the right recipe.
 **What would.** The recipes that would close the gap sit at the preheat cliff, which the sparse GP rounds off, so
 both the search and any repeats it asks for go to the plateau. The next thing to change is the model, not the
 recommendation rule: something that can represent the cliff in preheat (a warped preheat input, more inducing points
-along the cliff, or a kernel whose length scale can change across it). Not tried here.
+along the cliff, or a kernel whose length scale can change across it). A first offline look agrees: refitting the
+year-end model with 1,024 inducing points instead of 384 moves the pick by +0.4 points on average and still ranks the
+cliff recipe around 3,500th, and fitting it on the tallest readings does worse. A model that can bend sharply in
+preheat wasn't tried.
 
 **Why the better recipe isn't chosen.** On every seed, the best recipe a rule could find from measurements alone was
 read **once**, and that one reading doesn't stand out: it is within 2 standard deviations of the recommended
@@ -206,6 +209,15 @@ argmax, so it flipped at the same decisions: it made the same picks at every one
 
 One more try, on seeds 0 to 3 at year one only and not kept: exact GPs around the 8 or 32 recipes with the tallest
 readings, instead of around the sparse GP's leaders, did worse on 3 of 4 seeds.
+
+**A first look at the model side** (not a rule; [`model_probe.json`](model_probe.json), `rec/model_probe.py`).
+Refitting the cell's sparse GP once on each kept row's year-end data, in four ways, changes little. With the default
+384 inducing points the highest mean picks 86.4 % (median, 1 of 16 within 5 %) and ranks the ceiling recipe 4,934th
+(median), 0.31 ln too low. With 1,024 inducing points the pick moves by +0.4 points on average (12 seeds better, 4
+worse) and the ceiling recipe ranks 3,539th, 0.27 ln too low. Fitting the hyperparameters on a subset half drawn from
+the tallest readings, with or without half the inducing points there, does worse (−1.0 and −1.2 points). So neither
+more inducing points nor a peak-weighted fit lets this kernel represent the cliff. This refits on data the unchanged
+search collected; it says how the model ranks that data, not what a campaign run with another model would find.
 
 **On one factor at a time and random search** (the same rules replayed on their logs, 16 seeds): one factor at a time
 gains nothing from any rule (none gains more than 0.1 points over its default, 86.1 %), because it reads few recipes,
@@ -393,6 +405,8 @@ python twin/report/rec/lrec_trace.py /tmp/rec/rebuilt_full/s30_sweep_rp_rebuilt_
 python twin/report/rec/cliff.py --diagnosis /tmp/rec/diag/diagnosis.json \
     --logs "/tmp/rec/rebuilt_full/s30_sweep_rp_rebuilt_y1_s{s}.npz" --out twin/report/out_rec/cliff.json
 # the fresh seeds: diagnose.py --logs /tmp/rec/full_fresh --match <arm>_y1, then cliff.py on its diagnosis.json
+python twin/report/rec/model_probe.py --logs /tmp/rec/rebuilt_full --match s30_sweep_rp_rebuilt_y1 \
+    --diagnosis twin/report/out_rec/diagnosis.json --out twin/report/out_rec/model_probe.json --workers 4
 # 3. rows that spend runs: screen on 0-3, confirm on 4-15 (both branch from the unchanged cell's log), fresh seeds
 STANDIN_FULL_LOG=/tmp/rec/full python twin/report/rec/run_rows.py --tasks s30_sweep_rp:0-3 rp_c8_top2:0-15 \
     rp_c8_kg:0-3 rp_c8m_top2:0-3 rp_c8m16_top2:0-3 rp_c8mw_top2:0-3 ofat:0-15 ofat_c8_top2:0-15 random:0-15 \
@@ -427,7 +441,7 @@ compare rows made on one machine, or rows that branch from the same log, as here
 
 - [`diagnosis.md`](diagnosis.md), [`diagnosis.json`](diagnosis.json): the gap split per seed and the near-peak table
   (16 rebuilt kept rows, year one); [`cliff.json`](cliff.json): where each ceiling recipe sits (the nearest input where the height halves);
-  `diagnosis_fresh_*.json`, `cliff_fresh_*.json`: the same for the fresh seeds; [`rebuild.md`](rebuild.md), [`rebuild.json`](rebuild.json): the rebuilt rows
+  `diagnosis_fresh_*.json`, `cliff_fresh_*.json`: the same for the fresh seeds; [`model_probe.json`](model_probe.json): the year-end model refitted four ways; [`rebuild.md`](rebuild.md), [`rebuild.json`](rebuild.json): the rebuilt rows
   against the kept ones.
 - [`replay.md`](replay.md), [`replay_table.json`](replay_table.json), [`replay.json`](replay.json): the rules that spend
   no runs on the rebuilt rows; [`replay_ofat_random.md`](replay_ofat_random.md) on one factor at a time and random
