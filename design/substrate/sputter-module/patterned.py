@@ -64,7 +64,7 @@ def main():
     L += ["", "Thickest mask that does not cut the standard beam on a 13 mm opening: "
           + ", ".join(f"{v:.2f} mm with {k} mm of placement error" for k, v in mask.items()) + ".",
           "", f"Iron on one 6 x 13 mm opening at 4 nm: {iron_ug:.1f} ug (bulk density).", "",
-          "| Tube | Runs a day now | If iron from the gun grows half as fast (10 min more) |", "|---|---|---|"]
+          "| Tube | Runs a day now | If growth takes 10 min longer |", "|---|---|---|"]
     L += [f"| {k} | {v['now']:.0f} | {v['half']:.0f} |" for k, v in slow.items()]
     (OUT / "patterned.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))

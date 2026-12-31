@@ -35,7 +35,7 @@ Thickest mask that does not cut the standard beam on a 13 mm opening: 0.34 mm wi
 
 Iron on one 6 x 13 mm opening at 4 nm: 2.5 ug (bulk density).
 
-| Tube | Runs a day now | If iron from the gun grows half as fast (10 min more) |
+| Tube | Runs a day now | If growth takes 10 min longer |
 |---|---|---|
 | fast | 42 | 32 |
 | slow | 25 | 22 |

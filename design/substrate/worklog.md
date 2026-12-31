@@ -109,9 +109,9 @@ quoted in `decisions/decisions.csv`).
   most). `insitu_se.py` uses its real wavelengths; a quote request is drafted, not sent.
 - **Patterned, infiltrated forests are the main case** (Rob): REQ-206, one simple pattern a sample with the iron read on a plain twin
   beside it (DEC-208; pads on the coupon and a separate witness were tried first and dropped), and POC-204 rewritten as a gate
-  (clear openings; sputtered against evaporated iron).
+  (clear openings).
 - **Dry loading of the tube** (DEC-207) is in the base design; a sealed argon carrier is a priced option. The request totals no
   longer count C20, the cold-wall cell's balance, which had made them $12,000 to $45,000 too high.
 - **Patterned alumina test is optional before the deadline** (Rob, 2026-12-30): listed in `proposal/optional-experiments.md`; the design does not assume
   its result.
-- **Sputtering is the choice for iron** (Rob, 2026-12-30: "Sputtering is better I think"); the comparison with evaporated iron is optional too.
+- **Sputtering is the choice for iron** (Rob, 2026-12-30: "Sputtering is better I think"); no comparison with evaporated iron is planned.

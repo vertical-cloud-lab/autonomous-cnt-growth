@@ -40,7 +40,7 @@ DEC-203 chose e-beam because one gun makes both films in one pump-down. With alu
 - **What it costs in return.** Iron shunts the gun's magnetic field, so the target must be thin (1.00 to 2.54 mm for
   the 1.3 in. MeiVac MAK, from [its manual](https://meivac.ferrotec.com/wp-content/uploads/sites/10/MAK-MANUAL-09-11-08-WebSite.pdf)),
   and the rate drifts as it wears. Argon scatters the iron, so shadow-mask edges are softer than with e-beam.
-- **Thermal evaporation** of iron, which BYU uses now, is the other simple choice and gives sharper mask edges. Its
+- **Thermal evaporation** of iron, which BYU has used, is the other simple choice and gives sharper mask edges. Its
   basket has to be refilled and the coupon has to face down, so it suits unattended work less.
 
 ## 2. The module
@@ -185,8 +185,10 @@ maker can supply it in situ.
   the module's load lock to the tube, unless the sealed argon carrier is bought (section 6).
 - **The iron's mass comes from its thickness:** 4 nm on one opening is about 2.5 ug, too little for a 10 ug balance.
 - **Samples on fused silica** get a twin on silicon, because a clear piece also reflects from its back surface. That takes two wafers.
-- **Not known:** whether the twin and the sample grow alike. The plain twin uses more gas than a grid beside it. Some runs should have
-  the two sides swapped.
+- **Not measured:** whether the twin and the sample grow alike. The plain twin uses more gas than a grid beside it. A 3D flow and diffusion
+  model made for this project puts the feed gas above the twin under 1 % scarcer than above a grid with 25 um openings if ethylene feeds growth
+  directly, or 10 to 22 % scarcer if only trace products do. Swapping sides in some runs checks for left-right differences in the
+  tube, but does not cancel this. Reading the iron on the twin is not affected.
 
 **Small shifts in iron on purpose.** Steps of a few tenths of a nanometer are within reach: two films repeatable to 0.02 nm each (REQ-205)
 differ by a random 0.03 nm. If the iron's optical constants are 5 % off, a 0.3 nm step at 4 nm is wrong by roughly 0.04 nm.
@@ -205,18 +207,14 @@ growth recipe for each run.
 **Infiltration is not in the run times above.** The group infiltrates in the same tube at 900 C for about 10 min after growing at
 750 C (Westover et al. 2022). The 34 to 57 min cycle covers growth alone.
 
-**Sputtered against evaporated iron.** Pei et al. 2011 ([doi:10.1166/nnl.2011.1195](https://doi.org/10.1166/nnl.2011.1195)) reported
-slower growth on sputtered iron and better adhesion, without side-by-side numbers.
+**Growth on sputtered iron.** Tall forests grow on it: 2.5 mm (Noda et al. 2007), and over 400 um in 10 min
+(Chen et al. 2016, [doi:10.1039/c5nr05537g](https://doi.org/10.1039/c5nr05537g)), which found that particle size and spacing matter, not how
+the iron was made. Pei et al. 2011 ([doi:10.1166/nnl.2011.1195](https://doi.org/10.1166/nnl.2011.1195)) reported slower growth on sputtered
+iron, but in 1 s growths about 2 um tall, where the start of growth dominates. Sputtering is the choice (Rob, 2026-12-30), and no
+comparison with evaporated iron is planned.
 
-- **Only partly comparable:** 6 nm of iron on 30 nm of alumina, grown for 1 s to 2.0 to 2.4 um, for thin polymer membranes. In
-  1 s the start of growth dominates. This design grows for minutes, to 50 to 900 um.
-- **Tall forests do grow on sputtered iron:** 2.5 mm (Noda et al. 2007), and over 400 um in 10 min in work Rob co-authored
-  (Chen et al. 2016, [doi:10.1039/c5nr05537g](https://doi.org/10.1039/c5nr05537g)), which found that particle size and spacing matter,
-  not how the iron was made. Those were mostly thinner iron grown with water, not BYU's recipe.
-- **What it means:** sputtering is the choice (Rob, 2026-12-30), and a side-by-side comparison is
-  [optional](../../../proposal/optional-experiments.md). Recipes will not carry over from evaporated iron, and growth has to be
-  mapped again. If growth were half as fast, a 10 min growth becomes 20 min and the tube drops from about 42 to 32 runs a day
-  at the fast end, or 25 to 22 at the slow end. The sputter module would still keep up.
+A new gun and a new tube still need a check that known recipes give the expected forests. If growth took 10 min longer, the tube would drop
+from about 42 to 32 runs a day at the fast end, or 25 to 22 at the slow end, and the sputter module would keep up.
 
 ## 5. Ellipsometry of the iron before air (core)
 
@@ -348,7 +346,7 @@ test would be sprayed and sputtered iron of equal amount per area, grown side by
 3. Pump-down time, rate at 20 to 50 W, target drift and the match between a twin and its sample need the real gun.
 4. Twenty-one of the 55 prices are estimates. The gun's $3,000 to $10,000 is a guess; a request is
    drafted in [`outreach/vendors/meivac-2026-12-30.md`](../../../outreach/vendors/meivac-2026-12-30.md).
-5. Whether openings of 5 to 200 um stay clear, and how growth on sputtered iron compares with evaporated iron: POC-204.
+5. Whether openings of 5 to 200 um stay clear: POC-204.
 6. Film Sense's price, in situ angle, beam size and working distance: a request is drafted in
    [`outreach/vendors/film-sense-insitu-2026-12-30.md`](../../../outreach/vendors/film-sense-insitu-2026-12-30.md).
 7. The turned carrier: robot reach and grip at the load lock, the tray, and the rib in the growth carrier's pocket.
