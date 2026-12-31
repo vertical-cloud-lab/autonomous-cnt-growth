@@ -32,9 +32,9 @@ agent, with the code and scripts, to try to disprove; its verdict is in the tabl
    - **O1: qNIPV stops being optimized** past about 1,000 runs, because the arm doesn't scale the values the way the
      engine does.
 
-   The published 10-year twin grid runs these arms with a 24-hour decision window. Its first fit comes after 5 or 6
-   runs, and it was sound at seeds 1, 4 and 8, so the grid escapes Q at those seeds. The stand-in's model starts
-   healthy at all 16 seeds.
+   The published 10-year twin grid runs these arms with a 24-hour decision window. Its first fit comes after 5 to 16
+   runs, and it was sound at all 7 seeds checked (0, 1, 2, 4, 8, 14 and 15, to 450 runs), so the grid escapes Q there.
+   The stand-in's model starts healthy at all 16 seeds.
 3. **The conventional lab costs about 22 % more per tested forest than published (L-A).** The cost-by-year run tests
    every conventional forest, but the weekly shared indenter caps testing at 10 a week. With half tested, as the
    docs define the conventional lab, $204.98 becomes about $251. "11 times as many forests for 1.7 times the cost"
@@ -196,18 +196,22 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   - Seed 1 over a full year ([`out/twin_flat_model_s1_1y.txt`](out/twin_flat_model_s1_1y.txt)): 1,435 of 2,882
     decisions scored their list as one value, from 2 to 2,857 runs. It recovered at the refit at 2,861 runs.
   - With the 24-hour decision window of the published 10-year grid
-    ([`out/twin_first_fit_w24.txt`](out/twin_first_fit_w24.txt)), the first fit comes after 5 or 6 runs, and seeds 1,
-    4, 8 and 14 have no flat fit to 450 runs.
+    ([`out/twin_first_fit_w24.txt`](out/twin_first_fit_w24.txt)), the first fit comes after 5 to 16 runs, and seeds
+    0, 1, 2, 4, 8, 14 and 15 have no flat fit to 450 runs.
   - [`scripts/standin_first_fit.py`](scripts/standin_first_fit.py): the stand-in's model (first fit on 60 to 78
     readings) is sound at all 16 seeds.
   - Test `test_a_collapsed_first_fit_does_not_persist` uses seed 1's 18 readings.
+  - With the patch below applied alone to `c0fa957`: at seeds 1, 4 and 8 only the first fit is flat, and the next
+    refit is sound ([`out/twin_first_fit_patched.txt`](out/twin_first_fit_patched.txt)). At seed 14 the refit at 106
+    runs goes cold, and no decision over 0.45 years scores its list as one value, against 698 of 1,104 without it
+    ([`out/twin_flat_model_s14_patched.txt`](out/twin_flat_model_s14_patched.txt)).
 - **What it touches.**
   - The STALL_PLAN twin part (seeds 1, 4, 8 and 14 of its 16; it runs without the window).
   - DEC-626's choice to leave factorizable collapsed models alone.
   - Any twin sparse row run without the decision window. Those include the twin-fix-chain reruns of the four
     Cholesky-failure rows (`stall_plan.py:45`: `proposed+sparse_hybrid` s1 and s15, `conventional+sparse_hybrid` s4
     and s13). With the floor fix, these now run, but at s1 on a flat model.
-  - The published 10-year grid uses the 24-hour window and escapes at the four seeds checked. Its rows don't record
+  - The published 10-year grid uses the 24-hour window and escapes at the seven seeds checked. Its rows don't record
     their hyperparameters, so a collapse later in a decade can't be ruled out from the rows.
 - **Fix (a patch, since `engine.py` is frozen for issue 72).**
   [`engine-cold-refit-after-collapse.patch`](patches/engine-cold-refit-after-collapse.patch): before a refit, measure
@@ -669,6 +673,10 @@ So nobody has to repeat these:
   `ExactIPV` and `greedy_ipv` to 1e-13 or better. Its qNIPV search moves at 4,017 readings
   (`scripts/exact_qnipv_scale.py`).
 - **Float32 list scores pick what float64 picks** (16 of 16 at 3,003 and 25,008 readings).
+- **Seeds (`twin/seeding.py`).** Every stream is `default_rng([master, stream id])`, independent of the arm, so arms
+  with the same seed share the facility, failure and truth streams (common random numbers, as documented). Named
+  seeds come from sha256, not Python's salted `hash()`, and each fit's torch seed is drawn in order inside
+  `fork_rng`, so a fit never moves the global generator.
 - **BoTorch's fit fallback** accepts a maxiter stop, retries other optimizer warnings with `sample_all_priors`, and
   rolls back to the starting state before raising.
 - **The stand-in comparison.**
@@ -714,12 +722,12 @@ So nobody has to repeat these:
 
 - **Optimizer.**
   - UCB and qNIPV-cost picks were checked only against BoTorch's values, not in campaigns.
-  - `twin/seeding.py` was read but not tested.
+  - `twin/seeding.py` was read (section 6) but its seed designs (`designs`, `imse_picks`) weren't tested.
   - The engine's scaling of log EI by the list's largest |value| is harmless at today's floor; not studied further.
 - **Twin.**
   - O2's effect on DEC-629's rows wasn't measured by rerunning them.
   - Q at 10 years without the window wasn't checked. The published `-w24` rows were checked only to 450 runs at
-    seeds 0, 1, 4, 8 and 14 (the rows don't record their hyperparameters).
+    seeds 0, 1, 2, 4, 8, 14 and 15 (the rows don't record their hyperparameters).
 - **Truth.** `calibrate_truth.py` stage B, literature constants against their papers, campaign reruns for T1 and T2,
   and the figure scripts.
 - **Lab.**
