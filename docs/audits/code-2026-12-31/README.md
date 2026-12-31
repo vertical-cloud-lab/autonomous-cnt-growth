@@ -57,16 +57,19 @@ agent, with the code and scripts, to try to disprove; its verdict is in the tabl
    (Ph1 to Ph8).**
    - The coupling's "near 300 °C past the O-ring" is an upper bound; as drawn it is about 50 to 55 °C, so the risk
      is overstated, not understated.
-   - The stage power at the 750 and 950 °C set points is about 112 to 130 W and 186 to 215 W, not 208 W and 317 W.
-   - The coupon spreads, the coupon-center temperature, the 235 W into the water, the O2 and residence times at
-     Provo's pressure, and the viewport stress each move by 4 to 50 %.
+   - The stage power for 750 and 950 °C substrates is about 115 to 140 W and 190 to 230 W, not 208 W and 317 W. The
+     20 A supply gains margin.
+   - The video's coupon spreads (12.1 and 7.5 K) are about 18 and 10 K on ORC's longer runs. "235 W into the water" is
+     66 to 78 W in the model (100 to 130 W at a 950 °C substrate). The room's O2 after a cylinder dump is 18.28 %, not
+     18.65 %, and the viewport's settled stress 8.3 to 8.4 MPa, not 7.9.
 7. **The control software reaches unsafe states in its own simulator that its interlock documents rule out (C1 to
    C11).** No published number depends on it, but these need fixing before a powered test:
-   - argon keeps flowing into a tube with both outlets blocked;
-   - the robot opens a 399 °C tube on one low or NaN thermocouple;
-   - purges are counted against 1.66 L for a 2.44 L tube, leaving 3.1 % air when hydrogen starts;
-   - a watchdog trip clears itself;
-   - nothing in software catches an over-temperature.
+   - argon keeps flowing into a tube with both outlets blocked (F24), reaching the quartz rating in 20 to 26 s;
+   - the robot loads a sample into a 399 °C tube when one thermocouple reads low;
+   - a watchdog trip clears itself, and the run reports "completed" with no fault (the interlock design and REQ-921
+     disagree on whether it should latch);
+   - nothing in software catches an over-temperature below the 900 °C hardware relay;
+   - a recipe that ends on a heat step raises outside the safe stop and leaves heat requested.
 
 ## 2. Is `twin/orc/STALL_PLAN.md` safe to run as written?
 
@@ -114,6 +117,7 @@ trying to disprove it (section 4 has the details).
 | Q | Twin sparse model collapses on its first fit; warm-started refits keep it flat (every candidate scores the same) | `simulation/campaign/engine.py:396-430`, `:132-165`, `:57-62` | C | pending | STALL_PLAN twin part; DEC-626, DEC-629; twin sparse rows without the window |
 | O2 | Twin sparse arm ignores runs in flight; its initial design is indexed by landed runs | `twin/policies.py:1482-1485`, `:1554-1570` | C | pending | STALL_PLAN twin part; DEC-629 (seeds 0 and 2); every twin sparse row |
 | L-A | Conventional cost per tested forest computed with every forest tested ($204.98; about $251 with half) | `twin/econ_campaign.py:40` | C | pending | `twin/econ_out/facility_cost_by_year.*`; worklog.md:1184 |
+| W | Twin conventional arm stops learning in the decade rows: sweeps matched by exact recipe lose fill-run and off-film runs | `twin/policies.py:1368-1388` (`_close_sweep`); `:448` (`snap`); fill runs (`fill_idle="auto"`) | C | pending | the twin report's planned decade comparison (`conventional+conventional`, `full_twin`, 16 seeds); its 1-year column (documented) |
 | B | `--declog -` turns model options and local recommendation on from the first decision, not at the switch | `twin/report/standin.py:497`, `:506-514`, `:570-574`, `:708`; `stall/run_fix.py:11-14` | C | pending | STALL_PLAN `ind_top`, `s30_sweep_m_fit`, `s30_sweep_rl`, `s30_sweep_rp_rlk`; DEC-627, DEC-628 |
 | R3 | DONE.json written before the row exists; a failed scoring step loses the row and the chain calls it done | `twin/checkpoint.py:622`; `twin/bench.py:584-588`; `twin/orc/twin_orc.py:375`, `:426-427`, `:501` | C | pending | chained ORC plans (DEC-691, DEC-692) |
 | R2 | Rows aren't tied to the code that made them; tools take the first or the last row of a name | `standin.py:741-768`; `run_fix.py:89-91`; `summarize.py:173-176`; `twin/repro.py:296-299`; `twin/bench.py:723` | C | pending | all stall rows; 12 bench run ids with two different rows |
@@ -129,16 +133,16 @@ trying to disprove it (section 4 has the details).
 | T1 | Stand-in input scatter drawn per stripe, documented per run | `simulation/campaign/virtual_lab.py:287-298`, `:319` | C | pending | cell stand-in rows (negligible near the optimum) |
 | T2 | Twin conventional lab never uses the documented optical height | `twin/facility.py:1362`, `:1501`; `twin/truth.py:134-140` | C | pending | twin conventional arms |
 | T4 | Reactor seasoning never switched on | `twin/truth.py:91`; nothing sets `runs_since_clean` | C | pending | every twin campaign (easier than documented) |
-| C1 | F24 (both outlets blocked): safe stop keeps 1000 sccm argon flowing into the sealed tube | `control/cntctl/supervisor.py:703` | C | pending | RISK-906, REQ-921, DEC-804 |
-| C2 | Too-hot-to-open check reads one TC; NaN and stale readings pass | `supervisor.py:526-533` | C | pending | REQ-916, RISK-702 |
-| C3 | Purge counted against 1.66 L; option C's tube is 2.44 L | `control/envelope.yaml:38`; `envelope.py:160`, `:182` | C | pending | REQ-905, IF-12, DEC-983 |
-| C4 | Watchdog trip clears itself | `control/cntctl/interlocks.py:64`; `supervisor.py:351-355` | C | pending | REQ-921, REQ-802 |
-| C5 | No software over-temperature check | `supervisor.py:369-433` | C | pending | RISK-913 |
-| C6 to C11 | Zero-set-point flow unflagged; errors escape the safe stop; door and supply inputs unchecked; NaN passes limits; level-sensitive reset; tick-based timers | `supervisor.py`, `envelope.py`, `interlocks.py` | C | pending | REQ-803 to REQ-921 |
-| Ph1 | Coupling "near 300 °C" is an upper bound; as drawn about 50 to 55 °C | `simulation/coupled-cht/cht/case.py:375` | C | pending | video script.md:168, RISK-312 |
-| Ph2 | Stage power 208/317 W comes from a ×1.78 scale the coupled models contradict (112 to 130 / 186 to 215 W) | `simulation/integration/xcheck-thermal-flow-power/crosscheck.py:516-517` | C | pending | overview.md:125, 136, 436; DEC-328 |
-| Ph3, Ph4 | Coupon spreads don't reproduce on ORC; radiation with 24 directions isn't converged (center 752 vs 778 °C) | `coupled-cht/cht/case.py:42` | C | pending | script.md:149-150, overview.md:776 |
-| Ph5 to Ph8 | 235 W label; NTP liters at 86 kPa; viewport 7.9 → 8.4 MPa; residence times at 1 atm | `design/growth/analysis/cooling.py:28`; `design/safety/safety_calcs.py:107-117`; `sizing.py:74-75` | C | pending | script.md:65, 117, 158, 80-82 |
+| C1 | F24 (both outlets blocked): safe stop keeps 1000 sccm argon flowing into the sealed tube | `control/cntctl/supervisor.py:703` | C | confirmed (20 to 26 s to the rating) | RISK-906, REQ-921, DEC-804 |
+| C2 | Too-hot-to-open check reads one TC; NaN and stale readings pass | `supervisor.py:526-533` | C | confirmed (NaN and stale need a driver that breaks its contract) | REQ-916, RISK-702 |
+| C3 | Purge counted against 1.66 L; option C's tube is 2.44 L | `control/envelope.yaml:38`; `envelope.py:160`, `:182` | C | overstated (a known placeholder; 1.3 % air, and only without argon while heating) | REQ-905, IF-12, DEC-983 |
+| C4 | Watchdog trip clears itself | `control/cntctl/interlocks.py:64`; `supervisor.py:351-355` | C | confirmed (the design records disagree) | REQ-921, REQ-802 |
+| C5 | No software over-temperature check | `supervisor.py:369-433` | C | confirmed | RISK-913 |
+| C6 to C11 | Zero-set-point flow unflagged; errors escape the safe stop; door and supply inputs unchecked; NaN passes limits; level-sensitive reset; tick-based timers | `supervisor.py`, `envelope.py`, `interlocks.py` | C | C7, C11 confirmed; C6, C8, C9, C10 overstated | REQ-803 to REQ-921 |
+| Ph1 | Coupling "near 300 °C" is an upper bound; as drawn about 50 to 55 °C | `simulation/coupled-cht/cht/case.py:375` | C | confirmed | video script.md:168, RISK-312 |
+| Ph2 | Stage power 208/317 W comes from a ×1.78 scale the coupled models contradict (about 115 to 140 / 190 to 230 W) | `simulation/integration/xcheck-thermal-flow-power/crosscheck.py:516-517` | C | confirmed (range raised from 112 to 130 / 186 to 215) | overview.md:125, 136, 436; DEC-328 |
+| Ph3, Ph4 | Coupon spreads don't reproduce on ORC; radiation with 24 directions isn't converged in angle | `coupled-cht/cht/case.py:42` | C | Ph3 confirmed; Ph4 overstated (center 5 to 25 K high, not 25) | script.md:149-150, overview.md:776 |
+| Ph5 to Ph8 | "235 W into the water" (66 to 78 W); NTP liters at 86 kPa; viewport 7.9 → 8.3 to 8.4 MPa; residence times at 1 atm | `design/growth/analysis/cooling.py:28`; `design/safety/safety_calcs.py:245-251`; `sizing.py:74-75` | C | Ph6 confirmed; Ph5, Ph7 overstated; Ph8 already documented | script.md:65, 117, 158, 80-82 |
 | L-C | `econ.run_cost` counts conventional core-facility fees twice (+18 %) | `twin/econ.py:823`, `:858`, `:1112-1117` | C | pending | ECON.md API example |
 | R5 to R8 | No CPU constraint; pinned commit lacks the plan; truncated rows skipped; minor | `twin/orc/stall_standin.sbatch`; `orc.sh:66`; `standin.py:787` | C/S | pending | STALL_PLAN |
 | E | Log EI is the plain formula; loses the tail below z of -8 | `twin/acqopt.py:539-541`; `engine.py:481-483` | C | pending | none measurable (starts have z ≥ 0) |
@@ -177,19 +181,28 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
     consecutive EI picks are 1.26 apart, as far as random points in 10-D. At seed 0 the same trace is healthy: 766
     distinct values and a median of 25 iterations.
   - [`scripts/twin_first_fit.py`](scripts/twin_first_fit.py), all 16 seeds to 450 runs
-    ([`out/twin_first_fit.txt`](out/twin_first_fit.txt)): flat at seeds 1, 4 and 8 (until 401, 358 and 391 runs at
-    least); partly flat at seed 2 until 14 runs; sound at the rest.
+    ([`out/twin_first_fit.txt`](out/twin_first_fit.txt)):
+    - flat at seeds 1, 4 and 8 from the first fit (the last fit checked, at 401, 358 and 391 runs, still flat);
+    - at seed 14 the first fit is sound (0.987), but a later warm-started refit collapses, and 4 of 8 fits are flat,
+      the last at 390 runs;
+    - seed 15's first fit collapses and its next refit recovers (2 runs); seed 2 is partly flat until 14 runs;
+    - sound at the other 10.
+  - Seed 1 over a full year ([`out/twin_flat_model_s1_1y.txt`](out/twin_flat_model_s1_1y.txt)): 1,435 of 2,882
+    decisions scored their list as one value, from 2 to 2,857 runs. It recovered at the refit at 2,861 runs.
+  - With the 24-hour decision window of the published 10-year grid
+    ([`out/twin_first_fit_w24.txt`](out/twin_first_fit_w24.txt)), the first fit comes after 5 or 6 runs, and seeds 1,
+    4, 8 and 14 have no flat fit to 450 runs.
   - [`scripts/standin_first_fit.py`](scripts/standin_first_fit.py): the stand-in's model (first fit on 60 to 78
     readings) is sound at all 16 seeds.
   - Test `test_a_collapsed_first_fit_does_not_persist` uses seed 1's 18 readings.
 - **What it touches.**
-  - The STALL_PLAN twin part (seeds 1, 4 and 8 of its 16).
+  - The STALL_PLAN twin part (seeds 1, 4, 8 and 14 of its 16; it runs without the window).
   - DEC-626's choice to leave factorizable collapsed models alone.
   - Any twin sparse row run without the decision window. Those include the twin-fix-chain reruns of the four
     Cholesky-failure rows (`stall_plan.py:45`: `proposed+sparse_hybrid` s1 and s15, `conventional+sparse_hybrid` s4
     and s13). With the floor fix, these now run, but at s1 on a flat model.
-  - The published 10-year grid uses the 24-hour window, whose first fit comes later on more data (window check:
-    [`out/twin_first_fit_w24.txt`](out/twin_first_fit_w24.txt)).
+  - The published 10-year grid uses the 24-hour window and escapes at the four seeds checked. Its rows don't record
+    their hyperparameters, so a collapse later in a decade can't be ruled out from the rows.
 - **Fix (a patch, since `engine.py` is frozen for issue 72).**
   [`engine-cold-refit-after-collapse.patch`](patches/engine-cold-refit-after-collapse.patch): before a refit, measure
   the share of the prior variance the last model's features hold at a fixed Sobol set. Under 1 %, refit cold and log
@@ -235,6 +248,41 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
 - **What it touches.** `twin/econ_out/facility_cost_by_year.{md,csv,png}` (the conventional rows) and worklog.md:1184:
   "11 times as many forests for 1.7 times the cost" becomes about 15 times for about 2.0 times. Not fixed here: a
   one-word change, but it remakes a published table, so it is left for the owner of that table.
+
+### W. The twin's conventional arm stops learning in its decade rows (confirmed)
+
+- **What the code does.** `twin/policies.py` `Conventional` runs one factor at a time: 5 levels, 2 replicates, a span
+  halved each round. `_close_sweep` (1368-1388) finds a sweep's results by matching each recorded recipe to the
+  sweep's base on every other input (`np.isclose`). Two things break the match:
+  - **Fill runs.** With `fill_idle="auto"` (the default whenever the budget has a clock, as in the `full_twin` decade
+    rows), idle slots get baseline replicates. They land between a sweep's runs.
+  - **Other films.** When the cabinet has no wafer of the baseline film (Fe 3 nm on 30 nm Al2O3), the facility snaps a
+    run to the nearest film in stock (`snap`, line 448). The recorded Fe or Al2O3 then differs from the base, and the
+    run is dropped. At seed 0 that is 196 runs outside the Fe sweeps.
+
+  A sweep with missing runs closes on what it found, often 2 of its 10 runs, and the baseline stops moving.
+- **What it should do.** Find a sweep's runs by what it asked for, not by the recorded recipe. The twin report's
+  `diag_sweeps.py` already does this: it tags each planned run with its sweep and level. A sweep should also wait for,
+  or reorder, the baseline film rather than lose its runs.
+- **Evidence.** From the first attempt's checks, rerun here at `c0fa957` with the same numbers:
+  - [`scripts/comparison/q4_twin_conventional.py`](scripts/comparison/q4_twin_conventional.py), seed 0, fill runs on
+    ([`out/comparison/q4_twin_conventional_s0_auto.out`](out/comparison/q4_twin_conventional_s0_auto.out)): 38
+    sweeps closed. Only 3 found all their runs, 35 found 2 or fewer, and the baseline moved 4 times. The best tested
+    recipe reached 12.1 % of the maximum on day 128 and never improved again.
+  - The committed decade rows (`ea5858e`, `full_twin`; [`out/comparison/q6_conv_arm_two_commits.out`](out/comparison/q6_conv_arm_two_commits.out)):
+    the best tested recipe at year 10 equals year 1's in 16 of 16 seeds, at a median of 12.1 % (3.9 to 14.3 %). The
+    last improvement is on days 100 to 135.
+  - [`scripts/comparison/q4_twin_conventional_wafers.py`](scripts/comparison/q4_twin_conventional_wafers.py) (one
+    year; [`out/comparison/q4_twin_conventional_wafers_0_5.out`](out/comparison/q4_twin_conventional_wafers_0_5.out)).
+    Keeping the baseline film in stock lifts seeds 0 to 2 from 30.2, 29.1 and 30.7 % to 38.9, 38.0 and 45.0 % (no fill
+    runs), or 38.2, 40.1 and 47.2 % (fill runs).
+- **What it touches.** The twin report's one-year conventional column already carries the documented sweep bug (30 %
+  as run, 37 % fixed; `twin/report/README.md:284-300`). The decade comparison the report plans
+  (`compare.py --bench full_twin*`, README:484-492) would take `conventional+conventional` as the conventional lab.
+  There it would be a lab that stops learning after its fourth month. No decade summary is committed yet, so nothing
+  published changes.
+- **Fix (a proposal; `policies.py` is frozen for issue 72).** Match sweep runs by tag, as `diag_sweeps.py` does, and
+  hold a sweep's runs until the baseline film is back in stock. Then remake the conventional decade rows.
 
 ### B. A fix run from day 0 is not the fix that was screened (confirmed; also found independently by the records reader)
 
@@ -321,8 +369,9 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   - `sparse_hybrid-w24`: error 61 → 84 → 131 → 159 % at years 1, 2, 5 and 10.
   - `sparse_ucb-w24`: 375 → 4,170 %.
   - Random and Sobol search: flat at 46 to 48 % with 12 times more stripes.
-  - The first attempt's synthetic check (`scripts/cmp2/` notes): 43.6 to 52.4 % as coded, against 39.4 to 47.0 % for a
-    uniform sample.
+  - The first attempt's check of the cap ([`scripts/comparison/q2_scorer_cap.py`](scripts/comparison/q2_scorer_cap.py),
+    outputs `out/comparison/q2_scorer_cap_*.out`): 43.6 to 52.4 % as coded, against 39.4 to 47.0 % for a uniform
+    sample.
 - **What it touches.** Any reading of the decade table's model-error column as a property of the arm, or as growing
   with data. The recommendations and best-tested columns are unaffected.
 
@@ -412,7 +461,7 @@ Scripts are in [`scripts/`](scripts/) and print the numbers quoted; outputs are 
   documented drift after a clean, which makes them easier than described. `policy_loop.py:133` also says the truth
   seed fixes the coupon map, but it is one fixed case for every seed (`truth_growth.py:345`).
 
-### C1 to C11. The control software (confirmed, control reader)
+### C1 to C11. The control software (control reader; second agent: 6 confirmed, 5 overstated)
 
 Demos are in [`scripts/control/`](scripts/control/) (they run on a scratch copy of `control/`), with outputs in
 [`out/control_*.txt`](out/). The existing 104 tests pass.
@@ -420,30 +469,48 @@ Demos are in [`scripts/control/`](scripts/control/) (they run on a scratch copy 
 - **C1. F24 (both outlets blocked).** The safe stop sets the argon MFC to 1000 sccm (`supervisor.py:703`), though
   `faults.py:98-103` and `interlocks.md` note 7 say the purge must stop. The hardware closes only bypass V6; the argon
   line through run valve V8 (`io-list.csv:42`) isn't modeled. In demo d2, argon flows into the tube after F24. At 1
-  slpm into 2.44 L, the tube reaches the 20.7 kPa quartz rating in about 20 s.
+  slpm into 2.44 L, the tube reaches the 20.7 kPa quartz rating in 20 to 26 s (the repo's own sizing gives 21.3 s at
+  1.99 L). It takes two blockages, but the fix is software only: set argon to zero on F24, and decide what closes V8.
 - **C2. The too-hot-to-open check** (526-533) reads one control-TC value: the monitor TC is ignored, the disagreement
   fault needs 10 ticks, and NaN and stale readings pass. Demos:
-  - d3: the robot loads into a 399 °C tube when the control TC reads low;
+  - d3: the robot loads into a 399 °C tube when the control TC reads low (one fault; reproduced by the second agent);
   - d7d: the robot opens the tube at 150 °C with a NaN TC, 10 of 10 seeds;
   - d13: a frozen reading does the same.
-- **C3. Purge volumes** are counted against 1.66 L (`envelope.yaml:38`; `envelope.py:160`, `:182`; `supervisor.py:358`,
-  `:438`). Option C's tube is 2.44 L, the cold wall 2.92 L, and DEC-983's bound 4.31 L. Air left when hydrogen starts
-  (d6): 0.61 % at 1.66 L, 3.1 % at 2.44, 5.5 % at 2.92, 14 % at 4.31.
+  - The second agent's narrowing: d7d and d13 patch the driver to return NaN or a cached value, which
+    `devices/base.py:7-8` forbids. They show missing defense in depth, not a path the shipped drivers reach.
+- **C3 (overstated). Purge volumes** are counted against 1.66 L (`envelope.yaml:38`; `envelope.py:160`, `:182`;
+  `supervisor.py:358`, `:438`). Option C's tube is 2.44 L, the cold wall 2.92 L, and DEC-983's bound 4.31 L.
+  - The 1.66 L is already listed as a placeholder that should move (`docs/interfaces.md:270`, `envelope.yaml:8`).
+  - d6's air fractions came from a simulator that ignores the site pressure. In moles at 86 kPa, a recipe that flows
+    no argon while heating leaves 1.3 % air at 2.44 L, 2.7 % at 2.92 L and 8.7 % at 4.31 L when hydrogen starts
+    (second agent's correction of d6's 3.1, 5.5 and 14 %).
+  - The shipped baseline recipe flows argon through the ramp and is unaffected (14.7 exchanges at 2.44 L).
 - **C4. The I/O watchdog doesn't latch** (`interlocks.py:64`), and the heartbeat is sent before sensing (351-355). In
-  d4 a 7 s stall drops heat and gas and restores them 3 s later with no reset and no fault. REQ-921 says the trip
-  stays until reset on site; the interlock matrix says it doesn't latch, so the documents disagree.
+  d4 a 7 s stall drops heat and gas and restores them 3 s later with no reset and no fault, and the run ends
+  "completed". REQ-921 says the trip stays until reset on site; the interlock matrix says it doesn't latch
+  (`design/safety/interlocks.md:34`, `:69`). The documents disagree, and someone has to choose which moves. The
+  second agent reproduced it with a different stall (a 7 s steering callback).
 - **C5. No software over-temperature check** on readings (369-433), and `hardware_overtemp_trip_C` is never read. The
   simulated furnace can't overshoot (`sim.py:199-208`). In d1 a runaway stays above 850 °C for 150 s until the 900 °C
   hardware relay.
-- **C6 to C11:**
+- **C6 to C11** (C7 and C11 confirmed; C6, C8, C9 and C10 overstated, as noted):
   - C6: flammable flow at a zero set point is never flagged (deviation only if sp > 0, line 423), and the purge counter
-    counts flammable readback as purge (d5).
+    counts flammable readback as purge (d5). Overstated: outside reduce and grow the normally closed flammable valves
+    stop the flow, and d5a needs a simulator-only fault. What's left: during a flammable step, an MFC set to zero
+    (ethylene in reduce, H2 in grow) can flow undetected.
   - C7: `submit` calls `_results()` and `go(DONE)` outside the `try` (210-214), so errors there escape without a safe
-    stop (d8).
+    stop (d8). A recipe that passes the envelope but ends on a heat step leaves heat requested, writes no stop record
+    and wedges the supervisor; the hardware watchdog bounds the hazard to about 5 s, if nothing keeps heartbeating.
   - C8: `doors_closed`, `supply_ok`, `purge_supply_ok` and `watchdog_ok` are recorded but not checked (372-376), so the
-    robot moves with the door open (d9).
-  - C9: NaN passes the envelope's `<`/`>` checks (`envelope.py:57-62`) and the runtime checks (d7).
+    robot moves with the door open (d9). Overstated: these are listed with fault code "none yet"
+    (`interlocks.md:35-36`, `:121`); in heated or flammable steps they still stop the run, as F19 or F06; the
+    simulated robot ignores the door permissive that SF1 enforces in hardware.
+  - C9: NaN passes the envelope's `<`/`>` checks (`envelope.py:57-62`) and the runtime checks (d7). Overstated: a NaN in
+    a recipe makes `submit` raise before anything moves, and a NaN reading lasts at most one record period (10 s)
+    before F20.
   - C10: the reset is level-sensitive (`interlocks.py:63`), so a reset stuck closed re-arms when the trip clears.
+    Overstated: that is the Python model; the specified SF1 uses a monitored manual reset. The model's exhaustive check
+    can't test reset edges, though.
   - C11: fault timers count ticks, not seconds, so at 0.1 s a reading the TC-disagreement fault takes 20 s instead of
     9 s.
 - **C12 (lower):**
@@ -455,7 +522,7 @@ Demos are in [`scripts/control/`](scripts/control/) (they run on a scratch copy 
 - **Not fixed here.** These are safety-logic changes to make with the people who own the interlock design. Each demo
   is the test to keep.
 
-### Ph1 to Ph8. Physics numbers behind the video and the overview (confirmed, physics reader and first attempt)
+### Ph1 to Ph8. Physics numbers behind the video and the overview (physics reader and first attempt; second agent: 4 confirmed, 3 overstated, 1 documented)
 
 - **Ph1.** `simulation/coupled-cht/cht/case.py:375` fixes 750 °C gas at the coupling's inlet face, while the CAD
   (`design/growth/cad/model.py:80`) puts the furnace cap 100 mm upstream of the O-ring.
@@ -466,20 +533,28 @@ Demos are in [`scripts/control/`](scripts/control/) (they run on a scratch copy 
 - **Ph2.** `crosscheck.py:516-517` scales run 1's power by 1.78 (its gas loss's lower bound plus run 2's convective
   loss). The coupled models give 120.5 to 130.2 W at the same set point. So 208 W / 16.5 A (750 °C) and 317 W /
   18.1 A (950 °C) in `docs/overview.md:125`, `:136`, `:436` and DEC-328 become about 112 to 130 W and 186 to 215 W.
-  The 20 A supply's margin grows from 10 % to 26 to 31 %.
+  The 20 A supply's margin grows from 10 % to 26 to 31 %. The second agent puts the range a little higher, about 115
+  to 140 W and 190 to 230 W, once the coupon temperature is matched rather than the set point.
 - **Ph3.** The video's coupon spreads (15 mm 12.1 K, 10 mm 7.5 K; script.md:149-150) don't reproduce on ORC's rerun of
-  the same case (18.0 K, 9.6 K). The runner's 10 mm case fails its own 5 % energy balance; it's unclear which is right.
-- **Ph4.** Radiation with 24 directions (`case.py:42`) isn't converged. With 48 and 96 directions, the coupon center
-  is 752 °C, not 778 °C, the heater 139 W, and the preheater-off C2H2 21 ppm, not 29.
-- **Ph5.** `design/growth/analysis/cooling.py:28` labels 120.6 W "run 1 (750 °C set point)", but it is the 950 °C
-  set-point power. Scaled again, it gives the video's "235 W into the water" (script.md:65); the model puts 66 to 70 W
-  into the coil.
-- **Ph6.** `design/safety/safety_calcs.py:107-117` divides NTP liters by the actual room and exhaust volumes. At
-  86 kPa the room O2 is 18.28 %, not 18.65 % (script.md:117). No margin flips.
-- **Ph7.** The viewport's 7.9 MPa is the 15-minute value, and ΔT is still rising at 30 minutes: about 8.4 MPa
-  (script.md:158).
-- **Ph8.** `sizing.py:74-75` computes residence times at 1 atm. At 86 to 88 kPa they are 0.75 s, not 0.88; 3.5 s, not
-  4.2; and 1.38 s, not 1.63 (REQ-302's 1 s is still met).
+  the same case (18.0 K, 9.6 K). The runner's 10 mm case is 12 % out of energy balance against its own 5 % rule, while
+  ORC's balance within 1 %. So the spreads are about 18 and 10 K, each uncertain by a couple of kelvin.
+- **Ph4 (overstated).** Radiation with 24 directions (`case.py:42`) isn't converged in angle. With 48 and 96
+  directions, the coupon center is 752 °C, not 778 °C, the heater 139 W, and the preheater-off C2H2 21 ppm, not 29.
+  But the two-way run with exact view factors puts the coupon only about 5 K below the 24-direction value, so the
+  coupon-center error is between about 5 and 25 K. The glass is about 23 K low and the heater about 7 % low.
+- **Ph5 (overstated).** `design/growth/analysis/cooling.py:28` labels 120.6 W "run 1 (750 °C set point)", but it is
+  the 950 °C set-point power. Its rescaling happens to land on run 1's own 191 W for a 950 °C substrate, so the heater
+  number isn't doubled in effect. What is wrong is "into the water" (script.md:65): the model sends 66 to 78 W into the
+  coil at the 950 °C set point, about 100 to 130 W at a 950 °C substrate, not 235 W. The 235 W is a conservative
+  design load, and the 400 W chiller check stands.
+- **Ph6.** `design/safety/safety_calcs.py:245-251` divides the cylinder's NTP volume by the room's actual volume. At
+  86 kPa the room O2 is 18.28 %, not 18.65 % (script.md:117). Both are below OSHA's 19.5 %, so the O2 monitor is
+  still required; no margin flips.
+- **Ph7 (overstated).** The viewport's 7.9 MPa is the 15-minute value. The glass ΔT levels off near 44 K after about
+  25 minutes, so the settled stress is 8.3 to 8.4 MPa (script.md:158); sapphire is still needed.
+- **Ph8 (already documented).** Residence times are computed at 1 atm. At 86 to 88 kPa they are 0.75 s, not 0.88;
+  3.6 s, not 4.2; and 1.38 s, not 1.63 (REQ-302's 1 s is still met). But 1 atm is the stated basis, matching REQ-306's
+  760 Torr default, and the xcheck README (item 6) and `overview.md:288-289` already flag the conflict.
 - Scripts: [`scripts/physics/`](scripts/physics/) and [`scripts/physics/reader2/`](scripts/physics/reader2/).
 
 ### Smaller findings (confirmed)
@@ -639,6 +714,7 @@ python twin_repeats.py sparse_hybrid~s30sweeprp 0 0.42 /tmp/s0.json && python tw
 python qnipv_scale.py                     # O1
 python nei_flat.py                        # N2
 python lab/conv_policy.py                 # L-A
+python comparison/q4_twin_conventional.py 0 auto   # W, about 10 s
 ```
 
 Each script's docstring says what it shows and how long it takes. The control demos copy `control/` to
