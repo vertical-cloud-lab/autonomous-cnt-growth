@@ -4,8 +4,8 @@ Pinned to `main` at `c0fa957`. Every line number below is at that commit. Everyt
 run on hardware or on ORC, and no published row was replaced. Two runs did the work. The first attempt (on fable,
 commits `0adbe63` to `fb9a7da`, draft PR 117) checked the sparse GP against BoTorch and wrote the first 10 tests and
 7 patches. This run (the retry, on Opus) carried on from there. Each confirmed finding was then handed to a second
-agent, with the code and scripts, to try to disprove; its verdict is in the table. Of the 58 findings it checked, it
-confirmed 43, called 13 overstated (corrected below) and 2 already documented, and refuted none.
+agent, with the code and scripts, to try to disprove; its verdict is in the table. Of the 59 findings it checked, it
+confirmed 43, called 14 overstated (corrected below) and 2 already documented, and refuted none.
 
 ## 1. Does any conclusion change?
 
@@ -60,8 +60,8 @@ confirmed 43, called 13 overstated (corrected below) and 2 already documented, a
    half of them the newest (stated in the code). So random and Sobol search's error stays at 46 to 48 % despite 12
    times more data, and the column can't be read as improving with data. Whether the rule also causes the rise for
    arms that concentrate near the optimum (61 to 159 % for `sparse_hybrid-w24`) isn't shown.
-6. **Several physics numbers in the narrated video and `docs/overview.md` are off, but none flips a hardware choice
-   (Ph1 to Ph8).**
+6. **Several physics numbers in the narrated videos and `docs/overview.md` are off, but none flips a hardware choice
+   (Ph1 to Ph9).**
    - The coupling's "near 300 °C past the O-ring" is an upper bound; as drawn it is about 50 to 55 °C, so the risk
      is overstated, not understated.
    - The stage power for 750 and 950 °C substrates is about 115 to 140 W and 190 to 230 W, not 208 W and 317 W. The
@@ -69,6 +69,8 @@ confirmed 43, called 13 overstated (corrected below) and 2 already documented, a
    - The video's coupon spreads (12.1 and 7.5 K) are about 18 and 10 K on ORC's longer runs. "235 W into the water" is
      66 to 78 W in the model (100 to 130 W at a 950 °C substrate). The room's O2 after a cylinder dump is 18.28 %, not
      18.65 %, and the viewport's settled stress 8.3 to 8.4 MPa, not 7.9.
+   - The v3 and v4 videos' Lu 2012 match (0.58 MPa "inside 0.50 to 0.60") compares the model at a depth where Lu
+     reads about 0.36 MPa; at Lu's plateau depths the model is 4 to 12 % high.
 7. **The control software reaches unsafe states in its own simulator that its interlock documents rule out (C1 to
    C11).** No published number depends on it, but these need fixing before a powered test:
    - argon keeps flowing into a tube with both outlets blocked (F24), reaching the quartz rating in 20 to 26 s;
@@ -151,6 +153,7 @@ trying to disprove it (section 4 has the details).
 | Ph2 | Stage power 208/317 W comes from a ×1.78 scale the coupled models contradict (about 115 to 140 / 190 to 230 W) | `simulation/integration/xcheck-thermal-flow-power/crosscheck.py:516-517` | C | confirmed (range raised from 112 to 130 / 186 to 215) | overview.md:125, 136, 436; DEC-328 |
 | Ph3, Ph4 | Coupon spreads don't reproduce on ORC; radiation with 24 directions isn't converged in angle | `coupled-cht/cht/case.py:42` | C | Ph3 confirmed; Ph4 overstated (center 5 to 25 K high, not 25) | script.md:149-150, overview.md:776 |
 | Ph5 to Ph8 | "235 W into the water" (66 to 78 W); NTP liters at 86 kPa; viewport 7.9 → 8.3 to 8.4 MPa; residence times at 1 atm | `design/growth/analysis/cooling.py:28`; `design/safety/safety_calcs.py:245-251`; `sizing.py:74-75` | C | Ph6 confirmed; Ph5, Ph7 overstated; Ph8 already documented | script.md:65, 117, 158, 80-82 |
+| Ph9 | The videos' Lu 2012 match pairs the model's rising curve (0.58 MPa at depth 0.10, where Lu reads about 0.36) with Lu's plateau; at Lu's plateau depths the model is 4 to 12 % high | `simulation/forest-mechanics/out/indentation/lu2012.json`; `cases/indent_lu2012.py:63-68` | C | overstated (first put at 10 to 19 % high; the 1.41 factor comes from unflagged noise) | v3 script.md:101, v4 script.md:156; sizing's factor 1.41 |
 | L-C | `econ.run_cost` counts conventional core-facility fees twice (+14 to +22 %) | `twin/econ.py:823`, `:858`, `:1112-1117` | C | confirmed, narrow (+21.8 % at `final`, +13.9 % at `indent`) | ECON.md API example |
 | R5 to R8 | No CPU constraint; pinned commit lacks the plan; truncated rows skipped; minor | `twin/orc/stall_standin.sbatch`; `orc.sh:66`; `standin.py:787` | C | confirmed (R5 too; all low) | STALL_PLAN |
 | E | Log EI is the plain formula; loses the tail below z of -8 | `twin/acqopt.py:539-541`; `engine.py:481-483` | C | confirmed (small reach) | none measurable (starts have z ≥ 0) |
@@ -610,7 +613,7 @@ Demos are in [`scripts/control/`](scripts/control/) (they run on a scratch copy 
 - **Not fixed here.** These are safety-logic changes to make with the people who own the interlock design. Each demo
   is the test to keep.
 
-### Ph1 to Ph8. Physics numbers behind the video and the overview (second agent: 4 confirmed, 3 overstated, 1 documented)
+### Ph1 to Ph9. Physics numbers behind the videos and the overview (second agent: 4 confirmed, 4 overstated, 1 documented)
 
 - **Ph1.** `simulation/coupled-cht/cht/case.py:375` fixes 750 °C gas at the coupling's inlet face, while the CAD
   (`design/growth/cad/model.py:80`) puts the furnace cap 100 mm upstream of the O-ring.
@@ -643,6 +646,28 @@ Demos are in [`scripts/control/`](scripts/control/) (they run on a scratch copy 
 - **Ph8 (already documented).** Residence times are computed at 1 atm. At 86 to 88 kPa they are 0.75 s, not 0.88;
   3.6 s, not 4.2; and 1.38 s, not 1.63 (REQ-302's 1 s is still met). But 1 atm is the stated basis, matching REQ-306's
   760 Torr default, and the xcheck README (item 6) and `overview.md:288-289` already flag the conflict.
+- **Ph9 (overstated as first stated).** The v3 and v4 narration say the forest model, fitted only to Lu 2012's
+  compression test, predicts their flat-punch test: "within a few percent" (`media/narrated/2026-12-12-v3/script.md:101`)
+  and "0.58 megapascals, inside the 0.50 to 0.60" (`2026-12-13-v4/script.md:156`).
+  - The 0.58 is the model's punch pressure at depth d/2a = 0.10 (`simulation/forest-mechanics/out/indentation/lu2012.json`,
+    case G x1), on its rising curve. Lu's curve there reads about 0.36 MPa (the repo's reading of Lu's Fig. 2,
+    `simulation/forest-mechanics/literature/pi-fulltext-notes.md:40-44`). The model reaches 0.55 MPa by d/2a 0.09; Lu's
+    plateau starts at 0.18 to 0.20.
+  - At Lu's plateau depths, the G x1 cases give 0.57 to 0.62 MPa, 4 to 12 % above Lu's 0.55, and the value isn't yet
+    steady under mesh refinement or slower loading. So the narration's match depends on the depth chosen; the
+    figure (`media/figures-v3/figs/indent_lu2012.py`) draws Lu's band at every depth, including 0.10.
+  - I first put the model 10 to 19 % high, from the case script's own window (0.15 to 0.30: plateau 0.607, P_m 0.666,
+    P_m / sigma_y 1.41 against Lu's 1.15). The second agent showed that past d/2a 0.26 the G x1 run oscillates by up to
+    0.09 MPa between samples, unflagged (the case reads "stable to full depth"), and that this tail drives P_m and the
+    ratio. Over 0.15 to 0.26 they are 0.608 and 1.29.
+  - What it touches: the v3 and v4 narration and figure. The 1.41 is the upper constraint factor in the forest sizing
+    (`simulation/forest-mechanics/cases/sizing.py:40`, `requirements/requirements.yaml:1084-1085`,
+    `docs/overview.md:457-458`: 18 of 22 forests covered at 1.41, 20 at 1.15). It is the conservative end, so the
+    coverage is if anything understated. The v3 README (line 119) calls Lu's 0.56 the plateau; it is P_m.
+  - Evidence: [`scripts/physics/ph9_lu2012.py`](scripts/physics/ph9_lu2012.py) reads the committed curves
+    ([`out/physics_ph9_lu2012.txt`](out/physics_ph9_lu2012.txt)); [`ph9_lu_rerun.py`](scripts/physics/ph9_lu_rerun.py)
+    reruns the solver's G x1 case on this runner and gets the committed numbers exactly
+    ([`out/physics_ph9_lu_rerun.txt`](out/physics_ph9_lu_rerun.txt)).
 - Scripts: [`scripts/physics/`](scripts/physics/) and [`scripts/physics/reader2/`](scripts/physics/reader2/).
 
 ### Smaller findings (confirmed)
@@ -826,7 +851,8 @@ So nobody has to repeat these:
 - **Records.** A UCB resume test (too slow), 10-year horizons, `twin_slices.sbatch`, `brief.py`, `split_plan.py`,
   `engine_plan.py` and `fix_plan.py` in depth.
 - **Control.** Visualization, `analysis.py` and `raman.py` numerics, `dataio`, CI.
-- **Physics.** Forest mechanics (0.58 MPa), structural run 4, the option B window, chemistry at 86 kPa.
+- **Physics.** Forest mechanics beyond the Lu 2012 check (Ph9), structural run 4, the option B window, chemistry at
+  86 kPa.
 
 ## 8. How to rerun
 
