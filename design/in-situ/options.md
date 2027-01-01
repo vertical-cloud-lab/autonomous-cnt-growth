@@ -341,8 +341,10 @@ opened by a documented command (MT-SICS). With an ionizer (C76), a stone slab on
 on the pan (C78), it adds $42,312 to $43,962 to every scenario (REQ-424). The 1 ug class gives about 2 %, but its
 motorized models cost $55,100 or more and their 83 mm chambers take neither the robot's hand nor the 44 mm
 carrier (C75). Two things limit any balance: air buoyancy, which a reference carrier weighed alongside cancels,
-and the twin piece, whose forest is weighed with the sample's. Not checked yet: the robot's reach through the
-XPR's doors.
+and the twin piece, whose forest is weighed with the sample's. The robot's hand reaches the pan through the XPR's
+top door only if the nest holds the carrier 16 mm off center, away from the wrist camera: it then clears the
+chamber by 16 mm ([`balance_reach.md`](analysis/out/balance_reach.md); door openings assumed until Mettler's
+drawing gives them).
 
 ## 8. Requirements and risks proposed for the shared register
 

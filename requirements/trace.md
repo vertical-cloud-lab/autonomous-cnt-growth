@@ -1,11 +1,11 @@
 # Trace summary
 
-21 science questions, 121 requirements; 0 errors, 2 warnings.
+21 science questions, 122 requirements; 0 errors, 2 warnings.
 
 | Question | Status | Requirements | Verified |
 |---|---|---|---|
-| SQ-01 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-307, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-380, REQ-401, REQ-403, REQ-404, REQ-405, REQ-420, REQ-421, REQ-422, REQ-423, REQ-501, REQ-502, REQ-503, REQ-504, REQ-251 | 1 of 27 |
-| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-402, REQ-403, REQ-404, REQ-421, REQ-701, REQ-710, REQ-251, REQ-201, REQ-202, REQ-203, REQ-205, REQ-206, REQ-204, REQ-376 | 0 of 29 |
+| SQ-01 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-307, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-380, REQ-401, REQ-403, REQ-404, REQ-405, REQ-420, REQ-421, REQ-422, REQ-423, REQ-424, REQ-501, REQ-502, REQ-503, REQ-504, REQ-251 | 1 of 28 |
+| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-402, REQ-403, REQ-404, REQ-421, REQ-424, REQ-701, REQ-710, REQ-251, REQ-201, REQ-202, REQ-203, REQ-205, REQ-206, REQ-204, REQ-376 | 0 of 30 |
 | SQ-03 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-420, REQ-376, REQ-377 | 0 of 16 |
 | SQ-04 | proposed | REQ-402, REQ-404, REQ-501, REQ-502, REQ-503, REQ-504, REQ-505, REQ-506, REQ-507, REQ-508, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514, REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710, REQ-251, REQ-201, REQ-202, REQ-205, REQ-206 | 0 of 26 |
 | SQ-05 | proposed | REQ-501, REQ-502, REQ-503, REQ-515 | 0 of 4 |
@@ -65,6 +65,7 @@
 - REQ-421: Option C, at-line: after every growth run, measure I(D)/I(G) at 10 or more heights up one side of the forest at room temperature, to +-5 % per point, within 10 min of unloading and without a person.
 - REQ-422: Deliver the in-situ excitation through a single-mode fiber (or one with a core of 25 um or less) from a single-frequency 532 nm laser of 100 mW or more, so the head can form a 60 um line at 190 mm (a 105 um multimode fiber has about 9 times the etendue the line allows).
 - REQ-423: Keep option C's backlight-side window flat and the slot it looks through clear for Raman: polished fused silica, 3 mm, the slot 24 x 16 mm, and nothing but the short-pass dichroic (which passes 470 nm) in the backlight's path; bake the flats when the backlight's transmission falls to half (the transient run's trigger).
+- REQ-424: Weigh each growth carrier with its two pieces (5.0 g) on a bench balance the robot loads, before and after growth, with a repeatability of 3.5 ug or better (1 sigma, one weighing, carrier on the pan), so that the forest on one 6 x 13 mm window is known to 10 % or better from 0.05 mg up (a 50 um chromatography pattern); the balance's draft-shield door, zero and readings work on command (REQ-101), and a reading starts only once the robot's hand is out of the shield.
 - REQ-501: In the growth zone, at up to 850 C in the growth gas, apply and hold a compressive force on a forest from 0.1 mN to 1 N with 0.05 mN resolution, for up to 60 min, and log it at 100 Hz or faster.
 - REQ-502: Move the in-situ punch over at least 5 mm toward the forest at 0.1 to 100 um/s, positioning to 0.1 um, and read the punch position relative to the substrate to 1 um.
 - REQ-503: Keep the drift of the in-situ position reading below 1 um/min after 10 min at a steady growth temperature.
@@ -180,6 +181,7 @@
 | enabling: proposal | 2 | 0 | 0 | 0 |
 | enabling: regulatory | 62 | 10,368 | 19,883 | 0 |
 | enabling: safety | 152 | 53,426 | 81,138 | 0 |
+| shared: SQ-01 + SQ-02 | 2 | 5,812 | 7,212 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-06 + SQ-31 + SQ-32 + SQ-33 + SQ-71 + SQ-72 | 3 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 | 3 | 2,625 | 2,735 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 + SQ-53 | 1 | 16 | 30 | 0 |
@@ -195,6 +197,7 @@
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-31 + SQ-32 | 50 | 10,168 | 11,307 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 | 1 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 4 | 0 | 0 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-04 + SQ-06 + SQ-71 + SQ-72 | 5 | 36,500 | 36,750 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 + SQ-08 | 13 | 4,795 | 9,295 | 2 |
 | shared: SQ-01 + SQ-02 + SQ-04 + SQ-08 + SQ-72 | 1 | 25,000 | 60,000 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-06 + SQ-07 + SQ-31 + SQ-33 + SQ-34 | 1 | 500 | 1,500 | 0 |

@@ -1,6 +1,6 @@
 # BOM summary: design/in-situ/bom.csv
 
-Checked 2026-12-31. 84 lines, 16 vendors.
+Checked 2027-01-01. 84 lines, 16 vendors.
 
 **Total (qty > 0, priced lines): $98,065 to $137,971.** Unpriced lines: none.
 

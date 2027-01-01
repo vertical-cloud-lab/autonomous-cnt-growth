@@ -185,9 +185,12 @@ def write_md(out, d):
           "nest, and room humidity of 40 % or more.",
           "- **Buoyancy and drift:** weigh one of the ten G30 carriers as a reference next to each sample, and log the room's "
           "pressure, temperature and humidity.",
-          "- **Robot reach:** not checked. The XPR's chamber is 160 mm wide and 159 mm tall inside; whether the hand, with its "
-          "wrist camera, places the carrier through the side or the top door needs a check like the sputter load lock's "
-          "(`design/substrate/sputter-module/fit/reach.py`). The nest on the pan (C78) gives the blades room below the carrier.",
+          "- **Robot reach** ([`balance_reach.md`](balance_reach.md)): through the top door, with ping A's hand and wrist camera, "
+          "the hand goes 90 mm into the 160 x 137 mm chamber. With the carrier centered on the pan the camera's bracket meets the "
+          "wall; with the nest (C78) holding the carrier 16 mm off center, away from the camera, the hand clears the chamber by "
+          "16 mm (6 mm if a 10 mm frame narrows the opening). Mettler publishes neither the door openings nor the pan's height, "
+          "so its dimensioned drawing should confirm this before the nest is made. The nest also gives the blades room below "
+          "the carrier.",
           "- **The twin:** weighing the carrier gives the sample's and the twin's forests together (section 1).", ""]
     (out / "bench_balance.md").write_text("\n".join(L) + "\n")
 

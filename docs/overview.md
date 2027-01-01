@@ -903,9 +903,12 @@ and stays as a record. Rob's own choices are quoted in DEC-205 to DEC-209; every
   ([comparison](../design/substrate/sputter-module/out/load_lock_options.md)).
 - **Bench balance** (Sterling's follow-up, 2026-12-31): the robot's path, the control simulator and bench S1 had a
   balance that no BOM bought. Chosen from the samples: a 50 um chromatography pattern on one 6 x 13 mm window holds
-  about 0.05 mg of forest, which a 0.01 mg balance weighs to 19 to 27 % and a Mettler Toledo XPR106DUH (0.002 mg,
-  motorized doors on a documented command) to about 8 %. With an ionizer, a stone slab and a carrier nest it adds
-  $42,312 to $43,962 (C72, C76 to C78, REQ-424). The carrier weighs 5.0 g with its pieces, which settles the 3.6 g in
+  about 0.05 mg of forest, which a 0.01 mg balance weighs to 19 to 27 % and a Mettler Toledo XPR106DUH (0.002 mg
+  readability, 0.003 mg typical repeatability, motorized doors on a documented command) to about 8 %. With an
+  ionizer, a stone slab and a carrier nest it adds $42,312 to $43,962 (C72, C76 to C78, REQ-424). The robot's hand
+  fits through its top door only if the nest holds the carrier 16 mm off center, away from the wrist camera
+  ([`balance_reach.md`](../design/in-situ/analysis/out/balance_reach.md); door openings assumed until Mettler's
+  drawing confirms them). The carrier weighs 5.0 g with its pieces, which settles the 3.6 g in
   `sizing.md` S7 against `docs/interfaces.md`'s 5 g ([`bench_balance.md`](../design/in-situ/analysis/out/bench_balance.md)).
 - **Location** (Sterling's notes from a call with Rob, 2026-12-31; DEC-939): the tidy room is now the most likely home,
   as an autonomous lab, and it has a fume hood. Not final; its building, room number and dimensions are not known yet.
