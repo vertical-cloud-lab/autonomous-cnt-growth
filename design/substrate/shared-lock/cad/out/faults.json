@@ -1,0 +1,55 @@
+{
+ "F1": {
+  "fault": "F1",
+  "what": "sputter sled 5 mm lower (underside at z = +6)",
+  "failed": [
+   "tube sled, adapter to the lock and 45 mm aside, under the parked sputter sled (limit 3.0 mm)"
+  ],
+  "caught": true,
+  "when": "2027-01-01T07:13:37Z"
+ },
+ "F2": {
+  "fault": "F2",
+  "what": "sputter arm of 18 in. (457 mm)",
+  "failed": [
+   "sputter arm stroke covers the sputter position to the lock's center"
+  ],
+  "caught": true,
+  "when": "2027-01-01T07:14:43Z"
+ },
+ "F3": {
+  "fault": "F3",
+  "what": "prongs at x = +-8.5 mm (outside the tube sled's reliefs)",
+  "failed": [
+   "no interference: forest_lifted",
+   "no interference: exchange_lifted",
+   "no interference: load_onto_sputter",
+   "lift a: forest off the tube sled: fork (limit 0.75 mm)",
+   "lift c: coated coupon off the sputter sled: fork (limit 0.75 mm)",
+   "lift d: coated coupon down onto the tube sled: fork (limit 0.75 mm)",
+   "lift e: fork down, clear of both sleds: fork (limit 0.75 mm)"
+  ],
+  "caught": true,
+  "when": "2027-01-01T07:15:52Z"
+ },
+ "F4": {
+  "fault": "F4",
+  "what": "tube sled moved 75 mm aside",
+  "failed": [
+   "tube arm stroke covers the growth zone to 45 mm aside in the lock"
+  ],
+  "caught": true,
+  "when": "2027-01-01T07:16:58Z"
+ },
+ "F5": {
+  "fault": "F5",
+  "what": "sputter gate's actuator turned up instead of toward +x",
+  "failed": [
+   "no interference: present",
+   "no interference: load_present",
+   "lid swing 0 to 100 degrees, forest on the fork under the flange (limit 3.0 mm)"
+  ],
+  "caught": true,
+  "when": "2027-01-01T07:18:13Z"
+ }
+}
