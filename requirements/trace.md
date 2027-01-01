@@ -44,7 +44,7 @@
 - REQ-308: Give the growing forest an unobstructed side view (a viewport whose axis passes through the forest's side face, clear aperture 20 mm or more) and an unobstructed top approach (a 2.75 in. CF port on the substrate normal with an 8 mm clear path to the forest top) during growth.
 - REQ-309: Load and unload the carrier robotically through a port with at least 60 mm clear bore, with 3 mm clearance or more along the whole path, and no manual step between runs.
 - REQ-310: Complete a standard growth run (load, purge, heat, anneal, grow 10 min, cool, unload) in 45 min or less with the preheater already hot, so 25 or more runs a day are possible.
-- REQ-311: Reproduce BYU's baseline forest: on the same catalyst wafer and recipe, forest height within 25 % and Raman G/D ratio within 20 % of a forest grown the same week in BYU's existing hot-wall tube furnace.
+- REQ-311: Reproduce BYU's baseline forest: on the same catalyst wafer and recipe, forest height within 25 % of a forest grown the same week in BYU's existing hot-wall tube furnace. If Rob asks for a check of crystal quality too, the Raman G/D ratio is within 20 %, read by hand on a Raman instrument elsewhere on campus (the base instrument has none, DEC-424).
 - REQ-314: Sample the gas between the preheater and the substrate, or at the cell exhaust, at least once per recipe step, and report methane, ethane, acetylene, propene, propyne, 1-butene, n-butane, 1,3-butadiene, vinylacetylene and benzene from 10 ppm, plus H2O, and CO and CO2 whenever O2 or water is dosed. During infiltration, also report naphthalene and heavier PAH where the method reaches them, with the preheater on and off (SQ-34).
 - REQ-390: The side view (camera and backlight) crosses the growth tube's wall only through flat, polished fused-quartz windows whose thickness, apart from a uniform wedge of 10 arcmin or less, varies by 2 um or less over the camera field (16 x 12 mm), with faces parallel to the tube's axis within 0.5 degree, so the wall adds no more than 2 um per mm of height to the scale error and 1 um to the front-to-back error of a forest's height.
 - REQ-391: The window section holds one atmosphere outside-in (the load lock pumped to 10 Torr with the inner gate open) at the growth temperature with the slots' cold spots, at or below fused quartz's design tension of 6.8 MPa (1,000 psi) at every corner and joint, from heat-up through cool-down.
@@ -61,10 +61,10 @@
 - REQ-405: Resolve 0.5 um of height or better over the first 5 um of growth (incubation and onset).
 - REQ-406: Record every height frame's edge trace on the recipe log's time base, in open formats, with full frames at least every 10 s and at events, keeping failed runs.
 - REQ-407: Measure the mass deposited on a forest in situ during carbon infiltration (substrate 800 to 900 C, REQ-312 gas, 30 to 120 min) over 0 to 60 mg on a 1 cm2 chip, and 0 to 200 mg for forests up to 1 mm tall, with noise of 100 ug or less (1 sigma, 10 s average) and drift of 100 ug or less over 30 min, with the hanging carrier and chip inside the balance's capacity.
-- REQ-420: Option C, in situ, if the POC gate passes: read I(D)/I(G) of the forest's newest material (a line 2 mm long, 75 um above the coupon on the forest's side) during growth at 725 to 775 C, to +-10 % (1 sigma) in 60 s or less, with the Raman-weighted laser heating no more than 20 K above the forest around it.
-- REQ-421: Option C, at-line: after every growth run, measure I(D)/I(G) at 10 or more heights up one side of the forest at room temperature, to +-5 % per point, within 10 min of unloading and without a person.
-- REQ-422: Deliver the in-situ excitation through a single-mode fiber (or one with a core of 25 um or less) from a single-frequency 532 nm laser of 100 mW or more, so the head can form a 60 um line at 190 mm (a 105 um multimode fiber has about 9 times the etendue the line allows).
-- REQ-423: Keep option C's backlight-side window flat and the slot it looks through clear for Raman: polished fused silica, 3 mm, the slot 24 x 16 mm, and nothing but the short-pass dichroic (which passes 470 nm) in the backlight's path; bake the flats when the backlight's transmission falls to half (the transient run's trigger).
+- REQ-420: Only if the Raman option is bought (DEC-424): Option C, in situ, if the POC gate passes: read I(D)/I(G) of the forest's newest material (a line 2 mm long, 75 um above the coupon on the forest's side) during growth at 725 to 775 C, to +-10 % (1 sigma) in 60 s or less, with the Raman-weighted laser heating no more than 20 K above the forest around it.
+- REQ-421: Only if the Raman option is bought (DEC-424): Option C, at-line: after every growth run, measure I(D)/I(G) at 10 or more heights up one side of the forest at room temperature, to +-5 % per point, within 10 min of unloading and without a person.
+- REQ-422: Only if the Raman option is bought (DEC-424): Deliver the in-situ excitation through a single-mode fiber (or one with a core of 25 um or less) from a single-frequency 532 nm laser of 100 mW or more, so the head can form a 60 um line at 190 mm (a 105 um multimode fiber has about 9 times the etendue the line allows).
+- REQ-423: Only if the Raman option is bought (DEC-424): Keep option C's backlight-side window flat and the slot it looks through clear for Raman: polished fused silica, 3 mm, the slot 24 x 16 mm, and nothing but the short-pass dichroic (which passes 470 nm) in the backlight's path; bake the flats when the backlight's transmission falls to half (the transient run's trigger).
 - REQ-424: Weigh each growth carrier with its two pieces (5.0 g) on a bench balance the robot loads, before and after growth, with a repeatability of 3.5 ug or better (1 sigma, one weighing, carrier on the pan), so that the forest on one 6 x 13 mm window is known to 10 % or better from 0.05 mg up (a 50 um chromatography pattern); the balance's draft-shield door, zero and readings work on command (REQ-101), and a reading starts only once the robot's hand is out of the shield.
 - REQ-501: In the growth zone, at up to 850 C in the growth gas, apply and hold a compressive force on a forest from 0.1 mN to 1 N with 0.05 mN resolution, for up to 60 min, and log it at 100 Hz or faster.
 - REQ-502: Move the in-situ punch over at least 5 mm toward the forest at 0.1 to 100 um/s, positioning to 0.1 um, and read the punch position relative to the substrate to 1 um.
@@ -180,7 +180,7 @@
 | enabling: operation, safety | 7 | 4,285 | 4,285 | 0 |
 | enabling: proposal | 2 | 0 | 0 | 0 |
 | enabling: regulatory | 62 | 10,368 | 19,883 | 0 |
-| enabling: safety | 152 | 53,426 | 81,138 | 0 |
+| enabling: safety | 152 | 53,176 | 80,568 | 0 |
 | shared: SQ-01 + SQ-02 | 2 | 5,812 | 7,212 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-06 + SQ-31 + SQ-32 + SQ-33 + SQ-71 + SQ-72 | 3 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 | 3 | 2,625 | 2,735 | 0 |
@@ -193,7 +193,7 @@
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-34 + SQ-35 | 25 | 11,224 | 12,713 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-31 + SQ-32 + SQ-34 | 5 | 852 | 852 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-08 | 24 | 5,360 | 6,271 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-08 + SQ-31 + SQ-32 | 10 | 30,670 | 60,970 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-08 + SQ-31 + SQ-32 | 10 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-31 + SQ-32 | 50 | 10,168 | 11,307 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 | 1 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 4 | 0 | 0 | 0 |
@@ -202,9 +202,9 @@
 | shared: SQ-01 + SQ-02 + SQ-04 + SQ-08 + SQ-72 | 1 | 25,000 | 60,000 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-06 + SQ-07 + SQ-31 + SQ-33 + SQ-34 | 1 | 500 | 1,500 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-07 + SQ-31 + SQ-34 | 1 | 3,396 | 3,396 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-08 + SQ-31 | 5 | 6,705 | 12,005 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-08 + SQ-31 | 5 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-31 | 13 | 1,214 | 1,362 | 0 |
-| shared: SQ-01 + SQ-03 + SQ-08 + SQ-32 | 26 | 10,270 | 11,905 | 0 |
+| shared: SQ-01 + SQ-03 + SQ-08 + SQ-32 | 26 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-04 + SQ-05 + SQ-07 + SQ-51 + SQ-52 + SQ-53 + SQ-54 + SQ-55 | 1 | 1,490 | 1,490 | 0 |
 | shared: SQ-01 + SQ-04 + SQ-05 + SQ-07 + SQ-51 + SQ-52 + SQ-54 + SQ-55 | 1 | 60 | 200 | 0 |
 | shared: SQ-01 + SQ-04 + SQ-05 + SQ-51 + SQ-52 | 14 | 3,511 | 5,446 | 1 |

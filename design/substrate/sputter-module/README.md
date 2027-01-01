@@ -27,6 +27,7 @@ own CAD files (section 2).
   moved into this chamber, and the rest of the at-line station becomes an option (DEC-211). With the hot-wall tube and the bench balance the
   robot loads (added on Sterling's follow-up), the request is **$993,072 to $1,454,029**, so its high end is $54,029 over
   $1.4M (placeholder personnel rates; section 6). Without the balance it was $10,067 over.
+  Later, with Raman out (DEC-424, 2027-01-01), it is $945,177 to $1,368,579; this README and `out/` keep the 2026-12-31 totals.
 - **Alumina comes from the BYU cleanroom** (section 9): 140 to 225 coupons a week at full pace, which is 7 to 11 wafers,
   at about $2 to $9 a coupon before people's time. The optimizer picks among a few premade thicknesses instead of setting
   one per coupon (DEC-212).
