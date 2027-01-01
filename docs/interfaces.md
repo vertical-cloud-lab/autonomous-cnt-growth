@@ -543,7 +543,9 @@ the forest held at the "clear" height. **Owner:** robotics (dock and path) with 
 The infiltration furnace stacked above the growth furnace (proposed (Rob), DEC-270 to DEC-277) needs the robot to
 park 255 mm from the growth face to reach both the lid and the upper tube; from 590 mm the upper tube is 1 mm out of
 reach ([`design/growth/infiltration-stack/cad/out/robot_path.md`](../design/growth/infiltration-stack/cad/out/robot_path.md)).
-The lab fit has not been rerun with the closer spot (RISK-272).
+From that spot the lid pick also passes with the shared lock's CAD (819 of 1,125 mm,
+[`reach_lid.md`](../design/substrate/shared-lock/fit/out/reach_lid.md)), and the robot's base clears the lock's parts in plan
+by 50 mm or more; the lab fit's lane and turning rules have not been rerun with the closer spot (RISK-272).
 
 ### IF-28 Utilities at the shared lock and the sputter gun (not scripted)
 

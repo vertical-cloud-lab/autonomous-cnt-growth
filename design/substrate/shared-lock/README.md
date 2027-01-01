@@ -208,7 +208,12 @@ DEC-277, RISK-267 to RISK-275, REQ-264 to REQ-270; Rob's stack, with agent-propo
   cables. One parking spot serves both hand-offs: 874 of 1,125 mm at the lid and 1,000 mm at the upper tube, with 3.9 mm
   from the wrist to the hood's wall. That spot is 255 mm from the growth face. **From the lab plan's 590 mm dock the upper
   tube is 1 mm out of reach (1,126 of 1,125 mm)**, so either the lab plan reserves the closer spot or the tube moves about
-  50 mm toward the robot (an estimate, not yet run). The wrist camera must face away from the hood.
+  50 mm toward the robot (an estimate, not yet run). The wrist camera must face away from the hood. Checked here with
+  this folder's lock CAD: from that closer spot (arm base 93.8 mm further along +x, 255 mm off the face) the lid pick
+  passes at 819 of 1,125 mm with 1.8 mm to the prongs ([`fit/out/reach_lid.md`](fit/out/reach_lid.md), variant
+  `--dock-gap 255 --dock-dx 93.8`). In plan, the robot's base and tower clear every part of the lock's model, with 50 mm
+  to the deck's front edge (bounding boxes from `cad/out/plan_boxes.json`). The lab plan's lane and turning rules
+  have not been rerun for that spot.
 - **Heat.** The growth furnace's shell runs at 61 C at 750 C. The 12.7 mm aluminum floor between the furnaces stays at
   22.6 to 24.5 C, and the growth furnace's heat loss changes by 0.4 to 0.8 W of 189 W, so no shield or water is needed.
   Still to measure: the loading end's O-ring at 900 C, and the sample's cooling (3.4 to 11.6 min).
