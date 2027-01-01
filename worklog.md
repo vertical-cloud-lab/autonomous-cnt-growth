@@ -4,6 +4,63 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2027-01-01: agent run, PR 123 (issue 122 follow-up), the droplet station revised to fit Rob's list in PR 124 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/53064665796))
+
+- **Asked for:** a follow-up on [PR 123](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/123), written
+  by Claude Code from Sterling's earlier prompts (Sterling did not write or review it): fit the droplet station to
+  Rob's list in [PR 124](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/124) ("What the test has to
+  respect", in `porosity-test.md` at 1e24cf6), checking the rest of that page rather than copying it. In order: make
+  the side camera the main reading with PR 124's needle-in-drop method, checked for a forest of finite height in a
+  6 x 13 mm window (the front reaching the base and the edges, holding the spot's width, the pump's resolution,
+  evaporation and creep); reconcile PR 124's 4 % with this PR's 8 to 9 % and 14 % in one model, the 8 % kept visible
+  as an assumption, saying which pore size each number means; redesign the station and its CAD (drop the top camera or
+  keep it as an option with a test, temperature control if hexadecane needs it, checks, render, BOM, request range);
+  agree on the twin format; update POC-261; fix the text, link PR 124 and list where
+  `proposal/reproducibility-theme.md` and PR 124's `lead-questions.md` disagree. PR 124's branch untouched. Follow-up
+  (01:16): PR 121 is merged, so merge `main` instead, take the sputter module, the bench balance and the request range
+  from there, and repeat none of the 12 questions in PR 121's report.
+- **Changed:**
+  - `metrology/pore-structure/droplet/side_view.py` and `figure_side_view.py`: a fill model of the 6 x 13 mm window
+    (a grid solver corrected for its stepped source, so three grids agree to 0.03 %), the foot's effective radius for
+    forests of finite height (an axisymmetric solve), and one 600-run Monte Carlo of three readings (the free drop from
+    above, PR 124's circular phase, the needle's whole curve) with the same noise; outputs in `droplet/out/`.
+  - `station/cad/model.py` and `render.py` redone: DEC-208's pair with the 1 mm rib, the fork along the gas-flow axis,
+    pins on the twin's center line, one side camera north across the twin's width, the backlight south, a vertical
+    needle, a fan heater, no top camera; 35 poses checked, the planted fault caught; STEP, checks and render.
+  - `metrology/bom.csv`: PS2, PS4, PS8 to PS10 (the top view) to qty 0 as options; PS12 a 100 uL syringe; PS33 to PS35
+    (heater, RTDs, relay and a 50 C cutout); notes and CAD names to match; roll-up, BOM summary and trace regenerated.
+  - DEC-267 (side view only, whole-curve reading), DEC-268 (the box at 28 C, the syringe jacketed), DEC-269 (DEC-208's
+    format in the station); REQ-261 rewritten for the needle method; RISK-261 and RISK-263 revised, RISK-266 (the heater
+    stuck on) added.
+  - New `metrology/pore-structure/side-view.md`; README sections 1, 2, 4, 9, 10, 12 and 13 rewritten; POC-261
+    rewritten; notes in `literature/droplet-physics.md` and `station/survey.md`; IF-01 in `docs/interfaces.md`; the
+    overview's row, cost table and a closing section; `bom/budget.yaml`'s note.
+  - Merged `main` (026cc0a, PR 121 merged).
+- **Found:**
+  - The side view works on filled forests, on paper. A filled window drinks 3.6 to 53 uL in 11 to 17 min; the foot acts
+    as a source 0.97 to 0.55 times its size as the forest grows from 50 to 700 um; the front meets the long edges after
+    131 to 227 s.
+  - The foot's width enters D with a sensitivity of about 0.5 to 0.9, so the whole-curve reading fits the source
+    radius instead of taking it from the image; the side camera only has to hold it steady. Pump steps (2.1 nL),
+    evaporation (1 to 2 nL) and creep are small; the syringe's thermal expansion (0.11 uL per K) is not, hence 28 C.
+  - Gap error on filled forests: about 2 % from the instrument (whole curve), 2 to 7 % for the other readings; 8 to
+    10 % run to run once the assumed 8 % model error is in, whatever the reading; 13 to 16 % after SEM calibration.
+    PR 124's 4 % is the instrument-only kind. 4V/S errors are within 2 points of the gap's.
+  - PR 124's twin format is DEC-208; only this PR's station CAD had the pieces turned 90 degrees.
+  - Station parts $10,839 to $14,769 (was $12,241 to $15,781); request with option C $1,003,911 to $1,468,798, with
+    the infiltration furnace $1,025,989 to $1,508,876.
+  - PR 124's script mixes the transverse permeability prefactor with the parallel constants (about 1.4 % in D).
+- **Checked:** `check_all.py` (the PR's copy, run with `/tmp/cadvenv`) on the tree after the merge of `main`, 02:05 to
+  03:29 UTC: 111 of 115 pass. The 4 failures are the same stale manifests the last two runs reported
+  (`design/integrated/out`, `design/substrate/catalyst-module/out`, `simulation/power-utilities/out`, `twin/econ_out`),
+  which any BOM change makes stale. The droplet station's CAD, outside `check_all.py`'s globs: 0 failures over 35
+  poses, and the planted fault fails 2 checks. After the last edit to REQ-261, `trace_check.py` 0 errors (the 2
+  warnings from before). cringe-filter lint on the new and changed prose: 0 errors. `proposal/canonical.yaml` does not
+  exist yet, so the consistency check does not apply.
+- **Next:** Rob's twelve questions (README section 12); POC-261 with microcapillaries; whether any goniometer maker's
+  software can hold a foot's width by pump rate; the carrier drawing adopting the pin holes (IF-01).
+- **Time:** agent about 5.5 h; person hands-on 0 h.
+
 ## 2026-12-31: agent run, issue 122, pore structure on every run and run-to-run repeatability, with PR 121 merged ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/53049707540))
 
 - **Asked for:** Sterling, on [issue 122](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/122): design

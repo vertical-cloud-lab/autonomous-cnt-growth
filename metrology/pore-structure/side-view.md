@@ -80,9 +80,10 @@ Yes for holding it steady, no for measuring it absolutely, and the reading does 
 
 - **What the camera sees.** The 1X telecentric lens puts 3.45 um on a pixel, so a 1 mm foot is 290 pixels wide and its
   silhouette edge is found to about a pixel in each frame. But the liquid wets the filled forest, so the drop meets the
-  forest's top almost tangentially, and the silhouette's edge sits about 45 um inside the true contact line (agent
-  estimate from the meniscus shape). Tops that are uneven by a few microns hide the lowest part of the foot. Both are
-  biases of a few percent of the width that stay roughly the same through a test.
+  forest's top almost tangentially, and the silhouette's edge sits 40 to 70 um inside the true contact line (agent
+  estimate: where a surface curved to about 0.5 mm radius rises a pixel or two above the forest's top). Tops that are
+  uneven by a few microns hide the lowest part of the foot. Both are biases of a few percent of the width that stay
+  roughly the same through a test.
 - **How the width enters.** Through ln(R/a), but not weakly: d ln D / d ln a is about -1 / (ln(R/a) - 1/2), so a 5 %
   error in the foot's radius moves D by about 4 % when the front is 2.5 mm out and 2.5 % at 6 mm. That is why the
   whole-curve reading treats the source radius as a free parameter, which also takes care of the foot's shrinking
@@ -105,9 +106,8 @@ holds a bubble: a 1 uL bubble would give about 50 nL at 5 kPa, so the line is pr
 
 **Temperature is the real drift.** The syringe and line hold 100 to 125 uL; hexadecane expands 0.088 % per K, so
 0.05 K of drift during a test is 4 to 6 nL and 0.5 K (a room's air) is 44 to 55 nL, 1.2 to 1.5 % of a 50 um forest's
-3.6 uL.
-D itself moves 1.6 % per K through the viscosity. Hence DEC-268: the box at 28 C (above the room, so heating alone
-holds it), the syringe in an aluminum jacket with its own RTD, and D corrected to the logged temperature.
+3.6 uL. D itself moves 1.6 % per K through the viscosity. Hence DEC-268: the box at 28 C (above the room, so heating
+alone holds it), the syringe in an aluminum jacket with its own RTD, and D corrected to the logged temperature.
 Hexadecane melts at 18 C, so the box also keeps it 10 K clear of freezing in a cold lab.
 
 ### 1.5 Evaporation and creep

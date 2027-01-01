@@ -980,7 +980,7 @@ for every sample, and a twin in place of the sample. Details in
 - **The reading** (DEC-267): PR 124's method, the needle kept in the drop and the foot held 1 mm wide by the pump from
   the side camera, read over the whole curve until the 6 x 13 mm window is full (3.6 to 53 uL in 11 to 17 min). Gap
   error on filled forests: about 2 % from the instrument, 8 to 9 % run to run with an assumed 8 % per-run model
-  error, 13 to 16 % after SEM calibration. PR 124's 4 % is the first kind. The plateau gives porosity to 2 to 4 points.
+  error, 13 to 14 % after SEM calibration. PR 124's 4 % is the first kind. The plateau gives porosity to 2 to 4 points.
 - **The station:** one side camera, no top camera (an option only if POC-261's one-minute check from above sees the
   front), a vertical needle, a 100 uL syringe, the box at 28 C with a jacketed syringe and a hardware cutout (DEC-268),
   35 poses checked. Parts $10,839 to $14,769; request with option C $1,003,911 to $1,468,798.

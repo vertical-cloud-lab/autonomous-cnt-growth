@@ -3,8 +3,10 @@
 **Status (2026-12-31, issue 122): literature synthesis, agent-written, nothing accepted.** Scope: the physics of a
 small liquid drop (0.1 to 1 uL, probably an oil) placed on the plain "twin" piece and filmed while it soaks in, to
 infer porosity and pore size of vertically aligned multiwall CNT forests (50 um to 1 mm tall) and of carbon-infiltrated
-forests. Run-to-run spreads, SEM methods and instrument prices are covered elsewhere in this study. The reading of the
-"oil test" in PR 114 as a filmed drop is an interpretation, not Rob's words. Queries and how each source was read are
+forests. Run-to-run spreads, SEM methods and instrument prices are covered elsewhere in this study. Rob's list in PR 124
+([`porosity-test.md`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/blob/1e24cf6/research/proposal-background/porosity-test.md), 2026-12-31) has since settled the frame: a drop brought into contact by a dispenser,
+filmed from the side as in a contact angle goniometer, with no camera above, and a liquid that does not evaporate; the
+station now keeps the needle in the drop ([`../side-view.md`](../side-view.md)). Queries and how each source was read are
 in [`sources-droplet.md`](sources-droplet.md); BibTeX with DOIs is in [`droplet-physics.bib`](droplet-physics.bib).
 
 **Tags.** `verified-full-text` (the relevant section was read this session), `web-page`, `abstract-only` (only the

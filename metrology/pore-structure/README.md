@@ -23,7 +23,7 @@ samples but use a droplet measurement device."
    the posts the liquid flows around (single tubes or bundles), and weighing (the C72 bench balance, PR 121) gives the
    solid fraction, so together they give the spacing and the gap between tubes. Simulated with hexadecane on filled
    6 x 13 mm windows, the instrument's own noise is **about 2 %**; with an **assumed 8 % per-run model error** the gap's
-   run-to-run error is **8 to 9 %** for every forest type, and **13 to 16 %** absolute once calibrated against SEM
+   run-to-run error is **8 to 9 %** for every forest type, and **13 to 14 %** absolute once calibrated against SEM
    cross sections of the same forest type. PR 124's 4 % is the first kind, with no model error in it
    ([`side-view.md`](side-view.md), section 2). Before calibration the drop gives no absolute pore size: published
    models of the capillary pressure differ by 3 to 5 times on coated forests. Zhao, Jacob, Stone and Hart (2016) ran a
@@ -177,7 +177,9 @@ at 900 C for about 10 min right after growth at 750 C, Westover et al. 2022; 11 
 **Proposed (DEC-262): C for the plan, A as the fallback.** C also lets the twin be infiltrated while an ultra-black
 sample stays as grown, which no in-tube route allows. A resets the tube's history on every run, which may itself narrow
 the spread; the study can test that (section 7). PS50 to PS56 (route C) and PS60 to PS63 (route A) are in
-[`metrology/bom.csv`](../bom.csv) at qty 0, with a budget scenario of their own.
+[`metrology/bom.csv`](../bom.csv) at qty 0, with a budget scenario of their own. PR 124's `lead-questions.md` proposes
+a variant of A: fill forests that need the same time together in the growth tube, in short 4 to 12 min fills, weighing
+partway and topping up, then burn the tube clean. Which route is Rob's call (question 11, section 12).
 
 **What infiltration does to the reading.** A conformal coating of thickness c leaves each tube's center where it grew,
 so the center-to-center spacing s stays the forest's own; the tubes grow fatter (radius a + c) and the gap narrows to
@@ -386,7 +388,8 @@ CHESS, ALS, SSRL), which take months. Worth one proposal once POC-261 has shown 
 ## 12. Questions only Rob can answer (shortest first, for January 7)
 
 Rob's list in PR 124 settled two earlier questions: a drop is meant (of a liquid that does not evaporate, so an oil
-such as hexadecane), and the goniometer he recalled is for the side view, not tilting-stage angles. None of these
+such as hexadecane), and the goniometer he mentioned reads as the side view of a contact angle goniometer rather than
+tilting-stage angles. None of these
 repeats the 12 questions in PR 121's report (issue 119).
 
 1. How much filling keeps a forest intact when the oil front passes?

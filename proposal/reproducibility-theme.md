@@ -5,7 +5,11 @@ follow-up on issue 122: "Lean into reproducibility as a big thing we can focus o
 SQ-08 it rests on is in [`requirements/questions.yaml`](../requirements/questions.yaml) and
 [`science/questions.md`](../science/questions.md); the measurements behind it are in
 [`metrology/pore-structure/`](../metrology/pore-structure/README.md). Every number for this instrument is agent-proposed
-or simulated. Rob decides whether reproducibility leads the science case or supports it.
+or simulated. Rob decides whether reproducibility leads the science case or supports it. PR 124's
+[`lead-questions.md`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/blob/1e24cf6/research/proposal-background/lead-questions.md)
+(2026-12-31, also Claude's draft) leads with the same theme but a different study, correction and filling plan; the
+differences are listed for Rob in
+[`metrology/pore-structure/side-view.md`](../metrology/pore-structure/side-view.md), section 5.
 
 ## 1. A lead paragraph the proposal could open with (draft)
 
@@ -87,6 +91,8 @@ NSF's Gold Standard Science lists "Reproducible" and "Communicative of error and
 ## 6. How far to claim
 
 - The instrument measures the spread and its causes, and tests whether correction narrows it.
-- The drop gives an absolute pore size only after SEM calibration, and likely only on infiltrated forests.
+- The drop gives an absolute pore size only after SEM calibration, and only on filled forests. Between runs of one
+  forest type its uptake rate repeats to about 2 % (simulated, instrument only); the geometric gap to 8 to 9 % with an
+  assumed 8 % per-run model error ([`side-view.md`](../metrology/pore-structure/side-view.md), section 2).
 - No run-to-run data on pore structure were found; the proposal can say so.
 - Rob's group's unpublished records go in only if Rob provides them for the proposal.
