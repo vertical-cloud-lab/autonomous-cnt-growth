@@ -31,7 +31,8 @@ been accepted by Rob or Sterling: every science question is `proposed`, every li
   Oliver et al. 2013) and measured by a low-dew-point hygrometer on the exhaust. No liquid, no drift
   with room temperature; a bubbler stays an option.
 - **Catalyst: prepared off the instrument** in BYU's cleanroom, as now (e-beam Al2O3 then Fe), with
-  thickness-gradient libraries possible there. **ALD fits as the barrier on stainless foil** (a
+  thickness-gradient libraries possible there. *Changed 2026-12-31 (DEC-210): the cleanroom makes the Al2O3 and
+  the instrument's sputter module adds each coupon's Fe ([`design/substrate/sputter-module/`](../substrate/sputter-module/README.md)).* **ALD fits as the barrier on stainless foil** (a
   conformal, dense Al2O3 over a rolled surface) if BYU has access; it does not belong inside the growth
   cell. POC-303 compares e-beam, sputtered and ALD barriers on foil. (Agent's reasoning; Rob saw the
   ALD work at AVS and can say which tool and recipe.)

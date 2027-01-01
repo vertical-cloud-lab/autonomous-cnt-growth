@@ -974,6 +974,29 @@
   result_note: "model_raman.py: every check passes on option C's model (2026-12-17)"
   evidence: design/in-situ/raman-c/cad/out/report_raman.md
 
+- id: REQ-424
+  statement: >-
+    Weigh each growth carrier with its two pieces (5.0 g) on a bench balance the robot loads, before and after
+    growth, with a repeatability of 3.5 ug or better (1 sigma, one weighing, carrier on the pan), so that the
+    forest on one 6 x 13 mm window is known to 10 % or better from 0.05 mg up (a 50 um chromatography pattern);
+    the balance's draft-shield door, zero and readings work on command (REQ-101), and a reading starts only once
+    the robot's hand is out of the shield.
+  pass_fail: true
+  traces_to: [SQ-01, SQ-02]
+  enabling: null
+  subsystem: in-situ
+  source: >-
+    agent-proposed (issue 119, Sterling's follow-up of 2026-12-31: pick the readability from the samples);
+    design/in-situ/analysis/out/bench_balance.md
+  standard: null
+  verification: test
+  verified_by: >-
+    20 robot loads each of a reference carrier and of a carrier with a calibrated 50 ug wire, logged with the
+    room's pressure, temperature and humidity
+  result: null
+  result_note: null
+  evidence: design/in-situ/analysis/out/bench_balance.md
+
 # ===== mechanical testing (issue 21, PR 29); moved from requirements/requirements.yaml =====
 
 - id: REQ-501
@@ -2007,46 +2030,51 @@
 # ---------------------------------------------------------------- catalyst metrology (metrology/README.md, PR 70 ping F-metrology)
 - id: REQ-251
   statement: >-
-    Measure every catalyst coupon's Fe and Al2O3 thicknesses at-line, before growth: Fe to +/-0.05 nm (1 sigma)
-    or +/-10 %, whichever is larger, and Al2O3 to +/-0.5 nm, at 5 or more points along any thickness wedge, in
-    3 minutes or less per coupon including robot handling, loaded by the robot, with the values (and the
-    calibration they rest on) written to the run record.
+    Map the Al2O3 thickness of each cleanroom wafer lot before the wafers are diced (5 or more points a wafer, to
+    +/-0.5 nm), and write the lot's values and id into the run record of every coupon cut from it; each coupon's
+    own Al2O3 and Fe are read in the sputter chamber (REQ-205).
   traces_to: [SQ-08, SQ-01, SQ-02, SQ-04]
   enabling: null
   subsystem: metrology
   source: >-
-    agent-proposed (PR 70 ping F-metrology, 2026-12-12). The 0.05 nm comes from Noda et al., JJAP 46, L399
-    (2007), doi:10.1143/JJAP.46.L399, where forests from 0.45, 0.50 and 0.55 nm of Fe differed; Rob to confirm.
+    agent-proposed (PR 70 ping F-metrology, 2026-12-12), rewritten for the sputter module (issue 119, DEC-211):
+    the at-line station it first asked for is dropped, because the head in the chamber reads the Fe as metal
+    before air (REQ-205). Allen et al. 2026 (doi:10.1116/6.0005371, p. 6) found Al2O3 with a 50 nm target at 52 to
+    59 nm, so a lot's nominal thickness is not enough.
   standard: null
   verification: test
-  verified_by: "TP-251: calibration coupons (0.5, 1, 2 and 4 nm Fe) measured by RBS and AFM steps, then 30 robot loads on the station"
+  verified_by: "lot maps on the cleanroom ellipsometer against the in-chamber reading of the first coupons of each lot"
   result: null
   result_note: >-
-    SIMULATED basis (metrology/analysis/out/thin_film_optics.md): spectroscopic ellipsometry gives sigma 0.001 to
-    0.011 nm on 0.5 to 2 nm of oxidized Fe on 10 nm Al2O3, but assuming the wrong iron oxide biases it by 0.14
-    to 0.85 nm, so the accuracy half of this requirement rests on the RBS calibration (DEC-251).
+    Earlier version (at-line Fe and Al2O3 on every coupon), SIMULATED basis
+    (metrology/analysis/out/thin_film_optics.md): oxidized Fe read with the wrong oxide assumed is biased by 0.14
+    to 0.85 nm, one reason the Fe is now read as metal before air.
   evidence: "metrology/README.md"
 
 # ===== Substrate and catalyst supply (ping I on PR 70, design/substrate/; agent-proposed) =====
-# REQ-201..203: the catalyst library evaporator (an option in bom/budget.yaml until Sterling and Rob accept it).
+# REQ-201..206: the sputter module, Fe on cleanroom Al2O3 (DEC-210, Rob and Sterling, 2026-12-31). REQ-202 is
+# kept from the e-beam design (wedges); REQ-205 and REQ-206 are PR 114's.
 
 - id: REQ-201
   statement: >-
-    Deposit an Al2O3 barrier of 5 to 50 nm and an Fe film of 0.3 to 5 nm on each coupon in one pump-down,
-    with both thicknesses chosen per coupon by the control software, and the Fe within 10 % or 0.1 nm of the
-    requested thickness (whichever is larger), checked against witness pieces.
+    Sputter an Fe film of 0.3 to 10 nm onto each coupon's Al2O3, which a cleanroom makes beforehand (blanket or
+    patterned), with the Fe thickness chosen per coupon by the control software and the deposition stopped on the
+    in-chamber ellipsometer's reading (REQ-205), so that the Fe is within 10 % or 0.1 nm of the requested
+    thickness (whichever is larger).
   traces_to: [SQ-02, SQ-04, SQ-08, SQ-72]
   enabling: null
   subsystem: substrate
   source: >-
-    agent-proposed (ping I, PR 70); range from design/substrate/research/literature_raw.md (Noda's libraries
-    0.2 to 3 nm Fe; BYU 2 to 7 nm Fe on 20 to 70 nm Al2O3)
+    Rob: sputtering for the iron, on alumina made and patterned beforehand (PR 114, 2026-12-30, "Sputtering is
+    better I think"); Sterling agreed (2026-12-31, "I agree with that. That makes sense."); DEC-210. The 0.3 to 10
+    nm range is REQ-205's (Rob, 2026-12-31: usual film about 2 nm). Replaces the agent-proposed e-beam version
+    (ping I, PR 70), which asked for 5 to 50 nm of Al2O3 and 0.3 to 5 nm of Fe in one pump-down.
   standard: null
   verification: test
-  verified_by: "POC-201 (crystal monitor against AFM steps and sheet resistance on witnesses)"
+  verified_by: "calibration films of 0.3 to 8 nm read in the chamber, then by RBS (REQ-205); requested against read Fe on the first 30 coupons"
   result: null
   result_note: null
-  evidence: null
+  evidence: "design/substrate/sputter-module/README.md"
   pass_fail: true
 
 - id: REQ-202
@@ -2069,24 +2097,70 @@
 
 - id: REQ-203
   statement: >-
-    Supply coated coupons at least as fast as the growth cell uses them (154 a week at one coupon a 65.3 min
-    run), in robot-loaded batches handled by the UR12e and Hand-E with no tool change, unattended except for
-    putting bare coupons into deposition carriers.
+    Coat coupons with Fe at least as fast as the growth tube uses them, one carrier at a time, at both ends of
+    option C's 34 to 57 min cycle (about 40 runs a day at the fast end), with each coupon loaded face up in its
+    growth carrier by the UR12e and Hand-E: no tool change, no deposition carrier and no flip, unattended except
+    for restocking the hotel with cleanroom coupons.
   traces_to: [SQ-72, SQ-02]
   enabling: null
   subsystem: substrate
-  source: "agent-proposed (ping I, PR 70); demand from operations/data/params.yaml (pick_60C cycle)"
+  source: >-
+    agent-proposed (ping I, PR 70); rewritten for the sputter module (issue 119, 2026-12-31): one carrier at a
+    time kept up with the hot-wall tube in PR 114's schedule simulation (40.2 runs a day against 40.3 from a ready
+    stock, design/substrate/sputter-module/out/results.md)
   standard: null
   verification: analysis
-  verified_by: "design/substrate/throughput.py"
+  verified_by: "design/substrate/sputter-module/build.py (schedule simulation, one robot serving both modules)"
   result: null
   result_note: null
   evidence: null
   pass_fail: true
 
+- id: REQ-205
+  statement: >-
+    Measure the Fe by ellipsometry inside the deposition chamber, before it is exposed to air, on every blanket coupon and,
+    for patterned samples, on the plain twin coated in the same exposure (REQ-206), with the
+    Al2O3 measured at the same spot just before the Fe, for Fe of 0.3 to 10 nm (usual film 2 nm): Fe repeatable to 0.02 nm (1 sigma) and within 0.1 nm or
+    10 % of an independent method (whichever is larger), in 1 minute or less added per coupon.
+  traces_to: [SQ-02, SQ-04, SQ-08, SQ-72]
+  enabling: null
+  subsystem: substrate
+  source: >-
+    Rob: measuring the iron before air exposure is critical, because oxidation complicates ellipsometry of iron
+    (2026-12-30); 2 nm is reasonable, but the iron will probably range from less than 1 nm to over 4 nm (2026-12-31).
+    Other numbers agent-proposed; repeatability from Allen et al. 2026, doi:10.1116/6.0005371 (about
+    0.015 nm, p. 8)
+  standard: null
+  verification: test
+  verified_by: "calibration films of 0.3, 0.5, 1, 2, 4 and 8 nm measured in the chamber, then by RBS"
+  result: null
+  result_note: null
+  evidence: "design/substrate/sputter-module/README.md section 5"
+  pass_fail: true
+
+- id: REQ-206
+  statement: >-
+    Take pairs of 7 x 15 mm pieces side by side, split along the gas flow: a sample with one lithographic pattern (3 to 10 um
+    walls, 5 to 200 um openings) and a plain twin, neither with features added for measurement; deposit Fe that varies by 2 % or less across the 13 mm window; and keep the sample's average Fe within 1 %
+    of the Fe read on its twin.
+  traces_to: [SQ-02, SQ-04, SQ-08, SQ-72]
+  enabling: null
+  subsystem: substrate
+  source: >-
+    Rob: patterned, partly infiltrated forests for optics and chromatography are the main interest and need reproducible
+    geometry and pore structure; many samples are needed, so each must be simple; twins are fine (2026-12-30). Numbers agent-proposed, from the group's published feature sizes
+    (design/substrate/sputter-module/README.md section 4)
+  standard: null
+  verification: test
+  verified_by: "POC-204; at commissioning, a five-point Fe map of a blanket coupon, and 10 pairs of plain twins measured on both sides"
+  result: null
+  result_note: null
+  evidence: "design/substrate/sputter-module/out/patterned.md"
+  pass_fail: true
+
 - id: REQ-204
   statement: >-
-    Record for every coupon its minutes in air, from the evaporator load lock's vent to the start of the
+    Record for every coupon its minutes in air, from the sputter module's load-lock vent to the start of the
     growth load lock's pump-down, in the run's record; keep it under 120 min unless the run plan sets a longer
     exposure on purpose.
   traces_to: [SQ-08, SQ-02]

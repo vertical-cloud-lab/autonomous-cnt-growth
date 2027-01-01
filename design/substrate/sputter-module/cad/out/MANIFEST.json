@@ -1,0 +1,81 @@
+{
+  "generated_utc": "2026-12-31T22:22:41Z",
+  "git_commit": "b36627adaa409c480cb562abef96a24cd124f423",
+  "git_dirty": false,
+  "sources": [
+    "design/substrate/sputter-module/cad/model.py",
+    "design/substrate/sputter-module/cad/render.py"
+  ],
+  "command": "CNT_VENDOR_CAD=on /tmp/cadvenv/bin/python design/substrate/sputter-module/cad/model.py --out design/substrate/sputter-module/cad/out && CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/substrate/sputter-module/cad/render.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "pyvista": "0.49.3",
+    "pillow": "13.0.0",
+    "numpy": "2.5.5"
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 153,
+      "sha256": "ae3d76d324dc9fc83d5af332d36294fa3a28048b479afce6e34f049006f6e1a3"
+    },
+    {
+      "path": "checks.json",
+      "bytes": 5745,
+      "sha256": "3f3d26c563d5a8337986774f701828b62bc77de7e062c98768d48d019d4063b6"
+    },
+    {
+      "path": "parts.txt",
+      "bytes": 430,
+      "sha256": "932ff9d284573783a448578730d9fe1422348ace51fdd9c7d2cad030190feeef"
+    },
+    {
+      "path": "plan_boxes.json",
+      "bytes": 7403,
+      "sha256": "535fb2de9ff2396146d9802fc08714771ebdb142bd39c5875d88a2d569102bc2"
+    },
+    {
+      "path": "report.md",
+      "bytes": 12912,
+      "sha256": "78b0a697c7128c64e83c253bb1d4de3def2a9e0edec4218f88ff050b4170e762"
+    },
+    {
+      "path": "sputter_module_revA.step.gz",
+      "bytes": 196247,
+      "sha256": "9f3f52ab32c6c48832cabfc29cb3f1663aa75115a450eb559a3856fa21d8e202"
+    },
+    {
+      "path": "stills/01_outside.png",
+      "bytes": 150429,
+      "sha256": "ef8fef44e52c57513da3f05d75d34138192e784180b5d8d764f46a5cc5ce7436"
+    },
+    {
+      "path": "stills/02_cut.png",
+      "bytes": 387243,
+      "sha256": "24b4cfeba360379ebff6f079788ac2055d1548369bd188640e640c201fcb9958"
+    },
+    {
+      "path": "stills/03_mask.png",
+      "bytes": 244923,
+      "sha256": "89901a9373cd1349525e9b637c82ba6c2caa84e240d249b804e5084e2c1bdc56"
+    },
+    {
+      "path": "stills/04_target_change.png",
+      "bytes": 156561,
+      "sha256": "07ecbfc4ea5c78582b9c26e14a0637019508aacc61b56f9bc701db61c74a2126"
+    },
+    {
+      "path": "stills/05_loading.png",
+      "bytes": 364077,
+      "sha256": "e5ce2dabd107a70acece1edf3a10f891fd2f48c1cd238c8a308fede7c472724d"
+    },
+    {
+      "path": "stills/stills.json",
+      "bytes": 140,
+      "sha256": "9565b55cecc22a3078415a3e029657f8deefa9663bd87a280e3eeea65bbeecbe"
+    }
+  ]
+}

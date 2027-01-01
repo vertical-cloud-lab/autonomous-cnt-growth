@@ -49,6 +49,7 @@ OUT = Path(__file__).resolve().parent / "out"
 T_RUN = {"fast": 32.4, "slow": 52.7}                      # option C, cycle-time.md
 OVERLAP = 3.0                                            # C's place and pick inside T (1.0 to 2.0 min each), in S1, S2
 S = {"S1": 122.1 / 60, "S2": 135.9 / 60, "S3": 126.5 / 60, "S4": 72.2 / 60}   # robotics cell checks.md
+WITNESSES = 1                                            # thickness witnesses a batch (the sputter module sets 0)
 EVAP_FIXED, EVAP_PER_CARRIER = 30.0, 3.0                 # evaporator alone: 30 + 3 n (throughput.md, less robot time)
 ROBOT_PER_CARRIER = 9.7 * 60 / (22 * 8)                  # 3.31 min a carrier: load, unload, flip (throughput.md)
 DRIVE = 1.2                                              # each way to the evaporator (S1's 74.1 s of driving)
@@ -74,7 +75,7 @@ def simulate(t_run: float, coupons_per_batch: int | None, lead: float, days: flo
     rng = random.Random(seed)
     jit = lambda x: x * rng.uniform(0.9, 1.1)
     horizon = days * 1440.0
-    n = None if coupons_per_batch is None else coupons_per_batch + 1
+    n = None if coupons_per_batch is None else coupons_per_batch + WITNESSES
     seq = itertools.count()
     events: list = []                     # (time, seq, kind, data)
     queue: list[Task] = []                # robot tasks waiting

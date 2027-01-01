@@ -18,20 +18,27 @@ render, not a photo. The records behind it are
   through two MTI OTF-1200X-S furnaces (preheat and growth). The camera images the forest through a
   polished flat window fused into each side of the round tube at the growth zone (DEC-390, which replaces
   DEC-340's square window section). The robot loads the tube through a load lock with magnetic transfer
-  arms. First runs start with the preheat off (DEC-341). Option B, today's cell heated from both sides, is
+  arms. First runs start with the preheat off (DEC-341). The two furnaces, with the preheat set apart from the growth
+  zone, will probably stay (Sterling, 2026-12-31), one more reason for a custom system (SQ-31). Option B, today's cell heated from both sides, is
   the challenger, and POC-301's stage C decides between them. DEC-301's cold-wall hybrid stays open for
   Rob and Sterling. Until they decide, the BOM keeps the cell's lines and carries option C's and option B's
   reactor parts at qty 0; the gas train's ends and the water line that issue 84 designed for option C (GE
   and GW lines) are already in it. The animated assembly, most renders and the growth model in section 3
   still show the cell. Details are in the [last section](#added-by-issue-84s-child-1-hot-wall-versus-cold-wall-2026-12-15)
   and [`design/growth/options/`](../design/growth/options/README.md).
-- **Robot: a mobile base** (DEC-711, Sterling, 2026-12-12): a UR12e-1300 on a MiR250 with an
-  auto-charging parking spot.
+- **Robot: a mobile manipulator, settled** (DEC-711, Sterling, 2026-12-12; reaffirmed by Rob and Sterling on
+  2026-12-31, DEC-717): an arm on a mobile base with an auto-charging parking spot. The specific arm and base,
+  a UR12e-1300 on a MiR250, stay agent-proposed (DEC-702, DEC-703).
 - **At-line testing: the custom indenter**, loaded by the robot (DEC-524, Sterling, 2026-12-12). The KLA
   G200X stays at qty 0 as a priced comparison.
 - **Raman: at-line after growth for every forest** (DEC-420, agent-proposed). The spectrometer, laser
   and probe (C22, C22a, C22b) are in the baseline. The in-situ head is drawn into option C, and its optics
   are bought only if a heated-forest test reads G/D to ±10 % in 60 s or less.
+- **Catalyst: sputtered iron on cleanroom alumina** (DEC-210, Rob and Sterling, 2026-12-31). Rob's group makes the
+  Al2O3, blanket or patterned, in BYU's cleanroom; a small sputter gun on the instrument adds each coupon's Fe, and a
+  Film Sense head reads it as metal before air. It replaces the e-beam evaporator (DEC-203, DEC-204, superseded);
+  see the [last section](#changed-by-the-catalyst-switch-issue-119-2026-12-31) and
+  [`design/substrate/sputter-module/`](../design/substrate/sputter-module/README.md).
 
 **Animated assembly:** [YouTube (unlisted)](https://www.youtube.com/watch?v=UNrAEQ3AlH4), or
 [`design/integrated/out/assembly.mp4`](../design/integrated/out/assembly.mp4)
@@ -97,10 +104,11 @@ merges or drops each one ([`requirements/questions.yaml`](../requirements/questi
 | **Robotics** ([`design/robotics/`](../design/robotics/README.md)) | UR12e-1300 arm on a MiR250 base (MiR's MC250 package), Hand-E gripper, wrist camera, sample hotel, transport pod; one sample's path is planned and checked for reach, collisions, tipping and keep-out | ![robotics](../design/robotics/out/cell_overview.png) | $135,735 to $217,347 |
 | **Control and data** ([`control/`](../control/README.md)) | `cntctl`: recipes as data, an operating envelope a person approves, a supervisor with fault codes, simulated devices so the whole workflow runs on the runner, one run record per run, an exhaustively checked interlock chain | ![control](../control/viz/out/baseline-still.png) | $2,442 to $2,522 |
 | **Safety and facility** ([`design/safety/`](../design/safety/README.md), [`facility/`](../facility/requirements.md)) | Exhausted gas cabinet with restrictive flow orifices, flammable inventory under 200 cu ft, gas detection, a hard-wired safety controller that trips everything, ventilated enclosure | ![safety](../design/safety/out/cad/safety_layout_still.png) | $29,742 to $44,553 |
+| **Catalyst** ([`design/substrate/sputter-module/`](../design/substrate/sputter-module/README.md)) | A 3 in. DC magnetron sputters each coupon's Fe onto Al2O3 made in BYU's cleanroom (DEC-210); a Film Sense head at 70 degrees reads the Fe as metal before air (REQ-205); a load lock and sled for one carrier; dry loading of the tube; 23 CAD checks pass | ![catalyst](../design/substrate/sputter-module/cad/out/stills/01_outside.png) | $104,937 to $146,137 |
 | **Simulation** ([`simulation/`](../simulation/plan.md)) | A growth-kinetics model with catalyst termination fitted to 25 published height curves, used to size the in-situ sensor and to test the closed loop; since PR 42, ten analyses (heat, flow, gas chemistry, structure, power, forest mechanics, infiltration, reactive MD, mesoscale, and a library of published data to check them against), summarized in [section 3a](#3a-analyses) | ![simulation](../simulation/growth-kinetics/out/closed_loop.png) | none (compute) |
 
-Parts are from the roll-up of 2026-12-18 ([`bom/cost.md`](../bom/cost.md)), which also has the metrology,
-electronics, fab, tools, lab-layout and substrate BOMs. The robotics line is 38 % of the parts total (high
+Parts are from the roll-up of 2026-12-18 (the catalyst row from 2026-12-31; [`bom/cost.md`](../bom/cost.md)), which
+also has the metrology, electronics, fab, tools and lab-layout BOMs. The robotics line is 38 % of the parts total (high
 end), almost all of it the MC250 package (a quote placeholder). NSF 27-500 excludes general-purpose equipment (II.A.2), so the arm, the base and the
 computers need a reason tied to a measurement, such as moving a forest between growth, in-situ and
 test stations without a person touching it ([`proposal/solicitation.md`](../proposal/solicitation.md)).
@@ -153,29 +161,49 @@ and BYU's current recipe (649 sccm) already meets REQ-302's 1 s. They are folded
 From [`bom/cost.md`](../bom/cost.md) (generated by [`bom/rollup.py`](../bom/rollup.py) from the 13
 subsystem BOMs, after removing parts two BOMs both counted):
 
-- **Baseline parts: $358,974 to $570,662** (522 lines with qty > 0, 51 vendors; rolled up on 2026-12-18,
-  after the integration). By price basis, 41 % of the high total is quote placeholders, 31 % estimates,
-  22 % fetched list prices, 4 % search snippets and 2 % agent-sourced prices.
+- **Baseline parts: $457,566 to $709,569** (568 lines with qty > 0, 56 vendors; rolled up on 2026-12-31,
+  with the sputter module in place of the e-beam evaporator, issue 119). By price basis, 36 % of the high total is
+  estimates, 33 % quote placeholders, 26 % fetched list prices, 3 % search snippets and 2 % agent-sourced prices.
 - **MRI request** (parts, plus development personnel at placeholder rates, other direct costs, and
   indirect costs at 51.5 % on personnel less tuition; parts treated as fabricated equipment):
 
 | Scenario | Parts | Request |
 |---|---|---|
-| Baseline | $358,974 to $570,662 | $835,599 to $1,232,650 |
-| Science case: adds in-situ mass (C20) | $370,974 to $615,662 | $847,599 to $1,277,650 |
-| Science case plus in-situ Raman (C22) | $385,974 to $650,662 | $862,599 to $1,312,650 |
-| Commercial indenter route (adds C20, C22 and M90) | $570,974 to $1,105,662 | $1,047,599 to $1,767,650 |
-| Science case plus the catalyst evaporator (SB lines) | $507,698 to $797,036 | $984,323 to $1,459,024 |
+| Baseline (today's cold-wall cell) | $499,878 to $753,531 | $976,503 to $1,415,519 |
+| Science case: adds in-situ mass (C20) | $511,878 to $798,531 | $988,503 to $1,460,519 |
+| Science case plus in-situ Raman (C22) | $526,878 to $833,531 | $1,003,503 to $1,495,519 |
+| Commercial indenter route (adds C20, C22 and M90) | $711,878 to $1,288,531 | $1,188,503 to $1,950,519 |
+| **Hot-wall tube (option C), the proposed reactor** | $516,447 to $792,041 | **$993,072 to $1,454,029** |
+
+Every scenario includes the catalyst module (DEC-210, proposed by Rob and agreed by Sterling on 2026-12-31): a
+small sputter gun adds the iron to alumina coupons made in BYU's cleanroom, with dry loading of the tube, for
+$104,937 to $146,137 in parts ([`design/substrate/sputter-module/`](../design/substrate/sputter-module/README.md)).
+The e-beam evaporator it replaces was an add-on scenario at $136,724 to $181,374 in parts. The at-line
+ellipsometer station becomes an option, because its one head moves into the sputter chamber (DEC-211). Option C
+has no C20: its hang-down balance belongs to the cold-wall cell. Every scenario also includes the bench balance the
+robot loads, which no BOM had (Sterling's follow-up, 2026-12-31): a Mettler Toledo XPR106DUH with an ionizer, a
+stone slab and a carrier nest, $42,312 to $43,962 (C72, C76 to C78;
+[`bench_balance.md`](../design/in-situ/analysis/out/bench_balance.md)).
 
 Since PR 94, C22 (the spectrometer) is in the baseline for the at-line Raman station, but
 [`bom/budget.yaml`](../bom/budget.yaml) still adds it in the two scenarios that name it, so those count it
 twice ($15,000 to $35,000). What the Raman scenario should add is for Rob.
 
 NSF 27-500 allows $100,000 to $4,000,000; above $1.4 million the proposal must also show regional or
-national impact and concrete plans for outside users. The baseline, science-case and Raman scenarios stay
-under that line at the high end; the commercial indenter route and the catalyst evaporator straddle it.
-The personnel rates are placeholders, not BYU's; SPO sets the rates and the base, and Rob decides the
-request. Voluntary committed cost sharing is prohibited.
+national impact and concrete plans for outside users. With the bench balance, every scenario straddles that line
+at the high end: option C by $54,029 (by $10,067 without the balance) and the baseline by $15,519. The simplest
+ways to close that gap, smallest effort first:
+
+1. A suitable balance BYU already has (a question for Rob). Failing that, the 0.01 mg Ohaus EXP225/AD (C74) costs
+   $24,459 less but gives up the smallest patterned samples (27 % error on a 0.05 mg window instead of 8 %).
+2. A Film Sense quote for the FS-8 head (MTR1, now a $25,000 to $60,000 placeholder).
+3. Quotes for the module's estimated lines: the transfer arm SB32 at $9,000 to $16,000, the custom ellipsometer
+   flanges SP12 at $4,000 to $8,000 and the load lock SB47 at $3,000 to $6,000.
+4. A smaller chiller, since the gun needs about 200 W against SB45's 1.4 kW.
+5. Leaving the purged cover (SP21, $1,500 to $4,000) for later.
+
+The personnel rates are placeholders, not BYU's, and the real ones will move the total more than any part; SPO
+sets the rates and the base, and Rob decides the request. Voluntary committed cost sharing is prohibited.
 
 ## 5. Schedule
 
@@ -330,7 +358,8 @@ gives one. The simulation wave of 2026-12-11 (PR 42, [section 3a](#3a-analyses))
 
    **Sterling**, with whoever wires it (the control and data layer, issue 24). Records:
    [`decisions/decisions.csv:125`](../decisions/decisions.csv), [`design/growth/bom.csv:126`](../design/growth/bom.csv)
-5. **The room (IF-08).** The safety layout draws 7 x 6 m (42 m2); the robotics layout draws 7 x 5 m
+5. **The room (IF-08).** Update 2026-12-31: the tidy room, which has a fume hood, is now the most likely home, not
+   final (DEC-939); its building and size are not known yet. The safety layout draws 7 x 6 m (42 m2); the robotics layout draws 7 x 5 m
    (35 m2, under REQ-930's 40 m2). The runs have since added space claims: the control panel's NEC 110.26
    working space (914 mm in front of the back-wall panel, clear of the robot path); the G200X fallback,
    813 x 915 mm plus 300 mm at the sides and rear and 900 mm in front, with its lid peaking at 2534 mm or
@@ -533,7 +562,7 @@ Needed first, by the dates in [`proposal/timeline.md`](../proposal/timeline.md):
 8. Which growth variables need autonomous control, which decisions inside a run matter (they set DEC-806's declared keys and its 10 s number), and what should a campaign optimize? **Rob.** Sources: [`meetings/2026-12-08-davis-jensen-debrief/actions.md:44`](../meetings/2026-12-08-davis-jensen-debrief/actions.md), [`design/autonomy.md:308`](../design/autonomy.md), [`design/autonomy.md:311`](../design/autonomy.md)
 9. Which of the capabilities K1 to K4 carries the science (measuring a forest while it grows, testing it in the growth environment, bending and cyclic tests on foil, or closed-loop campaigns)? **Rob.** Sources: [`vendors/landscape.md:429`](../vendors/landscape.md), [`vendors/landscape.md:79`](../vendors/landscape.md)
 10. Which in-situ measurements beyond height are worth a stream (in-situ Raman for G/D, OPT-5, option C22 at $20,000 to $60,000; reflectance; mass), or is ex-situ Raman after the run enough? **Rob.** *Issue 84 proposes, for option C: Raman after growth at a station beside the load lock for every forest (G/D up the forest's side in about 1.3 min, which serves REQ-311), and the in-situ head designed in now but bought only if a heated-forest test reads G/D to ±10 % in 60 s or less. The model gives about 1.8 min for ±5 % in the middle case, and 1 s to 12 h across the published constants ([`design/in-situ/raman-c/README.md`](../design/in-situ/raman-c/README.md), DEC-420). For Rob: is the growth front's D/G during a run worth about $15k to $25k more, for SQ-01, SQ-03 and SQ-32?* Sources: [`design/in-situ/options.md:363`](../design/in-situ/options.md), [`design/autonomy.md:315`](../design/autonomy.md), [`bom/cost.md:56`](../bom/cost.md)
-11. Which of SQ-71 to SQ-73, if any, is worth carrying the robot's cost, that is, what do the arm and base let the instrument do that it could not do otherwise? **Rob.** Sources: [`design/robotics/README.md:238`](../design/robotics/README.md), [`meetings/2026-12-08-davis-jensen-debrief/actions.md:49`](../meetings/2026-12-08-davis-jensen-debrief/actions.md)
+11. **Settled on 2026-12-31 (DEC-717): the instrument uses a mobile manipulator** ("We're aligned on using a mobile manipulator," Sterling). Still open: which of SQ-71 to SQ-73 the proposal leads with, that is, what the arm and base let the instrument do that it could not do otherwise. **Rob.** Sources: [`design/robotics/README.md:238`](../design/robotics/README.md), [`meetings/2026-12-08-davis-jensen-debrief/actions.md:49`](../meetings/2026-12-08-davis-jensen-debrief/actions.md)
 12. How many grown and tested forests does the science need, and over what time (sizing S8 allows about 41 runs a day if the robot keeps up, but the simulation wave's cross-check gives 51.8 to 71.4 min a run, 20 to 28 a day, unless the robot picks the carrier hot: section 7a item 16; and the proposal needs a runs-per-year number)? **Rob** (the runs-per-year number with Sterling). Sources: [`design/autonomy.md:313`](../design/autonomy.md), [`design/growth/README.md:249`](../design/growth/README.md), [`proposal/national-priorities.md:183`](../proposal/national-priorities.md)
 13. How sharp is the growth window in your furnace (does height fall off gradually or drop suddenly away from a good recipe), and is the POC-A06 model fair? **Rob.** Sources: [`simulation/plan.md:365`](../simulation/plan.md), [`control/poc-plan.md:238`](../control/poc-plan.md)
 14. Is a molecular dynamics aim worth it for this proposal, or only as a small later effort? **Rob.** Sources: [`simulation/plan.md:358`](../simulation/plan.md), [`meetings/2026-12-08-davis-jensen-debrief/actions.md:46`](../meetings/2026-12-08-davis-jensen-debrief/actions.md)
@@ -559,14 +588,14 @@ Needed first, by the dates in [`proposal/timeline.md`](../proposal/timeline.md):
 26. **Decided by Sterling on 2026-12-12 (DEC-524): the at-line station is the custom indenter**, loaded by the robot. The KLA G200X (M90) stays at qty 0 as a priced comparison only, not a fallback route, so section 7a's item 2 is closed. Was: custom (about $12k) or a commercial indenter ($185k to $455k in the mechanical design; $110k to $520k in public records)? Sources: [`design/mechanical/README.md:302`](../design/mechanical/README.md), [`vendors/landscape.md:432`](../vendors/landscape.md), [`decisions/decisions.csv`](../decisions/decisions.csv) (DEC-524)
 27. Do you approve the mechanical module's other proposed decisions, DEC-501 to DEC-504, DEC-506 to DEC-509, DEC-511 and DEC-512 (in-situ probe plus at-line station, a probe for near-atmospheric growth only, foil reeds measured before and after growth, the force path, tips, load cell and vendors)? **Rob and Sterling.** Sources: [`decisions/decisions.csv:31`](../decisions/decisions.csv), [`decisions/decisions.csv:42`](../decisions/decisions.csv)
 28. Do you approve side-view imaging (OPT-1) as the first in-situ channel (DEC-401), and a proof-of-concept test before committing to in-situ mass (DEC-402)? **Rob and Sterling** (DEC-402: Rob). Sources: [`decisions/decisions.csv:25`](../decisions/decisions.csv), [`decisions/decisions.csv:26`](../decisions/decisions.csv), [`meetings/2026-12-08-davis-jensen-debrief/actions.md:35`](../meetings/2026-12-08-davis-jensen-debrief/actions.md)
-29. **Decided by Sterling on 2026-12-12 (DEC-711): a mobile base**, a UR12e-1300 on a MiR250 with an auto-charging parking spot (MiR Charge 48V); the fixed arm is no longer the fallback. The robot cell built on that decision, with its consumables, collision checks and MuJoCo runs, is [`design/robotics/cell/`](../design/robotics/cell/README.md); its four sequences pass an exact collision check of every 10 ms sample and a MuJoCo run, and four agent-proposed decisions there wait for Sterling (DEC-712 to DEC-715: hub transfers, the at-line dock 250 mm back, a load shuttle under the at-line seat for IF-17, the exit door swinging out). Still open: should the robot also carry samples to outside instruments such as an SEM or a Raman? That changes the route and the battery budget. **Rob and Sterling.** Sources: [`design/robotics/README.md:251`](../design/robotics/README.md), [`decisions/decisions.csv`](../decisions/decisions.csv) (DEC-711)
+29. **Decided by Sterling on 2026-12-12 (DEC-711): a mobile base**, a UR12e-1300 on a MiR250 with an auto-charging parking spot (MiR Charge 48V); the fixed arm is no longer the fallback. Reaffirmed on 2026-12-31 (DEC-717): Rob and Sterling are aligned on a mobile manipulator; the arm and base models stay agent-proposed. The robot cell built on that decision, with its consumables, collision checks and MuJoCo runs, is [`design/robotics/cell/`](../design/robotics/cell/README.md); its four sequences pass an exact collision check of every 10 ms sample and a MuJoCo run, and four agent-proposed decisions there wait for Sterling (DEC-712 to DEC-715: hub transfers, the at-line dock 250 mm back, a load shuttle under the at-line seat for IF-17, the exit door swinging out). Still open: should the robot also carry samples to outside instruments such as an SEM or a Raman? That changes the route and the battery budget. **Rob and Sterling.** Sources: [`design/robotics/README.md:251`](../design/robotics/README.md), [`decisions/decisions.csv`](../decisions/decisions.csv) (DEC-711)
 30. Do you approve the concept and the bought-versus-built split per subsystem, which carries the development case (due Wed Dec 16)? **Rob and Sterling.** Source: [`proposal/timeline.md:129`](../proposal/timeline.md)
 31. Which options close the 13 open interfaces (of 18), in particular IF-07? IF-07 is the cell's single top port, claimed by the probe, the balance and the Raman probe, and it decides whether SQ-05 and SQ-01 and SQ-02 can run in one cell. **Rob and Sterling.** Also IF-17, found by the animation: the at-line station's parked punch sits over its seat, where the robot places from above. Sources: [`docs/interfaces.md:16`](../docs/interfaces.md), [`docs/interfaces.md:120`](../docs/interfaces.md), [`docs/interfaces.md:172`](../docs/interfaces.md)
 32. Does your group already use a data format or an electronic lab notebook that runs should land in? **Rob.** Sources: [`design/autonomy.md:316`](../design/autonomy.md), [`control/data-format.md:182`](../control/data-format.md)
 
 ### Budget and proposal
 
-33. Should the request be above or below $1.4 million (DEC-955)? The request comes to $835,599 to $1,232,650 at baseline and $847,599 to $1,277,650 with in-situ mass (the science case; roll-up of 2026-12-18); only the commercial indenter route ($1,047,599 to $1,767,650) and the catalyst evaporator ($984,323 to $1,459,024) can cross the line. Personnel rates are placeholders. **Rob.** Sources: [`proposal/solicitation.md:322`](../proposal/solicitation.md), [`bom/cost.md:216`](../bom/cost.md), [`bom/cost.md:217`](../bom/cost.md)
+33. Should the request be above or below $1.4 million (DEC-955)? The request comes to $976,503 to $1,415,519 at baseline, $988,503 to $1,460,519 with in-situ mass (the science case) and $993,072 to $1,454,029 with the hot-wall tube (option C), all with the sputter module for the iron and the bench balance (roll-up of 2026-12-31, issue 119); every scenario can cross the line at the high end, option C by $54,029 and the commercial indenter route ($1,188,503 to $1,950,519) by the most. Personnel rates are placeholders. **Rob.** Sources: [`proposal/solicitation.md:322`](../proposal/solicitation.md), [`bom/cost.md:216`](../bom/cost.md), [`bom/cost.md:217`](../bom/cost.md)
 34. Go or no-go for the January window on Fri Dec 18 (its conditions are in section 5), with Oct 18 to Nov 19, 2027 as the fallback? **Rob.** Sources: [`proposal/timeline.md:131`](../proposal/timeline.md), [`decisions/decisions.csv:13`](../decisions/decisions.csv)
 35. Which managing unit or units in Research.gov: Materials Research (MPS), Civil, Mechanical and Manufacturing Innovation (ENG), or both? **Rob.** Source: [`proposal/solicitation.md:324`](../proposal/solicitation.md)
 36. What cost target should each subsystem get from the MRI budget (none is set; baseline parts total $246,472 to $367,625)? **Rob and Sterling.** Sources: [`design/growth/dfx-review.md:119`](../design/growth/dfx-review.md), [`design/mechanical/dfx-review.md:109`](../design/mechanical/dfx-review.md), [`bom/cost.md:7`](../bom/cost.md)
@@ -733,7 +762,8 @@ Raised by the ten analyses of PR 42 and not already in section 7a. Nothing has b
   biggest job. A tested forest costs $12 to $24 to run, by category in `operations/out/costs.md`.
 - **For Sterling and Rob:** the spare heater (DEC-962), the MiR250's 20,000 h design life (RISK-962),
   Type K probes above 920 °C (RISK-964), and whether the catalyst films stay in BYU's cleanroom
-  (DEC-304) or move to the substrate run's in-cell evaporator (about 190 person-hours a year less).
+  (DEC-304) or move to the substrate run's in-cell evaporator (about 190 person-hours a year less). *Settled on
+  2026-12-31 (DEC-210): the Al2O3 stays in the cleanroom and the Fe moves into the instrument's sputter module.*
 - **Maintenance (DEC-965):** the model reads ping E's maintenance schedule
   ([`tools/maintenance.csv`](../tools/maintenance.csv)), with the growth design's quartz tube swap every 50
   runs, the viewport swap every 250 runs and the safety-chain checks. With it the proposed case gives 5,661
@@ -752,7 +782,8 @@ Raised by the ten analyses of PR 42 and not already in section 7a. Nothing has b
   ([`design/substrate/README.md`](../design/substrate/README.md)). Its parts are $136,724 to $181,374 (55
   option lines, SB01 to SB56); the scenario "Science case + catalyst evaporator" in
   [`bom/cost.md`](../bom/cost.md) puts the request at $915,109 to $1,340,418, under the $1.4M line at the
-  high end. **Sterling:** accept, change, or move it into the baseline.
+  high end. **Sterling:** accept, change, or move it into the baseline. *Superseded on 2026-12-31: the sputter
+  module for the iron is in the baseline instead (DEC-210).*
 - **Coupon format (DEC-201, IF-01):** one 15 x 15 mm coupon a run (13 mm catalyst square) on the 44 x 32 x
   1.6 mm growth carrier with the robot's V-notches, at every station. The thermal FE model gives 7.1 K across
   the catalyst square against 39.6 K for a 20 mm coupon. **Rob:** is 15 mm acceptable (growth question 8,
@@ -832,4 +863,64 @@ in place so the loop can change it.
   the $1.4M line at the high end (RISK-957), and the room grows to about 8.4 × 5.1 m with a 208 V three-phase circuit
   (RISK-207; C alone needs about 6.0 × 5.1 m, RISK-343). If quotes or the room say no, the evaporator is the first
   module to move to a later phase. **Sterling:** accept, change or drop DEC-204. **Rob:** the four questions in
-  [`outreach/rob-cold-wall-reply.md`](../outreach/rob-cold-wall-reply.md).
+  [`outreach/rob-cold-wall-reply.md`](../outreach/rob-cold-wall-reply.md). *Superseded on 2026-12-31 by DEC-210; see the next
+  section.*
+
+### Changed by the catalyst switch (issue 119, 2026-12-31)
+
+**Decided by Rob and Sterling (DEC-210).** In PR 114, Rob proposed making the alumina beforehand in BYU's cleanroom,
+blanket or patterned, and adding only the iron in the instrument with a small sputter gun ("Sputtering is better I
+think"). Sterling agreed on 2026-12-31: "You can go ahead and tag and ping wherever you need to get the eBeam module
+switched over to sputtering. I agree with that. That makes sense." The e-beam module (DEC-203, DEC-204) is superseded
+and stays as a record. Rob's own choices are quoted in DEC-205 to DEC-209; everything else is agent-proposed.
+
+- **The module** ([`design/substrate/sputter-module/`](../design/substrate/sputter-module/README.md)): a 3 in. Lesker
+  TORUS gun 200 mm above the coupon, in a 6 in. CF nipple on the e-beam module's 10 in. cross; a shutter on a linear
+  drive; a fixed 0.1 mm mask; a Film Sense FS-8 head at 70 degrees that reads the iron as metal before air (REQ-205);
+  a load lock and sled for one carrier. All 23 CAD checks pass against Lesker's VacuCAD bores: 3.86 mm around the gun
+  in its nipple, a target change by lifting the gun 293 mm (its top at 2.08 m), and the beam clear with 1.0 mm to
+  spare.
+- **Lab:** 8.300 x 5.100 m with option C, all 43 plan rules passing (the e-beam needed 8.375 x 5.100 m). The robot
+  sets a carrier in the load lock with 2.0 mm to spare, once the load lock is 34 mm tall instead of 40 and the sled's
+  finger slots are wider ([`fit/out/reach.md`](../design/substrate/sputter-module/fit/out/reach.md)). No 208 V
+  three-phase circuit, no 10 kV supply, no X-ray shielding or survey; a shock interlock for up to 1,000 V DC
+  (RISK-208).
+- **Cost:** $104,937 to $146,137 in parts with dry loading, $31,788 to $35,238 less than the e-beam module. With
+  option C and the bench balance the request is $993,072 to $1,454,029, $54,029 over $1.4M at the high end ($10,067
+  without the balance; $102,298 with the e-beam module and no balance); section 4 lists the simplest ways to close it.
+- **The at-line ellipsometer station becomes an option** (DEC-211): its one head moves into the sputter chamber.
+  Each wafer lot's Al2O3 is mapped in the cleanroom (REQ-251) and each coupon's is read again in the chamber.
+- **Alumina coupons:** Rob's group makes them in 4-wafer lots, 140 to 225 a week at full pace (7 to 11 wafers), at
+  $2.17 to $9.30 a coupon before people's time. The optimizer picks among two or three premade thicknesses while
+  the iron stays free per coupon (DEC-212).
+- **Ultrasonic spray** stays a candidate add-on for catalysts of more than one metal. Its iron cannot be measured as
+  metal before air, so the base keeps sputtering.
+- **Rob's shared load lock** (Sterling's follow-up, 2026-12-31; DEC-214, open): one load lock for both the tube and the
+  sputter chamber (B) keeps the iron metallic at 34 to 38 runs a day. With one long transfer arm it costs $5,716 to $8,916
+  less in parts than the two drawn load locks (A); with two arms it costs about as much as the sealed carrier. The vacuum
+  link (C) adds $42,480 to $62,980. A stays the drawn baseline, because B brings the tube's gas, soot and forests one gate
+  from the sputter chamber and ties the two modules together
+  ([comparison](../design/substrate/sputter-module/out/load_lock_options.md)).
+- **Bench balance** (Sterling's follow-up, 2026-12-31): the robot's path, the control simulator and bench S1 had a
+  balance that no BOM bought. Chosen from the samples: a 50 um chromatography pattern on one 6 x 13 mm window holds
+  about 0.05 mg of forest, which a 0.01 mg balance weighs to 19 to 27 % and a Mettler Toledo XPR106DUH (0.002 mg
+  readability, 0.003 mg typical repeatability, motorized doors on a documented command) to about 8 %. With an
+  ionizer, a stone slab and a carrier nest it adds $42,312 to $43,962 (C72, C76 to C78, REQ-424). The robot's hand
+  fits through its top door only if the nest holds the carrier 16 mm off center, away from the wrist camera
+  ([`balance_reach.md`](../design/in-situ/analysis/out/balance_reach.md); door openings assumed until Mettler's
+  drawing confirms them). The carrier weighs 5.0 g with its pieces, which settles the 3.6 g in
+  `sizing.md` S7 against `docs/interfaces.md`'s 5 g ([`bench_balance.md`](../design/in-situ/analysis/out/bench_balance.md)).
+- **Location** (Sterling's notes from a call with Rob, 2026-12-31; DEC-939): the tidy room is now the most likely home,
+  as an autonomous lab, and it has a fume hood. Not final; its building, room number and dimensions are not known yet.
+  The 8.300 x 5.100 m plan already includes a 4 ft fume hood in the north-west corner, so with a hood the room needs
+  8.300 x 5.100 m (42.3 m2) for option C and the sputter module, or 6.000 x 5.100 m for option C alone. No hood is
+  bought (LL3 and LL4 stay at quantity 0); where the room's own hood stands goes into the layout check
+  ([`site-requirements.md`](../design/lab-layout/site-requirements.md)).
+- **Why new modules rather than the group's tools** (the same notes): the group's current sputtering tool "is just
+  really not suited to automation" (Sterling; DEC-210), so the instrument builds its own. The two-furnace growth
+  layout with the preheat controlled on its own will probably stay, which is another reason for a custom system. The
+  only furnace the repo knows is the one in BYU's published recipe, a single 1 in. Lindberg/Blue M tube furnace
+  (Hutchison 2008); what the group's present furnaces and sputter tool cannot do is a question for Rob.
+- **Rob:** the nine short questions in the module's README, section 11 (the ninth asks what the present sputter tool
+  lacks), two on the balance (in-situ `options.md`, section 9: a balance BYU already has, and whether density runs
+  leave the twin piece off), and one on the present furnaces (growth options README, question 7).

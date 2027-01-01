@@ -19,7 +19,8 @@ scenarios:
     note: >-
       The subsystem BOMs as the children left them, after the integration's de-duplication: custom
       at-line mechanical station, OPT-1 side-view height channel, UR12e on MiR250 (MC250 package),
-      no in-situ mass and no in-situ Raman.
+      no in-situ mass and no in-situ Raman, today's cold-wall cell, and (since issue 119) the sputter
+      module for iron on cleanroom Al2O3 with dry loading (DEC-210).
     add: []
   - name: Science case
     note: >-
@@ -38,17 +39,19 @@ scenarios:
       recommendation: buying the indenter weakens the development case (proposal/solicitation.md
       section 2, item 3).
     add: [C20, C22, M90]
-  - name: Science case + catalyst evaporator
+  - name: Hot-wall tube (option C)
     note: >-
-      Science case (C20) plus the autonomous catalyst evaporator (SB01 to SB56, ping I on PR 70,
-      DEC-202, agent-proposed): a two-cross e-beam evaporator with a load lock the robot loads, so
-      each coupon gets its own Al2O3 and Fe thickness. Phase 1 has people make coupons in BYU's cleanroom (DEC-304); this
-      shows what adding the evaporator does to the request (design/substrate/README.md).
-    add: [C20, SB01, SB02, SB03, SB04, SB05, SB06, SB07, SB08, SB09, SB10, SB11, SB12, SB13, SB14, SB15, SB16, SB17, SB18, SB19, SB20, SB21, SB22, SB23, SB24, SB25, SB26, SB27, SB28, SB30, SB31, SB32, SB33, SB34, SB35, SB36, SB37, SB38, SB39, SB40, SB41, SB42, SB43, SB44, SB45, SB46, SB47, SB48, SB49, SB50, SB51, SB52, SB53, SB54, SB55, SB56]
+      The proposed reactor baseline (DEC-340, DEC-390, agent-proposed): option C's lines go in at the
+      quantities their notes give and the cold-wall cell's lines they replace come out
+      (design/growth/options/bom_delta.py). No C20: its hang-down balance belongs to the cold-wall cell.
+      Like every scenario since issue 119, it includes the sputter module for iron on cleanroom Al2O3
+      (DEC-210, agreed by Rob and Sterling) and dry loading (PR 114). The e-beam evaporator it replaces
+      (design/substrate/bom.csv, DEC-203 and DEC-204, superseded) priced $136,724 to $181,374 in parts.
+      Since Sterling's follow-up on issue 119, every scenario also has the bench balance the robot loads
+      (C72, C76 to C78: $42,312 to $43,962; design/in-situ/analysis/out/bench_balance.md).
+    option: C
+    add: []
 
-# Development personnel and other eligible costs (NSF 27-500 V.B.b allows parts and materials,
-# commissioning, people "engaged strictly in the instrument development effort", training, travel
-# integral to the development and publication costs). PLACEHOLDER rates, to be replaced by SPO's.
 development_months: 36
 personnel:
   - role: graduate students (design, build, commissioning), 2 for 3 years

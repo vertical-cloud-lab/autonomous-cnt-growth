@@ -1,17 +1,17 @@
 # Trace summary
 
-21 science questions, 119 requirements; 0 errors, 2 warnings.
+21 science questions, 122 requirements; 0 errors, 2 warnings.
 
 | Question | Status | Requirements | Verified |
 |---|---|---|---|
-| SQ-01 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-307, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-380, REQ-401, REQ-403, REQ-404, REQ-405, REQ-420, REQ-421, REQ-422, REQ-423, REQ-501, REQ-502, REQ-503, REQ-504, REQ-251 | 1 of 27 |
-| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-402, REQ-403, REQ-404, REQ-421, REQ-701, REQ-710, REQ-251, REQ-201, REQ-202, REQ-203, REQ-204, REQ-376 | 0 of 27 |
+| SQ-01 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-307, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-380, REQ-401, REQ-403, REQ-404, REQ-405, REQ-420, REQ-421, REQ-422, REQ-423, REQ-424, REQ-501, REQ-502, REQ-503, REQ-504, REQ-251 | 1 of 28 |
+| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-402, REQ-403, REQ-404, REQ-421, REQ-424, REQ-701, REQ-710, REQ-251, REQ-201, REQ-202, REQ-203, REQ-205, REQ-206, REQ-204, REQ-376 | 0 of 30 |
 | SQ-03 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-420, REQ-376, REQ-377 | 0 of 16 |
-| SQ-04 | proposed | REQ-402, REQ-404, REQ-501, REQ-502, REQ-503, REQ-504, REQ-505, REQ-506, REQ-507, REQ-508, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514, REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710, REQ-251, REQ-201, REQ-202 | 0 of 24 |
+| SQ-04 | proposed | REQ-402, REQ-404, REQ-501, REQ-502, REQ-503, REQ-504, REQ-505, REQ-506, REQ-507, REQ-508, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514, REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710, REQ-251, REQ-201, REQ-202, REQ-205, REQ-206 | 0 of 26 |
 | SQ-05 | proposed | REQ-501, REQ-502, REQ-503, REQ-515 | 0 of 4 |
 | SQ-06 | proposed | REQ-301, REQ-307, REQ-309, REQ-701, REQ-710 | 0 of 5 |
 | SQ-07 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312, REQ-407, REQ-507, REQ-508 | 0 of 9 |
-| SQ-08 | proposed | REQ-303, REQ-305, REQ-401, REQ-406, REQ-420, REQ-421, REQ-423, REQ-708, REQ-710, REQ-251, REQ-201, REQ-204, REQ-376 | 1 of 13 |
+| SQ-08 | proposed | REQ-303, REQ-305, REQ-401, REQ-406, REQ-420, REQ-421, REQ-423, REQ-708, REQ-710, REQ-251, REQ-201, REQ-205, REQ-206, REQ-204, REQ-376 | 1 of 15 |
 | SQ-31 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-314, REQ-341, REQ-344, REQ-380, REQ-421 | 0 of 13 |
 | SQ-32 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-344, REQ-420, REQ-376, REQ-377 | 0 of 12 |
 | SQ-33 | proposed | REQ-301, REQ-307, REQ-309 | 0 of 3 |
@@ -23,7 +23,7 @@
 | SQ-54 | proposed | REQ-507, REQ-508 | 0 of 2 |
 | SQ-55 | proposed | REQ-507, REQ-508 | 0 of 2 |
 | SQ-71 | proposed | REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710 | 0 of 6 |
-| SQ-72 | proposed | REQ-701, REQ-710, REQ-201, REQ-203 | 0 of 4 |
+| SQ-72 | proposed | REQ-701, REQ-710, REQ-201, REQ-203, REQ-205, REQ-206 | 0 of 6 |
 | SQ-73 | proposed | REQ-708, REQ-710 | 0 of 2 |
 
 ## Agent-proposed numbers waiting for a person
@@ -65,6 +65,7 @@
 - REQ-421: Option C, at-line: after every growth run, measure I(D)/I(G) at 10 or more heights up one side of the forest at room temperature, to +-5 % per point, within 10 min of unloading and without a person.
 - REQ-422: Deliver the in-situ excitation through a single-mode fiber (or one with a core of 25 um or less) from a single-frequency 532 nm laser of 100 mW or more, so the head can form a 60 um line at 190 mm (a 105 um multimode fiber has about 9 times the etendue the line allows).
 - REQ-423: Keep option C's backlight-side window flat and the slot it looks through clear for Raman: polished fused silica, 3 mm, the slot 24 x 16 mm, and nothing but the short-pass dichroic (which passes 470 nm) in the backlight's path; bake the flats when the backlight's transmission falls to half (the transient run's trigger).
+- REQ-424: Weigh each growth carrier with its two pieces (5.0 g) on a bench balance the robot loads, before and after growth, with a repeatability of 3.5 ug or better (1 sigma, one weighing, carrier on the pan), so that the forest on one 6 x 13 mm window is known to 10 % or better from 0.05 mg up (a 50 um chromatography pattern); the balance's draft-shield door, zero and readings work on command (REQ-101), and a reading starts only once the robot's hand is out of the shield.
 - REQ-501: In the growth zone, at up to 850 C in the growth gas, apply and hold a compressive force on a forest from 0.1 mN to 1 N with 0.05 mN resolution, for up to 60 min, and log it at 100 Hz or faster.
 - REQ-502: Move the in-situ punch over at least 5 mm toward the forest at 0.1 to 100 um/s, positioning to 0.1 um, and read the punch position relative to the substrate to 1 um.
 - REQ-503: Keep the drift of the in-situ position reading below 1 um/min after 10 min at a steady growth temperature.
@@ -118,11 +119,13 @@
 - REQ-940: Grant independent hands-on use only after BYU lab safety training, the instrument's SOP training and two supervised runs; remote users submit recipes only, each checked against the operating envelope and loaded by staff or the robot.
 - REQ-941: Log every session's user, group, affiliation, recipe, hours and downtime automatically, so usage and downtime can be reported to NSF each year.
 - REQ-951: The loaded growth bench has its first frame mode at 12 Hz or higher, deflects 0.25 mm or less at the gate face under a 150 N hand-off push in any horizontal direction, keeps the cell within 0.5 mm of the furnace bore's axis (the quartz tube's radial clearance) under a 500 N robot collision at the gate, and is anchored to the floor for ASCE 7-22 chapter 13 forces at SDS = 1.05 g.
-- REQ-251: Measure every catalyst coupon's Fe and Al2O3 thicknesses at-line, before growth: Fe to +/-0.05 nm (1 sigma) or +/-10 %, whichever is larger, and Al2O3 to +/-0.5 nm, at 5 or more points along any thickness wedge, in 3 minutes or less per coupon including robot handling, loaded by the robot, with the values (and the calibration they rest on) written to the run record.
-- REQ-201: Deposit an Al2O3 barrier of 5 to 50 nm and an Fe film of 0.3 to 5 nm on each coupon in one pump-down, with both thicknesses chosen per coupon by the control software, and the Fe within 10 % or 0.1 nm of the requested thickness (whichever is larger), checked against witness pieces.
+- REQ-251: Map the Al2O3 thickness of each cleanroom wafer lot before the wafers are diced (5 or more points a wafer, to +/-0.5 nm), and write the lot's values and id into the run record of every coupon cut from it; each coupon's own Al2O3 and Fe are read in the sputter chamber (REQ-205).
+- REQ-201: Sputter an Fe film of 0.3 to 10 nm onto each coupon's Al2O3, which a cleanroom makes beforehand (blanket or patterned), with the Fe thickness chosen per coupon by the control software and the deposition stopped on the in-chamber ellipsometer's reading (REQ-205), so that the Fe is within 10 % or 0.1 nm of the requested thickness (whichever is larger).
 - REQ-202: Without lithography, make a one-axis Fe thickness wedge across a coupon's 13 mm catalyst square (ratio up to 4, linear within 10 %) or up to three stripes of different Fe thickness, with macro shadow masks only.
-- REQ-203: Supply coated coupons at least as fast as the growth cell uses them (154 a week at one coupon a 65.3 min run), in robot-loaded batches handled by the UR12e and Hand-E with no tool change, unattended except for putting bare coupons into deposition carriers.
-- REQ-204: Record for every coupon its minutes in air, from the evaporator load lock's vent to the start of the growth load lock's pump-down, in the run's record; keep it under 120 min unless the run plan sets a longer exposure on purpose.
+- REQ-203: Coat coupons with Fe at least as fast as the growth tube uses them, one carrier at a time, at both ends of option C's 34 to 57 min cycle (about 40 runs a day at the fast end), with each coupon loaded face up in its growth carrier by the UR12e and Hand-E: no tool change, no deposition carrier and no flip, unattended except for restocking the hotel with cleanroom coupons.
+- REQ-205: Measure the Fe by ellipsometry inside the deposition chamber, before it is exposed to air, on every blanket coupon and, for patterned samples, on the plain twin coated in the same exposure (REQ-206), with the Al2O3 measured at the same spot just before the Fe, for Fe of 0.3 to 10 nm (usual film 2 nm): Fe repeatable to 0.02 nm (1 sigma) and within 0.1 nm or 10 % of an independent method (whichever is larger), in 1 minute or less added per coupon.
+- REQ-206: Take pairs of 7 x 15 mm pieces side by side, split along the gas flow: a sample with one lithographic pattern (3 to 10 um walls, 5 to 200 um openings) and a plain twin, neither with features added for measurement; deposit Fe that varies by 2 % or less across the 13 mm window; and keep the sample's average Fe within 1 % of the Fe read on its twin.
+- REQ-204: Record for every coupon its minutes in air, from the sputter module's load-lock vent to the start of the growth load lock's pump-down, in the run's record; keep it under 120 min unless the run plan sets a longer exposure on purpose.
 - REQ-371: Keep the growth tube between -1.0 and 2.5 kPa gauge at the exhaust cross in operation, read by a pressure transmitter (PT-1) that the supervisor checks: F10 above 2.5, F23 below -1.0 or under 0.5 kPa for 10 s while gas flows (a crack or an open joint). A pressure switch (PS-1) in the safety chain at 4.5 kPa closes flammable gas, heat and the purge stop. Every level sits below the quartz tube's 3 psig (20.7 kPa).
 - REQ-372: Relieve the tube through a passive relief that needs no power or air, with no valve in its path, on its own line to an open end at the exhaust collar, sized to pass every MFC at full scale plus the purge (6.1 slpm) below the pressure switch's set, and each orifice-limited cylinder release below half the tube's rating.
 - REQ-373: Discharge the process outlet, the relief line and the pump exhaust as open ends with an air gap inside the growth enclosure's exhaust collar, never sealed to the duct, so that duct suction cannot pull on the tube and a stopped fan cannot block it; count the dilution in standard liters at the site's 85.6 kPa.
@@ -157,6 +160,7 @@
 - RISK-924 (level II): Hydrogen and ethylene flow through a tube furnace and quartz tube whose maker excludes flammable gas and limits the tube's pressure
 - RISK-926 (level II): The growth bench tips or walks in an earthquake or under a push at the gate
 - RISK-201 (level II): E-beam source: 10 kV supply on the gun, its cable and feedthrough
+- RISK-208 (level II): Sputter gun: DC supply of up to 1,000 V (PD500X2) on the gun, its HN cable and the target
 - RISK-984 (level II): The foreline convection gauge (G43, KJL275808) sees hydrogen and ethylene, which its maker says it must not measure
 - RISK-345 (level II): Option C holds hydrogen and ethylene at growth temperature in about 0.6 L of heated tube inside two MTI furnaces whose maker does not rate them or their flanges for flammable gas (RISK-311, with about 9 times the preheater's 66 cm3)
 - RISK-346 (level II): An air burn-out of option C's tube (REQ-341) brings air into a tube that also carries hydrogen and ethylene
@@ -177,6 +181,7 @@
 | enabling: proposal | 2 | 0 | 0 | 0 |
 | enabling: regulatory | 62 | 10,368 | 19,883 | 0 |
 | enabling: safety | 152 | 53,426 | 81,138 | 0 |
+| shared: SQ-01 + SQ-02 | 2 | 5,812 | 7,212 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-06 + SQ-31 + SQ-32 + SQ-33 + SQ-71 + SQ-72 | 3 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 | 3 | 2,625 | 2,735 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 + SQ-53 | 1 | 16 | 30 | 0 |
@@ -191,8 +196,10 @@
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-08 + SQ-31 + SQ-32 | 10 | 30,670 | 60,970 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-31 + SQ-32 | 50 | 10,168 | 11,307 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 | 1 | 0 | 0 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 4 | 210 | 245 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-04 + SQ-08 | 15 | 35,932 | 76,282 | 2 |
+| shared: SQ-01 + SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 4 | 0 | 0 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-04 + SQ-06 + SQ-71 + SQ-72 | 5 | 36,500 | 36,750 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-04 + SQ-08 | 13 | 4,795 | 9,295 | 2 |
+| shared: SQ-01 + SQ-02 + SQ-04 + SQ-08 + SQ-72 | 1 | 25,000 | 60,000 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-06 + SQ-07 + SQ-31 + SQ-33 + SQ-34 | 1 | 500 | 1,500 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-07 + SQ-31 + SQ-34 | 1 | 3,396 | 3,396 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-08 + SQ-31 | 5 | 6,705 | 12,005 | 0 |
@@ -207,10 +214,11 @@
 | shared: SQ-02 + SQ-03 + SQ-08 + SQ-32 + SQ-35 | 13 | 5,720 | 7,168 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 9 | 111,814 | 172,229 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-06 + SQ-71 + SQ-72 | 9 | 10,983 | 15,207 | 0 |
-| shared: SQ-02 + SQ-04 + SQ-08 + SQ-53 + SQ-72 | 4 | 0 | 0 | 0 |
-| shared: SQ-02 + SQ-04 + SQ-08 + SQ-72 | 38 | 0 | 0 | 0 |
-| shared: SQ-02 + SQ-04 + SQ-53 + SQ-72 | 2 | 0 | 0 | 0 |
-| shared: SQ-02 + SQ-72 | 11 | 0 | 0 | 0 |
+| shared: SQ-02 + SQ-04 + SQ-08 + SQ-53 + SQ-72 | 2 | 6,750 | 9,250 | 0 |
+| shared: SQ-02 + SQ-04 + SQ-08 + SQ-72 | 44 | 73,686 | 91,186 | 0 |
+| shared: SQ-02 + SQ-04 + SQ-53 + SQ-72 | 1 | 1,500 | 3,000 | 0 |
+| shared: SQ-02 + SQ-08 | 4 | 2,950 | 8,200 | 0 |
+| shared: SQ-02 + SQ-72 | 9 | 20,051 | 34,501 | 0 |
 | shared: SQ-03 + SQ-32 + SQ-35 | 4 | 1,129 | 1,249 | 0 |
 | shared: SQ-04 + SQ-07 + SQ-53 + SQ-54 + SQ-55 | 2 | 2,491 | 2,491 | 0 |
 | shared: SQ-04 + SQ-07 + SQ-54 + SQ-55 | 6 | 738 | 4,645 | 0 |

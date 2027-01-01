@@ -15,12 +15,15 @@ The subsystem BOMs stay the sources, because each one is checked against its own
 
 Checks (exit 1): an id used twice across the subsystem BOMs; a subsystem BOM whose columns differ;
 a line whose traces_to names a requirement that does not exist; a scenario naming an unknown option.
-Standard library plus PyYAML.
+A scenario may also name a reactor option (`option: C`): its lines (GC...) go in at the quantities their notes
+give and the lines of today's cell they replace come out, as design/growth/options/bom_delta.py lists them
+(low with low, high with high). Standard library plus PyYAML.
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import importlib.util
 import io
 import re
 import sys
@@ -39,7 +42,8 @@ SOURCES = [  # (module, path): one subsystem BOM each, in build order
     ("safety", "design/safety/bom.csv"),
     ("metrology", "metrology/bom.csv"),
     ("lab-layout", "design/lab-layout/bom.csv"),
-    ("substrate", "design/substrate/bom.csv"),
+    ("substrate", "design/substrate/sputter-module/bom.csv"),   # sputtered Fe on cleanroom Al2O3 (DEC-210); the
+    # e-beam evaporator's BOM (design/substrate/bom.csv) stays as the superseded design's record, out of the roll-up
     ("electronics", "electronics/bom-electronics.csv"),
     ("fab", "fab/bom-fab.csv"),
     ("tools", "tools/bom-tools.csv"),
@@ -92,6 +96,64 @@ def num(v) -> float:
 def cost(r, qty=None) -> tuple[float, float]:
     q = num(r["qty"]) if qty is None else qty
     return q * num(r["unit_low_usd"]), q * num(r["unit_high_usd"])
+
+
+def option_delta(letter: str, by_id: dict, errors: list[str]) -> tuple[float, float, float, float]:
+    """Parts added and removed by a reactor option, from design/growth/options/bom_delta.py's rules."""
+    spec = importlib.util.spec_from_file_location("bom_delta", ROOT / "design/growth/options/bom_delta.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    a_lo = a_hi = r_lo = r_hi = 0.0
+    for r in by_id.values():
+        if r["module"] == "growth" and r["id"].startswith(f"G{letter}"):
+            q = m.opt_qty(r, letter)
+            if q > 0:
+                lo, hi = cost(r, q)
+                a_lo, a_hi = a_lo + lo, a_hi + hi
+    for _, i, q, _ in m.REMOVE[letter]:
+        if i not in by_id:
+            errors.append(f"option {letter} removes {i}, which is not in the BOM")
+            continue
+        lo, hi = cost(by_id[i], num(by_id[i]["qty"]) if q is None else q)
+        r_lo, r_hi = r_lo + lo, r_hi + hi
+    return a_lo, a_hi, r_lo, r_hi
+
+
+def scenario_totals(lines, budget, errors: list[str]) -> list[dict]:
+    """Parts and request of each budget.yaml scenario (also read by design/substrate/sputter-module/build.py)."""
+    lines = [r for r in lines if r["module"] not in OPERATING]
+    base = [r for r in lines if num(r["qty"]) > 0 and r["status"] != "dropped"]
+    by_id = {r["id"]: r for r in lines}
+    tot_lo = sum(cost(r)[0] for r in base)
+    tot_hi = sum(cost(r)[1] for r in base)
+    pers_lo = sum(p["person_years"] * p["loaded_usd_per_year"][0] for p in budget["personnel"])
+    pers_hi = sum(p["person_years"] * p["loaded_usd_per_year"][1] for p in budget["personnel"])
+    tuit_lo = sum(p["person_years"] * p["loaded_usd_per_year"][0] * p.get("tuition_share", 0) for p in budget["personnel"])
+    tuit_hi = sum(p["person_years"] * p["loaded_usd_per_year"][1] * p.get("tuition_share", 0) for p in budget["personnel"])
+    od_lo, od_hi = budget["other_direct_usd"]
+    rate = budget["indirect"]["rate"]
+    fa_lo = rate * (pers_lo - tuit_lo + od_lo)
+    fa_hi = rate * (pers_hi - tuit_hi + od_hi)
+    out = []
+    for sc in budget["scenarios"]:
+        add_lo = add_hi = 0.0
+        for oid in sc.get("add", []):
+            if oid not in by_id:
+                errors.append(f"budget.yaml scenario {sc['name']}: unknown option {oid}")
+                continue
+            lo, hi = cost(by_id[oid], 1)
+            add_lo += lo
+            add_hi += hi
+        opt = None
+        if sc.get("option"):
+            opt = option_delta(sc["option"], by_id, errors)
+            add_lo += opt[0] - opt[2]
+            add_hi += opt[1] - opt[3]
+        p_lo, p_hi = tot_lo + add_lo, tot_hi + add_hi
+        out.append(dict(name=sc["name"], add=sc.get("add", []), option=sc.get("option"), option_delta=opt,
+                        parts=(p_lo, p_hi), request=(p_lo + pers_lo + od_lo + fa_lo, p_hi + pers_hi + od_hi + fa_hi),
+                        alt_hi=p_hi + pers_hi + od_hi + fa_hi + rate * p_hi, note=sc["note"]))
+    return out
 
 
 def write_bom(cols, lines) -> str:
@@ -250,19 +312,8 @@ def build_cost(lines, budget, errors: list[str]) -> str:
             "and concrete plans for external users.", "",
             "| Scenario | Parts | Request (parts + personnel + other + indirect) | If parts also carry indirect | Against the $1.4M line |",
             "|---|---|---|---|---|"]
-    for sc in budget["scenarios"]:
-        add_lo = add_hi = 0.0
-        for oid in sc.get("add", []):
-            if oid not in by_id:
-                errors.append(f"budget.yaml scenario {sc['name']}: unknown option {oid}")
-                continue
-            lo, hi = cost(by_id[oid], 1)
-            add_lo += lo
-            add_hi += hi
-        p_lo, p_hi = tot_lo + add_lo, tot_hi + add_hi
-        req_lo = p_lo + pers_lo + od_lo + fa_lo
-        req_hi = p_hi + pers_hi + od_hi + fa_hi
-        alt_hi = req_hi + rate * p_hi
+    for t in scenario_totals(lines, budget, errors):
+        (p_lo, p_hi), (req_lo, req_hi), alt_hi = t["parts"], t["request"], t["alt_hi"]
         line = nsf["impact_line_usd"]
         if req_hi < line:
             verdict = f"under by {money(line - req_hi)} at the high end"
@@ -272,8 +323,16 @@ def build_cost(lines, budget, errors: list[str]) -> str:
             verdict = f"over by {money(req_lo - line)} at the low end"
         if req_lo < nsf["min_usd"] or req_hi > nsf["max_usd"]:
             verdict += "; OUTSIDE the $100,000 to $4 million range"
-        adds = ", ".join(sc.get("add", [])) or "none"
-        out.append(f"| **{sc['name']}** (adds {adds}) | {rng(p_lo, p_hi)} | {rng(req_lo, req_hi)} | up to {money(alt_hi)} | {verdict} |")
+        adds = ", ".join(t["add"] + ([f"option {t['option']}"] if t["option"] else [])) or "none"
+        out.append(f"| **{t['name']}** (adds {adds}) | {rng(p_lo, p_hi)} | {rng(req_lo, req_hi)} | up to {money(alt_hi)} | {verdict} |")
+    for t in scenario_totals(lines, budget, []):
+        if t["option_delta"]:
+            a_lo, a_hi, r_lo, r_hi = t["option_delta"]
+            out += ["", f"Option {t['option']} in **{t['name']}**: its lines add {rng(a_lo, a_hi)} and the lines of "
+                    f"today's cell it replaces come out ({rng(r_lo, r_hi)}), a net {money(a_lo - r_lo)} to "
+                    f"{money(a_hi - r_hi)} (low with low, high with high; "
+                    "[`design/growth/options/bom-delta.md`](../design/growth/options/bom-delta.md) lists the lines)."]
+            break
     out += ["", "Scenario notes:", ""]
     for sc in budget["scenarios"]:
         out.append(f"- **{sc['name']}:** {' '.join(sc['note'].split())}")

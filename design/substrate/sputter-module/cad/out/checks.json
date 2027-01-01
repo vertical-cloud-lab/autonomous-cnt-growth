@@ -1,0 +1,117 @@
+[
+ {
+  "check": "interference, depositing at 200 mm, shutter open",
+  "ok": true,
+  "detail": "43 parts, all valid solids; 69 touching pairs checked; no overlap"
+ },
+ {
+  "check": "interference, depositing, shutter closed",
+  "ok": true,
+  "detail": "43 parts, all valid solids; 69 touching pairs checked; no overlap"
+ },
+ {
+  "check": "interference, loading (lid open, gate shut)",
+  "ok": true,
+  "detail": "43 parts, all valid solids; 64 touching pairs checked; no overlap"
+ },
+ {
+  "check": "interference, gun at 150 mm",
+  "ok": true,
+  "detail": "43 parts, all valid solids; 68 touching pairs checked; no overlap"
+ },
+ {
+  "check": "interference, gun at 250 mm",
+  "ok": true,
+  "detail": "43 parts, all valid solids; 68 touching pairs checked; no overlap"
+ },
+ {
+  "check": "gun fits the 6 in. nipple and the reducer (pins at 3.53 in.)",
+  "ok": true,
+  "detail": "radial gap 3.86 mm in the nipple, 5.97 mm in the reducer's bore (bores measured on Lesker's VacuCAD files in the private cache: FN-0600 97.38 mm over 269.75 mm (sha256 7c4003869538), RF1000X600 101.6 mm (sha256 aaa2d1cba03c)); CAD distance at 200 mm 3.86 mm; limit 2.0 mm"
+ },
+ {
+  "check": "gun settings 150, 200 and 250 mm: chimney, head and stem fit",
+  "ok": true,
+  "detail": "150 mm: chimney 6.5 above the shutter, head 207.0 below the nipple top, stem block 66.3 above the coupler; 200 mm: chimney 56.5 above the shutter, head 157.0 below the nipple top, stem block 116.3 above the coupler; 250 mm: chimney 106.5 above the shutter, head 107.0 below the nipple top, stem block 166.3 above the coupler"
+ },
+ {
+  "check": "target change: gun and mount lift straight out of the nipple",
+  "ok": true,
+  "detail": "lift 293 mm in 9 steps, closest 3.86 mm to the nipple or reducer (chimney included; limit 1 mm while guided by hand); top of the gun 2.08 m above the floor (ceiling 2.44 m, 150 mm kept for hands); lifting the nipple with it instead: 1.81 m; running at 250 mm: 1.83 m"
+ },
+ {
+  "check": "shutter: closed hides the whole target from both openings, open blocks none of it",
+  "ok": true,
+  "detail": "150 mm: closed hides 100 % of 250 target-to-opening lines, open (with the QCM and chimney) blocks 0 %; 200 mm: closed hides 100 % of 250 target-to-opening lines, open (with the QCM and chimney) blocks 0 %; 250 mm: closed hides 100 % of 250 target-to-opening lines, open (with the QCM and chimney) blocks 0 %"
+ },
+ {
+  "check": "shutter stroke clears the chimney, QCM, plate, snouts and walls",
+  "ok": true,
+  "detail": "disk swept 0 to -80 mm at the 150 and 250 mm gun settings: closest 6.5 mm (limit 2.0 mm)"
+ },
+ {
+  "check": "ellipsometer beam at 70 deg reaches the twin and both heads (90 rays)",
+  "ok": true,
+  "detail": "clear of every part, including the mask, plate, snouts, shutter (open) and chimney; spot inside the 6 x 14 mm opening with 1.0 mm a side across and 1.5 mm at each end"
+ },
+ {
+  "check": "0.1 mm mask does not cut the beam at the opening's ends",
+  "ok": true,
+  "detail": "the outermost ray is 0.55 mm above the coupon at the opening's edge; the sheet's top is 0.40 mm (a 13 mm opening would give 0.36 mm)"
+ },
+ {
+  "check": "windows out of the target's sight (chimney and snouts)",
+  "ok": true,
+  "detail": "150 mm: 0 of 450 target-to-window lines open; 200 mm: 0 of 450 target-to-window lines open; 250 mm: 0 of 450 target-to-window lines open"
+ },
+ {
+  "check": "gate valve out of the target's sight",
+  "ok": true,
+  "detail": "150 mm: 0 of 725 lines open; 200 mm: 0 of 725 lines open; 250 mm: 0 of 725 lines open"
+ },
+ {
+  "check": "sled travel clears everything fixed",
+  "ok": true,
+  "detail": "36 positions from the load lock to the gun, closest 2.5 mm (piece_sample to aperture_plate at sled x 161); limit 2.0 mm"
+ },
+ {
+  "check": "coupon passes under the fixed mask",
+  "ok": true,
+  "detail": "closest 0.30 mm (limit 0.2 mm; the mask hangs 0.3 mm above the coupon face)"
+ },
+ {
+  "check": "sled's center stays over its rails across the gate valve",
+  "ok": true,
+  "detail": "rails from the cross through the spool end at x 264, the load lock's start at x 343 (gap 79 mm, the valve); sled 200 mm long; 36 positions, the center at least 5 mm inside its contact with the rails"
+ },
+ {
+  "check": "sled, carrier and rails pass the spool and the 4 in. gate valve",
+  "ok": true,
+  "detail": "farthest corner 32.2 mm from the axis; smallest bore radius 48.7 mm; limit 45.7 mm"
+ },
+ {
+  "check": "transfer arm stroke covers the travel",
+  "ok": true,
+  "detail": "travel 413 mm, stroke 457 mm (10 mm in reserve)"
+ },
+ {
+  "check": "robot blades reach the turned carrier through the open lid",
+  "ok": true,
+  "detail": "blades (24 mm wide, gripping the carrier's x sides) at least 41.0 mm from the cavity's end walls and 43.0 mm from its side walls (limit 3 mm); carrier center 70 mm from the gate-side wall"
+ },
+ {
+  "check": "pocket rib holds each 7 mm piece; mask opening stays on the piece",
+  "ok": true,
+  "detail": "slack 0.30 mm a piece (PR 114: about 0.3); mask opening 6 mm on a 7 mm piece leaves 0.20 mm of border at the worst placement; the beam has 1.0 mm a side inside the opening, which is fixed to the chamber, not the carrier"
+ },
+ {
+  "check": "heights: turbo above the floor, gun top under the ceiling",
+  "ok": true,
+  "detail": "turbo ends 578 mm above the floor; gun top at the 250 mm setting 1834 mm; ceiling 2438 mm"
+ },
+ {
+  "check": "assembly: plate and mask, then the -x multiport with the shutter and QCM, slide in along +x",
+  "ok": true,
+  "detail": "plate and mask: closest 11.5 mm (rail_n); multiport's shutter and QCM: closest 4.6 mm (aperture_plate), 13 positions each from outside the flange to home; limit 2.0 mm. Not drawn: the plate's supports and the QCM's water lines outside"
+ }
+]

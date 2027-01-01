@@ -1,22 +1,52 @@
 {
-  "generated_utc": "2026-12-09T19:18:25Z",
-  "git_commit": "776a4ba8aa52275a76fff7d6acad44b352b685b8",
+  "generated_utc": "2027-01-01T00:12:34Z",
+  "git_commit": "444911cf974861b124d52ba7c7a2b19df753cfaa",
   "git_dirty": false,
   "sources": [
     "design/in-situ/analysis/insitu_numbers.py",
     "design/in-situ/analysis/rank.py",
     "design/in-situ/analysis/options.csv",
-    "design/in-situ/analysis/height_from_image.py"
+    "design/in-situ/analysis/height_from_image.py",
+    "design/in-situ/analysis/bench_balance.py",
+    "design/in-situ/analysis/balance_reach.py",
+    "design/robotics/cad/model.py"
   ],
-  "command": "python design/in-situ/analysis/insitu_numbers.py; python design/in-situ/analysis/rank.py; python design/in-situ/analysis/height_from_image.py selftest; python design/in-situ/analysis/height_from_image.py still",
+  "command": "python design/in-situ/analysis/insitu_numbers.py; python design/in-situ/analysis/rank.py; python design/in-situ/analysis/height_from_image.py selftest; python design/in-situ/analysis/height_from_image.py still; python design/in-situ/analysis/bench_balance.py; CNT_VENDOR_CAD=off /tmp/cadvenv/bin/python design/in-situ/analysis/balance_reach.py",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {
     "numpy": "2.5.5",
     "matplotlib": "3.11.2",
-    "pillow": "13.0.0"
+    "pillow": "13.0.0",
+    "trimesh": "5.2.6",
+    "cadquery": "2.8.0"
   },
   "files": [
+    {
+      "path": "balance_reach.json",
+      "bytes": 21884,
+      "sha256": "7456a483d29888e4d674b03f1ca627f41467db62b038ccead226cb94f654b28d"
+    },
+    {
+      "path": "balance_reach.md",
+      "bytes": 4473,
+      "sha256": "18981767a3dd79629b0585ebd1e8394494e30ab0c4d300e3d3cce3fd6129d297"
+    },
+    {
+      "path": "balance_reach.png",
+      "bytes": 82387,
+      "sha256": "918ee53bb4c37712a67c210d89a9958e64db72544e10700d40aabe01ea4045d2"
+    },
+    {
+      "path": "bench_balance.json",
+      "bytes": 5352,
+      "sha256": "b60d9dc1c7df600d16db47e1967d97465fd56a30b434916a1fd1abfb2848e5e0"
+    },
+    {
+      "path": "bench_balance.md",
+      "bytes": 7553,
+      "sha256": "85e5fd799323fdbd3160d35202422ff060a2efffa5a4cadd0708f57ec0f1a1ab"
+    },
     {
       "path": "camera_view_sim.png",
       "bytes": 499581,

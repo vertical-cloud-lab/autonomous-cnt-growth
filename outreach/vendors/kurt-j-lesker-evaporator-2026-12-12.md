@@ -1,8 +1,8 @@
-# DRAFT, NOT SENT: request for information and budgetary quote, Kurt J. Lesker (evaporator chamber)
+# NO LONGER NEEDED, NOT SENT: request for information and budgetary quote, Kurt J. Lesker (evaporator chamber)
 
 | | |
 |---|---|
-| Status | Draft for Sterling to review and send. The agent has not contacted anyone. |
+| Status | **No longer needed (2026-12-31): do not send.** The e-beam evaporator chamber was replaced by the sputter module (DEC-210, issue 119). Its questions about the 10 in. cross and the transfer arm are carried, for one carrier, by [`kurt-j-lesker-sputter-2026-12-31.md`](kurt-j-lesker-sputter-2026-12-31.md). Kept as a record. The agent has not contacted anyone. |
 | To | Kurt J. Lesker sales, through the quote request on lesker.com. Personal names and addresses go in `private/`, not here. |
 | BOM lines | SB01 (two 10 in. CF six-way crosses), SB07 (6 in. CF spool), SB32 (motorized transfer arm), in `design/substrate/bom.csv` |
 | Drafted | 2026-12-12, ping I on PR 70 |

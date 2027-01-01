@@ -271,8 +271,10 @@ def main() -> int:
         L.append(f"| {h} | " + " | ".join(f"{m:.2f} mg ({e:.1f} %)" for m, e in row) + " |")
     L += ["", "Reading: weighing before and after growth resolves density to a few percent for forests "
           "taller than about 0.5 mm on 1 cm2, and is marginal below 100 um. The carrier is fused quartz "
-          "(about 3.6 g) so a semi-micro balance can weigh carrier, substrate and forest together. An "
-          "in-situ mass signal is the in-situ characterization task's choice (issue 20).", ""]
+          "(4.7 g, 5.0 g with its two pieces; design/in-situ/analysis/out/bench_balance.md, which also "
+          "chooses the bench balance), so a semi-micro balance or a microbalance that takes 6 g or more can "
+          "weigh carrier, pieces and forest together. An in-situ mass signal is the in-situ "
+          "characterization task's choice (issue 20).", ""]
 
     steps, total, per_day = s8_throughput()
     L += ["## S8. Runs per day", "", "| Step | Minutes |", "|---|---|"]

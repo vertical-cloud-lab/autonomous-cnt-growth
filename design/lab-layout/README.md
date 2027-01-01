@@ -7,6 +7,11 @@ lays ping A's robot cell (design/robotics/cell) out that way, with real benches 
 tight as the MiR250's published spacing and the codes allow, then re-runs every one of ping A's checks with ping A's
 own scripts.
 
+**Update (2026-12-31, DEC-939):** after a call with Rob, Sterling says the tidy room, a room cleared for the instrument
+as an autonomous lab, is now the most likely home, and that it has a fume hood. Rob's lab becomes the fallback. The
+plan here keeps its assumed shape until the tidy room is measured; with option C and the sputter module it needs
+8.3 × 5.1 m, hood included ([`site-requirements.md`](site-requirements.md)).
+
 ![Floor area before and after: 35.0 m² to 27.9 m²](out/floor_area_before_after.png)
 
 ## The plan
@@ -38,7 +43,7 @@ a checkbox in [`ROOM-NEEDS.md`](ROOM-NEEDS.md), with a short note on the tidy-ro
 ([`out/layout_search.json`](out/layout_search.json)):
 
 - **Width 4,650 mm** (25 mm to spare): one step narrower and the robot's path enters the 1.0 m zone in front of the
-  hood's sash. Without the hood (a tidy room), the width could shrink only another 50 mm before the growth module's
+  hood's sash. Without the hood, the width could shrink only another 50 mm before the growth module's
   docking marker enters MiR's 1,450 mm corridor.
 - **Length 6,000 mm** (no spare): one step shorter and MiR's 1,800 mm turn circle at the at-line entry hits the
   charger.

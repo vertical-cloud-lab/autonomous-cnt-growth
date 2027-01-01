@@ -1,5 +1,11 @@
 # Substrate and catalyst supply: buy coated coupons, or build an evaporator; and the coupon size
 
+> **Superseded for the catalyst (2026-12-31, DEC-210).** Rob proposed in PR 114, and Sterling agreed, that the
+> cleanroom makes the Al2O3 (blanket or patterned) and a small sputter gun on the instrument adds only the Fe. The live
+> design is [`sputter-module/`](sputter-module/README.md). This folder's e-beam evaporator (DEC-203), its CAD, BOM and
+> reports, and the robot-served module in [`catalyst-module/`](catalyst-module/README.md) (DEC-204) stay as a record.
+> The coupon format (DEC-201) and the supply survey (DEC-202) still apply; this BOM is no longer in the roll-up.
+
 Ping I on PR 70, answering three of Sterling's comments on the v3 status video (8:55, 10:46 and 10:49): the
 instrument needs catalyst-coated coupons, the catalyst thickness should be a variable the loop can tune, and
 the coupon size and coupons per run have to be chosen. Everything here is **agent-proposed** until Sterling
@@ -35,6 +41,7 @@ accepts it and Rob confirms the science (DEC-201 to DEC-203 in [`decisions/decis
 | [`figs/coupon_trade.py`](figs/coupon_trade.py) | the two coupon-size figures |
 | [`bom.csv`](bom.csv) | the evaporator's parts, as options (qty 0) in the repo's BOM format |
 | [`../../outreach/substrate/`](../../outreach/substrate/) | quote-request draft and the questions for Rob (drafts, not sent) |
+| [`sputter-module/`](sputter-module/README.md) | draft alternative of 2026-12-30: a small sputter gun for iron only, on alumina made (and patterned) beforehand (DEC-205) |
 | [`V4-HANDOFF.md`](V4-HANDOFF.md) | clips, numbers and narration lines for the v4 video |
 | [`catalyst-module/`](catalyst-module/README.md) | after Rob's call of 2026-12-28: four ways to join this evaporator to the closed loop, what air exposure does, per-coupon films against pre-made lots in the twin, and the fit beside option C (issue 84) |
 

@@ -1,5 +1,11 @@
 # E-beam catalyst deposition as a robot-served module of the closed loop (call of 2026-12-28)
 
+> **Superseded (2026-12-31, DEC-210).** The instrument's catalyst module is now the small sputter gun for Fe on
+> cleanroom Al2O3 in [`../sputter-module/`](../sputter-module/README.md), proposed by Rob in PR 114 and agreed by
+> Sterling. This e-beam module (DEC-204), its fit, schedule and twin studies stay as a record; their numbers are not
+> updated. The twin-lots study ([`twin-lots/`](twin-lots/README.md)) still informs DEC-212. The sputter module's lab
+> fit imports [`fit/fit.py`](fit/fit.py) and [`fit/arrangements.py`](fit/arrangements.py), so keep them running.
+
 Issue 84, run of 2026-12-29. Agent-proposed throughout; nothing here is accepted. DEC-202 carries the robot-loaded
 evaporator ([`design/substrate/`](../README.md)) as a budget option today, and DEC-304 has people make coupons in
 BYU's cleanroom.
@@ -115,7 +121,9 @@ page numbers there).
 7.6e-4 Torr of O2, a dose of 760 langmuirs (1 L = 1e-6 Torr s) a second. Oida et al. 2011 fully oxidized 0.3 nm
 of Fe with 5,000 L (2e-5 Torr of O2 for 250 s), a dose such a box delivers in 7 s. A 1 nm film needs more, and in
 air it takes about 15 min (de los Arcos et al. 2009, as Edison reads it). So nitrogen slows the oxidation but does
-not stop it (our estimate). A glove-box-grade path would also cost far more than the purged hoods costed here:
+not stop it (our estimate). *Correction, 2026-12-30: at 1 atm the oxygen has to diffuse to the
+film, so the 7 s is far too short; at 1 ppm in still gas 1 nm of Fe takes at least about 20 min
+([`../sputter-module/`](../sputter-module/README.md), section 6).* A glove-box-grade path would also cost far more than the purged hoods costed here:
 glove boxes list at about $36,000 to $72,000 each and a UHV suitcase at CHF 54,500 (literature, Q4). In every
 arrangement the growth recipe's hydrogen step, not the transfer, sets the catalyst's starting state.
 

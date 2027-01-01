@@ -1,6 +1,11 @@
 # Questions for Rob after the call of 2026-12-28 (cold wall and catalyst)
 
 Draft only, for Sterling to edit and send, or to bring to the meeting in early January. Nothing here has been sent.
+
+> **Partly outdated (2026-12-31, issue 119).** Rob has since proposed sputtered iron on cleanroom alumina (PR 114) and
+> Sterling agreed (DEC-210), so the e-beam module, its room size and its three-phase circuit below no longer apply;
+> the questions about cold-wall systems and about coupons waiting in air still do. Rob's open questions on the sputter
+> module are in [`design/substrate/sputter-module/README.md`](../design/substrate/sputter-module/README.md), section 11.
 Updated by the issue 84 run of 2026-12-29: the call answered "what went wrong" and part of "which systems", so
 those questions are cut. The first version (2026-12-15, a reply to Rob's comment on the v4 video at 2:14, with five
 questions and a short comment-thread reply) is in this file's git history.
