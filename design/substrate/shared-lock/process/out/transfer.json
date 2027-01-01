@@ -1,0 +1,1111 @@
+{
+ "flammables": {
+  "exchanged_l": [
+   0.7717810357352821,
+   2.1794696814197185
+  ],
+  "rows": [
+   {
+    "case": "tube purged (5 volumes, REQ-905)",
+    "tube": 0.0033689734995427335,
+    "lock": [
+     0.00034668131424557455,
+     0.0009790100799679834
+    ],
+    "after_flush": [
+     1.7260246294205344e-05,
+     4.874204178419394e-05
+    ]
+   },
+   {
+    "case": "tube not purged (interlock failed)",
+    "tube": 0.5,
+    "lock": [
+     0.051452069049018806,
+     0.14529797876131456
+    ],
+    "after_flush": [
+     0.002561647679411556,
+     0.007233960402302011
+    ]
+   }
+  ],
+  "lfl": {
+   "h2": 0.04,
+   "c2h4": 0.027
+  }
+ },
+ "inputs": {
+  "v_lock": 7.5,
+  "v_sputter": 27.0,
+  "p_room": 880.0,
+  "p_fill": 900.0,
+  "p_cross": 4.0,
+  "p_high": 100.0,
+  "p_open": 0.05,
+  "q_lim": {
+   "fast": 1.0,
+   "slow": 0.69
+  },
+  "s_eff": [
+   255.0,
+   150.0
+  ],
+  "lock_pump": {
+   "fast": {
+    "s0": 0.5,
+    "p_ult": 2.5
+   },
+   "slow": {
+    "s0": 0.333,
+    "p_ult": 2.0
+   }
+  },
+  "fill_slpm": {
+   "fast": 3.0,
+   "slow": 2.0
+  },
+  "flush_volumes": 3,
+  "flush_slpm": {
+   "fast": 10.0,
+   "slow": 5.0
+  },
+  "n_cycles": 3,
+  "uhp": {
+   "o2": 1e-06,
+   "h2o": 1e-06,
+   "basis": "Airgas AR UHP300 limits, read 2027-01-01"
+  },
+  "purified": {
+   "o2": 1e-09,
+   "h2o": 1e-09,
+   "basis": "assumption: 1 ppb at the lock behind a purifier rated below 100 ppt"
+  },
+  "chamber_o2": [
+   1e-09,
+   1e-08
+  ],
+  "chamber_h2o": [
+   1e-07,
+   1e-06
+  ],
+  "tube_extra": {
+   "o2": [
+    0.0,
+    1e-06
+   ],
+   "h2o": [
+    0.0,
+    1e-05
+   ]
+  },
+  "q1h": [
+   2e-09,
+   2e-08
+  ],
+  "z_o2_per_L": 361542682967459.94,
+  "z_h2o_per_L": 482056910623279.9,
+  "o_per_nm_fe": 1.2735e+16
+ },
+ "lock_times": {
+  "fast": {
+   "first_min": 1.5929029618079642,
+   "cycle_min": 1.2903276341529124,
+   "cycles": 3,
+   "pump_min": 5.463885864266701,
+   "bypass_min": 1.9349999999999257,
+   "bypass_gas": 29.633538603654614,
+   "bypass_wall": 0.007640366353680138,
+   "s_stage1": 0.25,
+   "orifice_mm": 1.7952528529751277,
+   "gas": {
+    "uhp": {
+     "o2": 1.4407936000000002e-05,
+     "h2o": 0.00010415809815902835
+    },
+    "purified": {
+     "o2": 1.3408999936000001e-05,
+     "h2o": 0.00010315916209502835
+    }
+   },
+   "t_bypass_start": 327.8331518560021,
+   "x_h2o_wall": 0.000102491159938451
+  },
+  "slow": {
+   "first_min": 2.2839712511543433,
+   "cycle_min": 1.8309897303152864,
+   "cycles": 3,
+   "pump_min": 7.7769404421002015,
+   "bypass_min": 2.564166666666679,
+   "bypass_gas": 29.69752071194807,
+   "bypass_wall": 0.07181425886017413,
+   "s_stage1": 0.1725,
+   "orifice_mm": 1.4912490188494951,
+   "gas": {
+    "uhp": {
+     "o2": 1.4407936000000002e-05,
+     "h2o": 0.000812565048249469
+    },
+    "purified": {
+     "o2": 1.3408999936000001e-05,
+     "h2o": 0.0008115661121854689
+    }
+   },
+   "t_bypass_start": 466.6164265260121,
+   "x_h2o_wall": 0.0008108981100288916
+  }
+ },
+ "steps": [
+  {
+   "id": "1.1",
+   "concept_step": 1,
+   "action": "Growth N ends: flammable valves close; tube purged with argon, 5 tube volumes (REQ-905)",
+   "lock": "0.9 bar Ar",
+   "minutes": [
+    2.4,
+    6.0
+   ],
+   "path": "common",
+   "iron": "coated N+1 waits in the sputter chamber, gate closed"
+  },
+  {
+   "id": "1.2",
+   "concept_step": 1,
+   "action": "Inner gate opens (purge done, lock at room pressure, other valves closed)",
+   "lock": "0.9 bar Ar",
+   "minutes": [
+    0.05,
+    0.1
+   ],
+   "path": "B",
+   "iron": "coated N+1 waits in the sputter chamber, gate closed"
+  },
+  {
+   "id": "1.3",
+   "concept_step": 1,
+   "action": "Tube arm travels in to the sled, unloaded, 856 mm at 15 to 30 mm/s (assumption)",
+   "lock": "0.9 bar Ar",
+   "minutes": [
+    0.47555555555555556,
+    0.9511111111111111
+   ],
+   "path": "B",
+   "iron": "coated N+1 waits in the sputter chamber, gate closed"
+  },
+  {
+   "id": "1.4",
+   "concept_step": 1,
+   "action": "Tube arm pulls forest N into the lock (cycle-time.md: out of the hot zone)",
+   "lock": "0.9 bar Ar",
+   "minutes": [
+    1.0,
+    2.0
+   ],
+   "path": "common",
+   "iron": "coated N+1 waits in the sputter chamber, gate closed"
+  },
+  {
+   "id": "1.5",
+   "concept_step": 1,
+   "action": "Inner gate closes",
+   "lock": "0.9 bar Ar",
+   "minutes": [
+    0.05,
+    0.1
+   ],
+   "path": "common",
+   "iron": "coated N+1 waits in the sputter chamber, gate closed"
+  },
+  {
+   "id": "2.1",
+   "concept_step": 2,
+   "action": "Argon flush to the exhaust, 3 lock volumes at 10 or 5 slpm (overlaps 2.2)",
+   "lock": "0.9 bar Ar, flowing",
+   "minutes": [
+    1.998519615099926,
+    3.997039230199852
+   ],
+   "path": "cool",
+   "iron": "coated N+1 waits in the sputter chamber, gate closed"
+  },
+  {
+   "id": "2.2",
+   "concept_step": 2,
+   "action": "Forest cools to 60 C on the sled (REQ-705; cycle_time.py, helium or argon fill)",
+   "lock": "0.9 bar Ar",
+   "minutes": [
+    7.375,
+    17.204166666666666
+   ],
+   "path": "cool",
+   "iron": "coated N+1 waits in the sputter chamber, gate closed"
+  },
+  {
+   "id": "2.3",
+   "concept_step": 2,
+   "action": "Lid opens",
+   "lock": "room air comes in",
+   "minutes": [
+    0.05,
+    0.17
+   ],
+   "path": "common",
+   "iron": "coated N+1 waits in the sputter chamber, gate closed"
+  },
+  {
+   "id": "2.4",
+   "concept_step": 2,
+   "action": "Lift raises forest N clear of the tube sled (15 mm)",
+   "lock": "room air",
+   "minutes": [
+    0.0125,
+    0.05
+   ],
+   "path": "common",
+   "iron": "coated N+1 waits in the sputter chamber, gate closed"
+  },
+  {
+   "id": "2.5",
+   "concept_step": 2,
+   "action": "Tube arm moves the empty sled 75 mm toward +x",
+   "lock": "room air",
+   "minutes": [
+    0.08333333333333333,
+    0.125
+   ],
+   "path": "common",
+   "iron": "coated N+1 waits in the sputter chamber, gate closed"
+  },
+  {
+   "id": "2.6",
+   "concept_step": 2,
+   "action": "Lift raises forest N to the lid (about 110 mm)",
+   "lock": "room air",
+   "minutes": [
+    0.09166666666666666,
+    0.18333333333333332
+   ],
+   "path": "common",
+   "iron": "coated N+1 waits in the sputter chamber, gate closed"
+  },
+  {
+   "id": "2.7",
+   "concept_step": 2,
+   "action": "Robot takes forest N",
+   "lock": "room air",
+   "minutes": [
+    0.5,
+    1.0
+   ],
+   "path": "common",
+   "iron": "coated N+1 waits in the sputter chamber, gate closed"
+  },
+  {
+   "id": "2.8",
+   "concept_step": 2,
+   "action": "Lid closes; tube arm brings the sled back under the lift",
+   "lock": "room air",
+   "minutes": [
+    0.13,
+    0.30000000000000004
+   ],
+   "path": "common",
+   "iron": "coated N+1 waits in the sputter chamber, gate closed"
+  },
+  {
+   "id": "3.1",
+   "concept_step": 3,
+   "action": "Lock pump: room pressure to 4 mbar (soft start)",
+   "lock": "880 to 4 mbar air",
+   "minutes": [
+    1.5929029618079642,
+    2.2839712511543433
+   ],
+   "path": "B",
+   "iron": "coated N+1 waits in the sputter chamber, gate closed"
+  },
+  {
+   "id": "3.2",
+   "concept_step": 3,
+   "action": "Argon dilution: purified argon to 100 mbar, pump to 4 mbar, 3 times",
+   "lock": "4 to 100 mbar",
+   "minutes": [
+    3.870982902458737,
+    5.49296919094586
+   ],
+   "path": "B",
+   "iron": "coated N+1 waits in the sputter chamber, gate closed"
+  },
+  {
+   "id": "3.3",
+   "concept_step": 3,
+   "action": "Bypass into the sputter turbo, two-stage orifice, 4 to 0.05 mbar",
+   "lock": "4 to 0.05 mbar",
+   "minutes": [
+    1.9349999999999257,
+    2.564166666666679
+   ],
+   "path": "B",
+   "iron": "coated N+1 in the sputter chamber; the lock's gas flows past it"
+  },
+  {
+   "id": "3.4",
+   "concept_step": 3,
+   "action": "Rate-of-rise check: bypass closed 15 to 30 s",
+   "lock": "about 0.05 mbar",
+   "minutes": [
+    0.25,
+    0.5
+   ],
+   "path": "B",
+   "iron": "coated N+1 waits in the sputter chamber, gate closed"
+  },
+  {
+   "id": "3.5",
+   "concept_step": 3,
+   "action": "Sputter gate opens",
+   "lock": "0.05 mbar into the chamber",
+   "minutes": [
+    0.05,
+    0.1
+   ],
+   "path": "B",
+   "iron": "coated N+1 in the sputter chamber, open to the lock"
+  },
+  {
+   "id": "3.6",
+   "concept_step": 3,
+   "action": "Sputter arm brings N+1 over the tube sled, 468 mm at 10 to 20 mm/s",
+   "lock": "lock and chamber, about 1e-5 mbar",
+   "minutes": [
+    0.38999999999999996,
+    0.7799999999999999
+   ],
+   "path": "B",
+   "iron": "in the lock, under vacuum"
+  },
+  {
+   "id": "3.7",
+   "concept_step": 3,
+   "action": "Lift takes N+1 off the sputter sled",
+   "lock": "vacuum",
+   "minutes": [
+    0.008333333333333333,
+    0.03333333333333333
+   ],
+   "path": "B",
+   "iron": "in the lock, under vacuum"
+  },
+  {
+   "id": "3.8",
+   "concept_step": 3,
+   "action": "Sputter sled goes back past the gate (about 200 mm)",
+   "lock": "vacuum",
+   "minutes": [
+    0.16666666666666666,
+    0.3333333333333333
+   ],
+   "path": "B",
+   "iron": "in the lock, under vacuum"
+  },
+  {
+   "id": "3.9",
+   "concept_step": 3,
+   "action": "Sputter gate closes",
+   "lock": "vacuum",
+   "minutes": [
+    0.05,
+    0.1
+   ],
+   "path": "B",
+   "iron": "in the lock, under vacuum"
+  },
+  {
+   "id": "3.10",
+   "concept_step": 3,
+   "action": "Lift sets N+1 on the tube sled (overlaps 4.1)",
+   "lock": "filling",
+   "minutes": [
+    0.0,
+    0.0
+   ],
+   "path": "B",
+   "iron": "in the lock"
+  },
+  {
+   "id": "4.1",
+   "concept_step": 4,
+   "action": "Fill with purified argon to 0.9 bar (soft start, then 3 or 2 slpm)",
+   "lock": "vacuum to 0.9 bar Ar",
+   "minutes": [
+    2.370577350111029,
+    3.4808660251665433
+   ],
+   "path": "B",
+   "iron": "in the lock, argon"
+  },
+  {
+   "id": "4.2",
+   "concept_step": 4,
+   "action": "Inner gate opens",
+   "lock": "0.9 bar Ar",
+   "minutes": [
+    0.05,
+    0.1
+   ],
+   "path": "B",
+   "iron": "in the lock, argon"
+  },
+  {
+   "id": "4.3",
+   "concept_step": 4,
+   "action": "Tube arm pushes N+1 into the growth zone (cycle-time.md: into the hot zone)",
+   "lock": "0.9 bar Ar",
+   "minutes": [
+    1.0,
+    2.0
+   ],
+   "path": "common",
+   "iron": "tube, flowing argon, heating"
+  },
+  {
+   "id": "4.4",
+   "concept_step": 4,
+   "action": "Arm lets go and retracts; inner gate closes (overlaps the heat-up)",
+   "lock": "0.9 bar Ar",
+   "minutes": [
+    0.5255555555555556,
+    1.051111111111111
+   ],
+   "path": "growth",
+   "iron": "tube, argon, heating"
+  },
+  {
+   "id": "4.5",
+   "concept_step": 4,
+   "action": "Heat-up in argon until hydrogen starts (cycle-time.md: heat)",
+   "lock": "tube",
+   "minutes": [
+    2.0,
+    5.0
+   ],
+   "path": "common",
+   "iron": "tube, argon, at growth temperature"
+  },
+  {
+   "id": "5.1",
+   "concept_step": 5,
+   "action": "Argon flush, 3 lock volumes (the inner gate was open)",
+   "lock": "0.9 bar Ar, flowing",
+   "minutes": [
+    1.998519615099926,
+    3.997039230199852
+   ],
+   "path": "growth",
+   "iron": "no iron in the lock"
+  },
+  {
+   "id": "5.2",
+   "concept_step": 5,
+   "action": "Lid opens; robot sets bare N+2 on the raised lift; lid closes",
+   "lock": "room air",
+   "minutes": [
+    0.6,
+    1.34
+   ],
+   "path": "growth",
+   "iron": "no iron yet"
+  },
+  {
+   "id": "5.3",
+   "concept_step": 5,
+   "action": "Pump, 3 argon dilution cycles, bypass, rate-of-rise check",
+   "lock": "880 to 0.05 mbar",
+   "minutes": [
+    7.648885864266627,
+    10.84110710876688
+   ],
+   "path": "growth",
+   "iron": "no iron yet"
+  },
+  {
+   "id": "5.4",
+   "concept_step": 5,
+   "action": "Gate opens; sputter sled in; lift sets N+2 in its pocket; sled to the sputter position; gate closes",
+   "lock": "vacuum",
+   "minutes": [
+    0.9099999999999999,
+    1.8599999999999999
+   ],
+   "path": "growth",
+   "iron": "no iron yet"
+  },
+  {
+   "id": "5.5",
+   "concept_step": 5,
+   "action": "Lock filled with argon to 0.9 bar, ready for step 1",
+   "lock": "0.9 bar Ar",
+   "minutes": [
+    2.370577350111029,
+    3.4808660251665433
+   ],
+   "path": "growth",
+   "iron": "no iron yet"
+  },
+  {
+   "id": "5.6",
+   "concept_step": 5,
+   "action": "N+2 sputtered and read: argon set 1 min, pre-sputter 3 min, iron 1.5 to 2.4 min, ellipsometer 0.3 min (build.py)",
+   "lock": "sputter chamber, 2.7e-3 mbar Ar",
+   "minutes": [
+    5.83,
+    6.73
+   ],
+   "path": "growth",
+   "iron": "iron being made, then waits"
+  }
+ ],
+ "pace": {
+  "a_steps": [
+   [
+    "robot places the carrier",
+    [
+     1.0,
+     2.0
+    ]
+   ],
+   [
+    "into the load lock, door shut",
+    [
+     1.0,
+     1.5
+    ]
+   ],
+   [
+    "purge: pump to 10 Torr and argon backfill",
+    [
+     3.0,
+     6.0
+    ]
+   ],
+   [
+    "dry loading's second cycle",
+    [
+     2.093590352627442,
+     3.893590352627443
+    ]
+   ],
+   [
+    "unload: present on the shelf, robot picks",
+    [
+     1.0,
+     2.0
+    ]
+   ],
+   [
+    "cool to 60 C on the sled",
+    [
+     7.366666666666666,
+     17.191666666666666
+    ]
+   ]
+  ],
+  "a_sum": [
+   15.460257019294108,
+   32.58525701929411
+  ],
+  "base_runs": {
+   "fast": 40.26428571428571,
+   "slow": 24.907142857142855
+  },
+  "cool_carrier_min": [
+   2.1958333333333333,
+   5.125
+  ],
+  "variants": {
+   "B as drawn (cool on the sled, 3 dilution cycles)": {
+    "b_minutes": [
+     19.50251876993321,
+     35.8522509117112
+    ],
+    "added_vs_a": [
+     4.042261750639103,
+     3.2669938924170907
+    ],
+    "runs": {
+     "fast": 36.17548197368925,
+     "slow": 23.574969099334016
+    }
+   },
+   "B as drawn, IDP-3 (G40) as the lock pump": {
+    "b_minutes": [
+     16.701872152680313,
+     31.108645941643307
+    ],
+    "added_vs_a": [
+     1.2416151333862047,
+     -1.476611077650805
+    ],
+    "runs": {
+     "fast": 38.91332462230454,
+     "slow": 25.55995407852535
+    }
+   },
+   "B, carrier lifted off the sled to cool": {
+    "b_minutes": [
+     14.323352103266544,
+     23.773084245044537
+    ],
+    "added_vs_a": [
+     -1.1369049160275644,
+     -8.812172774249575
+    ],
+    "runs": {
+     "fast": 41.58628674962374,
+     "slow": 29.386215210189317
+    }
+   },
+   "B, lifted off, argon curtain at the lid (2 cycles)": {
+    "b_minutes": [
+     13.03302446911363,
+     21.94209451472925
+    ],
+    "added_vs_a": [
+     -2.4272325501804772,
+     -10.643162504564863
+    ],
+    "runs": {
+     "fast": 43.19593325699318,
+     "slow": 30.52685668519566
+    }
+   },
+   "B, 2-slot buffer (one lid opening a run)": {
+    "b_minutes": [
+     9.693189523830004,
+     15.932275708723111
+    ],
+    "added_vs_a": [
+     -5.767067495464104,
+     -16.652981310571
+    ],
+    "runs": {
+     "fast": 48.005382039461416,
+     "slow": 34.98392754819017
+    }
+   }
+  },
+  "old_model": {
+   "fast": [
+    34.15,
+    38.33
+   ],
+   "slow": [
+    22.42,
+    24.15
+   ]
+  }
+ },
+ "doses": {
+  "wait_min": [
+   19.866941419822183,
+   39.02471821987799
+  ],
+  "rows": [
+   [
+    "uhp",
+    [
+     [
+      "Wait in the sputter chamber, gate closed (to the next run's 3.5)",
+      [
+       19.866941419822183,
+       39.02471821987799
+      ],
+      "vacuum",
+      [
+       0.8940862689140799,
+       17.562574918462875
+      ],
+      [
+       89.408626891408,
+       1756.2574918462874
+      ],
+      null,
+      null
+     ],
+     [
+      "Bypass: the lock's gas into the sputter chamber",
+      [
+       1.9349999999999257,
+       2.564166666666679
+      ],
+      "vacuum",
+      [
+       1.2713935637684708,
+       2.1613690584064
+      ],
+      [
+       31.664703571038217,
+       480.9958105718849
+      ],
+      null,
+      null
+     ],
+     [
+      "Gate open, N+1 moved into the lock, gate closed",
+      [
+       0.6649999999999999,
+       1.3466666666666667
+      ],
+      "vacuum",
+      [
+       0.045819893347105886,
+       0.6330672092300801
+      ],
+      [
+       8.609100385008196,
+       124.59611742770741
+      ],
+      null,
+      null
+     ],
+     [
+      "Argon fill of the lock to 0.9 bar",
+      [
+       2.370577350111029,
+       3.4808660251665433
+      ],
+      "argon, rising to 0.9 bar",
+      [
+       48008.15968623243,
+       70493.36397934864
+      ],
+      [
+       71940.56601116198,
+       441872.63051592396
+      ],
+      [
+       1390550456175041.8,
+       2041831640276508.5
+      ],
+      [
+       1302343543500275.2,
+       7999241586625948.0
+      ]
+     ],
+     [
+      "Inner gate opens; pushed into the growth zone",
+      [
+       1.05,
+       2.1
+      ],
+      "tube, flowing argon, warming",
+      [
+       41583.43728,
+       166333.74912
+      ],
+      [
+       41583.43728,
+       914835.62016
+      ],
+      [
+       1048983956904057.8,
+       4195935827616231.0
+      ],
+      [
+       655614973065036.0,
+       1.4423529407430796e+16
+      ]
+     ],
+     [
+      "In the hot zone before hydrogen (heat-up)",
+      [
+       2.0,
+       5.0
+      ],
+      "tube, argon, 750 C",
+      [
+       79206.54719999999,
+       396032.7359999999
+      ],
+      [
+       79206.54719999999,
+       2178180.0480000004
+      ],
+      [
+       2981280436870669.0,
+       1.4906402184353346e+16
+      ],
+      [
+       1863300273044168.2,
+       5.124075750871463e+16
+      ]
+     ]
+    ]
+   ],
+   [
+    "purified",
+    [
+     [
+      "Wait in the sputter chamber, gate closed (to the next run's 3.5)",
+      [
+       19.866941419822183,
+       39.02471821987799
+      ],
+      "vacuum",
+      [
+       0.8940862689140799,
+       17.562574918462875
+      ],
+      [
+       89.408626891408,
+       1756.2574918462874
+      ],
+      null,
+      null
+     ],
+     [
+      "Bypass: the lock's gas into the sputter chamber",
+      [
+       1.9349999999999257,
+       2.564166666666679
+      ],
+      "vacuum",
+      [
+       1.1832448599995333,
+       2.011516261999206
+      ],
+      [
+       31.576554867269284,
+       480.84595777547764
+      ],
+      null,
+      null
+     ],
+     [
+      "Gate open, N+1 moved into the lock, gate closed",
+      [
+       0.6649999999999999,
+       1.3466666666666667
+      ],
+      "vacuum",
+      [
+       0.044718034549994165,
+       0.6311940492749901
+      ],
+      [
+       8.607998526211084,
+       124.59424426775233
+      ],
+      null,
+      null
+     ],
+     [
+      "Argon fill of the lock to 0.9 bar",
+      [
+       2.370577350111029,
+       3.4808660251665433
+      ],
+      "argon, rising to 0.9 bar",
+      [
+       48.00815968623243,
+       70.49336397934864
+      ],
+      [
+       23980.414484615787,
+       371449.7599005546
+      ],
+      [
+       1390550456175.042,
+       2041831640276.5088
+      ],
+      [
+       434118602425983.3,
+       6724372956228304.0
+      ]
+     ],
+     [
+      "Inner gate opens; pushed into the growth zone",
+      [
+       1.05,
+       2.1
+      ],
+      "tube, flowing argon, warming",
+      [
+       41.583437280000005,
+       83250.04143456
+      ],
+      [
+       41.583437280000005,
+       831751.9124745601
+      ],
+      [
+       1048983956904.0577,
+       2100065881721923.5
+      ],
+      [
+       655614973065.036,
+       1.3113610691246852e+16
+      ]
+     ],
+     [
+      "In the hot zone before hydrogen (heat-up)",
+      [
+       2.0,
+       5.0
+      ],
+      "tube, argon, 750 C",
+      [
+       79.2065472,
+       198214.384368
+      ],
+      [
+       79.2065472,
+       1980361.6963680002
+      ],
+      [
+       2981280436870.669,
+       7460654293268850.0
+      ],
+      [
+       1863300273044.1682,
+       4.658716507678682e+16
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "dilution": [
+  {
+   "curtain": 1.0,
+   "cycles": 0,
+   "o2_ppm": 209500.0,
+   "pump_min": 1.5929029618079642,
+   "bypass_o2_L": [
+    18486.82223529412,
+    31427.5978
+   ]
+  },
+  {
+   "curtain": 1.0,
+   "cycles": 1,
+   "o2_ppm": 8380.00096,
+   "pump_min": 2.8832305959608764,
+   "bypass_o2_L": [
+    739.4729741246493,
+    1257.104056011904
+   ]
+  },
+  {
+   "curtain": 1.0,
+   "cycles": 2,
+   "o2_ppm": 335.2009984,
+   "pump_min": 4.173558230113788,
+   "bypass_o2_L": [
+    29.579003677870684,
+    50.28430625238016
+   ]
+  },
+  {
+   "curtain": 1.0,
+   "cycles": 3,
+   "o2_ppm": 13.408999936,
+   "pump_min": 5.463885864266701,
+   "bypass_o2_L": [
+    1.1832448599995333,
+    2.011516261999206
+   ]
+  },
+  {
+   "curtain": 1.0,
+   "cycles": 4,
+   "o2_ppm": 0.53731999744,
+   "pump_min": 6.754213498419614,
+   "bypass_o2_L": [
+    0.04741450728468721,
+    0.08060466238396825
+   ]
+  },
+  {
+   "curtain": 0.1,
+   "cycles": 0,
+   "o2_ppm": 20950.000900000003,
+   "pump_min": 1.5929029618079642,
+   "bypass_o2_L": [
+    1848.6823029477414,
+    3142.7599150111605
+   ]
+  },
+  {
+   "curtain": 0.1,
+   "cycles": 1,
+   "o2_ppm": 838.000996,
+   "pump_min": 2.8832305959608764,
+   "bypass_o2_L": [
+    73.94737683079435,
+    125.71054061235041
+   ]
+  },
+  {
+   "curtain": 0.1,
+   "cycles": 2,
+   "o2_ppm": 33.52099984,
+   "pump_min": 4.173558230113788,
+   "bypass_o2_L": [
+    2.9579797861164807,
+    5.0285656363980165
+   ]
+  },
+  {
+   "curtain": 0.1,
+   "cycles": 3,
+   "o2_ppm": 1.3417999936,
+   "pump_min": 5.463885864266701,
+   "bypass_o2_L": [
+    0.1184039043293651,
+    0.20128663735992067
+   ]
+  },
+  {
+   "curtain": 0.1,
+   "cycles": 4,
+   "o2_ppm": 0.054631999743999994,
+   "pump_min": 6.754213498419614,
+   "bypass_o2_L": [
+    0.004820869057880485,
+    0.008195477398396826
+   ]
+  }
+ ],
+ "a_and_link": {
+  "a": {
+   "air_minutes": [
+    22.331305006909588,
+    26.5663385068583
+   ],
+   "o2_L": [
+    213335513238.50665,
+    253793652385.06702
+   ],
+   "h2o_L": [
+    10612713384.404285,
+    12625367669.247898
+   ],
+   "note": "the film oxidizes through in room air (catalyst README: about 15 min for 1 nm, de los Arcos et al. 2009 as Edison reads it); then A's tube lock is pumped twice to 1 Torr and filled with argon (argon_transfer.py)"
+  },
+  "link": {
+   "vacuum_L": 300.0,
+   "note": "options.py: 5 min at 1e-6 Torr in the turbo-pumped link, mostly water in an unbaked chamber; then the tube's load lock is filled with argon and the stages from the fill on are the same as B's"
+  }
+ },
+ "step5_fits": {
+  "growth_min": [
+   19.4,
+   26.0
+  ],
+  "lock_work_min": [
+   14.053538385033137,
+   22.570123475244387
+  ]
+ }
+}

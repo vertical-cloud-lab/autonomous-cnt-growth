@@ -6,7 +6,7 @@
    "tube sled, adapter to the lock and 45 mm aside, under the parked sputter sled (limit 3.0 mm)"
   ],
   "caught": true,
-  "when": "2027-01-01T07:13:37Z"
+  "when": "2027-01-01T07:39:41Z"
  },
  "F2": {
   "fault": "F2",
@@ -15,7 +15,7 @@
    "sputter arm stroke covers the sputter position to the lock's center"
   ],
   "caught": true,
-  "when": "2027-01-01T07:14:43Z"
+  "when": "2027-01-01T07:40:52Z"
  },
  "F3": {
   "fault": "F3",
@@ -30,7 +30,7 @@
    "lift e: fork down, clear of both sleds: fork (limit 0.75 mm)"
   ],
   "caught": true,
-  "when": "2027-01-01T07:15:52Z"
+  "when": "2027-01-01T07:42:04Z"
  },
  "F4": {
   "fault": "F4",
@@ -39,7 +39,7 @@
    "tube arm stroke covers the growth zone to 45 mm aside in the lock"
   ],
   "caught": true,
-  "when": "2027-01-01T07:16:58Z"
+  "when": "2027-01-01T07:43:20Z"
  },
  "F5": {
   "fault": "F5",
@@ -50,6 +50,6 @@
    "lid swing 0 to 100 degrees, forest on the fork under the flange (limit 3.0 mm)"
   ],
   "caught": true,
-  "when": "2027-01-01T07:18:13Z"
+  "when": "2027-01-01T07:44:33Z"
  }
 }

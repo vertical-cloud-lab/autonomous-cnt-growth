@@ -350,16 +350,32 @@
 
 - id: REQ-306
   statement: >-
-    Run at 760 Torr by default and at any set point from 10 to 800 Torr within 1 % of reading;
-    pump and backfill the cell to below 10 ppm O2 within 3 min of a load; pass a rate-of-rise leak
-    check (below 4 mTorr/min at 1 Torr, about 1e-4 mbar L/s in 1.2 L) before every run.
-  traces_to: [SQ-31, SQ-32, SQ-01, SQ-02, SQ-03]
+    Run the growth tube at the room's pressure (about 880 mbar in Provo) with argon flowing, and keep it tight: start
+    no growth until the exhaust baseline shows water below 10 ppm (REQ-305) and, once a trace sensor is fitted, oxygen
+    below 1 ppm; weekly, pass a pressure-decay check of the closed, cold tube
+    at +20 mbar (below the supervisor's 2.5 kPa fault and PS-1's 4.5 kPa), a fall under 1 mbar in 10 min after 10 min
+    to settle (about 4e-3 mbar L/s in 2.4 L). After any task that opens the tube side (a tube, seal or furnace change), pass
+    the tube side's vacuum rate-of-rise instead (REQ-953). After every opening of the shared lock's lid, pump the lock to 4 mbar and
+    backfill it with purified argon to 100 mbar three times (or until its vent-line oxygen reads below 20 ppm) before
+    the bypass to the sputter chamber opens; before the sputter gate opens, isolate the lock at 0.05 mbar or below for
+    15 to 30 s and pass a rise below 5e-3 mbar L/s (about 7e-4 mbar/s in 7.5 L); fill the lock with purified argon to
+    the room's pressure before the inner gate opens. If the cold-wall cell (DEC-301, still open) is built, its
+    pump-and-backfill and rate-of-rise check stay as written before (760 Torr default, 10 to 800 Torr, below 10 ppm O2
+    within 3 min, below 4 mTorr/min at 1 Torr).
+  traces_to: [SQ-31, SQ-32, SQ-01, SQ-02, SQ-03, SQ-08]
   enabling: safety
   subsystem: growth
-  source: "agent-proposed; purge time from sizing S4; the leak limit is for the safety task (issue 25) to set"
+  source: >-
+    agent-proposed (issue 119, shared lock, 2027-01-01), rewritten for option C at the room's pressure with the
+    shared lock (DEC-214 option B): design/substrate/shared-lock/process/ (out/transfer.md sections 1 and 2,
+    out/pumps.md (b)); the lock's sequence replaces the cell's pump and backfill; the leak limits are for the
+    safety task to confirm. A 0.1 K drift moves the decay reading by about 0.3 mbar, so the check runs cold.
+    Before: "Run at 760 Torr by default and at any set point from 10 to 800 Torr within 1 % of reading; pump and
+    backfill the cell to below 10 ppm O2 within 3 min of a load; pass a rate-of-rise leak check (below 4 mTorr/min
+    at 1 Torr, about 1e-4 mbar L/s in 1.2 L) before every run." (purge time from sizing S4)
   standard: null
   verification: test
-  verified_by: POC-304
+  verified_by: "POC-304 (cold-wall cell); the shared lock's commissioning (pump-down curves, rate of rise with a deliberate leak, the tube's decay check)"
   result: null
   result_note: >-
     Integration cross-check (2026-12-11; hand calculations on the runs' outputs, not measured): the
@@ -1916,6 +1932,51 @@
   result_note: "a size 300 argon cylinder (about 336 cu ft) released into a 126 m3 room with no ventilation leaves about 19.4 % O2, so the monitor is in the BOM"
   evidence: null
 
+- id: REQ-923
+  statement: >-
+    After every opening of the inner gate, flush the shared lock with at least 3 lock volumes of argon to the lab exhaust, proved by a flow switch and a hardwired timer, before the lid or the lock pump's valve may open.
+  traces_to: []
+  enabling: safety
+  subsystem: gas
+  source: >-
+    agent-proposed (issue 119, shared lock, 2027-01-01): design/substrate/shared-lock/process/safety.md section 1.2
+  standard: null
+  verification: test
+  verified_by: "interlock function test; helium tracer test at commissioning"
+  result: null
+  result_note: null
+  evidence: "design/substrate/shared-lock/process/safety.md"
+
+- id: REQ-924
+  statement: >-
+    Build the shared lock's interlocks in hardwired logic: flammable valves open only with the inner gate closed; the inner gate opens only after the tube's purge, with the sputter gate, lid, roughing and bypass valves closed and the lock at room pressure; the sputter gate opens only with the inner gate and lid closed, the lock at or below 0.05 mbar and the gun's supply off; the roughing and bypass valves never open together; the gun's supply runs only with the sputter gate closed and water flowing.
+  traces_to: []
+  enabling: safety
+  subsystem: operation
+  source: >-
+    agent-proposed (issue 119, shared lock, 2027-01-01): design/substrate/shared-lock/process/safety.md section 1.3
+  standard: null
+  verification: test
+  verified_by: "interlock function test with the computer off"
+  result: null
+  result_note: null
+  evidence: "design/substrate/shared-lock/process/safety.md"
+
+- id: REQ-925
+  statement: >-
+    Let the lock pump see flammable gas only below a quarter of its lower flammable limit (REQ-923's flush); if BYU EHS asks, rate the lock pump for flammable gas inside (ATEX category 2G, group IIC).
+  traces_to: []
+  enabling: safety
+  subsystem: gas
+  source: >-
+    agent-proposed (issue 119, shared lock, 2027-01-01): design/substrate/shared-lock/process/safety.md section 1.4 and out/transfer.md section 6; the pump makers' manuals as read there
+  standard: null
+  verification: analysis
+  verified_by: "BYU EHS review; design/substrate/shared-lock/process/safety.md"
+  result: null
+  result_note: null
+  evidence: "design/substrate/shared-lock/process/safety.md"
+
 # ---------------------------------------------------------------- facility (details in facility/requirements.md)
 - id: REQ-930
   statement: "Provide a laboratory of at least 40 m2 with 3 m ceiling, level floor without thresholds on the mobile base's path, automatic sprinklers, card access, and room for the gas cabinet against an outside or shaft wall."
@@ -1977,6 +2038,21 @@
     supply on circuit C2 needs 20 A at 20 V (DEC-328).
   evidence: null
 
+- id: REQ-933
+  statement: >-
+    Cool the sputter gun and the crystal sensor with water at or above the gun's minimum flow (about 3.8 L/min assumed, to confirm with Lesker) and the sensor's 150 to 200 cm3/min, at 15 to 25 C and at least 2 C above the room's dew point; keep the resistance from the gun's cathode to ground through the water at or above 1 megohm; trip the DC supply on low flow (SP06).
+  traces_to: []
+  enabling: facility
+  subsystem: facility
+  source: >-
+    proposed (Rob): building chilled water in place of the SB45 chiller (issue 119); limits agent-proposed from design/substrate/shared-lock/process/out/pumps.md (d) and README.md section 4; Inficon's crystal sensor datasheet; Lesker's linear TORUS page
+  standard: null
+  verification: test
+  verified_by: "commissioning: flow, temperature, insulation resistance"
+  result: null
+  result_note: null
+  evidence: "design/substrate/shared-lock/process/out/pumps.md"
+
 # ---------------------------------------------------------------- shared use (details in proposal/shared-use-plan.md)
 - id: REQ-940
   statement: "Grant independent hands-on use only after BYU lab safety training, the instrument's SOP training and two supervised runs; remote users submit recipes only, each checked against the operating envelope and loaded by staff or the robot."
@@ -2028,6 +2104,124 @@
   result: null
   result_note: null
   evidence: "simulation/structural/out/study.md; simulation/structural/out/study_recommended.md; simulation/structural/out/checks.md"
+
+# ===== Maintenance and how much of it the instrument does itself (issue 119, 2027-01-01) =====
+# REQ-952 to REQ-958: operations/maintenance-automation/. Agent-proposed from an exploratory study, not requirements yet.
+
+- id: REQ-952
+  statement: >-
+    With the furnaces cold, one trained person swaps the option C quartz tube in 45 min of hands-on
+    work or less, without removing the side camera and without breaking a seal on quartz on the
+    instrument; the camera returns to its registered position on a kinematic stop.
+  traces_to: []
+  enabling: operation
+  subsystem: integration
+  source: "agent-proposed (operations/maintenance-automation, issue 119): 45 min is the study's estimate for the cartridge swap; the lid meets the lens at 69.4 deg (out/swap_checks.md)"
+  standard: null
+  verification: test
+  verified_by: "first build: a timed swap by one trained person, after the assembly replay"
+  result: null
+  result_note: "Demonstrate at the first build; replay the steps with the assembly-instructions skill first."
+  evidence: null
+
+- id: REQ-953
+  statement: >-
+    After any task that opens the tube side of the inner gate, the supervisor runs a vacuum
+    rate-of-rise on the tube side (pumped through G39, read by a tube-side gauge) and admits
+    flammable gas only after it passes: below 1 mbar within 5 min of pumping, and a steady leak at
+    or below 1e-4 mbar L/s (about 1.2 mTorr/min in the 3.7 L tube side), told apart from outgassing
+    by two holds.
+  traces_to: []
+  enabling: safety
+  subsystem: integration
+  source: "agent-proposed; the limit is the cold-wall cell's number in REQ-306 (1e-4 mbar L/s); volume and hold method from out/swap_checks.md; hold and pump times to be set at commissioning"
+  standard: null
+  verification: test
+  verified_by: "commissioning: rise curves with and without a calibrated leak on the tube side"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-954
+  statement: >-
+    The supervisor has a maintenance state entered only by key. In it the hydrogen and ethylene
+    valves are closed and proven closed, the robot is stopped, and F23's low-pressure trip is held
+    off only during a leak check; the supervisor cannot leave the state while any tube-side sensor
+    (PT-1, PS-1) is valved off.
+  traces_to: []
+  enabling: safety
+  subsystem: control
+  source: "agent-proposed (maintenance study); F23 from design/growth/gas-ends/README.md"
+  standard: null
+  verification: test
+  verified_by: "interlock function test of the maintenance state with the computer's key switch"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-955
+  statement: >-
+    Every part on the tube side of the inner gate either withstands full vacuum (about -86 kPa gauge
+    at BYU) or is valved off, with a position switch read by the supervisor, during a vacuum leak check.
+  traces_to: []
+  enabling: safety
+  subsystem: growth
+  source: "agent-proposed; PT-1 (Setra 264, +-12.4 kPa) and PS-1 (4.5 kPa switch) ratings against vacuum not yet checked"
+  standard: null
+  verification: inspection
+  verified_by: "inspection of the tube side's parts list against their vacuum ratings; position-switch test"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-956
+  statement: >-
+    A broken-tube fault (F23 while gas flows, or the side camera's crack signal) latches: the inner
+    gate stays shut, the robot parks outside the furnace zone, the heaters stay off, the on-call
+    person is notified, and the procedure keeps the lids latched until the furnaces are cold; only a
+    trained person clears it, after a cleanup to a written procedure that follows NIOSH CIB 65's
+    controls for carbon nanotubes.
+  traces_to: []
+  enabling: safety
+  subsystem: integration
+  source: "agent-proposed (README section 3.6); failure-modes row 5 in design/growth/gas-ends/out/failure_modes.md"
+  standard: "NIOSH CIB 65 (2013)"
+  verification: test
+  verified_by: "fault injection on the simulated devices, then at commissioning with the heaters cold"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-957
+  statement: >-
+    The supervisor plans maintenance windows: tasks that stop growth and fall due within one tube-swap
+    interval are done in the swap's window, and the window's tasks, parts and people are listed 48 h
+    ahead.
+  traces_to: []
+  enabling: operation
+  subsystem: control
+  source: "agent-proposed (maintenance study): recommended case, out/downtime.md"
+  standard: null
+  verification: test
+  verified_by: "supervisor test on the simulated devices with the maintenance list"
+  result: null
+  result_note: "Dry run on the simulated devices."
+  evidence: null
+
+- id: REQ-958
+  statement: >-
+    Routine maintenance takes no more than 6 person-hours a week at 40 runs a day, faults excluded,
+    and no cylinder running out stops growth.
+  traces_to: []
+  enabling: operation
+  subsystem: operations
+  source: "agent-proposed: the recommended case's 5.8 person-hours a week (out/downtime.md); hydrogen changeover B06 and liquid argon B14"
+  standard: null
+  verification: test
+  verified_by: "the first three months of the maintenance log"
+  result: null
+  result_note: "Check against the maintenance log over the first three months of use."
+  evidence: null
 
 # ---------------------------------------------------------------- catalyst metrology (metrology/README.md, PR 70 ping F-metrology)
 - id: REQ-251
@@ -2160,6 +2354,73 @@
   evidence: "design/substrate/sputter-module/out/patterned.md"
   pass_fail: true
 
+# ===== Shared load lock (DEC-214 option B, issue 119, 2027-01-01) =====
+# REQ-207 to REQ-210: design/substrate/shared-lock/. Every number is agent-proposed until Rob or Sterling sets it.
+
+- id: REQ-207
+  statement: >-
+    Move each coated coupon from the sputter chamber to the tube sled without room air: open the sputter gate only with the lock at or below 0.05 mbar, after the lock's argon dilution and rate-of-rise check (REQ-306); hold the bypass flow into the sputter turbo at or below 1 hPa L/s; fill the lock with argon purified to 1 ppb or less of O2 and H2O at the lock.
+  traces_to: [SQ-08, SQ-02]
+  enabling: null
+  subsystem: substrate
+  source: >-
+    agent-proposed (issue 119, shared lock, 2027-01-01): design/substrate/shared-lock/process/out/transfer.md and out/pumps.md
+  standard: null
+  verification: test
+  verified_by: "shared lock commissioning: flows, pressures, and the purifier outlet on SL38"
+  result: null
+  result_note: null
+  evidence: "design/substrate/shared-lock/process/out/transfer.md"
+  pass_fail: true
+
+- id: REQ-208
+  statement: >-
+    Record for every coupon, in the run's record: minutes from the end of its coating to the sputter gate opening; the lock's pressure when the bypass and the gate opened; the lock's rate of rise; the argon grade; minutes from the fill to the hydrogen step; and, for option A or a deliberate hold, minutes in room air.
+  traces_to: [SQ-08, SQ-02]
+  enabling: null
+  subsystem: substrate
+  source: >-
+    agent-proposed (issue 119, 2027-01-01); REQ-204's minutes in air are zero in option B, so REQ-204 points here
+  standard: null
+  verification: test
+  verified_by: "supervisor log check in the first dry run"
+  result: null
+  result_note: null
+  evidence: "design/substrate/shared-lock/process/out/transfer.md"
+  pass_fail: true
+
+- id: REQ-209
+  statement: >-
+    Return a coated coupon from the shared lock to the sputter position for a second ellipsometer reading at the same spot, after a hold of 0 to 60 min in the lock in vacuum, UHP argon, purified argon or room air, so the effect of the iron's dose before growth can be measured.
+  traces_to: [SQ-08, SQ-02]
+  enabling: null
+  subsystem: substrate
+  source: >-
+    agent-proposed (issue 119, 2027-01-01): an open question that needs an experiment, not a model (Rob's preference); design/substrate/shared-lock/process/out/transfer.md section 4
+  standard: null
+  verification: test
+  verified_by: "five round trips of one coupon with no hold repeat within REQ-205's 0.02 nm"
+  result: null
+  result_note: null
+  evidence: "design/substrate/shared-lock/process/out/transfer.md"
+  pass_fail: true
+
+- id: REQ-210
+  statement: >-
+    Watch the sputter chamber for carbon from the lock: log the bare Al2O3 reading before each coating, the crystal monitor's mass gain over an idle hour and the chamber's rate of rise daily, the supply's arc count every run, and a particle count from wipes of the lock weekly; clean the lock at the interval these support (weekly to start).
+  traces_to: [SQ-08]
+  enabling: null
+  subsystem: substrate
+  source: >-
+    agent-proposed (issue 119, 2027-01-01): design/substrate/shared-lock/process/safety.md section 2
+  standard: null
+  verification: test
+  verified_by: "the first month of operation"
+  result: null
+  result_note: null
+  evidence: "design/substrate/shared-lock/process/safety.md"
+  pass_fail: true
+
 # ===== Pore structure and run-to-run repeatability (issue 122, 2026-12-31), beside REQ-206 =====
 # REQ-261 to REQ-263: metrology/pore-structure/README.md. Every number is agent-proposed until Rob sets it.
 
@@ -2245,7 +2506,8 @@
   statement: >-
     Record for every coupon its minutes in air, from the sputter module's load-lock vent to the start of the
     growth load lock's pump-down, in the run's record; keep it under 120 min unless the run plan sets a longer
-    exposure on purpose.
+    exposure on purpose. This applies to option A (two load locks); with the shared lock (DEC-214 option B) the
+    minutes in air are zero and REQ-208 sets what is recorded.
   traces_to: [SQ-08, SQ-02]
   enabling: null
   subsystem: substrate

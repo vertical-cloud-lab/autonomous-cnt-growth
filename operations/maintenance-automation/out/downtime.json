@@ -1,0 +1,235 @@
+{
+ "as_drawn": {
+  "runs": 8309,
+  "person_h": 442.1,
+  "down_person_tasks_h": 433.9,
+  "down_automated_h": 1806.0,
+  "down_unplanned_h": 33.4,
+  "labor_low": 14257.6,
+  "labor_high": 22059.5,
+  "parts_low": 16109.6,
+  "parts_high": 40034.3,
+  "down_total_h": 2273.3,
+  "capital_low": 0,
+  "capital_high": 0,
+  "items": [],
+  "tube_swaps": 8.3,
+  "window_batched_person_min": 0,
+  "swap_down_min": 522,
+  "swap_person_min": 160,
+  "one_person_stretch_h_year": 0
+ },
+ "recommended": {
+  "runs": 9155,
+  "person_h": 304.4,
+  "down_person_tasks_h": 134.3,
+  "down_automated_h": 1595.9,
+  "down_unplanned_h": 35.9,
+  "labor_low": 10392.1,
+  "labor_high": 16138.2,
+  "parts_low": 17544.7,
+  "parts_high": 43131.2,
+  "down_total_h": 1766.1,
+  "capital_low": 5641,
+  "capital_high": 14193,
+  "items": [
+   "B01",
+   "B02",
+   "B03",
+   "B04",
+   "B05",
+   "B06",
+   "B07",
+   "B08",
+   "B09",
+   "B11",
+   "B12",
+   "B13",
+   "B14",
+   "B17"
+  ],
+  "tube_swaps": 9.2,
+  "window_batched_person_min": 606,
+  "swap_down_min": 476,
+  "swap_person_min": 97,
+  "one_person_stretch_h_year": 35
+ },
+ "automated": {
+  "runs": 9207,
+  "person_h": 275.5,
+  "down_person_tasks_h": 94.3,
+  "down_automated_h": 1604.3,
+  "down_unplanned_h": 36.1,
+  "labor_low": 9450.3,
+  "labor_high": 14679.8,
+  "parts_low": 17626.1,
+  "parts_high": 43342.2,
+  "down_total_h": 1734.7,
+  "capital_low": 31550,
+  "capital_high": 75311,
+  "items": [
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "A05",
+   "A06",
+   "B01",
+   "B02",
+   "B03",
+   "B04",
+   "B05",
+   "B06",
+   "B07",
+   "B08",
+   "B09",
+   "B10",
+   "B11",
+   "B12",
+   "B13",
+   "B14",
+   "B17"
+  ],
+  "tube_swaps": 9.2,
+  "window_batched_person_min": 584,
+  "swap_down_min": 342,
+  "swap_person_min": 62,
+  "one_person_stretch_h_year": 47
+ },
+ "engineering_usd": [
+  1128,
+  2468
+ ],
+ "sensitivities": [
+  {
+   "change": "tube swap every 300 runs",
+   "as_drawn": {
+    "person_h": 488,
+    "down_h": 2392,
+    "runs": 8112
+   },
+   "recommended": {
+    "person_h": 333,
+    "down_h": 1857,
+    "runs": 9003
+   }
+  },
+  {
+   "change": "tube swap every 3,000 runs",
+   "as_drawn": {
+    "person_h": 429,
+    "down_h": 2238,
+    "runs": 8368
+   },
+   "recommended": {
+    "person_h": 290,
+    "down_h": 1781,
+    "runs": 9130
+   }
+  },
+  {
+   "change": "bake every run (DEC-343 high deposition)",
+   "as_drawn": {
+    "person_h": 379,
+    "down_h": 3907,
+    "runs": 5587
+   },
+   "recommended": {
+    "person_h": 267,
+    "down_h": 3381,
+    "runs": 6462
+   }
+  },
+  {
+   "change": "bake every 8 runs (DEC-343 low deposition)",
+   "as_drawn": {
+    "person_h": 477,
+    "down_h": 1378,
+    "runs": 9802
+   },
+   "recommended": {
+    "person_h": 324,
+    "down_h": 944,
+    "runs": 10525
+   }
+  },
+  {
+   "change": "cool-down 180 min instead of 240",
+   "as_drawn": {
+    "person_h": 442,
+    "down_h": 2265,
+    "runs": 8323
+   },
+   "recommended": {
+    "person_h": 305,
+    "down_h": 1759,
+    "runs": 9167
+   }
+  },
+  {
+   "change": "cool-down 300 min instead of 240",
+   "as_drawn": {
+    "person_h": 442,
+    "down_h": 2282,
+    "runs": 8295
+   },
+   "recommended": {
+    "person_h": 304,
+    "down_h": 1773,
+    "runs": 9143
+   }
+  },
+  {
+   "change": "trap element lasts 150 h",
+   "as_drawn": {
+    "person_h": 454,
+    "down_h": 2286,
+    "runs": 8289
+   },
+   "recommended": {
+    "person_h": 311,
+    "down_h": 1766,
+    "runs": 9155
+   }
+  },
+  {
+   "change": "trap element lasts 1,500 h",
+   "as_drawn": {
+    "person_h": 438,
+    "down_h": 2269,
+    "runs": 8316
+   },
+   "recommended": {
+    "person_h": 302,
+    "down_h": 1766,
+    "runs": 9155
+   }
+  },
+  {
+   "change": "broken tube once per 2,000 runs",
+   "as_drawn": {
+    "person_h": 449,
+    "down_h": 2309,
+    "runs": 8250
+   },
+   "recommended": {
+    "person_h": 310,
+    "down_h": 1808,
+    "runs": 9086
+   }
+  },
+  {
+   "change": "target lasts 900 runs (8 nm films)",
+   "as_drawn": {
+    "person_h": 457,
+    "down_h": 2299,
+    "runs": 8267
+   },
+   "recommended": {
+    "person_h": 305,
+    "down_h": 1819,
+    "runs": 9067
+   }
+  }
+ ]
+}

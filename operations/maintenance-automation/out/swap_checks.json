@@ -1,0 +1,50 @@
+{
+ "lid_vs_lens": {
+  "lens_front_y_mm": 181.5,
+  "first_contact_deg": 69.4,
+  "hinge_y_mm": 140.0,
+  "lid_rest_deg": [
+   90.0,
+   104.0
+  ],
+  "camera_move_back_needed_mm": 95.0
+ },
+ "tube_side_volume": {
+  "parts_L": {
+   "quartz tube, 44 mm bore x 1,010 mm (model_c.py x_in -710 to x_out 300)": 1.536,
+   "two couplings beyond the tube ends, 25 mm of KF50 bore each (estimate)": 0.089,
+   "KF50 tee QF50-200-T, 140 mm run and 70 mm branch at 47.5 mm bore": 0.372,
+   "KF50 to ISO100 reducer, 70 mm conical (estimate)": 0.35,
+   "exhaust cross G22, reducer GE01, screen GE02, sensing and relief tees (estimate)": 0.3,
+   "soot and tar trap GE03 housing (estimate)": 0.8,
+   "inner gate bore on the tube side, half of 102 mm x 68 mm (estimate)": 0.278
+  },
+  "total_L": 3.72
+ },
+ "leak_check": {
+  "tube_side_L": 3.72,
+  "lock_L": 7.5,
+  "limit_mbar_L_s": 0.0001,
+  "rise_10min_tube_side_alone_mbar": 0.016129032258064516,
+  "rise_10min_through_lock_mbar": 0.0053475935828877,
+  "lock_outgassing_after_1h_mbar_L_s": 0.0003,
+  "lock_outgassing_after_10min_mbar_L_s": 0.0018,
+  "tube_side_area_cm2": 2749.1104679736436,
+  "tube_side_outgassing_after_10min_mbar_L_s": 0.001649466280784186,
+  "tube_side_outgassing_after_1h_mbar_L_s": 0.00027491104679736435,
+  "decay_test_kPa": 0.5,
+  "decay_temp_drift_Pa_per_0p1K": 29.370629370629374,
+  "decay_resolvable_mbar_L_s_at_test": 0.0012400000000000002,
+  "decay_resolvable_equiv_at_1atm_mbar_L_s": 0.21228800000000003,
+  "decay_vs_vacuum_factor": 2122.88,
+  "decay_resolvable_equiv_at_1atm_viscous_mbar_L_s": 0.1058349027373321,
+  "decay_vs_vacuum_factor_viscous": 1058.349027373321,
+  "limit_worst_case_air_ppm_at_1500sccm": 3.948,
+  "limit_worst_case_O2_ppm": 0.825132
+ },
+ "wait_for_person": {
+  "mean_wait_h": 14.491071428571429,
+  "unstaffed_share": 0.7321428571428571,
+  "mean_wait_if_unstaffed_h": 19.79268292682927
+ }
+}

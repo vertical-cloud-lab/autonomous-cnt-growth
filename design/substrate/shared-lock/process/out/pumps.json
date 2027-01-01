@@ -1,0 +1,680 @@
+{
+ "hipace300": {
+  "s_ar": 255.0,
+  "s_n2": 260.0,
+  "q_ar": {
+   "TC 110": 2.0,
+   "TC 400": 7.0
+  },
+  "q_n2": {
+   "TC 110": 5.0,
+   "TC 400": 14.0
+  },
+  "fore_max_n2": {
+   "TC 110": 15.0,
+   "TC 400": 20.0
+  },
+  "basis": "Pfeiffer HiPace 300 leaflet, read 2027-01-01 (https://www.pfeiffervacuum.com/us/en/product-leaflet/iso/product-leaflets-iso_864.pdf)",
+  "manual_notes": [
+   "gas throughput values are for 'water cooling; backing pump = rotary vane pump (10 m3/h)'",
+   "ambient '+5 C to +35 C with air cooling' at the maximum fore-vacuum pressure or gas throughput",
+   "'more than 50 % of the maximum gas throughput, sealing gas must be used' (12 to 15 sccm)"
+  ],
+  "manual": "HiPace 300 operating instructions PT 0200 BEN/I (TC 400 version), read 2027-01-01, https://www.boisestate.edu/wp-content/uploads/sites/551/2022/10/Pfeiffer-HiPace300-Turbopump-Manual.pdf"
+ },
+ "hicube": {
+  "name": "Pfeiffer HiCube 300 Neo, DN 100 CF-F, MVP 030-3, air cooled (PM Q121 013 00)",
+  "drive": "TC 110 (AJVS listing, read 2027-01-01: 'HiPace 300 Turbo Pump (DN 100 CF-F) with TC-110 Controller, MVP 030-3')",
+  "final_mbar": [
+   1e-08,
+   1e-07
+  ],
+  "power_w": 235,
+  "ambient_c": [
+   5,
+   40
+  ],
+  "prices": [
+   [
+    "Ideal Vacuum (Rob's link)",
+    10562,
+    "Rob, 2026-12-31; not re-read (403); a snippet shows $10,560",
+    "https://www.idealvac.com/en-us/HiCube-300-NEO/pl/44-229-2077"
+   ],
+   [
+    "AJVS",
+    11250,
+    "read 2027-01-01 (list $18,100)",
+    "https://www.ajvs.com/product_info.php?products_id=41239&category_id=2025"
+   ],
+   [
+    "Marshall Scientific (Rob's link)",
+    11995,
+    "Rob, 2026-12-31; not re-read (429); snippet: sale $11,995, list $17,200",
+    "https://new.marshallscientific.com/Pfeiffer-HiCube-300-Neo-100-CFF-MVP-030-3-Turbo-p/2000117445.htm"
+   ]
+  ]
+ },
+ "a": {
+  "q_sputter": 0.6932763157894737,
+  "sccm": 41.05263157894737,
+  "fraction_of_rating": {
+   "TC 110": 0.34663815789473684,
+   "TC 400": 0.09903947368421052
+  },
+  "foreline": {
+   "curve": 3.6784710677966195,
+   "model": 3.8865526315789474
+  },
+  "foreline_at_rating": {
+   "curve": 6.340033902268119,
+   "model": 6.5
+  },
+  "base": {
+   "1 h": [
+    7e-08,
+    7.000000000000001e-07
+   ],
+   "10 h": [
+    7.000000000000001e-09,
+    7e-08
+   ],
+   "24 h": [
+    2.916666666666667e-09,
+    2.9166666666666666e-08
+   ]
+  },
+  "rough_to_10_min": 4.285956541317981
+ },
+ "b": {
+  "pumps": [
+   {
+    "name": "Oil-free piston pump (Rob's first link)",
+    "lpm": null,
+    "p_ult": 10.0,
+    "price": [
+     1307,
+     1307
+    ],
+    "basis": "Rob, 2026-12-31; not re-read (403). A snippet for the same site's Terra 7906-51 reads '115 V 25 L/min 12 mbar ... $2,488'",
+    "flammable": "not found",
+    "url": "https://www.laboratory-equipment.com/diaphragm-vacuum-pump.html",
+    "t4": {},
+    "cross": null,
+    "reach4": false
+   },
+   {
+    "name": "Pfeiffer MVP 020-3 AC (PK T01 110 B)",
+    "lpm": 20.0,
+    "p_ult": 2.0,
+    "price": [
+     3380,
+     3995
+    ],
+    "basis": "AJVS $3,995 read 2027-01-01; Marshall $3,380 (Rob; snippet, 7 to 10 weeks)",
+    "flammable": "MVP manual: improper use includes 'Pumping of explosive media'",
+    "url": "https://www.ajvs.com/pfeiffer-vacuum-mvp-020-3-ac-diaphragm-pump-7540",
+    "t4": {
+     "6 L": 1.8253498239225514,
+     "7.5 L": 2.2816872799031893,
+     "13 L": 3.9549246184988616
+    },
+    "cross": 4.0,
+    "t_cross": 2.2816872799031893,
+    "reach4": true,
+    "cycle": 1.706163428470488,
+    "bypass_min": 1.9349999999999257,
+    "step3_min": 9.335177565314579
+   },
+   {
+    "name": "Pfeiffer MVP 030-3 DC (PK T01 190)",
+    "lpm": 30.0,
+    "p_ult": 2.5,
+    "price": [
+     null,
+     null
+    ],
+    "basis": "not priced alone (it is the HiCube's backing pump)",
+    "flammable": "manual V2 2021: improper use includes 'Pumping of explosive media' and 'Pumping vapors from combustible liquids'; install 'in a non-explosive, dry environment'",
+    "url": "https://highvacdepot.com/wp-content/uploads/2018/10/Pfeiffer-MVP-030-3-DC-Diaphragm-Pump-Data-Sheet.pdf",
+    "t4": {
+     "6 L": 1.2743223694463712,
+     "7.5 L": 1.5929029618079642,
+     "13 L": 2.761031800467138
+    },
+    "cross": 4.0,
+    "t_cross": 1.5929029618079642,
+    "reach4": true,
+    "cycle": 1.2903276341529124,
+    "bypass_min": 1.9349999999999257,
+    "step3_min": 7.398885864266627
+   },
+   {
+    "name": "Agilent IDP-3 (G40 today)",
+    "lpm": 60.0,
+    "p_ult": 0.33,
+    "price": [
+     3609,
+     3718
+    ],
+    "basis": "bom/bom.csv G40, fetched 2026-12-10",
+    "flammable": "older manual: 'absolutely forbidden to use it with potentially explosive or inflammable substances'; newer Instructions for Use: flammable gas allowed only 'at less than one quarter of the gases' published lower explosive limit (LEL)'",
+    "url": "https://cdn.digivac.com/wp-content/uploads/2020/07/Agilent-IDP-3-Dry-Scroll-vacuum-Pump-Manual.pdf",
+    "t4": {
+     "6 L": 0.547935517507569,
+     "7.5 L": 0.6849193968844612,
+     "13 L": 1.1871936212663994
+    },
+    "cross": 4.0,
+    "t_cross": 0.6849193968844612,
+    "reach4": true,
+    "cycle": 0.659439950043114,
+    "bypass_min": 1.9349999999999257,
+    "step3_min": 4.598239247013729
+   },
+   {
+    "name": "Vacuubrand MD 4C EX (20696930), ATEX",
+    "lpm": 61.666666666666664,
+    "p_ult": 3.0,
+    "price": [
+     null,
+     null
+    ],
+    "basis": "EUR 9,110 list, read 2027-01-01 (230 V 50 Hz motor listed)",
+    "flammable": "pumping chamber 'II 2G Ex h IIC T3 Gb X'; surroundings 'II 2G Ex h IIB T4 Gb X' with inert purge gas, 'II 3G Ex h IIB T4 Gc X' without; 'The ATEX approval includes the interior of the pump'",
+    "url": "https://shop.vacuubrand.com/en/chemistry-diaphragm-pump-md-4c-ex-20696930.html",
+    "t4": {
+     "6 L": 0.6593358154740503,
+     "7.5 L": 0.8241697693425629,
+     "13 L": 1.428560933527109
+    },
+    "cross": 4.5,
+    "t_cross": 0.7748564453834618,
+    "reach4": true,
+    "cycle": 0.753801260375719,
+    "bypass_min": 2.112499999999916,
+    "step3_min": 5.148760226510535
+   },
+   {
+    "name": "KNF LABOPORT N 820 G, ATEX inside only",
+    "lpm": 20.0,
+    "p_ult": 6.0,
+    "price": [
+     null,
+     null
+    ],
+    "basis": "no price shown (read 2027-01-01)",
+    "flammable": "'(Ex) II 2/-G IIB+H2 T3 internal atmosphere only'",
+    "url": "https://knf.com/en/us/solutions/laboratory-equipment/details/laboport-n-820-g",
+    "t4": {
+     "6 L": Infinity,
+     "7.5 L": Infinity,
+     "13 L": Infinity
+    },
+    "cross": 9.0,
+    "t_cross": 2.1279255326202846,
+    "reach4": false,
+    "cycle": 1.5384867517797138,
+    "bypass_min": 3.704166666666938,
+    "step3_min": 10.447552454626363
+   }
+  ],
+  "crossover": [
+   {
+    "p_cross": 3.0,
+    "pump_min": 1.8675560339749915,
+    "bypass_min": 1.5758333333332795,
+    "total": 3.4433893673082707,
+    "gas": 22.5,
+    "orifice_mm": 2.072979435857267
+   },
+   {
+    "p_cross": 4.0,
+    "pump_min": 1.5929029618079642,
+    "bypass_min": 1.9349999999999257,
+    "total": 3.52790296180789,
+    "gas": 30.0,
+    "orifice_mm": 1.7952528529751277
+   },
+   {
+    "p_cross": 5.0,
+    "pump_min": 1.4651965558664664,
+    "bypass_min": 2.28999999999995,
+    "total": 3.755196555866416,
+    "gas": 37.5,
+    "orifice_mm": 1.6057229664211283
+   },
+   {
+    "p_cross": 6.0,
+    "pump_min": 1.3810784967111631,
+    "bypass_min": 2.644166666666697,
+    "total": 4.0252451633778605,
+    "gas": 45.0,
+    "orifice_mm": 1.4658178163549374
+   },
+   {
+    "p_cross": 8.0,
+    "pump_min": 1.2680822157753988,
+    "bypass_min": 3.351666666666858,
+    "total": 4.619748882442257,
+    "gas": 60.0,
+    "orifice_mm": 1.2694354662832088
+   },
+   {
+    "p_cross": 10.0,
+    "pump_min": 1.190543483699439,
+    "bypass_min": 4.059166666667019,
+    "total": 5.249710150366457,
+    "gas": 75.0,
+    "orifice_mm": 1.1354175982633588
+   },
+   {
+    "p_cross": 15.0,
+    "pump_min": 1.0628370777579415,
+    "bypass_min": 5.8325000000007545,
+    "total": 6.895337077758696,
+    "gas": 112.5,
+    "orifice_mm": 0.927064586907203
+   },
+   {
+    "p_cross": 20.0,
+    "pump_min": 0.9787190186026381,
+    "bypass_min": 7.613333333334493,
+    "total": 8.59205235193713,
+    "gas": 150.0,
+    "orifice_mm": 0.8028614832105642
+   }
+  ],
+  "bypass": [
+   {
+    "q_lim": 0.5,
+    "stages": 1,
+    "minutes": {
+     "1": 1.5608333333332804,
+     "0.1": 4.439166666667105,
+     "0.05": 5.374166666667318,
+     "0.01": 7.606666666667825
+    },
+    "s1": 0.125,
+    "d1": 1.2694354662832088,
+    "d2": 4.014307416052821,
+    "foreline": 3.2969638289849303,
+    "pct_rating": 25.0
+   },
+   {
+    "q_lim": 0.5,
+    "stages": 2,
+    "minutes": {
+     "1": 1.5608333333332804,
+     "0.1": 3.0450000000001216,
+     "0.05": 3.3000000000001797,
+     "0.01": 4.010000000000341
+    },
+    "s1": 0.125,
+    "d1": 1.2694354662832088,
+    "d2": 4.014307416052821,
+    "foreline": 3.2969638289849303,
+    "pct_rating": 25.0
+   },
+   {
+    "q_lim": 0.69,
+    "stages": 1,
+    "minutes": {
+     "1": 1.1583333333333032,
+     "0.1": 3.360000000000193,
+     "0.05": 4.09500000000036,
+     "0.01": 5.870000000000763
+    },
+    "s1": 0.1725,
+    "d1": 1.4912490188494951,
+    "d2": 4.715743458055772,
+    "foreline": 3.6722233007233216,
+    "pct_rating": 34.5
+   },
+   {
+    "q_lim": 0.69,
+    "stages": 2,
+    "minutes": {
+     "1": 1.1583333333333032,
+     "0.1": 2.322499999999957,
+     "0.05": 2.5541666666666765,
+     "0.01": 3.21500000000016
+    },
+    "s1": 0.1725,
+    "d1": 1.4912490188494951,
+    "d2": 4.715743458055772,
+    "foreline": 3.6722233007233216,
+    "pct_rating": 34.5
+   },
+   {
+    "q_lim": 1.0,
+    "stages": 1,
+    "minutes": {
+     "1": 0.8266666666666553,
+     "0.1": 2.464166666666656,
+     "0.05": 3.0333333333334522,
+     "0.01": 4.43333333333377
+    },
+    "s1": 0.25,
+    "d1": 1.7952528529751277,
+    "d2": 5.677087991316794,
+    "foreline": 4.23715309443675,
+    "pct_rating": 50.0
+   },
+   {
+    "q_lim": 1.0,
+    "stages": 2,
+    "minutes": {
+     "1": 0.8266666666666553,
+     "0.1": 1.7233333333332712,
+     "0.05": 1.9349999999999257,
+     "0.01": 2.55500000000001
+    },
+    "s1": 0.25,
+    "d1": 1.7952528529751277,
+    "d2": 5.677087991316794,
+    "foreline": 4.23715309443675,
+    "pct_rating": 50.0
+   },
+   {
+    "q_lim": 2.0,
+    "stages": 1,
+    "minutes": {
+     "1": 0.44833333333333747,
+     "0.1": 1.434999999999954,
+     "0.05": 1.8124999999999327,
+     "0.01": 2.7883333333333966
+    },
+    "s1": 0.5,
+    "d1": 2.5388709325664176,
+    "d2": 8.028614832105642,
+    "foreline": 6.340033902268119,
+    "pct_rating": 100.0
+   },
+   {
+    "q_lim": 2.0,
+    "stages": 2,
+    "minutes": {
+     "1": 0.44833333333333747,
+     "0.1": 1.0366666666666433,
+     "0.05": 1.2249999999999661,
+     "0.01": 1.7991666666666002
+    },
+    "s1": 0.5,
+    "d1": 2.5388709325664176,
+    "d2": 8.028614832105642,
+    "foreline": 6.340033902268119,
+    "pct_rating": 100.0
+   }
+  ],
+  "burst": [
+   {
+    "p_open": 1.0,
+    "gas": 7.5,
+    "p_eq": 0.21739130434782608,
+    "seconds_of_rating": 3.75,
+    "foreline_rise": 7.5
+   },
+   {
+    "p_open": 0.1,
+    "gas": 0.75,
+    "p_eq": 0.021739130434782608,
+    "seconds_of_rating": 0.375,
+    "foreline_rise": 0.75
+   },
+   {
+    "p_open": 0.05,
+    "gas": 0.375,
+    "p_eq": 0.010869565217391304,
+    "seconds_of_rating": 0.1875,
+    "foreline_rise": 0.375
+   },
+   {
+    "p_open": 0.01,
+    "gas": 0.075,
+    "p_eq": 0.002173913043478261,
+    "seconds_of_rating": 0.0375,
+    "foreline_rise": 0.075
+   }
+  ],
+  "soft": {
+   "v_lock_m_s": 0.06366197723675814,
+   "v_port_m_s": 0.37871491515025657,
+   "pulse_mbar": 23.466666666666665
+  },
+  "lines": [
+   {
+    "name": "3/8 in. tube (as drawn)",
+    "bore_mm": 7.75,
+    "length_m": 0.4,
+    "minutes": [
+     3.659166666666928,
+     3.724166666666943
+    ],
+    "c_l_s": {
+     "2": 2.0845478607239354,
+     "0.2": 0.29646298397173315,
+     "0.025": 0.1260363011940008
+    }
+   },
+   {
+    "name": "3/8 in. tube (as drawn)",
+    "bore_mm": 7.75,
+    "length_m": 0.8,
+    "minutes": [
+     5.755000000000737,
+     5.948333333334115
+    ],
+    "c_l_s": {
+     "2": 1.0422739303619677,
+     "0.2": 0.14823149198586658,
+     "0.025": 0.0630181505970004
+    }
+   },
+   {
+    "name": "3/8 in. tube (as drawn)",
+    "bore_mm": 7.75,
+    "length_m": 1.3,
+    "minutes": [
+     8.316666666667986,
+     8.731666666667854
+    ],
+    "c_l_s": {
+     "2": 0.6413993417612108,
+     "0.2": 0.09121937968361021,
+     "0.025": 0.03878040036738488
+    }
+   },
+   {
+    "name": "1/2 in. tube",
+    "bore_mm": 10.9,
+    "length_m": 0.4,
+    "minutes": [
+     2.1241666666665817,
+     2.1374999999999154
+    ],
+    "c_l_s": {
+     "2": 8.046689392302222,
+     "0.2": 1.049046636206011,
+     "0.025": 0.37590403483662577
+    }
+   },
+   {
+    "name": "1/2 in. tube",
+    "bore_mm": 10.9,
+    "length_m": 0.8,
+    "minutes": [
+     2.8158333333334027,
+     2.8500000000000774
+    ],
+    "c_l_s": {
+     "2": 4.023344696151111,
+     "0.2": 0.5245233181030055,
+     "0.025": 0.18795201741831288
+    }
+   },
+   {
+    "name": "1/2 in. tube",
+    "bore_mm": 10.9,
+    "length_m": 1.3,
+    "minutes": [
+     3.640000000000257,
+     3.7100000000002726
+    ],
+    "c_l_s": {
+     "2": 2.4759044284006837,
+     "0.2": 0.32278358037108024,
+     "0.025": 0.115662779949731
+    }
+   },
+   {
+    "name": "3/4 in. tube",
+    "bore_mm": 16.599999999999998,
+    "length_m": 0.4,
+    "minutes": [
+     1.5258333333332823,
+     1.530833333333282
+    ],
+    "c_l_s": {
+     "2": 42.78613656974353,
+     "0.2": 5.1403782063621835,
+     "0.025": 1.497965896243998
+    }
+   },
+   {
+    "name": "3/4 in. tube",
+    "bore_mm": 16.599999999999998,
+    "length_m": 0.8,
+    "minutes": [
+     1.7183333333332713,
+     1.7249999999999377
+    ],
+    "c_l_s": {
+     "2": 21.393068284871767,
+     "0.2": 2.5701891031810917,
+     "0.025": 0.748982948121999
+    }
+   },
+   {
+    "name": "3/4 in. tube",
+    "bore_mm": 16.599999999999998,
+    "length_m": 1.3,
+    "minutes": [
+     1.9349999999999257,
+     1.9458333333332585
+    ],
+    "c_l_s": {
+     "2": 13.164965098382629,
+     "0.2": 1.5816548327268258,
+     "0.025": 0.46091258345969166
+    }
+   }
+  ],
+  "line_free": [
+   1.2541666666666311,
+   1.2574999999999643
+  ]
+ },
+ "c": {
+  "lines": [
+   {
+    "id": "G57",
+    "item": "Recirculating chiller, thermoelectric, 400 W (Laird Nextreme NRC400)",
+    "qty": 1.0,
+    "low": 3223.87,
+    "high": 3223.87
+   },
+   {
+    "id": "G57a",
+    "item": "Hose-end inserts for the chiller (CPC PLCD22006, 3/8 in. barb)",
+    "qty": 2.0,
+    "low": 28.38,
+    "high": 40.0
+   },
+   {
+    "id": "G50",
+    "item": "Cooling coil tubing, copper, 1/4 in. OD, soft",
+    "qty": 1.0,
+    "low": 40.0,
+    "high": 120.0
+   },
+   {
+    "id": "G50a",
+    "item": "Compression adapter, brass, 1/4 in. tube x 1/4 NPT male",
+    "qty": 2.0,
+    "low": 8.0,
+    "high": 24.0
+   },
+   {
+    "id": "G50e",
+    "item": "Clear PVC hose, 3/8 in. ID x 5/8 in. OD, and clamps",
+    "qty": 1.0,
+    "low": 15.0,
+    "high": 40.0
+   },
+   {
+    "id": "G50f",
+    "item": "Cushioned loop clamps for the water fittings, 3/4 in.",
+    "qty": 3.0,
+    "low": 3.0,
+    "high": 12.0
+   },
+   {
+    "id": "G51",
+    "item": "Cooling water flow switch, piston, 0.15 gpm",
+    "qty": 1.0,
+    "low": 110.0,
+    "high": 381.0
+   }
+  ],
+  "removed_by_option_c": [
+   "G50",
+   "G51"
+  ]
+ },
+ "d": {
+  "gun_lpm": 3.8,
+  "qcm_lpm": [
+   0.15,
+   0.2
+  ],
+  "total_lpm": [
+   3.9499999999999997,
+   4.0
+  ],
+  "gun_dt_k": [
+   0.7543943470716927,
+   3.7719717353584636
+  ],
+  "hoses": [
+   {
+    "uS_cm": 20.0,
+    "mohm_per_m": 15.78820193111988,
+    "length_for_2mohm_m": 0.12667686977437442,
+    "leak_ma_600v_2m": 0.03800306093231232
+   },
+   {
+    "uS_cm": 200.0,
+    "mohm_per_m": 1.5788201931119883,
+    "length_for_2mohm_m": 1.2667686977437442,
+    "leak_ma_600v_2m": 0.38003060932312327
+   },
+   {
+    "uS_cm": 500.0,
+    "mohm_per_m": 0.6315280772447953,
+    "length_for_2mohm_m": 3.1669217443593607,
+    "leak_ma_600v_2m": 0.9500765233078081
+   },
+   {
+    "uS_cm": 2000.0,
+    "mohm_per_m": 0.15788201931119883,
+    "length_for_2mohm_m": 12.667686977437443,
+    "leak_ma_600v_2m": 3.8003060932312325
+   }
+  ]
+ },
+ "eur_usd": [
+  1.05,
+  1.15
+ ]
+}

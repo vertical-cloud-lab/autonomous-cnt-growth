@@ -115,6 +115,9 @@ P = {
     "rail_lock_y0": (20.0, "rails in the lock start at y = +20, clear of the tube sled (|y| <= 15)"),
     "bracket": ((30.0, 10.0), "drive bracket at the sputter sled's +y end: width x, thickness y; from z = -8 to the sled"),
     "srod_d": (12.0, "sputter arm's rod on the chamber's axis (z = 0)"),
+    "bypass_r": (9.525, "bypass line, 3/4 in. OD (process/README.md: 3/8 in. throttles the flow below about 1 mbar)"),
+    "rack_room": ((150.0, -1066.6), "room kept for a later 10-sample rack: +-150 mm around the lock's axis from the "
+                                    "lock's bottom flange to the floor, where only the lower cross and the lift stand"),
     "sarm_stroke": (609.6, "sputter arm stroke, 24 in. (agent-proposed: the pocket travels 468 mm; 18 in. is short)"),
     "sarm_body": ((88.1, 824.0), "arm OD and air-side length: PR 114's 0.67 m for 18 in. plus the extra 6 in. (ESTIMATE)"),
     # sputter chain (sputter module's P)
@@ -128,13 +131,14 @@ P = {
     "z_face": (21.0, "coupon face in the sputter cross: the sputter sled's seat floor 19.2, carrier 1.6, pocket 0.3, "
                      "coupon 0.5 (the sputter module had 11.8 on its lower sled)"),
     "far_ports": ({"arm": (0.0, 0.0), "shutter": (0.0, 80.0), "qcm": (69.3, 40.0), "capman": (-69.3, 40.0),
-                   "gauge": (-69.3, -40.0), "argon": (69.3, -40.0), "spare": (0.0, -80.0)},
+                   "gauge": (-69.3, -40.0), "argon": (69.3, -40.0), "bypass": (0.0, -80.0)},
                   "far multiport: 2.75 in. CF ports at (x from the axis, z), one on the axis and six on an 80 mm "
                   "circle, as the sputter module's SB03 spaces them (agent-proposed layout)"),
     # pumps (proposed (Rob)); envelopes, no public dimensions read
     "hicube": ((350.0, 450.0, 260.0), "HiCube 300 Neo base under the turbo: x, y, z (ESTIMATE, no drawing read)"),
     "turbo": ((SM.V["turbo_d"], SM.V["turbo_l"]), "HiPace 300 housing diameter and length (Pfeiffer manual, sputter model)"),
-    "lock_pump": ((300.0, 160.0, 220.0), "small oil-free lock pump envelope (ESTIMATE)"),
+    "lock_pump": ((181.0, 358.0, 181.0), "lock pump envelope: G40's IDP-3, 181 x 140 x 358 mm (growth BOM notes), long "
+                  "axis along y, both short sides taken as 181"),
     # enclosure (agent-proposed): the lock and the sputter module stand outside the growth enclosure
     "encl_x": ((680.0, 400.0, 280.0), "enclosure east wall at x = 680 (through the adapter) for y < 280 and x = 400 "
                                       "behind it, where the sputter cross's -x ellipsometer arm stands"),
@@ -179,6 +183,20 @@ def cyl(r, p0, d, h) -> cq.Workplane:
 def tube(ro, ri, p0, d, h) -> cq.Workplane:
     s = cyl(ro, p0, d, h)
     return s.cut(cyl(ri, tuple(p0[i] - d[i] for i in range(3)), d, h + 2)) if ri > 0 else s
+
+
+def pipe(points, r) -> cq.Workplane:
+    """A tube line through the points: straight cylinders, each carried 1.05 r past its corners so that no two
+    surfaces meet tangentially (OCC's booleans fail on tangent cylinders)."""
+    out = None
+    for a, b in zip(points[:-1], points[1:]):
+        d = np.subtract(b, a)
+        L = float(np.linalg.norm(d))
+        u = d / L
+        e = 1.05 * r
+        c = cyl(r, tuple(np.array(a) - u * e), tuple(u), L + 2 * e)
+        out = c if out is None else out.union(c)
+    return out
 
 
 def solid(wp) -> cq.Shape:
@@ -263,7 +281,7 @@ def static_parts(fault: str | None = None) -> dict:
         sh = v["shape"]
         if k == "deck":            # holes under the lock (lower cross, lift), for the lock pump's hose, and notches for
             sh = W(solid(sh)).cut(box(XLL - 140, XLL + 140, -140, 140, -400, -200))      # the sputter frame's legs
-            sh = sh.cut(cyl(28.0, (XLL + V["c45_c2f"] + 190.0, 0, -400), (0, 0, 1), 200))
+            sh = sh.cut(cyl(28.0, (XLL + V["c45_c2f"] + 210.0, 0, -400), (0, 0, 1), 200))
             for sx in (1, -1):
                 sh = sh.cut(box(XLL + sx * 200 - 25, XLL + sx * 200 + 25, YC - 145 - 25, YC - 145 + 25, -400, -200))
         grp = "growth" if k not in ("load_lock",) else "lock"
@@ -300,15 +318,17 @@ def static_parts(fault: str | None = None) -> dict:
     xa = XLL + c45
     add("pump_adapter", cyl(19.0, (xa, 0, zc45), (1, 0, 0), 49.5).union(cyl(27.5, (xa + 49.5 - 12, 0, zc45), (1, 0, 0), 12)),
         "stainless 304", COL["ss"], "SL04", "envelope (Lesker F0450XQF40, library)")
-    add("softstart_valve", box(xa + 50, xa + 150, -35, 35, zc45 - 45, zc45 + 45), "aluminum", COL["dark"], "SL05",
-        "envelope (catalog class)")
+    add("softstart_valve", box(xa + 50, xa + 150, -35, 35, zc45 - 45, zc45 + 45), "aluminum", COL["dark"], "G39",
+        "envelope (Lesker C41411000 class, KF40 pneumatic valve already in the growth BOM)")
     lp = V["lock_pump"]
     zf = -1066.6
     zpt = zf + lp[2]
-    hose = cyl(20.0, (xa + 150, 0, zc45), (1, 0, 0), 60).union(cyl(20.0, (xa + 190, 0, zpt), (0, 0, 1), zc45 + 20 - zpt))
+    xh = xa + 210.0                  # hose and pump axis: the pump stays outside the +-150 mm kept for a rack
+    hose = cyl(20.0, (xa + 150, 0, zc45), (1, 0, 0), xh - xa - 150 + 20).union(cyl(20.0, (xh, 0, zpt), (0, 0, 1), zc45 + 20 - zpt))
     add("pump_hose", hose, "stainless", "#9aa7b2", "SL06", "drawn (KF40 bellows hose through the deck)")
-    add("lock_pump", box(xa + 190 - lp[0] / 2, xa + 190 + lp[0] / 2, -lp[1] / 2, lp[1] / 2, zf, zpt),
-        "pump", COL["pump"], "SL07", "envelope (proposed (Rob): small oil-free pump on the floor; ESTIMATE)")
+    add("lock_pump", box(xh - lp[0] / 2, xh + lp[0] / 2, -lp[1] / 2, lp[1] / 2, zf, zpt),
+        "pump", COL["pump"], "G40",
+        "envelope (the IDP-3 already in the growth BOM, kept for the lock (DEC-216); Rob proposed a small oil-free pump)")
     add("lock_gauge", cyl(30.0, (XLL, -c45 - 110, zc45), (0, 1, 0), 110), "stainless", COL["dark"], "SB40",
         "envelope (PKR 361, as the sputter model)")
     vent = cyl(14.0, (XLL - c45 - 25, 0, zc45), (1, 0, 0), 25).union(cyl(14.0, (XLL - c45 - 25, 0, zc45 - 14), (0, 0, 1), 74))
@@ -316,20 +336,20 @@ def static_parts(fault: str | None = None) -> dict:
         "envelope (argon vent valve on an elbow, pointing up: the -x side faces the enclosure wall)")
     byp = cyl(14.0, (XLL, c45, zc45), (0, 1, 0), 70)
     add("bypass_valve", byp, "stainless", COL["dark"], "SL08", "envelope (proposed (Rob): small bypass valve)")
-    # bypass line: from the valve along +y under the gate, +x clear of the sputter frame, +y beside the turbo, up and
-    # into a new 1.33 in. CF port low on the sputter cross's +x end flange (beside its vent valve)
+    # bypass line, 3/4 in. (process/README.md: 3/8 in. limits the flow below 1 mbar): from the valve along +y under the
+    # gate, +x clear of the sputter frame's legs, +y past the turbo and the HiCube, back under the sputter arm, up
+    # into the far multiport's lower port (0, -80), which the sputter module's layout left spare
     yb = c45 + 70
     xb = XLL + 255.0
-    yp, zp = YC + 40.0, -95.0
-    xface = XLL + V["cross_cf"] + V["cf10_t"]
-    line = cyl(4.8, (XLL, yb - 1, zc45), (0, 1, 0), 260.0 - yb + 1) \
-        .union(cyl(4.8, (XLL - 4.8, 260.0, zc45), (1, 0, 0), xb - XLL + 9.6)) \
-        .union(cyl(4.8, (xb, 260.0 - 4.8, zc45), (0, 1, 0), yp - 260.0 + 9.6)) \
-        .union(cyl(4.8, (xb, yp, zc45 - 4.8), (0, 0, 1), zp - zc45 + 9.6)) \
-        .union(cyl(4.8, (xb + 4.8, yp, zp), (-1, 0, 0), xb + 4.8 - xface - 12.0)) \
-        .union(cyl(16.9, (xface, yp, zp), (1, 0, 0), 12.0))
-    add("bypass_line", line, "stainless", "#9aa7b2", "SL08", "drawn (3/8 in. tube to a new 1.33 in. CF port on the "
-        "+x end flange; routing agent-proposed)")
+    rb = V["bypass_r"]
+    fp_b = V["far_ports"]["bypass"]
+    yfar = Y_FAR + V["cf10_t"] + 30.0
+    yturn = yfar + 30.0
+    zp = fp_b[1]
+    line = pipe([(XLL, yb + 1.05 * rb, zc45), (XLL, 260.0, zc45), (xb, 260.0, zc45), (xb, yturn, zc45),
+                 (XLL, yturn, zc45), (XLL, yturn, zp), (XLL, yfar + 1.05 * rb, zp)], rb)
+    add("bypass_line", line, "stainless", "#9aa7b2", "SL08", "drawn (3/4 in. tube to the far multiport's lower port; "
+        "routing agent-proposed)")
     # lift drive under the lower cross's bottom port
     zb = zc45 - c45 - V["red45_275_t"]
     add("lift_reducer", tube(fo / 2, 20.0, (XLL, 0, zb), (0, 0, 1), V["red45_275_t"]), "stainless 304", COL["ss"], "SL09",
@@ -598,7 +618,7 @@ TOUCH = {("tube_sled", "tube_sled_post"), ("tube_sled", "carrier"), ("carrier", 
          ("sp_far_flange", "sp_argon"), ("sp_far_flange", "sp_shutter"), ("sp_shutter_drive", "sp_shutter"), ("sp_far_flange", "sputter_arm"), ("sp_far_flange", "sp_qcm"),
          ("sputter_arm", "sputter_rod"), ("sp_far_flange", "sputter_rod"), ("rails", "load_lock"), ("rails", "spool"),
          ("rails", "gv_reducer"), ("rails", "sp_cross"), ("sp_turbo", "sp_turbo_reducer"), ("sp_turbo", "sp_hicube"),
-         ("sp_turbo_reducer", "sp_cross"), ("bypass_line", "sp_end_flange_py"), ("sputter_frame", "sp_cross"), ("sputter_frame", "sp_hicube"),
+         ("sp_turbo_reducer", "sp_cross"), ("bypass_line", "sp_far_flange"), ("sputter_frame", "sp_cross"), ("sputter_frame", "sp_hicube"),
          ("top_flange", "lid"), ("top_flange", "lid_actuator"), ("lid", "lid_actuator"), ("adapter_inner", "load_lock"),
          ("enclosure_east_wall", "adapter_inner"), ("enclosure_east_wall", "deck"), ("lower_cross", "deck"),
          ("tube", "tube_sled"), ("coupling_out", "exhaust_tee"), ("lift_rod", "lower_cross"), ("lift_rod", "reducer_6_45")}
@@ -685,6 +705,14 @@ def check(fault: str | None = None, quick: bool = False) -> list:
     LP = lift_positions()
     n = 5 if quick else 9
 
+    # 0. every part a valid solid in every configuration (an invalid union can hide a collision: the bypass line's
+    #    first draft intersected the whole turbo)
+    bad = set()
+    for name, cfg in CONFIGS.items():
+        parts = build(cfg, fault)
+        bad |= {k for k in parts if (parts[k]["bom"] is not None or k == "enclosure_east_wall")
+                and not sol(parts, k).isValid()}
+    R.append(("every part a valid solid in every configuration", not bad, "all valid" if not bad else ", ".join(sorted(bad))))
     # 1. interference in every configuration of the sequence
     for name, cfg in CONFIGS.items():
         parts = build(cfg, fault)
@@ -849,6 +877,21 @@ def check(fault: str | None = None, quick: bool = False) -> list:
               not inside_bad and not outside_bad,
               "as intended (the adapter passes through the wall in a boot)" if not (inside_bad or outside_bad)
               else f"inside wrongly: {outside_bad}; outside wrongly: {inside_bad}"))
+    # 10. room for a later 10-sample rack under the lock: nothing but the lower cross and the lift (which a rack
+    #     chamber would replace) within +-150 mm of the lock's axis below its bottom flange
+    rr, zfl = V["rack_room"]
+    keep = solid(box(XLL - rr, XLL + rr, -rr, rr, zfl, -L6 - 0.5))
+    allowed = {"reducer_6_45", "lower_cross", "pump_adapter", "lock_gauge", "lock_vent", "bypass_valve", "lift_reducer",
+               "lift_drive", "lift_rod", "lift_fork", "deck", "softstart_valve", "bypass_line"}
+    intr = []
+    for k in parts:
+        if k in allowed or parts[k]["bom"] is None:
+            continue
+        A = sol(parts, k)
+        if bbo(A.BoundingBox(), keep.BoundingBox()) and A.intersect(keep).Volume() > 0.01:
+            intr.append(k)
+    R.append(("room kept under the lock for a later 10-sample rack (only the lower cross and lift there)", not intr,
+              "clear" if not intr else ", ".join(intr)))
     return R
 
 

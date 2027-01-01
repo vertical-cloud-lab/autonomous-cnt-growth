@@ -1,6 +1,11 @@
 {
  "checks": [
   {
+   "name": "every part a valid solid in every configuration",
+   "ok": true,
+   "detail": "all valid"
+  },
+  {
    "name": "no interference: growth",
    "ok": true,
    "detail": "none"
@@ -179,6 +184,11 @@
    "name": "flammable-gas parts inside the growth enclosure; lock, gun, sputter chamber and pumps outside it",
    "ok": true,
    "detail": "as intended (the adapter passes through the wall in a boot)"
+  },
+  {
+   "name": "room kept under the lock for a later 10-sample rack (only the lower cross and lift there)",
+   "ok": true,
+   "detail": "clear"
   }
  ],
  "x_ll": 856.2,
