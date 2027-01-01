@@ -276,3 +276,12 @@ $14,193, less the catch tray already in SL40 (count it once).
 **Need an experiment, open:** whether the iron's oxygen and water dose before the hydrogen step changes growth
 (REQ-209, DEC-223); the forest's cooling on the prongs; how much soot reaches the sputter chamber (REQ-210); the lock's
 outgassing after the lid opens, which sets the rate-of-rise limit; the lift's runout against the 0.75 mm reliefs.
+
+**Vendor questions, drafted and not sent** (ready for Sterling to send):
+
+- [`outreach/vendors/kurt-j-lesker-sputter-2026-12-31.md`](../../../outreach/vendors/kurt-j-lesker-sputter-2026-12-31.md),
+  questions 6, 10 and 11: the gun's water and whether it is at cathode potential; whether the inner gate seals with the
+  tube at room pressure and the lock pumped; a price for the 24 in. arm.
+- [`outreach/vendors/pfeiffer-hicube-2027-01-01.md`](../../../outreach/vendors/pfeiffer-hicube-2027-01-01.md): the
+  HiCube 300 Neo air cooled at this argon load, sealing gas, the foreline, mounting under the cross, and the control
+  interface.
