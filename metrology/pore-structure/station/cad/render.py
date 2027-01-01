@@ -69,44 +69,58 @@ def main():
                          cwd=HERE).stdout.strip()
     P = model.P
     L = model.levels()
-    parts = model.build(F=P["drop"], twin="fork", needle_down=True)
-    tx, ny = P["twin_x"], P["ny"]
-    dy = ny + P["drop"]
+    nseq = len(model.sequence()[0])
+    parts = model.build(F=P["test"], twin="fork", needle_down=True)
+    cx, cy, ty = P["cx"], P["cy"], L["ty"]
+    dx_ = cx + P["test"]
+    zc = L["forest_top"] + 1.0
+    sty = ty + P["stage_dy"]
+    for q in parts:                  # the backlight hides the drop from this side: draw it see-through
+        if q.name in ("backlight", "backlight_post"):
+            q.opacity = 0.35
     with tempfile.TemporaryDirectory() as tmp:
         ms = meshes(parts, tmp)
+        ft = L["forest_top"]
+        hcap, acap = P["needle_gap"], 0.5
+        rs = (acap ** 2 + hcap ** 2) / (2 * hcap)
+        drop = pv.Sphere(radius=rs, center=(dx_, ty, ft + hcap - rs), theta_resolution=60, phi_resolution=60)
+        drop = drop.clip(normal=(0, 0, -1), origin=(dx_, ty, ft + 0.005))
+        ms.append((model.Part("drop", None, (0.55, 0.8, 0.95), opacity=0.85), drop))
         W, H = 1150, 900
-        cam_a = [(-360, -450, 500), (215, 210, 30), (0, 0, 1)]
+        cam_a = [(-280, -520, 760), (240, 215, 45), (0, 0, 1)]
         pla, ia = shot(ms, cam_a, (W, H))
         labels_a = [
-            ("Nest: the robot sets the carrier here", (tx + 4, ny - 16, L["carrier_top"])),
-            ("Fork on a 200 mm stage", (tx - 50, ny + 60, 25)),
-            ("LED backlight", (tx - 80, dy - 20, L["forest_top"] + 10)),
-            ("Top camera and ring light", (tx - 20, dy, L["forest_top"] + 150)),
-            ("Needle and its 20 mm lift", (tx + 12, dy + 24.75, L["forest_top"] + 26)),
-            ("Side camera, telecentric lens", (tx + 150, dy - 20, L["forest_top"])),
-            ("Comb and waste box", (tx - 15, ny + 128, 22)),
-            ("Syringe pump", (tx + 75, ny + 260, 50)),
-            ("Vented polycarbonate box, exhaust port", (280, 447, 200)),
+            ("Nest: the robot sets the carrier here", (cx, cy - 16, L["carrier_top"])),
+            ("Fork on a 200 mm stage", (cx + 235, sty + 20, 25)),
+            ("LED backlight (drawn see-through)", (dx_ - 30, ty - 79.6, zc + 35)),
+            ("Needle and its 20 mm lift", (dx_ - 45, ty - 45, L["forest_top"] + 46)),
+            ("Side camera, telecentric lens", (dx_, ty + 200, zc + 20)),
+            ("Comb and waste box", (cx + 150, ty - 15, 20)),
+            ("Syringe pump, 100 uL syringe", (cx + 255, ty + 150, 60)),
+            ("Fan heater holds the box at 28 C", (407, 377, 60)),
+            ("Polycarbonate box, exhaust port", (380, 447, 200)),
         ]
         anchors_a = [(t, project(pla, p)) for t, p in labels_a]
         zt = L["twin_on_fork"] + 2
-        path_a = [project(pla, (tx, ny + f, zt)) for f in (0, 25, 50, 75, P["drop"], 125, P["comb_y"])]
+        path_a = [project(pla, (cx + f, ty, zt)) for f in (0, 25, 50, 75, P["test"], 135,
+                                                          P["comb_x"] - P["piece"][0] / 2)]
         pla.close()
-        # close-up: cut away the enclosure and the cameras' far parts
-        cam_b = [(tx + 20, dy - 95, L["forest_top"] + 95), (tx + 14, dy + 22, L["forest_top"] - 8), (0, 0, 1)]
-        plb, ib = shot(ms, cam_b, (750, H), hide=("enclosure", "top_camera", "top_cam_arm", "side_camera",
-                                                  "side_cam_post", "syringe_pump", "zstage_post", "needle_zstage",
-                                                  "fork_stage", "backlight", "backlight_post"))
-        labels_b = [
-            ("Plain twin, forest up", (tx - 2, dy - 5, L["twin_on_fork"] + 0.6)),
-            ("Fork tines, 0.3 mm", (tx + 2.5, dy - 8.5, L["fork_z"] + 0.3)),
-            ("32 G needle feeds the drop", (tx, dy + 2.5, L["forest_top"] + 2.8)),
-            ("Needle holder (lift hidden)", (tx + 12, dy + 24.5, L["forest_top"] + 26)),
-            ("Comb tooth holds the twin back", (tx, ny + 150, L["twin_on_fork"] + 0.2)),
-            ("Waste box", (tx + 14, ny + 140, 22)),
-            ("Fork's bridge and arm", (tx - 20, dy + 12, L["forest_top"] + 2)),
+        # close-up: cut away the enclosure, the cameras, the backlight, the pump and the stages
+        cam_b = [(dx_ - 26, ty - 44, ft + 28), (dx_ + 3, ty + 2, ft - 1.5), (0, 0, 1)]
+        plb, ib = shot(ms, cam_b, (750, H), hide=("enclosure", "side_camera", "side_cam_post", "syringe_pump",
+                                                  "heater", "zstage_post", "needle_zstage", "fork_stage",
+                                                  "backlight", "backlight_post"))
+        labels_b = [            # (text, point, side)
+            ("Plain twin on the fork", (dx_ - 4.0, ty - 3.5, L["twin_on_fork"] + 0.25), "R"),
+            ("Fork tines, 0.3 mm", (dx_ - 8.6, ty - 2.9, L["fork_z"] + 0.3), "R"),
+            ("32 G needle stays in the drop", (dx_, ty, ft + 7), "R"),
+            ("Forest, 6 x 13 mm window", (dx_ + 3.5, ty + 2.0, ft), "R"),
+            ("Drop: the pump holds\nits foot 1 mm wide", (dx_ + 0.3, ty - 0.3, ft + 0.15), "R"),
+            ("Fork's arm to the stage", (dx_ + 12, ty + 15, L["bz"] + 2.5), "R"),
         ]
-        anchors_b = [(t, project(plb, p)) for t, p in labels_b]
+        anchors_b = {side: [(t, project(plb, p)) for t, p, sd in labels_b if sd == side] for side in "LR"}
+        # the camera's line of sight across the drop, drawn as a dashed arrow
+        sight = [project(plb, (dx_, ty + s_, ft + 0.15)) for s_ in (-16.0, 16.0)]
         plb.close()
     fig = Image.new("RGB", (W + 750, H + 150), "white")
     fig.paste(Image.fromarray(ia), (0, 110))
@@ -115,10 +129,10 @@ def main():
     ft = ImageFont.truetype(FONTB, 34)
     fl = ImageFont.truetype(FONT, 22)
     fs = ImageFont.truetype(FONT, 19)
-    d.text((30, 22), "The station lifts the twin out of the carrier, so no oiled piece goes back", font=ft,
+    d.text((30, 22), "One side camera films the needle's drop across the twin; no camera looks down", font=ft,
            fill=(20, 20, 20))
-    d.text((30, 68), "Robot loads the carrier at the front; pins lift the twin; a fork carries it to the drop, "
-           "then past a comb into a waste box", font=fl, fill=(70, 70, 70))
+    d.text((30, 68), "Robot loads the carrier at the front; pins lift the twin; the fork carries it into a 28 C box, "
+           "under the needle, then past a comb into a waste box", font=fl, fill=(70, 70, 70))
     def place(anchors, x0, width, force=None):
         cols = {"L": [], "R": []}
         for t, (ax, ay) in anchors:
@@ -153,12 +167,19 @@ def main():
     d.rectangle([mx + 18, my - 2, mx + 140, my + 24], fill=(255, 255, 255))
     d.text((mx + 22, my - 2), "twin's path", font=fl, fill=(213, 94, 0))
     place(anchors_a, 0, W)
-    place(anchors_b, W, 750, force="R")
+    place(anchors_b["L"], W, 750, force="L")
+    place(anchors_b["R"], W, 750, force="R")
     d.line([(W, 120), (W, H + 100)], fill=(200, 200, 200), width=2)
     d.rectangle([W + 10, 114, W + 740, 142], fill=(255, 255, 255))
-    d.text((W + 20, 118), "Close-up at the drop (box, cameras, pump and stages hidden)", font=fs, fill=(90, 90, 90))
-    d.text((30, H + 112), f"RENDER, concept envelopes (no vendor CAD) from model.py at {tag}; 30 poses checked for "
-           "collisions. Breadboard 450 x 450 mm on bench S2. Agent-proposed, not a checked design.", font=fs,
+    d.text((W + 20, 118), "Close-up at the drop (box, camera, backlight, pump and stages hidden)", font=fs, fill=(90, 90, 90))
+    (sx1, sy1), (sx2, sy2) = sight
+    for k in range(0, 24, 2):
+        a0, a1 = k / 24, (k + 1) / 24
+        d.line([(W + sx1 + (sx2 - sx1) * a0, 110 + sy1 + (sy2 - sy1) * a0),
+                (W + sx1 + (sx2 - sx1) * a1, 110 + sy1 + (sy2 - sy1) * a1)], fill=(0, 114, 178), width=3)
+    d.text((W + sx2 + 8, 110 + sy2 - 24), "to the camera", font=fs, fill=(0, 114, 178))
+    d.text((30, H + 112), f"RENDER, concept envelopes (no vendor CAD) from model.py at {tag}; {nseq} poses checked "
+           "for collisions. Breadboard 450 x 450 mm on bench S2. Agent-proposed, not a checked design.", font=fs,
            fill=(90, 90, 90))
     OUT.mkdir(exist_ok=True)
     fig.save(OUT / "station.png", optimize=True)
