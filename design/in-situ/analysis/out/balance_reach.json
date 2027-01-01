@@ -1,0 +1,1223 @@
+{
+ "tag": "Calculation from CAD, nothing built. Agent-proposed.",
+ "command": "systemd-run --user --scope -p MemoryMax=5G -p MemorySwapMax=0 -q env CNT_VENDOR_CAD=off /tmp/cadvenv/bin/python design/in-situ/analysis/balance_reach.py",
+ "generated_utc": "2026-12-31T23:51:57Z",
+ "seconds": 97.6,
+ "threshold_mm": 1.5,
+ "carrier": {
+  "carrier_l": 44.0,
+  "carrier_w": 32.0,
+  "carrier_t": 1.6,
+  "grip_gap": 26.58,
+  "open_gap": 36.0
+ },
+ "chamber": {
+  "inside_mm": [
+   160.0,
+   137.0,
+   159.0
+  ],
+  "pan_mm": [
+   64.0,
+   56.0
+  ],
+  "floor_to_carrier_mm": 25.0,
+  "wall_mm": 5.0,
+  "top_plate_mm": [
+   12.0,
+   120.0
+  ],
+  "source": "C72 in design/in-situ/bom.csv"
+ },
+ "station": {
+  "dock": [
+   5860.0,
+   3247.0,
+   90.0
+  ],
+  "handoff": [
+   6550.0,
+   3000.0,
+   856.0
+  ],
+  "above": [
+   6550.0,
+   3000.0,
+   1110.0
+  ],
+  "placeholder_in_ping_A": {
+   "opening": "260 x 200 mm",
+   "shield_h": 150.0
+  }
+ },
+ "cases": [
+  {
+   "chamber_x": 137.0,
+   "chamber_y": 160.0,
+   "offset_x": 0.0,
+   "frame": 0.0,
+   "wrist_yaw": 0.0,
+   "top_above_carrier_mm": 134.0,
+   "ik": [
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      1110.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 67.4
+    },
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      856.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 56.2
+    }
+   ],
+   "ik_ok": true,
+   "closest": [
+    {
+     "robot_part": "bracket",
+     "nearest": "wall_west",
+     "mm": -39.79,
+     "frame": 17,
+     "phase": "down"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "top_west",
+     "mm": -11.27,
+     "frame": 40,
+     "phase": "up"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "top_west",
+     "mm": -7.05,
+     "frame": 13,
+     "phase": "down"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "wall_west",
+     "mm": -1.57,
+     "frame": 17,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    }
+   ],
+   "min_mm": -39.79,
+   "passed": false,
+   "below_top_mm": {
+    "finger_0": 136.0,
+    "finger_1": 136.0,
+    "carrier": 134.0,
+    "camera": 112.5,
+    "gripper": 89.5,
+    "bracket": 89.5
+   },
+   "chamber_min": {
+    "mm": -39.79,
+    "robot_part": "bracket",
+    "nearest": "wall_west",
+    "phase": "down"
+   },
+   "arrangement": "centered; 160 mm side across the reach (y)"
+  },
+  {
+   "chamber_x": 137.0,
+   "chamber_y": 160.0,
+   "offset_x": 0.0,
+   "frame": 0.0,
+   "wrist_yaw": 180.0,
+   "top_above_carrier_mm": 134.0,
+   "ik": [
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      1110.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 67.4
+    },
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      856.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 56.2
+    }
+   ],
+   "ik_ok": true,
+   "closest": [
+    {
+     "robot_part": "bracket",
+     "nearest": "wall_east",
+     "mm": -23.51,
+     "frame": 16,
+     "phase": "down"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "top_east",
+     "mm": -11.5,
+     "frame": 14,
+     "phase": "down"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "top_east",
+     "mm": -0.68,
+     "frame": 13,
+     "phase": "down"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "wall_east",
+     "mm": -0.68,
+     "frame": 16,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    }
+   ],
+   "min_mm": -23.51,
+   "passed": false,
+   "below_top_mm": {
+    "finger_0": 136.0,
+    "finger_1": 136.0,
+    "carrier": 134.0,
+    "camera": 112.5,
+    "gripper": 89.5,
+    "bracket": 89.5
+   },
+   "chamber_min": {
+    "mm": -23.51,
+    "robot_part": "bracket",
+    "nearest": "wall_east",
+    "phase": "down"
+   },
+   "arrangement": "centered; 160 mm side across the reach (y)"
+  },
+  {
+   "chamber_x": 160.0,
+   "chamber_y": 137.0,
+   "offset_x": 0.0,
+   "frame": 0.0,
+   "wrist_yaw": 0.0,
+   "top_above_carrier_mm": 134.0,
+   "ik": [
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      1110.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 67.4
+    },
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      856.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 56.2
+    }
+   ],
+   "ik_ok": true,
+   "closest": [
+    {
+     "robot_part": "bracket",
+     "nearest": "top_west",
+     "mm": -0.0,
+     "frame": 40,
+     "phase": "up"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "wall_west",
+     "mm": -0.0,
+     "frame": 16,
+     "phase": "down"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "wall_west",
+     "mm": 2.82,
+     "frame": 16,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "top_west",
+     "mm": 3.83,
+     "frame": 42,
+     "phase": "up"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    }
+   ],
+   "min_mm": -0.0,
+   "passed": false,
+   "below_top_mm": {
+    "finger_0": 136.0,
+    "finger_1": 136.0,
+    "carrier": 134.0,
+    "camera": 112.5,
+    "gripper": 89.5,
+    "bracket": 89.5
+   },
+   "chamber_min": {
+    "mm": -0.0,
+    "robot_part": "bracket",
+    "nearest": "top_west",
+    "phase": "up"
+   },
+   "arrangement": "centered; 160 mm side along the reach (x)"
+  },
+  {
+   "chamber_x": 160.0,
+   "chamber_y": 137.0,
+   "offset_x": 0.0,
+   "frame": 0.0,
+   "wrist_yaw": 180.0,
+   "top_above_carrier_mm": 134.0,
+   "ik": [
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      1110.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 67.4
+    },
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      856.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 56.2
+    }
+   ],
+   "ik_ok": true,
+   "closest": [
+    {
+     "robot_part": "bracket",
+     "nearest": "wall_east",
+     "mm": -0.0,
+     "frame": 16,
+     "phase": "down"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "top_east",
+     "mm": 0.0,
+     "frame": 14,
+     "phase": "down"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "wall_east",
+     "mm": 2.82,
+     "frame": 13,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "top_east",
+     "mm": 3.83,
+     "frame": 12,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    }
+   ],
+   "min_mm": -0.0,
+   "passed": false,
+   "below_top_mm": {
+    "finger_0": 136.0,
+    "finger_1": 136.0,
+    "carrier": 134.0,
+    "camera": 112.5,
+    "gripper": 89.5,
+    "bracket": 89.5
+   },
+   "chamber_min": {
+    "mm": -0.0,
+    "robot_part": "bracket",
+    "nearest": "wall_east",
+    "phase": "down"
+   },
+   "arrangement": "centered; 160 mm side along the reach (x)"
+  },
+  {
+   "chamber_x": 160.0,
+   "chamber_y": 137.0,
+   "offset_x": -16.0,
+   "frame": 0.0,
+   "wrist_yaw": 0.0,
+   "top_above_carrier_mm": 134.0,
+   "ik": [
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      1110.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 67.4
+    },
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      856.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 56.2
+    }
+   ],
+   "ik_ok": true,
+   "closest": [
+    {
+     "robot_part": "finger_0",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "top_west",
+     "mm": 16.0,
+     "frame": 40,
+     "phase": "up"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "wall_west",
+     "mm": 16.0,
+     "frame": 16,
+     "phase": "down"
+    },
+    {
+     "robot_part": "gripper",
+     "nearest": "top_east",
+     "mm": 16.1,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "wall_west",
+     "mm": 18.82,
+     "frame": 16,
+     "phase": "down"
+    }
+   ],
+   "min_mm": 3.29,
+   "passed": true,
+   "below_top_mm": {
+    "finger_0": 136.0,
+    "finger_1": 136.0,
+    "carrier": 134.0,
+    "camera": 112.5,
+    "gripper": 89.5,
+    "bracket": 89.5
+   },
+   "chamber_min": {
+    "mm": 16.0,
+    "robot_part": "bracket",
+    "nearest": "top_west",
+    "phase": "up"
+   },
+   "arrangement": "carrier 16 mm off center, away from the camera; 160 mm side along x"
+  },
+  {
+   "chamber_x": 160.0,
+   "chamber_y": 137.0,
+   "offset_x": 16.0,
+   "frame": 0.0,
+   "wrist_yaw": 180.0,
+   "top_above_carrier_mm": 134.0,
+   "ik": [
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      1110.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 67.4
+    },
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      856.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 56.2
+    }
+   ],
+   "ik_ok": true,
+   "closest": [
+    {
+     "robot_part": "finger_0",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "wall_east",
+     "mm": 16.0,
+     "frame": 16,
+     "phase": "down"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "top_east",
+     "mm": 16.0,
+     "frame": 14,
+     "phase": "down"
+    },
+    {
+     "robot_part": "gripper",
+     "nearest": "top_west",
+     "mm": 16.1,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "wall_east",
+     "mm": 18.82,
+     "frame": 13,
+     "phase": "down"
+    }
+   ],
+   "min_mm": 3.29,
+   "passed": true,
+   "below_top_mm": {
+    "finger_0": 136.0,
+    "finger_1": 136.0,
+    "carrier": 134.0,
+    "camera": 112.5,
+    "gripper": 89.5,
+    "bracket": 89.5
+   },
+   "chamber_min": {
+    "mm": 16.0,
+    "robot_part": "bracket",
+    "nearest": "wall_east",
+    "phase": "down"
+   },
+   "arrangement": "carrier 16 mm off center, away from the camera; 160 mm side along x"
+  },
+  {
+   "chamber_x": 160.0,
+   "chamber_y": 137.0,
+   "offset_x": -16.0,
+   "frame": 5.0,
+   "wrist_yaw": 0.0,
+   "top_above_carrier_mm": 134.0,
+   "ik": [
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      1110.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 67.4
+    },
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      856.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 56.2
+    }
+   ],
+   "ik_ok": true,
+   "closest": [
+    {
+     "robot_part": "finger_0",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "top_west",
+     "mm": 11.0,
+     "frame": 40,
+     "phase": "up"
+    },
+    {
+     "robot_part": "gripper",
+     "nearest": "top_east",
+     "mm": 11.41,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "top_west",
+     "mm": 13.82,
+     "frame": 40,
+     "phase": "up"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "wall_west",
+     "mm": 16.0,
+     "frame": 16,
+     "phase": "down"
+    }
+   ],
+   "min_mm": 3.29,
+   "passed": true,
+   "below_top_mm": {
+    "finger_0": 136.0,
+    "finger_1": 136.0,
+    "carrier": 134.0,
+    "camera": 112.5,
+    "gripper": 89.5,
+    "bracket": 89.5
+   },
+   "chamber_min": {
+    "mm": 11.0,
+    "robot_part": "bracket",
+    "nearest": "top_west",
+    "phase": "up"
+   },
+   "arrangement": "carrier 16 mm off center, away from the camera; 160 mm side along x; a 5 mm frame round the opening"
+  },
+  {
+   "chamber_x": 160.0,
+   "chamber_y": 137.0,
+   "offset_x": 16.0,
+   "frame": 5.0,
+   "wrist_yaw": 180.0,
+   "top_above_carrier_mm": 134.0,
+   "ik": [
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      1110.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 67.4
+    },
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      856.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 56.2
+    }
+   ],
+   "ik_ok": true,
+   "closest": [
+    {
+     "robot_part": "finger_0",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "top_east",
+     "mm": 11.0,
+     "frame": 14,
+     "phase": "down"
+    },
+    {
+     "robot_part": "gripper",
+     "nearest": "top_west",
+     "mm": 11.41,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "top_east",
+     "mm": 13.82,
+     "frame": 13,
+     "phase": "down"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "wall_east",
+     "mm": 16.0,
+     "frame": 16,
+     "phase": "down"
+    }
+   ],
+   "min_mm": 3.29,
+   "passed": true,
+   "below_top_mm": {
+    "finger_0": 136.0,
+    "finger_1": 136.0,
+    "carrier": 134.0,
+    "camera": 112.5,
+    "gripper": 89.5,
+    "bracket": 89.5
+   },
+   "chamber_min": {
+    "mm": 11.0,
+    "robot_part": "bracket",
+    "nearest": "top_east",
+    "phase": "down"
+   },
+   "arrangement": "carrier 16 mm off center, away from the camera; 160 mm side along x; a 5 mm frame round the opening"
+  },
+  {
+   "chamber_x": 160.0,
+   "chamber_y": 137.0,
+   "offset_x": -16.0,
+   "frame": 10.0,
+   "wrist_yaw": 0.0,
+   "top_above_carrier_mm": 134.0,
+   "ik": [
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      1110.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 67.4
+    },
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      856.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 56.2
+    }
+   ],
+   "ik_ok": true,
+   "closest": [
+    {
+     "robot_part": "finger_0",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "top_west",
+     "mm": 6.0,
+     "frame": 40,
+     "phase": "up"
+    },
+    {
+     "robot_part": "gripper",
+     "nearest": "top_east",
+     "mm": 7.16,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "top_west",
+     "mm": 8.82,
+     "frame": 40,
+     "phase": "up"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "wall_west",
+     "mm": 16.0,
+     "frame": 16,
+     "phase": "down"
+    }
+   ],
+   "min_mm": 3.29,
+   "passed": true,
+   "below_top_mm": {
+    "finger_0": 136.0,
+    "finger_1": 136.0,
+    "carrier": 134.0,
+    "camera": 112.5,
+    "gripper": 89.5,
+    "bracket": 89.5
+   },
+   "chamber_min": {
+    "mm": 6.0,
+    "robot_part": "bracket",
+    "nearest": "top_west",
+    "phase": "up"
+   },
+   "arrangement": "carrier 16 mm off center, away from the camera; 160 mm side along x; a 10 mm frame round the opening"
+  },
+  {
+   "chamber_x": 160.0,
+   "chamber_y": 137.0,
+   "offset_x": 16.0,
+   "frame": 10.0,
+   "wrist_yaw": 180.0,
+   "top_above_carrier_mm": 134.0,
+   "ik": [
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      1110.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 67.4
+    },
+    {
+     "via": [
+      6550.0,
+      3000.0,
+      856.0
+     ],
+     "pos_err_mm": 0.0,
+     "rot_err_deg": 0.0,
+     "margin_deg": 56.2
+    }
+   ],
+   "ik_ok": true,
+   "closest": [
+    {
+     "robot_part": "finger_0",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pads",
+     "mm": 3.29,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "finger_0",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    },
+    {
+     "robot_part": "finger_1",
+     "nearest": "pan",
+     "mm": 4.0,
+     "frame": 25,
+     "phase": "release"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "top_east",
+     "mm": 6.0,
+     "frame": 14,
+     "phase": "down"
+    },
+    {
+     "robot_part": "gripper",
+     "nearest": "top_west",
+     "mm": 7.16,
+     "frame": 24,
+     "phase": "down"
+    },
+    {
+     "robot_part": "camera",
+     "nearest": "top_east",
+     "mm": 8.82,
+     "frame": 13,
+     "phase": "down"
+    },
+    {
+     "robot_part": "bracket",
+     "nearest": "wall_east",
+     "mm": 16.0,
+     "frame": 16,
+     "phase": "down"
+    }
+   ],
+   "min_mm": 3.29,
+   "passed": true,
+   "below_top_mm": {
+    "finger_0": 136.0,
+    "finger_1": 136.0,
+    "carrier": 134.0,
+    "camera": 112.5,
+    "gripper": 89.5,
+    "bracket": 89.5
+   },
+   "chamber_min": {
+    "mm": 6.0,
+    "robot_part": "bracket",
+    "nearest": "top_east",
+    "phase": "down"
+   },
+   "arrangement": "carrier 16 mm off center, away from the camera; 160 mm side along x; a 10 mm frame round the opening"
+  }
+ ],
+ "fault": {
+  "chamber_x": 100.0,
+  "chamber_y": 100.0,
+  "offset_x": 0.0,
+  "frame": 0.0,
+  "wrist_yaw": 0.0,
+  "top_above_carrier_mm": 134.0,
+  "ik": [
+   {
+    "via": [
+     6550.0,
+     3000.0,
+     1110.0
+    ],
+    "pos_err_mm": 0.0,
+    "rot_err_deg": 0.0,
+    "margin_deg": 67.4
+   },
+   {
+    "via": [
+     6550.0,
+     3000.0,
+     856.0
+    ],
+    "pos_err_mm": 0.0,
+    "rot_err_deg": 0.0,
+    "margin_deg": 56.2
+   }
+  ],
+  "ik_ok": true,
+  "closest": [
+   {
+    "robot_part": "camera",
+    "nearest": "wall_west",
+    "mm": -48.92,
+    "frame": 38,
+    "phase": "up"
+   },
+   {
+    "robot_part": "bracket",
+    "nearest": "wall_west",
+    "mm": -39.79,
+    "frame": 17,
+    "phase": "down"
+   },
+   {
+    "robot_part": "bracket",
+    "nearest": "top_west",
+    "mm": -29.77,
+    "frame": 40,
+    "phase": "up"
+   },
+   {
+    "robot_part": "camera",
+    "nearest": "top_west",
+    "mm": 2.52,
+    "frame": 12,
+    "phase": "down"
+   },
+   {
+    "robot_part": "finger_0",
+    "nearest": "pads",
+    "mm": 3.29,
+    "frame": 24,
+    "phase": "down"
+   },
+   {
+    "robot_part": "finger_1",
+    "nearest": "pads",
+    "mm": 3.29,
+    "frame": 24,
+    "phase": "down"
+   },
+   {
+    "robot_part": "finger_0",
+    "nearest": "pan",
+    "mm": 4.0,
+    "frame": 25,
+    "phase": "release"
+   },
+   {
+    "robot_part": "finger_1",
+    "nearest": "pan",
+    "mm": 4.0,
+    "frame": 25,
+    "phase": "release"
+   }
+  ],
+  "min_mm": -48.92,
+  "passed": false,
+  "below_top_mm": {
+   "finger_0": 136.0,
+   "finger_1": 136.0,
+   "carrier": 134.0,
+   "camera": 112.5,
+   "gripper": 89.5,
+   "bracket": 89.5
+  },
+  "chamber_min": {
+   "mm": -48.92,
+   "robot_part": "camera",
+   "nearest": "wall_west",
+   "phase": "up"
+  },
+  "arrangement": "planted fault: a 100 x 100 mm opening"
+ },
+ "fault_failed": true,
+ "any_pass": true
+}

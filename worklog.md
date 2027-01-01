@@ -36,6 +36,8 @@ release notes).
     C72 (Mettler Toledo XPR106DUH), C76 to C78 (ionizer, stone slab on isolators, carrier nest) and three qty 0
     options C73 to C75 in the in-situ BOM; REQ-424; the carrier's mass settled at 4.7 g, 5.0 g with its pieces
     (`sizing.py` S7, IF-07 in `docs/interfaces.md`); the budget note, overview, README and RISK-957 carry the new range.
+    `balance_reach.py` checks the robot's hand through the balance's top door, with a plan-view figure; C78's nest
+    now holds the carrier 16 mm off center.
   - Call notes (23:01): DEC-939 (the tidy room is the most likely home, not final; supersedes DEC-930 in part);
     `site-requirements.md`, `ROOM-NEEDS.md`, the lab-layout README and the Facilities draft follow it; LL3 and LL4
     renamed "a room with no hood". DEC-210 gains Sterling's reason (the group's sputter tool is not suited to
@@ -72,12 +74,18 @@ release notes).
     tube's gas, soot and forests one gate from the sputter chamber and the gun inside the growth enclosure (DEC-214, open).
   - Bench balance: Sterling's estimates hold. One 6 x 13 mm window of a 50 um chromatography pattern holds about
     0.05 mg of forest and a 500 um collimator about 0.3 mg; the twin's 0.02 mg error is 38 % of the smaller. A
-    0.01 mg balance weighs it to 19 to 27 % (typical) and the XPR106DUH (0.002 mg repeatability) to about 8 %; a 1 ug
+    0.01 mg balance weighs it to 19 to 27 % (typical) and the XPR106DUH (0.002 mg readability, 0.003 mg typical repeatability) to about 8 %; a 1 ug
     microbalance to 2 % at $55,100. With its ionizer, slab and nest the balance adds $42,312 to $43,962, so the
     option C request is $993,072 to $1,454,029, $54,029 over $1.4M at the high end. Air buoyancy on the carrier is
     2.0 mg, so weighing before and after growth in the same air cancels it to about 0.006 mg.
   - The 8.300 x 5.100 m plan already includes a 4 ft fume hood in the north-west corner (option C alone: 6.000 x
     5.100 m, also with the hood), so the tidy room's own hood means none is bought, if it sits where the plan puts it.
+  - The robot at the balance (`design/in-situ/analysis/balance_reach.py`, ping A's arm, hand and wrist camera at ping
+    A's balance station, the XPR106DUH's 160 x 137 x 159 mm chamber in place of ping A's 260 x 200 mm placeholder):
+    the hand goes 90 mm into the chamber. Centered, the D405's bracket meets the wall in all four arrangements; with
+    the nest holding the carrier 16 mm off center, away from the camera, it clears by 16 mm (11 and 6 mm with 5 and
+    10 mm frames round the opening). A planted 100 x 100 mm opening fails. The door openings and the pan's height are
+    assumptions until Mettler's drawing gives them.
 - **Checked:** `check_all.py` on the tree after the merge of `main` (21:34 to 22:37 UTC): 112 of 116 pass, none skipped.
   The 4 failures are stale manifests, each expected: `design/integrated/out` (the assembly video's captions read
   `bom/bom.csv` and `bom/cost.md`; this run may not re-render videos), `design/substrate/catalyst-module/out` (the
@@ -90,7 +98,7 @@ release notes).
 - **Next:** Rob's nine questions (sputter README section 11), two on the balance (in-situ `options.md` section 9),
   one on the present furnaces (growth options README, question 7) and DEC-214 (one shared load lock or two); the
   tidy room's plan from Facilities, then the layout and fit checks re-run on it; quotes for the FS-8 head, the
-  balance and the module's estimated lines; the balance's reach and door commands in CAD and control; the twin's
+  balance and the module's estimated lines; Mettler's drawing of the XPR106DUH (door openings, pan height) for the reach check, and the balance's door and zero commands in `control/`; the twin's
   balance noise (0.02 mg to about 0.004 mg) and `sputter` route; the plate's supports and wrench access in CAD.
 - **Time:** agent about 6 h; person hands-on 0 h.
 

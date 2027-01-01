@@ -657,7 +657,7 @@ sputter module is a third route, between the two:
 8. **Battery and economics:** replace the `evaporator` case in `battery.py` and `campaign.py` with `sputter`, and the
    evaporator's lines in `econ.py` with the module's.
 9. **The bench balance** (Sterling's follow-up): the twin weighs each forest with 0.02 mg of error, 38 % of a 0.05 mg
-   chromatography window. With the XPR106DUH (C72) the error is about 0.004 mg (0.002 mg repeatability, weighed before
+   chromatography window. With the XPR106DUH (C72) the error is about 0.004 mg (0.003 mg typical repeatability, weighed before
    and after growth); add the balance's price to `econ.py` and its weighing time to the station times
    ([`bench_balance.md`](../../in-situ/analysis/out/bench_balance.md)).
 

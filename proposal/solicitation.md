@@ -156,7 +156,8 @@ link.
 
 - [ ] At most 15 pages, figures included, with Results from Prior NSF Support limited to five of them;
   "strictly enforced". No URLs (PAPPG).
-- [ ] A line on its own: "Instrument Location: ...". The building and room are Rob's call.
+- [ ] A line on its own: "Instrument Location: ...". The building and room are Rob's call; the tidy room is the
+  most likely, not final (DEC-939, 2026-12-31).
 - [ ] **Research Activities:** the research and the training in operating the instrument that it
   enables; current and potential funding; personnel by research area, number and role; the major
   users' research objectives.
