@@ -378,12 +378,13 @@ Agent-proposed numbers for Rob and Sterling to set; to move into `requirements/r
 3. Do you want several substrates per run (a catalyst-thickness or substrate library) or one forest at
    a time? Side-view imaging favors a row of substrates across the field.
 4. Is G/D or crystallinity during growth a question you need answered (OPT-5), or is ex-situ Raman
-   after the run enough?
+   after the run enough? **Answered by Rob, 2027-01-01 (DEC-424): neither is needed in the instrument; Raman elsewhere on
+   campus if essential.**
 5. Would you trade some of the reactor's temperature uniformity for a viewing slot, if the growth
    reactor turns out hot-wall?
 6. Is there a TGA or a hang-down microbalance at BYU that POC-IS-02 could borrow?
 7. Is there a balance at BYU the instrument could use instead of buying C72: 0.002 mg readability or finer,
-   motorized doors and a computer interface?
+   motorized doors and a computer interface? **Answered by Rob, 2027-01-01: no, so C72 stays.**
 8. Weighing a carrier gives the sample's and its plain twin's forests together, and at 50 um the twin holds
    more forest than a patterned window (0.12 against 0.05 mg). On density runs, should the twin be left off?
 9. Does your current CVD setup have, or could it take, a side window level with the substrate? If so,

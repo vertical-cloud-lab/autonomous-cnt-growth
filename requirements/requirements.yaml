@@ -481,8 +481,9 @@
 - id: REQ-311
   statement: >-
     Reproduce BYU's baseline forest: on the same catalyst wafer and recipe, forest height within
-    25 % and Raman G/D ratio within 20 % of a forest grown the same week in BYU's existing hot-wall
-    tube furnace.
+    25 % of a forest grown the same week in BYU's existing hot-wall tube furnace. If Rob asks for a check
+    of crystal quality too, the Raman G/D ratio is within 20 %, read by hand on a Raman instrument
+    elsewhere on campus (the base instrument has none, DEC-424).
   traces_to: [SQ-31, SQ-34, SQ-01, SQ-02, SQ-07]
   enabling: null
   subsystem: growth
@@ -905,7 +906,7 @@
 
 - id: REQ-420
   statement: >-
-    Option C, in situ, if the POC gate passes: read I(D)/I(G) of the forest's newest material (a line 2 mm
+    Only if the Raman option is bought (DEC-424): Option C, in situ, if the POC gate passes: read I(D)/I(G) of the forest's newest material (a line 2 mm
     long, 75 um above the coupon on the forest's side) during growth at 725 to 775 C, to +-10 % (1 sigma)
     in 60 s or less, with the Raman-weighted laser heating no more than 20 K above the forest around it.
   traces_to: [SQ-01, SQ-03, SQ-32, SQ-08]
@@ -923,7 +924,7 @@
 
 - id: REQ-421
   statement: >-
-    Option C, at-line: after every growth run, measure I(D)/I(G) at 10 or more heights up one side of the
+    Only if the Raman option is bought (DEC-424): Option C, at-line: after every growth run, measure I(D)/I(G) at 10 or more heights up one side of the
     forest at room temperature, to +-5 % per point, within 10 min of unloading and without a person.
   traces_to: [SQ-01, SQ-02, SQ-08, SQ-31]
   enabling: null
@@ -940,7 +941,7 @@
 
 - id: REQ-422
   statement: >-
-    Deliver the in-situ excitation through a single-mode fiber (or one with a core of 25 um or less) from a
+    Only if the Raman option is bought (DEC-424): Deliver the in-situ excitation through a single-mode fiber (or one with a core of 25 um or less) from a
     single-frequency 532 nm laser of 100 mW or more, so the head can form a 60 um line at 190 mm (a 105 um
     multimode fiber has about 9 times the etendue the line allows).
   pass_fail: true
@@ -957,7 +958,7 @@
 
 - id: REQ-423
   statement: >-
-    Keep option C's backlight-side window flat and the slot it looks through clear for Raman: polished fused
+    Only if the Raman option is bought (DEC-424): Keep option C's backlight-side window flat and the slot it looks through clear for Raman: polished fused
     silica, 3 mm, the slot 24 x 16 mm, and nothing but the short-pass dichroic (which passes 470 nm) in the
     backlight's path; bake the flats when the backlight's transmission falls to half (the transient run's trigger).
   pass_fail: true

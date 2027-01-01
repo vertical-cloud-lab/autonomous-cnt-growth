@@ -4,6 +4,17 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2027-01-01: agent run for Rob, Raman out of the base instrument (DEC-424)
+
+- **Asked for:** Rob: "Crystal quality is not so critical for the forest structure work being done here and we can do
+  Raman elsewhere on campus if essential." Rob also says BYU has no balance the instrument could use.
+- **Changed:** C22, C22a, C22b, C40 to C71 and SF29 to qty 0; DEC-424; REQ-311 and REQ-420 to REQ-423 reworded;
+  RISK-420 to RISK-424 and RISK-915 closed, RISK-957 rewritten; `bom/budget.yaml` loses the in-situ Raman scenario, and
+  the indenter route no longer adds C22; roll-up, overview, READMEs and in-situ questions follow.
+- **Found:** with option C the request is $945,177 to $1,368,579, $31,421 under $1.4M at the high end.
+- **Not done:** the Raman CAD, `control/cntctl/raman.py`, its envelope block and I/O lines stay for the option. Renders,
+  videos, the lab layout, the digital twin's costs and the sputter module's dated outputs still show or count Raman.
+
 ## 2026-12-31: agent run, issue 119, the catalyst module switched from e-beam to sputtered iron, with PR 114 merged ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/53027685105))
 
 - **Asked for:** Sterling, on [issue 119](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/119): switch
