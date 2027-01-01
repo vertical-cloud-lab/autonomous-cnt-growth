@@ -34,6 +34,12 @@ release notes).
   - The stacked infiltration furnace fits and keeps option C under $1.4M ($953,861 to $1,396,334), but from the lab
     plan's 590 mm dock its upper tube is 1 mm out of the robot's reach.
   - Option C's furnace lid strikes the side camera's lens at 69.4 degrees (maintenance study).
+- **Checked:** `check_all.py` (08:21 to 09:43 UTC, CAD included): 112 pass, 5 fail, 1 skipped.
+  - The sputter module's BOM check ran before the shared-lock lines moved into their own BOM; re-run, it passes.
+  - Four output manifests (design/integrated/out, design/substrate/catalyst-module/out,
+    simulation/power-utilities/out, twin/econ_out) are stale on `main` too. The integrated one also notes
+    interfaces.json, regenerated here; its IF-07 line now reads C22 as an option, as DEC-424 made it.
+  - The control tests were skipped for want of pytest; run afterwards, 104 pass.
 - **Open:**
   - Whether the iron's dose before hydrogen matters (REQ-209, needs an experiment).
   - Facilities' answers on building water.

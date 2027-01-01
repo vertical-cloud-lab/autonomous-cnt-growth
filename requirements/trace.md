@@ -1,17 +1,17 @@
 # Trace summary
 
-21 science questions, 125 requirements; 0 errors, 2 warnings.
+21 science questions, 147 requirements; 0 errors, 2 warnings.
 
 | Question | Status | Requirements | Verified |
 |---|---|---|---|
 | SQ-01 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-307, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-380, REQ-401, REQ-403, REQ-404, REQ-405, REQ-420, REQ-421, REQ-422, REQ-423, REQ-424, REQ-501, REQ-502, REQ-503, REQ-504, REQ-251 | 1 of 28 |
-| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-402, REQ-403, REQ-404, REQ-421, REQ-424, REQ-701, REQ-710, REQ-251, REQ-201, REQ-202, REQ-203, REQ-205, REQ-206, REQ-261, REQ-262, REQ-204, REQ-376 | 0 of 32 |
+| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-402, REQ-403, REQ-404, REQ-421, REQ-424, REQ-701, REQ-710, REQ-251, REQ-201, REQ-202, REQ-203, REQ-205, REQ-206, REQ-207, REQ-208, REQ-209, REQ-261, REQ-262, REQ-204, REQ-376 | 0 of 35 |
 | SQ-03 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-420, REQ-376, REQ-377 | 0 of 16 |
 | SQ-04 | proposed | REQ-402, REQ-404, REQ-501, REQ-502, REQ-503, REQ-504, REQ-505, REQ-506, REQ-507, REQ-508, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514, REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710, REQ-251, REQ-201, REQ-202, REQ-205, REQ-206 | 0 of 26 |
 | SQ-05 | proposed | REQ-501, REQ-502, REQ-503, REQ-515 | 0 of 4 |
 | SQ-06 | proposed | REQ-301, REQ-307, REQ-309, REQ-701, REQ-710 | 0 of 5 |
-| SQ-07 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312, REQ-407, REQ-507, REQ-508, REQ-261, REQ-262 | 0 of 11 |
-| SQ-08 | proposed | REQ-303, REQ-305, REQ-401, REQ-406, REQ-420, REQ-421, REQ-423, REQ-708, REQ-710, REQ-251, REQ-201, REQ-205, REQ-206, REQ-261, REQ-262, REQ-263, REQ-204, REQ-376 | 1 of 18 |
+| SQ-07 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312, REQ-407, REQ-507, REQ-508, REQ-261, REQ-262, REQ-264, REQ-265, REQ-266, REQ-267, REQ-268, REQ-269, REQ-270 | 0 of 18 |
+| SQ-08 | proposed | REQ-303, REQ-305, REQ-306, REQ-401, REQ-406, REQ-420, REQ-421, REQ-423, REQ-708, REQ-710, REQ-251, REQ-201, REQ-205, REQ-206, REQ-207, REQ-208, REQ-209, REQ-210, REQ-261, REQ-262, REQ-263, REQ-264, REQ-265, REQ-266, REQ-267, REQ-268, REQ-269, REQ-270, REQ-204, REQ-376 | 1 of 30 |
 | SQ-31 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-314, REQ-341, REQ-344, REQ-380, REQ-421 | 0 of 13 |
 | SQ-32 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-344, REQ-420, REQ-376, REQ-377 | 0 of 12 |
 | SQ-33 | proposed | REQ-301, REQ-307, REQ-309 | 0 of 3 |
@@ -39,7 +39,7 @@
 - REQ-303: Meter C2H4 and H2 from 20 to 1000 sccm, Ar from 40 to 2000 sccm, He from 20 to 1000 sccm and the water source from 1 to 50 sccm, each to within 1 % of reading class accuracy, each through a documented digital interface the project's code calls directly (REQ-101, PR 15).
 - REQ-304: Step the gas composition at the substrate from one recipe to another within 5 s (10 to 90 %) at a total flow of 600 sccm or more.
 - REQ-305: Set the water concentration at the substrate from 5 to 2000 ppm and measure it continuously with a hygrometer (frost point -90 to 0 C or better); start no growth until the baseline measured after loading is below 10 ppm.
-- REQ-306: Run at 760 Torr by default and at any set point from 10 to 800 Torr within 1 % of reading; pump and backfill the cell to below 10 ppm O2 within 3 min of a load; pass a rate-of-rise leak check (below 4 mTorr/min at 1 Torr, about 1e-4 mbar L/s in 1.2 L) before every run.
+- REQ-306: Run the growth tube at the room's pressure (about 880 mbar in Provo) with argon flowing, and keep it tight: start no growth until the exhaust baseline shows water below 10 ppm (REQ-305) and, once a trace sensor is fitted, oxygen below 1 ppm; weekly, pass a pressure-decay check of the closed, cold tube at +20 mbar (below the supervisor's 2.5 kPa fault and PS-1's 4.5 kPa), a fall under 1 mbar in 10 min after 10 min to settle (about 4e-3 mbar L/s in 2.4 L). After any task that opens the tube side (a tube, seal or furnace change), pass the tube side's vacuum rate-of-rise instead (REQ-953). After every opening of the shared lock's lid, pump the lock to 4 mbar and backfill it with purified argon to 100 mbar three times (or until its vent-line oxygen reads below 20 ppm) before the bypass to the sputter chamber opens; before the sputter gate opens, isolate the lock at 0.05 mbar or below for 15 to 30 s and pass a rise below 5e-3 mbar L/s (about 7e-4 mbar/s in 7.5 L); fill the lock with purified argon to the room's pressure before the inner gate opens. If the cold-wall cell (DEC-301, still open) is built, its pump-and-backfill and rate-of-rise check stay as written before (760 Torr default, 10 to 800 Torr, below 10 ppm O2 within 3 min, below 4 mTorr/min at 1 Torr).
 - REQ-307: Accept silicon coupons 10 x 10 to 20 x 20 mm (0.5 to 0.7 mm thick), stainless steel foil strips 12.5 to 50 um thick and 10 x 40 mm, and fused quartz coupons, all on one robot-handled carrier.
 - REQ-308: Give the growing forest an unobstructed side view (a viewport whose axis passes through the forest's side face, clear aperture 20 mm or more) and an unobstructed top approach (a 2.75 in. CF port on the substrate normal with an 8 mm clear path to the forest top) during growth.
 - REQ-309: Load and unload the carrier robotically through a port with at least 60 mm clear bore, with 3 mm clearance or more along the whole path, and no manual step between runs.
@@ -113,22 +113,44 @@
 - REQ-920: Run unattended only inside a person-approved operating envelope, with every hardwired trip active, an automated interlock self-test passed within the previous 24 h, and alarms that reach an on-call person within 5 min.
 - REQ-921: Reach the safe state (flammable valves closed, heaters off, flow-limited inert purge on, robot stopped) on loss of mains power, network or the controlling process, and stay there until a person resets it on site.
 - REQ-922: Keep the room's O2 at or above 19.5 % after a full release of the largest inert-gas cylinder, or install a fixed O2 monitor that alarms at 19.5 %.
+- REQ-923: After every opening of the inner gate, flush the shared lock with at least 3 lock volumes of argon to the lab exhaust, proved by a flow switch and a hardwired timer, before the lid or the lock pump's valve may open.
+- REQ-924: Build the shared lock's interlocks in hardwired logic: flammable valves open only with the inner gate closed; the inner gate opens only after the tube's purge, with the sputter gate, lid, roughing and bypass valves closed and the lock at room pressure; the sputter gate opens only with the inner gate and lid closed, the lock at or below 0.05 mbar and the gun's supply off; the roughing and bypass valves never open together; the gun's supply runs only with the sputter gate closed and water flowing.
+- REQ-925: Let the lock pump see flammable gas only below a quarter of its lower flammable limit (REQ-923's flush); if BYU EHS asks, rate the lock pump for flammable gas inside (ATEX category 2G, group IIC).
 - REQ-930: Provide a laboratory of at least 40 m2 with 3 m ceiling, level floor without thresholds on the mobile base's path, automatic sprinklers, card access, and room for the gas cabinet against an outside or shaft wall.
 - REQ-931: Provide at least 750 cfm of non-recirculating laboratory exhaust for the instrument (450 cfm gas cabinet, 150 cfm enclosure, 150 cfm HEPA or snorkel station) with fan status available to the interlocks, and make-up air that keeps the room negative to the corridor.
 - REQ-932: Provide two dedicated 120 V 20 A circuits for the growth module (tube furnace G1 and stage-heater supply G84), four more 120 V 20 A dedicated circuits, a lockable disconnect at the instrument, and at least 30 min of UPS for the safety controller, detectors and alarms.
+- REQ-933: Cool the sputter gun and the crystal sensor with water at or above the gun's minimum flow (about 3.8 L/min assumed, to confirm with Lesker) and the sensor's 150 to 200 cm3/min, at 15 to 25 C and at least 2 C above the room's dew point; keep the resistance from the gun's cathode to ground through the water at or above 1 megohm; trip the DC supply on low flow (SP06).
 - REQ-940: Grant independent hands-on use only after BYU lab safety training, the instrument's SOP training and two supervised runs; remote users submit recipes only, each checked against the operating envelope and loaded by staff or the robot.
 - REQ-941: Log every session's user, group, affiliation, recipe, hours and downtime automatically, so usage and downtime can be reported to NSF each year.
 - REQ-951: The loaded growth bench has its first frame mode at 12 Hz or higher, deflects 0.25 mm or less at the gate face under a 150 N hand-off push in any horizontal direction, keeps the cell within 0.5 mm of the furnace bore's axis (the quartz tube's radial clearance) under a 500 N robot collision at the gate, and is anchored to the floor for ASCE 7-22 chapter 13 forces at SDS = 1.05 g.
+- REQ-952: With the furnaces cold, one trained person swaps the option C quartz tube in 45 min of hands-on work or less, without removing the side camera and without breaking a seal on quartz on the instrument; the camera returns to its registered position on a kinematic stop.
+- REQ-953: After any task that opens the tube side of the inner gate, the supervisor runs a vacuum rate-of-rise on the tube side (pumped through G39, read by a tube-side gauge) and admits flammable gas only after it passes: below 1 mbar within 5 min of pumping, and a steady leak at or below 1e-4 mbar L/s (about 1.2 mTorr/min in the 3.7 L tube side), told apart from outgassing by two holds.
+- REQ-954: The supervisor has a maintenance state entered only by key. In it the hydrogen and ethylene valves are closed and proven closed, the robot is stopped, and F23's low-pressure trip is held off only during a leak check; the supervisor cannot leave the state while any tube-side sensor (PT-1, PS-1) is valved off.
+- REQ-955: Every part on the tube side of the inner gate either withstands full vacuum (about -86 kPa gauge at BYU) or is valved off, with a position switch read by the supervisor, during a vacuum leak check.
+- REQ-956: A broken-tube fault (F23 while gas flows, or the side camera's crack signal) latches: the inner gate stays shut, the robot parks outside the furnace zone, the heaters stay off, the on-call person is notified, and the procedure keeps the lids latched until the furnaces are cold; only a trained person clears it, after a cleanup to a written procedure that follows NIOSH CIB 65's controls for carbon nanotubes.
+- REQ-957: The supervisor plans maintenance windows: tasks that stop growth and fall due within one tube-swap interval are done in the swap's window, and the window's tasks, parts and people are listed 48 h ahead.
+- REQ-958: Routine maintenance takes no more than 6 person-hours a week at 40 runs a day, faults excluded, and no cylinder running out stops growth.
 - REQ-251: Map the Al2O3 thickness of each cleanroom wafer lot before the wafers are diced (5 or more points a wafer, to +/-0.5 nm), and write the lot's values and id into the run record of every coupon cut from it; each coupon's own Al2O3 and Fe are read in the sputter chamber (REQ-205).
 - REQ-201: Sputter an Fe film of 0.3 to 10 nm onto each coupon's Al2O3, which a cleanroom makes beforehand (blanket or patterned), with the Fe thickness chosen per coupon by the control software and the deposition stopped on the in-chamber ellipsometer's reading (REQ-205), so that the Fe is within 10 % or 0.1 nm of the requested thickness (whichever is larger).
 - REQ-202: Without lithography, make a one-axis Fe thickness wedge across a coupon's 13 mm catalyst square (ratio up to 4, linear within 10 %) or up to three stripes of different Fe thickness, with macro shadow masks only.
 - REQ-203: Coat coupons with Fe at least as fast as the growth tube uses them, one carrier at a time, at both ends of option C's 34 to 57 min cycle (about 40 runs a day at the fast end), with each coupon loaded face up in its growth carrier by the UR12e and Hand-E: no tool change, no deposition carrier and no flip, unattended except for restocking the hotel with cleanroom coupons.
 - REQ-205: Measure the Fe by ellipsometry inside the deposition chamber, before it is exposed to air, on every blanket coupon and, for patterned samples, on the plain twin coated in the same exposure (REQ-206), with the Al2O3 measured at the same spot just before the Fe, for Fe of 0.3 to 10 nm (usual film 2 nm): Fe repeatable to 0.02 nm (1 sigma) and within 0.1 nm or 10 % of an independent method (whichever is larger), in 1 minute or less added per coupon.
 - REQ-206: Take pairs of 7 x 15 mm pieces side by side, split along the gas flow: a sample with one lithographic pattern (3 to 10 um walls, 5 to 200 um openings) and a plain twin, neither with features added for measurement; deposit Fe that varies by 2 % or less across the 13 mm window; and keep the sample's average Fe within 1 % of the Fe read on its twin.
+- REQ-207: Move each coated coupon from the sputter chamber to the tube sled without room air: open the sputter gate only with the lock at or below 0.05 mbar, after the lock's argon dilution and rate-of-rise check (REQ-306); hold the bypass flow into the sputter turbo at or below 1 hPa L/s; fill the lock with argon purified to 1 ppb or less of O2 and H2O at the lock.
+- REQ-208: Record for every coupon, in the run's record: minutes from the end of its coating to the sputter gate opening; the lock's pressure when the bypass and the gate opened; the lock's rate of rise; the argon grade; minutes from the fill to the hydrogen step; and, for option A or a deliberate hold, minutes in room air.
+- REQ-209: Return a coated coupon from the shared lock to the sputter position for a second ellipsometer reading at the same spot, after a hold of 0 to 60 min in the lock in vacuum, UHP argon, purified argon or room air, so the effect of the iron's dose before growth can be measured.
+- REQ-210: Watch the sputter chamber for carbon from the lock: log the bare Al2O3 reading before each coating, the crystal monitor's mass gain over an idle hour and the chamber's rate of rise daily, the supply's arc count every run, and a particle count from wipes of the lock weekly; clean the lock at the interval these support (weekly to start).
 - REQ-261: Read the pore structure of every run's plain twin without a person. Weigh the carrier with both pieces after growth (and after infiltration when the run has one); then lift the twin out, bring a needle of n-hexadecane into contact with its forest, film the drop from the side, hold the drop's foot about 1 mm wide with the pump, and log the volume fed until the 6 x 13 mm window is full (3.6 to 53 uL in 11 to 17 min on filled forests). Report the flow spacing (the tube spacing that the uptake rate implies, given the solid fraction from weighing) with a run-to-run random error of 10 % or less (one standard deviation), the porosity from the total uptake to 5 points or better, and the gap between tubes within 15 % once the reading is calibrated against SEM cross sections of the same forest type. Give the carrier back within 2 min of its arrival and finish the reading within 20 min.
 - REQ-262: Make forests repeatable from run to run, beside REQ-206's catalyst limits: for repeat runs of one recipe, keep the coefficient of variation across runs, after the measurement's own noise is removed, at or below 5 % for forest height, 10 % for wall width, 5 % for opening width, 10 % for areal density (forest mass per area and height), 10 % for flow spacing (REQ-261) and 10 % for the carbon added by infiltration. Show each with a one-sided 95 % upper confidence bound from repeat runs: 20 repeat runs show every limit for a process whose true spread is half the limit (80 % power), except the density of 50 um forests, which needs about 50 because weighing noise is 9 % there.
 - REQ-263: Keep the test liquid out of everything that goes back into vacuum or heat: the station lifts the twin out of the carrier before the drop and strips the oiled twin into a closed waste box; no piece that has met the liquid enters the carrier, the hotel, a load lock, the sputter chamber or a furnace tube; the station's box is exhausted, and a witness piece kept beside the hotel for a week gains under 0.001 mg.
-- REQ-204: Record for every coupon its minutes in air, from the sputter module's load-lock vent to the start of the growth load lock's pump-down, in the run's record; keep it under 120 min unless the run plan sets a longer exposure on purpose.
+- REQ-264: With the drawer open, the carrier's center sits 90 mm (+-5) past the upper tube's sealed end, outside the hood, with 10 mm or more between the gripper's body and the hood's wall.
+- REQ-265: From one parking spot the robot places and picks at the upper tube and picks at the shared lock's lid with the arm at 95 % of its reach or less and 1.5 mm or more to every part, wrist camera and cables included.
+- REQ-266: The upper stack leaves option C's side camera field, backlight field, growth furnace lid swing (0 to 104 deg, 25 mm or more) and the shared lock lid's corridor clear.
+- REQ-267: The hood exhausts at least 100 cfm (estimate; BYU EHS sets the number; the upper furnace's 256 W warms it 4.5 K at 100 cfm), with a flow switch and a door switch that disable the upper tube's flammable valves.
+- REQ-268: Before the upper tube's flammable valves are enabled: at least 5 tube volumes of argon and O2 at or below 1 % at its exhaust (REQ-905 applied to the upper tube, which takes in air every run).
+- REQ-269: The upper tube's cycle is no longer than the growth tube's, so infiltration never sets the pace (compare.py: 15 to 36 min against 34 to 57 min).
+- REQ-270: The loading-end coupling's O-ring stays at or below 150 C with the upper furnace at 900 C.
+- REQ-204: Record for every coupon its minutes in air, from the sputter module's load-lock vent to the start of the growth load lock's pump-down, in the run's record; keep it under 120 min unless the run plan sets a longer exposure on purpose. This applies to option A (two load locks); with the shared lock (DEC-214 option B) the minutes in air are zero and REQ-208 sets what is recorded.
 - REQ-371: Keep the growth tube between -1.0 and 2.5 kPa gauge at the exhaust cross in operation, read by a pressure transmitter (PT-1) that the supervisor checks: F10 above 2.5, F23 below -1.0 or under 0.5 kPa for 10 s while gas flows (a crack or an open joint). A pressure switch (PS-1) in the safety chain at 4.5 kPa closes flammable gas, heat and the purge stop. Every level sits below the quartz tube's 3 psig (20.7 kPa).
 - REQ-372: Relieve the tube through a passive relief that needs no power or air, with no valve in its path, on its own line to an open end at the exhaust collar, sized to pass every MFC at full scale plus the purge (6.1 slpm) below the pressure switch's set, and each orifice-limited cylinder release below half the tube's rating.
 - REQ-373: Discharge the process outlet, the relief line and the pump exhaust as open ends with an air gap inside the growth enclosure's exhaust collar, never sealed to the duct, so that duct suction cannot pull on the tube and a stopped fan cannot block it; count the dilution in standard liters at the site's 85.6 kPa.
@@ -164,6 +186,7 @@
 - RISK-926 (level II): The growth bench tips or walks in an earthquake or under a push at the gate
 - RISK-201 (level II): E-beam source: 10 kV supply on the gun, its cable and feedthrough
 - RISK-208 (level II): Sputter gun: DC supply of up to 1,000 V (PD500X2) on the gun, its HN cable and the target
+- RISK-971 (level II): Cleanup after a broken tube exposes a person to nanotubes and refractory fiber
 - RISK-984 (level II): The foreline convection gauge (G43, KJL275808) sees hydrogen and ethylene, which its maker says it must not measure
 - RISK-345 (level II): Option C holds hydrogen and ethylene at growth temperature in about 0.6 L of heated tube inside two MTI furnaces whose maker does not rate them or their flanges for flammable gas (RISK-311, with about 9 times the preheater's 66 cm3)
 - RISK-346 (level II): An air burn-out of option C's tube (REQ-341) brings air into a tube that also carries hydrogen and ethylene
@@ -176,7 +199,8 @@
 | Serves | Lines | Low (USD) | High (USD) | Unpriced lines |
 |---|---|---|---|---|
 | SQ-01 | 7 | 0 | 0 | 0 |
-| SQ-08 | 4 | 293 | 293 | 0 |
+| SQ-08 | 5 | 593 | 993 | 0 |
+| enabling: facility | 1 | 600 | 1,500 | 0 |
 | enabling: facility, operation | 3 | 160 | 240 | 0 |
 | enabling: operation | 10 | 697 | 749 | 0 |
 | enabling: operation, regulatory | 1 | 43 | 43 | 0 |
@@ -188,16 +212,16 @@
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-06 + SQ-31 + SQ-32 + SQ-33 + SQ-71 + SQ-72 | 3 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 | 3 | 2,625 | 2,735 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 + SQ-53 | 1 | 16 | 30 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-33 + SQ-34 | 1 | 0 | 0 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-33 + SQ-34 | 2 | 1,767 | 1,767 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-33 + SQ-34 + SQ-35 | 1 | 760 | 760 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-31 + SQ-32 + SQ-33 + SQ-34 | 47 | 9,669 | 14,277 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-31 + SQ-32 + SQ-33 | 45 | 5,646 | 8,224 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-31 + SQ-32 + SQ-33 + SQ-34 | 46 | 7,902 | 12,510 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-08 + SQ-31 + SQ-32 + SQ-33 | 2 | 1,715 | 1,715 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-31 + SQ-32 + SQ-33 | 43 | 3,931 | 6,509 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-34 | 1 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-34 + SQ-35 | 25 | 11,224 | 12,713 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-31 + SQ-32 + SQ-34 | 5 | 852 | 852 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-08 | 24 | 5,360 | 6,271 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-08 + SQ-31 + SQ-32 | 10 | 0 | 0 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-31 + SQ-32 | 50 | 10,168 | 11,307 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-08 + SQ-31 + SQ-32 | 60 | 10,168 | 11,307 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 | 1 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 4 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 + SQ-06 + SQ-71 + SQ-72 | 5 | 36,500 | 36,750 | 0 |
@@ -217,12 +241,13 @@
 | shared: SQ-02 + SQ-03 + SQ-08 + SQ-32 + SQ-35 | 13 | 5,720 | 7,168 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 9 | 111,814 | 172,229 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-06 + SQ-71 + SQ-72 | 9 | 10,983 | 15,207 | 0 |
-| shared: SQ-02 + SQ-04 + SQ-08 + SQ-53 + SQ-72 | 2 | 6,750 | 9,250 | 0 |
-| shared: SQ-02 + SQ-04 + SQ-08 + SQ-72 | 44 | 73,686 | 91,186 | 0 |
+| shared: SQ-02 + SQ-04 + SQ-08 + SQ-53 + SQ-72 | 2 | 6,750 | 10,500 | 0 |
+| shared: SQ-02 + SQ-04 + SQ-08 + SQ-72 | 45 | 51,829 | 70,362 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-53 + SQ-72 | 1 | 1,500 | 3,000 | 0 |
-| shared: SQ-02 + SQ-07 + SQ-08 | 46 | 10,839 | 14,769 | 0 |
-| shared: SQ-02 + SQ-08 | 4 | 2,950 | 8,200 | 0 |
-| shared: SQ-02 + SQ-72 | 9 | 20,051 | 34,501 | 0 |
+| shared: SQ-02 + SQ-07 + SQ-08 | 56 | 10,839 | 14,769 | 0 |
+| shared: SQ-02 + SQ-08 | 20 | 15,830 | 25,240 | 0 |
+| shared: SQ-02 + SQ-08 + SQ-72 | 1 | 4,000 | 9,000 | 0 |
+| shared: SQ-02 + SQ-72 | 9 | 17,051 | 28,501 | 0 |
 | shared: SQ-03 + SQ-32 + SQ-35 | 4 | 1,129 | 1,249 | 0 |
 | shared: SQ-04 + SQ-07 + SQ-53 + SQ-54 + SQ-55 | 2 | 2,491 | 2,491 | 0 |
 | shared: SQ-04 + SQ-07 + SQ-54 + SQ-55 | 6 | 738 | 4,645 | 0 |
