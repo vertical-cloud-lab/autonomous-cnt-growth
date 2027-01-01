@@ -57,14 +57,15 @@ Run (CadQuery needs Python 3.12; see the cad-and-visualization skill):
   [`process/out/transfer.md`](process/out/transfer.md) section 5.
 - **Cost.** The shared lock's lines (SL01 to SL40) come to $26,331 to $43,474, including Rob's HiCube. They replace:
   - the sputter module's own load lock (SB47, SB48);
-  - its turbo set (SB34 to SB39, $23,106);
+  - its turbo set (SB34 to SB39, $23,106), with its foreline hose and two KF40 valves (SB42, SB43, SB46), which the
+    HiCube's own foreline and G39 make unnecessary;
   - its chiller (SB45, $7,585);
   - its purged cover;
   - option C's side door and second arm (its second gate, adapter, arm drive and reducer, GC22, the blank top and
     the KF40 adapter);
   - the growth chiller that option C never used (G57 and fittings, $3,278 to $3,340).
 
-  The **option C request falls from $956,016 to $1,383,348 to $938,118 to $1,367,441**, which leaves $32,559 under
+  The **option C request falls from $956,016 to $1,383,348 to $936,390 to $1,365,313**, which leaves $34,687 under
   the $1.4M line at the high end ([`bom/cost.md`](../../../bom/cost.md)).
 - **Maintenance.** Build in now the recommended items ($5,641 to $14,193 plus 40 to 80 h of software; not yet in the
   BOM). Leave room for a robot tube swap. Leave cleanup, cylinders and opening chambers to people. Section 7 has the
@@ -199,7 +200,7 @@ lift out of 150 mm around the lock's axis under its bottom flange. The lock pump
 
 Adding it later means replacing the lower cross with a rack chamber and lengthening the lift. The mechanism is not
 designed. A vertical stack can only be served from its top, so the rack would index the chosen slot under the lift,
-on a carousel or a sliding cassette. A 10-slot carousel at a 60 mm pitch would reach about 230 mm from the axis on one
+on a carousel or a sliding cassette. A 10-slot carousel at a 60 mm pitch would reach about 230 mm (estimate) from the axis on one
 side, more than the 150 mm kept, so the pump's line would move about 80 mm then (cheap: a hose). Rob's estimate of
 **$21,000 to $42,000 extra** stands and has not been re-priced. The lock's -y port (a viewport now) is the other place
 a rack chamber could go, but a chamber there would stand in the robot's 590 mm dock gap.
@@ -243,7 +244,7 @@ $14,193, less the catch tray already in SL40 (count it once).
 | requirements | REQ-207 to REQ-210, REQ-923 to REQ-925, REQ-933, REQ-952 to REQ-958 added; REQ-306 rewritten for a tube at the room's pressure and the shared lock; REQ-204 points to REQ-208 |
 | risks | RISK-215 to RISK-222 (process), RISK-966 to RISK-972 (maintenance) |
 | interfaces | IF-26 (the lock), IF-27 (the robot's way in), IF-28 (utilities); notes on IF-08, IF-13 and IF-19 |
-| BOM | SL01 to SL40 in the sputter module's BOM; SB34 to SB39, SB45, SB47, SB48 and SP21 to SP23 to 0; SB32 to 24 in.; SP20 to two purifiers; option C quantities for one lock; G57 and its fittings out of option C |
+| BOM | SL01 to SL40 in the sputter module's BOM; SB34 to SB39, SB42, SB43, SB45, SB46, SB47, SB48 and SP21 to SP23 to 0 (SB40's second gauge and SB44's second vent valve now serve the shared lock); SB32 to 24 in.; SP20 to two purifiers; option C quantities for one lock; G57 and its fittings out of option C |
 
 ## 9. Open questions
 

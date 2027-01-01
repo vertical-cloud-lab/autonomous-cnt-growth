@@ -25,7 +25,7 @@ release notes).
   - From the 700 mm dock the robot needs 1,140 of 1,125 mm; it now docks at the lab plan's 590 mm.
   - The process study moved the tube sled 75 mm aside against the CAD's 45 mm; fixed to 45 (runs a day unchanged).
 - **Found:**
-  - Option C's request falls to $938,118 to $1,367,441 ($32,559 under $1.4M at the high end).
+  - Option C's request falls to $936,390 to $1,365,313 ($34,687 under $1.4M at the high end).
   - Runs a day: 36 to 43 against option A's 40.
   - The smallest room is 6.05 x 5.80 m.
   - Option C's furnace lid strikes the side camera's lens at 69.4 degrees (maintenance study).
