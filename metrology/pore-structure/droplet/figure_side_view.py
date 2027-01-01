@@ -73,7 +73,7 @@ def main():
     fig.suptitle("Instrument noise is 2 to 7 %; the assumed 8 % model error sets every reading near 9 %",
                  x=0.02, ha="left", fontsize=15, fontweight="bold")
     fig.text(0.02, 0.905, "Hexadecane on filled twins, 6 x 13 mm window; the same noise for all three readings. "
-             "The mean pore size 4V/S gives the same within about 1 point.", fontsize=11, color=GRAY)
+             "The mean pore size 4V/S gives the same within 2 points, usually 1.", fontsize=11, color=GRAY)
     try:
         sha = subprocess.run(["git", "rev-parse", "--short=7", "HEAD"], capture_output=True, text=True,
                              cwd=HERE).stdout.strip()
