@@ -210,7 +210,8 @@ is available, would cross-check the contact angles.
 - If a commercial instrument is still wanted: KRUSS's API documentation and license, raw-video export, and whether it
   exists for the DSA25; DataPhysics TV-VS price and any remote interface.
 - Zaber X-LSM100A used vertically: holding position when unpowered (no brake listed).
-- The top lens's field and focus at 100 mm (thin-lens estimate only), and how the needle arm stays out of the top view.
+- The top lens's field and focus at 100 mm (thin-lens estimate only), and how the needle arm stays out of the top view
+  (only if the top view returns as an option, DEC-267).
 - Exact Hamilton, IDEX and McMaster part numbers (Hamilton's pages return 403 to the runner; McMaster's part numbers
   were not readable in search results; IDEX parts not looked up).
 - Does BYU already have a goniometer for cross-checks? (question for Rob and Sterling)

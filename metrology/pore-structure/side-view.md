@@ -93,6 +93,14 @@ Yes for holding it steady, no for measuring it absolutely, and the reading does 
 - **Holding it.** The model lets the foot wander 5 % with a 2 s correlation time, around a value 3 % off from run to
   run. The drop between needle and forest holds about 0.1 uL; its change as the width wanders is read from the same
   silhouette (as a body of revolution) to a few nL and subtracted.
+- **The loop (agent estimate).** The drop gains 0.5 to 0.8 nL per micron of foot radius (a cap 0.3 mm high on a 1 mm
+  foot), so one pump step (2.1 nL) moves the radius by 3 to 4 um, about one pixel, and the camera sees a change of
+  about 1 % in the width. At 10 frames a second (the camera does 50) the forest drinks 2 to 12 nL between frames when
+  the flow turns two-dimensional, one to six steps. A feed-forward from the last few seconds' uptake plus a
+  proportional correction should hold the width to 1 to 2 %, inside the 5 % the error model allows. One caution: on a
+  saturated forest the foot spreads readily when the pump runs ahead but hardly recedes when it lags (the drop thins
+  instead), so the loop should aim slightly low and also watch the drop's height in the same silhouette. In POC-261
+  the capillary's tip fixes the foot, so the loop is first tried on the station.
 
 ### 1.4 The pump's resolution
 

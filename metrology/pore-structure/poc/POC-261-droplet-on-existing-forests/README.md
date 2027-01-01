@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Subsystem | metrology (pore structure) |
-| Status | proposed 2026-12-31, rewritten 2027-01-01 for the side view with the needle kept in the drop (DEC-267), not run. Needs no equipment purchase: glass microcapillaries, a phone or lab camera with a macro lens, a backlight, a lab jack, hexadecane and dodecane, and BYU SEM time (about $450 in all, estimate) |
+| Status | proposed 2026-12-31, rewritten 2027-01-01 for the side view with the needle kept in the drop (DEC-267), not run. Needs no equipment purchase: glass microcapillaries, a phone or lab camera with a macro lens, a backlight, a lab jack, hexadecane and dodecane, and BYU SEM time (about $440 to $600 in all, estimate: $80 to $120 of liquids, $90 to $180 of tubes, $270 to $300 of SEM and polishing) |
 | Owner | to be named; plan drafted by Claude (agent), issue 122 |
 | Traces to | REQ-261, REQ-263, RISK-261, DEC-261, DEC-262, DEC-263, DEC-265, DEC-267 |
 
@@ -102,7 +102,7 @@ fill; read their circular phase only.
 Hexadecane and dodecane are combustible liquids (flash points about 135 C and 71 C) and aspiration hazards; use nitrile
 gloves and microliter volumes, and keep them away from hot plates. Glass microcapillaries break into slivers: handle
 them with tweezers and drop spent ones in the sharps box. Cleaving and cutting forests sheds nanotube debris: cut and
-handle in a fume hood, as the group's nanotube rules require. No heat, no gas, no new equipment.
+handle in a fume hood, as the group's nanotube rules require. The test needs no heat, gas or new equipment.
 
 ## Results
 

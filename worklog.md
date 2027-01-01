@@ -36,6 +36,10 @@ release notes).
     rewritten; notes in `literature/droplet-physics.md` and `station/survey.md`; IF-01 in `docs/interfaces.md`; the
     overview's row, cost table and a closing section; `bom/budget.yaml`'s note.
   - Merged `main` (026cc0a, PR 121 merged).
+  - After the checks, while recounting the report's numbers: POC-261's cost corrected to about $440 to $600 (its own
+    lines add up to that; it said about $450); a control-loop estimate in `side-view.md` section 1.3 (one pump step
+    moves the foot's radius by about a pixel, so a loop at 10 frames a second should hold the width to 1 to 2 %, and
+    the foot spreads easily but hardly shrinks, so the loop aims low); the survey's top-lens item marked optional.
 - **Found:**
   - The side view works on filled forests, on paper. A filled window drinks 3.6 to 53 uL in 11 to 17 min; the foot acts
     as a source 0.97 to 0.55 times its size as the forest grows from 50 to 700 um; the front meets the long edges after
@@ -44,7 +48,8 @@ release notes).
     radius instead of taking it from the image; the side camera only has to hold it steady. Pump steps (2.1 nL),
     evaporation (1 to 2 nL) and creep are small; the syringe's thermal expansion (0.11 uL per K) is not, hence 28 C.
   - Gap error on filled forests: about 2 % from the instrument (whole curve), 2 to 7 % for the other readings; 8 to
-    10 % run to run once the assumed 8 % model error is in, whatever the reading; 13 to 16 % after SEM calibration.
+    10 % run to run once the assumed 8 % model error is in, whatever the reading; 13 to 14 % after SEM calibration for
+    the whole curve (13 to 16 % across the three readings).
     PR 124's 4 % is the instrument-only kind. 4V/S errors are within 2 points of the gap's.
   - PR 124's twin format is DEC-208; only this PR's station CAD had the pieces turned 90 degrees.
   - Station parts $10,839 to $14,769 (was $12,241 to $15,781); request with option C $1,003,911 to $1,468,798, with
@@ -55,11 +60,16 @@ release notes).
   (`design/integrated/out`, `design/substrate/catalyst-module/out`, `simulation/power-utilities/out`, `twin/econ_out`),
   which any BOM change makes stale. The droplet station's CAD, outside `check_all.py`'s globs: 0 failures over 35
   poses, and the planted fault fails 2 checks. After the last edit to REQ-261, `trace_check.py` 0 errors (the 2
-  warnings from before). cringe-filter lint on the new and changed prose: 0 errors. `proposal/canonical.yaml` does not
-  exist yet, so the consistency check does not apply.
+  warnings from before). cringe-filter lint on the new and changed prose: 0 errors once one POC-261 sentence was reworded (one flag stays
+  in the survey's original text, which is kept as written). `proposal/canonical.yaml` does not
+  exist yet, so the consistency check does not apply. Every number in the final report was recounted from its output
+  (the error table from `side_view.json` at full precision, volumes and times from `side_view.md`, costs from
+  `metrology/bom.csv` and `bom/cost.md`, `main`'s request from `main`'s `cost.md`). The 0.025 mm grid, run once at
+  04:07 UTC (26 min, not kept as an output): time to fill the window 2.917979e-5 m2, against 2.917982e-5 at 0.05 mm
+  and 2.917723e-5 at 0.1 mm, so the three grids agree within 0.01 %.
 - **Next:** Rob's twelve questions (README section 12); POC-261 with microcapillaries; whether any goniometer maker's
   software can hold a foot's width by pump rate; the carrier drawing adopting the pin holes (IF-01).
-- **Time:** agent about 5.5 h; person hands-on 0 h.
+- **Time:** agent about 3.5 h (00:50 to 04:20 UTC); person hands-on 0 h.
 
 ## 2026-12-31: agent run, issue 122, pore structure on every run and run-to-run repeatability, with PR 121 merged ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/53049707540))
 

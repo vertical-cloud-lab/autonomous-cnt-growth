@@ -60,7 +60,7 @@ samples but use a droplet measurement device."
    recipe mostly costs height. The twin has no pore size, so a pore-size target cannot be tested yet (section 8).
 9. **The cheap first test** uses filled forests the group already has, glass microcapillaries touched to the forest
    and filmed from the side as their level falls (PR 124's January test), a minute or two of video from above to see
-   whether the wet front shows at all, and about 8 h of BYU SEM time: about $450 and no equipment (POC-261, section 9).
+   whether the wet front shows at all, and about 8 h of BYU SEM time: about $440 to $600 and no equipment (POC-261, section 9).
 10. **Budget.** With option C's tube, the request moves from $993,072 to $1,454,029 on `main` (PR 121, with the bench
     balance and the sputter module) to **$1,003,911 to $1,468,798** with the station, and to $1,025,989 to $1,508,876
     with the infiltration furnace. It straddles the $1.4 million line either way (section 10).
@@ -350,7 +350,7 @@ the details. No published twin result and nothing on the supercomputer changed.
 each, one of each cut to a 6 x 13 mm window), hexadecane and dodecane fed from glass microcapillaries touched to the
 forest and filmed from the side as their level falls (PR 124's January test: the tube is the volume gauge, and its tip
 fixes the foot, so no pump is needed), a flat carbon-coated chip for the contact angle, one or two minutes of video
-from above per forest kind to see whether the wet front shows at all, and about 8 h of BYU SEM time. About $450, no
+from above per forest kind to see whether the wet front shows at all, and about 8 h of BYU SEM time. About $440 to $600, no
 equipment. Pass limits, set before any data: the meniscus and the foot found in 90 % of frames; the fill model fits
 within 3 % of the uptake; a filled forest unchanged in SEM; three pieces from one run within 10 % (the first
 measurement of the assumed 8 % model error); the two liquids within 15 % of the model's ratio; a contact angle of 10
