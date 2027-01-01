@@ -19,7 +19,7 @@ scenarios:
     note: >-
       The subsystem BOMs as the children left them, after the integration's de-duplication: custom
       at-line mechanical station, OPT-1 side-view height channel, UR12e on MiR250 (MC250 package),
-      no in-situ mass and no in-situ Raman, today's cold-wall cell, and (since issue 119) the sputter
+      no in-situ mass and no Raman (at-line or in situ; DEC-424), today's cold-wall cell, and (since issue 119) the sputter
       module for iron on cleanroom Al2O3 with dry loading (DEC-210).
     add: []
   - name: Science case
@@ -28,17 +28,13 @@ scenarios:
       deposited mass of the same forest, every run; science/questions.md section 2) needs, and which
       the in-situ task left at qty 0 until POC-IS-02 passes. Recommended planning case.
     add: [C20]
-  - name: Science case + in-situ Raman
-    note: >-
-      Adds in-situ Raman (C22) for G/D during growth, if Rob says it is needed (open question).
-    add: [C20, C22]
   - name: Commercial indenter route
     note: >-
-      Science case + Raman + a commercial nanoindenter (M90) for the at-line tests. The custom
+      Science case + a commercial nanoindenter (M90) for the at-line tests. The custom
       at-line lines stay in, so this overstates by their cost. It shows the ceiling, not a
       recommendation: buying the indenter weakens the development case (proposal/solicitation.md
       section 2, item 3).
-    add: [C20, C22, M90]
+    add: [C20, M90]
   - name: Hot-wall tube (option C)
     note: >-
       The proposed reactor baseline (DEC-340, DEC-390, agent-proposed): option C's lines go in at the

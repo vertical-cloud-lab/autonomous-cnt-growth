@@ -206,8 +206,8 @@ Rebuilt around the side view: [`station/cad/model.py`](station/cad/model.py), ch
   the camera to the backlight across the drop (also 0.1 mm over a 50 um forest), the robot's 70 x 60 x 220 mm column
   and the footprint. A planted fault (pins lifting 1 mm) fails two checks.
 - **Parts:** $10,839 to $14,769 (PS1 to PS35 at qty above 0), down from $12,241 to $15,781. The request with option C
-  goes from $993,072 to $1,454,029 on `main` (PR 121, with the bench balance and the sputter module) to **$1,003,911
-  to $1,468,798** with the station, and to $1,025,989 to $1,508,876 with the infiltration furnace
+  and without Raman (DEC-424) goes from $945,177 to $1,368,579 to **$956,016 to $1,383,348** with the station, and to
+  $978,094 to $1,423,426 with the infiltration furnace
   ([`bom/cost.md`](../../bom/cost.md)).
 
 ![The station](station/cad/out/station.png)

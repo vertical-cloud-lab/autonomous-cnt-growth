@@ -1,8 +1,8 @@
-# BOM summary: bom/bom.csv
+# BOM summary: bom\bom.csv
 
-Checked 2027-01-01. 764 lines, 61 vendors.
+Checked 2026-12-31. 764 lines, 55 vendors.
 
-**Total (qty > 0, priced lines): $514,808 to $775,128.** Unpriced lines: M92, R12, MTR18, MTR19.
+**Total (qty > 0, priced lines): $466,913 to $689,678.** Unpriced lines: M92, R12, MTR18, MTR19.
 
 | Subsystem | Low (USD) | High (USD) |
 |---|---|---|
@@ -27,7 +27,7 @@ Checked 2027-01-01. 764 lines, 61 vendors.
 | growth: reaction cell | 14,482 | 18,632 |
 | growth: samples | 690 | 2,240 |
 | growth: services | 450 | 1,350 |
-| in-situ characterization | 98,065 | 137,971 |
+| in-situ characterization | 50,420 | 53,091 |
 | lab-layout | 2,040 | 2,080 |
 | mechanical/at-line | 14,399 | 14,726 |
 | mechanical/in-situ | 5,780 | 11,685 |
@@ -42,7 +42,6 @@ Checked 2027-01-01. 764 lines, 61 vendors.
 | safety-exposure | 8,228 | 11,021 |
 | safety-gas | 7,134 | 7,554 |
 | safety-interlock | 2,721 | 2,729 |
-| safety-laser | 250 | 570 |
 | safety-services | 5,000 | 14,000 |
 | safety-signage | 25 | 60 |
 | substrate: chamber | 9,824 | 12,774 |
@@ -60,9 +59,9 @@ Checked 2027-01-01. 764 lines, 61 vendors.
 |---|---|
 | McMaster-Carr | 93 |
 | Kurt J. Lesker | 81 |
-| DigiKey | 80 |
+| DigiKey | 77 |
 | AutomationDirect | 62 |
-| Thorlabs | 59 |
+| Thorlabs | 35 |
 | Swagelok | 32 |
 | Accu-Glass Products | 19 |
 | Edmund Optics | 14 |
@@ -70,10 +69,9 @@ Checked 2027-01-01. 764 lines, 61 vendors.
 | Zoro | 10 |
 | BYU shop | 10 |
 | Alicat Scientific | 8 |
-| Zaber Technologies | 8 |
 | BYU machine shop | 7 |
 | HeatWave Labs | 5 |
-| BYU machine shop (or a job shop) | 5 |
+| Zaber Technologies | 5 |
 | Airgas | 5 |
 | Dwyer Omega | 5 |
 | Swagelok (authorized sales and service center) | 5 |
@@ -85,7 +83,6 @@ Checked 2027-01-01. 764 lines, 61 vendors.
 | MTI Corporation | 2 |
 | Thermo Fisher Scientific | 2 |
 | Kele | 2 |
-| IDEX Health & Science (Semrock) | 2 |
 | Government Scientific Source | 2 |
 | Transducer Techniques | 2 |
 | Omega Engineering | 2 |
@@ -96,10 +93,6 @@ Checked 2027-01-01. 764 lines, 61 vendors.
 | Chemglass | 1 |
 | Sigma-Aldrich | 1 |
 | Generant (via Global Test Supply) | 1 |
-| Wasatch Photonics | 1 |
-| Hübner Photonics | 1 |
-| Ocean Optics | 1 |
-| Laser Components | 1 |
 | Automation Distribution (Robotiq distributor) | 1 |
 | quartz fabricator (to quote) | 1 |
 | Waveshare | 1 |
@@ -228,4 +221,4 @@ none
 - line 623 (SB55): link does not contain the part number W100S-1; check it is the exact part
 - line 624 (SB56): link does not contain the part number 54351; 54359; 54361; check it is the exact part
 - line 750 (MC15): link does not contain the part number 101689-01; check it is the exact part
-- 61 vendors; with 1-2 lines (consolidation candidates): ADI Global Distribution, Airgas (gas supplier fits the valve and RFO), Automation Distribution (Robotiq distributor), Chemglass, Film Sense, Fisher Scientific, Gaertner Scientific, Generant (via Global Test Supply), Government Scientific Source, Hübner Photonics, IDEX Health & Science, IDEX Health & Science (Semrock), Kele, Labconco or distributor (quote), Laser Components, MTI Corporation, Macurco, Matheson (online store), MiR distributor, Ocean Optics, Omega Engineering, Rogue Valley Microdevices, Sigma-Aldrich, TEquipment, Tecan, Ted Pella, Telemark, Thermo Fisher Scientific, Transducer Techniques, Uline, WITT Gas Controls (US), Wasatch Photonics, Waveshare, Wolf Automation, laboratory-equipment.com (Labconco reseller), quartz fabricator (to quote), send-out lab (University at Albany ion beam lab or Measurlabs)
+- 55 vendors; with 1-2 lines (consolidation candidates): ADI Global Distribution, Airgas (gas supplier fits the valve and RFO), Automation Distribution (Robotiq distributor), Chemglass, Film Sense, Fisher Scientific, Gaertner Scientific, Generant (via Global Test Supply), Government Scientific Source, IDEX Health & Science, Kele, Labconco or distributor (quote), MTI Corporation, Macurco, Matheson (online store), MiR distributor, Omega Engineering, Rogue Valley Microdevices, Sigma-Aldrich, TEquipment, Tecan, Ted Pella, Telemark, Thermo Fisher Scientific, Transducer Techniques, Uline, WITT Gas Controls (US), Waveshare, Wolf Automation, laboratory-equipment.com (Labconco reseller), quartz fabricator (to quote), send-out lab (University at Albany ion beam lab or Measurlabs)

@@ -61,9 +61,9 @@ samples but use a droplet measurement device."
 9. **The cheap first test** uses filled forests the group already has, glass microcapillaries touched to the forest
    and filmed from the side as their level falls (PR 124's January test), a minute or two of video from above to see
    whether the wet front shows at all, and about 8 h of BYU SEM time: about $440 to $600 and no equipment (POC-261, section 9).
-10. **Budget.** With option C's tube, the request moves from $993,072 to $1,454,029 on `main` (PR 121, with the bench
-    balance and the sputter module) to **$1,003,911 to $1,468,798** with the station, and to $1,025,989 to $1,508,876
-    with the infiltration furnace. It straddles the $1.4 million line either way (section 10).
+10. **Budget.** With option C's tube and without Raman (DEC-424), the request moves from $945,177 to $1,368,579 to
+    **$956,016 to $1,383,348** with the station, $16,652 under the $1.4 million line at the high end. With the
+    infiltration furnace it is $978,094 to $1,423,426, $23,426 over (section 10).
 11. **Reproducibility can lead the science case.** Earlier work showed what moves forest height and density from run
     to run; nobody has measured the run-to-run spread of pore structure or patterned geometry, or separated growth from
     infiltration. A draft for the proposal is in [`proposal/reproducibility-theme.md`](../../proposal/reproducibility-theme.md),
@@ -360,18 +360,18 @@ degrees or less on the carbon chip.
 
 | | Parts | Request with option C's tube | Against $1.4 million |
 |---|---|---|---|
-| Before this study (`main` after PR 121: the sputter module and the C72 balance) | | $993,072 to $1,454,029 | high end over by $54,029 |
-| With the built station, side view only (PS1 to PS35, now in every scenario) | +$10,839 to +$14,769 | $1,003,911 to $1,468,798 | high end over by $68,798 |
-| Also the infiltration furnace (route C, its own scenario) | +$22,078 to +$40,078 | $1,025,989 to $1,508,876 | high end over by $108,876 |
-| Or the burn-off parts instead (route A) | +$4,041 to +$8,141 | not a scenario; about $1,008,000 to $1,477,000 | high end over by about $77,000 |
+| Without this study (`main` after PR 126: the sputter module and the C72 balance, no Raman) | | $945,177 to $1,368,579 | high end under by $31,421 |
+| With the built station, side view only (PS1 to PS35, now in every scenario) | +$10,839 to +$14,769 | $956,016 to $1,383,348 | high end under by $16,652 |
+| Also the infiltration furnace (route C, its own scenario) | +$22,078 to +$40,078 | $978,094 to $1,423,426 | high end over by $23,426 |
+| Or the burn-off parts instead (route A) | +$4,041 to +$8,141 | not a scenario; about $960,000 to $1,391,000 | high end under by about $9,000 |
 
 The side view took $1,402 to $1,012 off the station: the top camera, its lens, ring light, supply and cable ($1,652)
 became options, and the 100 uL syringe, the heater, its sensors and cutout ($150 to $440) and larger shop parts came
 in.
 
 From [`bom/cost.md`](../../bom/cost.md); parts are budgeted as fabricated equipment, outside the indirect base, and the
-personnel rates are placeholders. The request straddles the $1.4 million line in every case; RISK-957 (PR 121) covers
-that. The SEM calibration (about $2,000 to start) and liquids are operating costs, not parts.
+personnel rates are placeholders. Only the infiltration furnace takes the high end over the $1.4 million line; RISK-957
+covers that. The SEM calibration (about $2,000 to start) and liquids are operating costs, not parts.
 
 ## 11. Synchrotron X-ray methods (Sterling's follow-up, item 3; an idea, not part of the plan)
 

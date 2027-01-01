@@ -4,6 +4,13 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2027-01-01: PR 123 combined with PR 126 (Raman out), by Sterling's Claude Code session
+
+- **Changed:** `main` merged into PR 123; overlaps in the overview, this log and the generated cost files resolved; roll-up
+  regenerated; request numbers in `metrology/pore-structure/` updated.
+- **Found:** with the droplet station and without Raman, option C's request is $956,016 to $1,383,348 ($16,652 under $1.4M
+  at the high end), and $978,094 to $1,423,426 with the infiltration furnace.
+
 ## 2027-01-01: agent run, PR 123 (issue 122 follow-up), the droplet station revised to fit Rob's list in PR 124 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/53064665796))
 
 - **Asked for:** a follow-up on [PR 123](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/123), written
@@ -134,6 +141,17 @@ release notes).
   the carrier drawing adopting the two pin holes (IF-01); quotes for the station's stages and cameras; an SEM session
   plan with BYU's facility.
 - **Time:** agent about 6 h; person hands-on 0 h.
+
+## 2027-01-01: agent run for Rob, Raman out of the base instrument (DEC-424)
+
+- **Asked for:** Rob: "Crystal quality is not so critical for the forest structure work being done here and we can do
+  Raman elsewhere on campus if essential." Rob also says BYU has no balance the instrument could use.
+- **Changed:** C22, C22a, C22b, C40 to C71 and SF29 to qty 0; DEC-424; REQ-311 and REQ-420 to REQ-423 reworded;
+  RISK-420 to RISK-424 and RISK-915 closed, RISK-957 rewritten; `bom/budget.yaml` loses the in-situ Raman scenario, and
+  the indenter route no longer adds C22; roll-up, overview, READMEs and in-situ questions follow.
+- **Found:** with option C the request is $945,177 to $1,368,579, $31,421 under $1.4M at the high end.
+- **Not done:** the Raman CAD, `control/cntctl/raman.py`, its envelope block and I/O lines stay for the option. Renders,
+  videos, the lab layout, the digital twin's costs and the sputter module's dated outputs still show or count Raman.
 
 ## 2026-12-31: agent run, issue 119, the catalyst module switched from e-beam to sputtered iron, with PR 114 merged ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/53027685105))
 
