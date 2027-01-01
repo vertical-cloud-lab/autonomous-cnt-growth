@@ -19,7 +19,7 @@ Path: **common** = on the tube's critical path in option A too; **B** = on the c
 | 2.2 | Forest cools to 60 C on the sled (REQ-705; cycle_time.py, helium or argon fill) | 0.9 bar Ar | 7.4 to 17 | cool | coated N+1 waits in the sputter chamber, gate closed |
 | 2.3 | Lid opens | room air comes in | 0.05 to 0.17 | common | coated N+1 waits in the sputter chamber, gate closed |
 | 2.4 | Lift raises forest N clear of the tube sled (15 mm) | room air | 0.013 to 0.05 | common | coated N+1 waits in the sputter chamber, gate closed |
-| 2.5 | Tube arm moves the empty sled 75 mm toward +x | room air | 0.083 to 0.12 | common | coated N+1 waits in the sputter chamber, gate closed |
+| 2.5 | Tube arm moves the empty sled 45 mm toward +x (spot 2 in the CAD) | room air | 0.05 to 0.075 | common | coated N+1 waits in the sputter chamber, gate closed |
 | 2.6 | Lift raises forest N to the lid (about 110 mm) | room air | 0.092 to 0.18 | common | coated N+1 waits in the sputter chamber, gate closed |
 | 2.7 | Robot takes forest N | room air | 0.5 to 1 | common | coated N+1 waits in the sputter chamber, gate closed |
 | 2.8 | Lid closes; tube arm brings the sled back under the lift | room air | 0.13 to 0.3 | common | coated N+1 waits in the sputter chamber, gate closed |
@@ -131,10 +131,10 @@ Basis: load_lock_options.py's. Option A makes 40.3 runs a day with the fast tube
 
 | Variant | B's exchange (min) | Against A (min a run) | Runs a day, fast tube | slow tube |
 |---|---|---|---|---|
-| B as drawn (cool on the sled, 3 dilution cycles) | 20 to 36 | +4.0 to +3.3 | 36 | 24 |
+| B as drawn (cool on the sled, 3 dilution cycles) | 19 to 36 | +4.0 to +3.2 | 36 | 24 |
 | B as drawn, IDP-3 (G40) as the lock pump | 17 to 31 | +1.2 to -1.5 | 39 | 26 |
-| B, carrier lifted off the sled to cool | 14 to 24 | -1.1 to -8.8 | 42 | 29 |
-| B, lifted off, argon curtain at the lid (2 cycles) | 13 to 22 | -2.4 to -10.6 | 43 | 31 |
+| B, carrier lifted off the sled to cool | 14 to 24 | -1.2 to -8.9 | 42 | 29 |
+| B, lifted off, argon curtain at the lid (2 cycles) | 13 to 22 | -2.5 to -10.7 | 43 | 31 |
 | B, 2-slot buffer (one lid opening a run) | 9.7 to 16 | -5.8 to -16.7 | 48 | 35 |
 | load_lock_options.py's old estimate (one long arm) | | | 34 to 38 | 22 to 24 |
 

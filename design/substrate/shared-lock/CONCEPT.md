@@ -59,7 +59,7 @@ chamber, under vacuum, with the sputter gate closed.
 1. **Forest out of the tube.** Growth N ends; the tube is purged with argon. The lock is filled with argon to
    1 atm. The inner gate opens, the tube arm pulls the tube sled into the lock, the inner gate closes.
 2. **Forest out of the lock.** The lock is flushed with argon. The lid opens (room air comes in). The lift raises
-   forest N clear of the tube sled, the tube arm moves the empty sled 75 mm toward +x, the lift raises forest N to
+   forest N clear of the tube sled, the tube arm moves the empty sled 45 mm toward +x (the CAD's spot 2; 75 mm overruns the tube arm, planted fault F4), the lift raises forest N to
    the lid, and the robot takes it. The lid closes and the tube arm brings the sled back under the lift.
 3. **Coated coupon onto the tube sled.** The lock is flushed and pumped (lock pump), then pumped through the bypass
    valve into the sputter chamber's turbo to transfer pressure. The sputter gate opens. The sputter arm brings N+1

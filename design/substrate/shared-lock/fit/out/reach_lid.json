@@ -2,8 +2,8 @@
  "result": {
   "generated_by": "design/substrate/shared-lock/fit/reach_lid.py",
   "tag": "Calculation from CAD, nothing built. Agent-proposed.",
-  "generated_utc": "2027-01-01T07:22:25Z",
-  "seconds": 62,
+  "generated_utc": "2027-01-01T07:49:21Z",
+  "seconds": 59,
   "role": "result",
   "carrier": {
    "carrier_l": 44.0,
@@ -16,17 +16,17 @@
   "lid_face_above_floor_mm": 1215.6,
   "dock_in_growth_frame": [
    1103.2,
-   -895.0,
+   -935.0,
    0.0
   ],
-  "dock_gap": 550.0,
+  "dock_gap": 590.0,
   "face_y": -345.0,
   "reach_ok": true,
   "reach_limit_mm": 1125.0,
-  "max_wrist_dist_mm": 1019.9,
+  "max_wrist_dist_mm": 1051.2,
   "max_pos_err_mm": 0.0,
   "joint_margin_deg": {
-   "vias": 81.5,
+   "vias": 84.6,
    "replay": 34.4
   },
   "joint_ok": true,
@@ -35,15 +35,8 @@
   "motion_ok": true,
   "wrist_yaw_deg": 0.0,
   "fingers_to_prongs_mm": 1.8,
-  "fingers_to_prongs_at": "finger_0, grip",
+  "fingers_to_prongs_at": "finger_1, grip",
   "closest": [
-   {
-    "robot_part": "finger_0",
-    "nearest": "lift_fork",
-    "mm": 1.8,
-    "frame": 43,
-    "phase": "grip"
-   },
    {
     "robot_part": "finger_1",
     "nearest": "lift_fork",
@@ -52,30 +45,44 @@
     "phase": "grip"
    },
    {
+    "robot_part": "finger_0",
+    "nearest": "lift_fork",
+    "mm": 1.8,
+    "frame": 43,
+    "phase": "grip"
+   },
+   {
     "robot_part": "bracket",
     "nearest": "enclosure_east_wall",
-    "mm": 16.3,
+    "mm": 19.6,
     "frame": 12,
     "phase": "to hub"
    },
    {
     "robot_part": "camera",
     "nearest": "enclosure_east_wall",
-    "mm": 18.2,
+    "mm": 21.5,
     "frame": 12,
     "phase": "to hub"
    },
    {
     "robot_part": "arm_wrist2",
     "nearest": "enclosure_east_wall",
-    "mm": 25.1,
+    "mm": 22.3,
     "frame": 12,
     "phase": "to hub"
    },
    {
     "robot_part": "arm_wrist3",
     "nearest": "enclosure_east_wall",
-    "mm": 27.4,
+    "mm": 24.3,
+    "frame": 12,
+    "phase": "to hub"
+   },
+   {
+    "robot_part": "gripper",
+    "nearest": "enclosure_east_wall",
+    "mm": 31.7,
     "frame": 12,
     "phase": "to hub"
    },
@@ -87,16 +94,9 @@
     "phase": "down, open"
    },
    {
-    "robot_part": "gripper",
-    "nearest": "enclosure_east_wall",
-    "mm": 34.5,
-    "frame": 12,
-    "phase": "to hub"
-   },
-   {
     "robot_part": "finger_0",
     "nearest": "enclosure_east_wall",
-    "mm": 37.8,
+    "mm": 33.1,
     "frame": 12,
     "phase": "to hub"
    },
@@ -112,30 +112,23 @@
    {
     "robot_part": "mir250_base",
     "nearest": "lock_pump",
-    "mm": 527.4
+    "mm": 471.3
    },
    {
     "robot_part": "top_module",
     "nearest": "enclosure_east_wall",
-    "mm": 291.5
+    "mm": 331.3
    },
    {
     "robot_part": "transport_pod",
-    "nearest": "deck",
-    "mm": 638.7
+    "nearest": "lock_pump",
+    "mm": 670.5
    }
   ],
   "tried": {
    "wrist yaw 0": {
     "min_mm": 1.8,
     "closest": [
-     {
-      "robot_part": "finger_0",
-      "nearest": "lift_fork",
-      "mm": 1.8,
-      "frame": 43,
-      "phase": "grip"
-     },
      {
       "robot_part": "finger_1",
       "nearest": "lift_fork",
@@ -144,9 +137,16 @@
       "phase": "grip"
      },
      {
+      "robot_part": "finger_0",
+      "nearest": "lift_fork",
+      "mm": 1.8,
+      "frame": 43,
+      "phase": "grip"
+     },
+     {
       "robot_part": "bracket",
       "nearest": "enclosure_east_wall",
-      "mm": 16.3,
+      "mm": 19.6,
       "frame": 12,
       "phase": "to hub"
      }
@@ -170,9 +170,9 @@
       "phase": "grip"
      },
      {
-      "robot_part": "arm_wrist3",
+      "robot_part": "arm_wrist2",
       "nearest": "enclosure_east_wall",
-      "mm": 24.6,
+      "mm": 22.3,
       "frame": 12,
       "phase": "to hub"
      }
@@ -187,19 +187,19 @@
      -300.0,
      1386.6
     ],
-    "pos_err_mm": 2.604892696897332e-13,
+    "pos_err_mm": 2.5421149729252077e-13,
     "rot_err_deg": 0.0,
     "q_deg": [
-     73.0,
-     -101.4,
-     97.3,
-     -85.9,
+     74.1,
+     -97.5,
+     94.1,
+     -86.6,
      -90.0,
-     73.0
+     74.1
     ],
-    "wrist_dist_mm": 801.9267877963812,
+    "wrist_dist_mm": 826.0077974705421,
     "tag": "",
-    "margin_deg": 82.67367587326363
+    "margin_deg": 85.89714240316133
    },
    {
     "station": "shared lock lid, wrist yaw 0",
@@ -208,19 +208,19 @@
      0.0,
      1386.6
     ],
-    "pos_err_mm": 3.220146794976327e-13,
+    "pos_err_mm": 2.9656312633329504e-14,
     "rot_err_deg": 0.0,
     "q_deg": [
-     78.8,
-     -72.0,
-     66.1,
-     -84.1,
+     79.3,
+     -67.7,
+     60.3,
+     -82.6,
      -90.0,
-     78.8
+     79.3
     ],
-    "wrist_dist_mm": 1007.9837811201878,
+    "wrist_dist_mm": 1038.9728993342403,
     "tag": "",
-    "margin_deg": 113.88929770492449
+    "margin_deg": 119.70543724458527
    },
    {
     "station": "shared lock lid, wrist yaw 0",
@@ -229,82 +229,19 @@
      0.0,
      1226.6
     ],
-    "pos_err_mm": 2.372263129753202e-13,
+    "pos_err_mm": 2.542114973776637e-13,
     "rot_err_deg": 0.0,
     "q_deg": [
-     78.8,
-     -71.4,
-     81.5,
-     -100.0,
+     79.3,
+     -67.6,
+     76.2,
+     -98.6,
      -90.0,
-     78.8
+     79.3
     ],
-    "wrist_dist_mm": 914.5836774224963,
+    "wrist_dist_mm": 948.6288449954347,
     "tag": "",
-    "margin_deg": 98.54483623406219
-   },
-   {
-    "station": "shared lock lid, wrist yaw 0",
-    "via": [
-     856.2,
-     -300.0,
-     1386.6
-    ],
-    "pos_err_mm": 3.06111178766429e-13,
-    "rot_err_deg": 0.0,
-    "q_deg": [
-     72.3,
-     -101.6,
-     97.5,
-     -85.9,
-     -90.0,
-     73.8
-    ],
-    "wrist_dist_mm": 800.4858959079811,
-    "tag": " (dock off +9,+9 mm, +1.5 deg)",
-    "margin_deg": 82.48319557002021
-   },
-   {
-    "station": "shared lock lid, wrist yaw 0",
-    "via": [
-     856.2,
-     0.0,
-     1386.6
-    ],
-    "pos_err_mm": 2.9435530068851793e-13,
-    "rot_err_deg": 0.0,
-    "q_deg": [
-     77.8,
-     -72.2,
-     66.5,
-     -84.2,
-     -90.0,
-     79.3
-    ],
-    "wrist_dist_mm": 1006.0774882865726,
-    "tag": " (dock off +9,+9 mm, +1.5 deg)",
-    "margin_deg": 113.54623213753375
-   },
-   {
-    "station": "shared lock lid, wrist yaw 0",
-    "via": [
-     856.2,
-     0.0,
-     1226.6
-    ],
-    "pos_err_mm": 2.804709394105446e-13,
-    "rot_err_deg": 0.0,
-    "q_deg": [
-     77.8,
-     -71.7,
-     81.8,
-     -100.1,
-     -90.0,
-     79.3
-    ],
-    "wrist_dist_mm": 912.4822806188184,
-    "tag": " (dock off +9,+9 mm, +1.5 deg)",
-    "margin_deg": 98.22735214792795
+    "margin_deg": 103.83659064329503
    },
    {
     "station": "shared lock lid, wrist yaw 0",
@@ -314,18 +251,18 @@
      1386.6
     ],
     "pos_err_mm": 2.5421149729252077e-13,
-    "rot_err_deg": 0.0,
+    "rot_err_deg": 1.2074182697257333e-06,
     "q_deg": [
-     73.7,
-     -101.1,
-     97.1,
-     -86.0,
+     73.3,
+     -97.7,
+     94.3,
+     -86.6,
      -90.0,
-     72.2
+     74.8
     ],
-    "wrist_dist_mm": 803.4528356088927,
-    "tag": " (dock off -9,-9 mm, -1.5 deg)",
-    "margin_deg": 82.87569804524468
+    "wrist_dist_mm": 824.484571143725,
+    "tag": " (dock off +9,+9 mm, +1.5 deg)",
+    "margin_deg": 85.6909180635336
    },
    {
     "station": "shared lock lid, wrist yaw 0",
@@ -334,19 +271,19 @@
      0.0,
      1386.6
     ],
-    "pos_err_mm": 3.3608895180281453e-13,
+    "pos_err_mm": 2.5490516988908113e-13,
     "rot_err_deg": 0.0,
     "q_deg": [
-     79.7,
-     -71.7,
-     65.8,
-     -84.0,
+     78.3,
+     -68.0,
+     60.7,
+     -82.7,
      -90.0,
-     78.2
+     79.8
     ],
-    "wrist_dist_mm": 1009.9621295670221,
-    "tag": " (dock off -9,-9 mm, -1.5 deg)",
-    "margin_deg": 114.24698515916555
+    "wrist_dist_mm": 1037.0255695653202,
+    "tag": " (dock off +9,+9 mm, +1.5 deg)",
+    "margin_deg": 119.325399072339
    },
    {
     "station": "shared lock lid, wrist yaw 0",
@@ -355,19 +292,19 @@
      0.0,
      1226.6
     ],
-    "pos_err_mm": 3.2159186170385326e-13,
+    "pos_err_mm": 3.6054821016615786e-13,
     "rot_err_deg": 0.0,
     "q_deg": [
-     79.7,
-     -71.2,
-     81.1,
-     -100.0,
+     78.3,
+     -67.8,
+     76.5,
+     -98.7,
      -90.0,
-     78.2
+     79.8
     ],
-    "wrist_dist_mm": 916.7636026620299,
-    "tag": " (dock off -9,-9 mm, -1.5 deg)",
-    "margin_deg": 98.87523703915576
+    "wrist_dist_mm": 946.4956587003702,
+    "tag": " (dock off +9,+9 mm, +1.5 deg)",
+    "margin_deg": 103.49623656884303
    },
    {
     "station": "shared lock lid, wrist yaw 0",
@@ -376,19 +313,19 @@
      -300.0,
      1386.6
     ],
-    "pos_err_mm": 2.3437142008433856e-13,
+    "pos_err_mm": 2.604892696897332e-13,
     "rot_err_deg": 0.0,
     "q_deg": [
-     72.8,
-     -99.9,
-     96.1,
-     -86.2,
+     74.8,
+     -97.2,
+     93.9,
+     -86.7,
      -90.0,
-     74.3
+     73.3
     ],
-    "wrist_dist_mm": 811.1246880472929,
-    "tag": " (dock off +9,-9 mm, +1.5 deg)",
-    "margin_deg": 83.89582836942567
+    "wrist_dist_mm": 827.6147777215108,
+    "tag": " (dock off -9,-9 mm, -1.5 deg)",
+    "margin_deg": 86.11506070193093
    },
    {
     "station": "shared lock lid, wrist yaw 0",
@@ -397,19 +334,19 @@
      0.0,
      1386.6
     ],
-    "pos_err_mm": 2.417814526399058e-13,
+    "pos_err_mm": 1.6426781312148125e-13,
     "rot_err_deg": 0.0,
     "q_deg": [
-     78.0,
-     -70.4,
-     63.9,
-     -83.6,
+     80.3,
+     -67.5,
+     59.9,
+     -82.4,
      -90.0,
-     79.5
+     78.8
     ],
-    "wrist_dist_mm": 1019.9252243512999,
-    "tag": " (dock off +9,-9 mm, +1.5 deg)",
-    "margin_deg": 116.07496116751005
+    "wrist_dist_mm": 1040.9904519588404,
+    "tag": " (dock off -9,-9 mm, -1.5 deg)",
+    "margin_deg": 120.10145950928717
    },
    {
     "station": "shared lock lid, wrist yaw 0",
@@ -418,19 +355,19 @@
      0.0,
      1226.6
     ],
-    "pos_err_mm": 1.565078314614142e-13,
+    "pos_err_mm": 3.065980676266366e-13,
     "rot_err_deg": 0.0,
     "q_deg": [
-     78.0,
-     -69.9,
-     79.4,
-     -99.5,
+     80.3,
+     -67.3,
+     75.8,
+     -98.5,
      -90.0,
-     79.5
+     78.8
     ],
-    "wrist_dist_mm": 927.728119264681,
-    "tag": " (dock off +9,-9 mm, +1.5 deg)",
-    "margin_deg": 100.55382775726252
+    "wrist_dist_mm": 950.8381150731439,
+    "tag": " (dock off -9,-9 mm, -1.5 deg)",
+    "margin_deg": 104.1904194508315
    },
    {
     "station": "shared lock lid, wrist yaw 0",
@@ -439,19 +376,19 @@
      -300.0,
      1386.6
     ],
-    "pos_err_mm": 3.06111178766429e-13,
+    "pos_err_mm": 2.604892696897332e-13,
     "rot_err_deg": 0.0,
     "q_deg": [
-     73.1,
-     -102.9,
-     98.5,
-     -85.6,
+     73.8,
+     -96.0,
+     92.8,
+     -86.8,
      -90.0,
-     71.6
+     75.3
     ],
-    "wrist_dist_mm": 793.0104595913127,
-    "tag": " (dock off -9,+9 mm, -1.5 deg)",
-    "margin_deg": 81.49909348999287
+    "wrist_dist_mm": 835.6943515407615,
+    "tag": " (dock off +9,-9 mm, +1.5 deg)",
+    "margin_deg": 87.21633231600339
    },
    {
     "station": "shared lock lid, wrist yaw 0",
@@ -460,19 +397,19 @@
      0.0,
      1386.6
     ],
-    "pos_err_mm": 2.605063627471971e-13,
+    "pos_err_mm": 2.57935547533695e-13,
     "rot_err_deg": 0.0,
     "q_deg": [
-     79.5,
-     -73.6,
-     68.2,
-     -84.6,
+     78.5,
+     -66.0,
+     57.9,
+     -81.8,
      -90.0,
-     78.0
+     80.0
     ],
-    "wrist_dist_mm": 996.2108143372666,
-    "tag": " (dock off -9,+9 mm, -1.5 deg)",
-    "margin_deg": 111.79466460050438
+    "wrist_dist_mm": 1051.1539544744223,
+    "tag": " (dock off +9,-9 mm, +1.5 deg)",
+    "margin_deg": 122.13343704897856
    },
    {
     "station": "shared lock lid, wrist yaw 0",
@@ -481,19 +418,82 @@
      0.0,
      1226.6
     ],
-    "pos_err_mm": 3.249153710429783e-13,
+    "pos_err_mm": 2.603370551125947e-13,
     "rot_err_deg": 0.0,
     "q_deg": [
-     79.5,
-     -72.9,
-     83.4,
-     -100.5,
+     78.5,
+     -66.1,
+     74.0,
+     -97.9,
      -90.0,
-     78.0
+     80.0
     ],
-    "wrist_dist_mm": 901.5919180032598,
+    "wrist_dist_mm": 961.9545914509771,
+    "tag": " (dock off +9,-9 mm, +1.5 deg)",
+    "margin_deg": 105.99213270733802
+   },
+   {
+    "station": "shared lock lid, wrist yaw 0",
+    "via": [
+     856.2,
+     -300.0,
+     1386.6
+    ],
+    "pos_err_mm": 2.2737367544323206e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     74.4,
+     -99.0,
+     95.4,
+     -86.4,
+     -90.0,
+     72.9
+    ],
+    "wrist_dist_mm": 816.5837020882136,
     "tag": " (dock off -9,+9 mm, -1.5 deg)",
-    "margin_deg": 96.59750409367292
+    "margin_deg": 84.62640616130817
+   },
+   {
+    "station": "shared lock lid, wrist yaw 0",
+    "via": [
+     856.2,
+     0.0,
+     1386.6
+    ],
+    "pos_err_mm": 2.550380818648966e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     80.0,
+     -69.4,
+     62.6,
+     -83.2,
+     -90.0,
+     78.5
+    ],
+    "wrist_dist_mm": 1026.9499661707293,
+    "tag": " (dock off -9,+9 mm, -1.5 deg)",
+    "margin_deg": 117.39205774138102
+   },
+   {
+    "station": "shared lock lid, wrist yaw 0",
+    "via": [
+     856.2,
+     0.0,
+     1226.6
+    ],
+    "pos_err_mm": 2.453909586149128e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     80.0,
+     -69.1,
+     78.2,
+     -99.2,
+     -90.0,
+     78.5
+    ],
+    "wrist_dist_mm": 935.4454730364627,
+    "tag": " (dock off -9,+9 mm, -1.5 deg)",
+    "margin_deg": 101.75277780865135
    }
   ],
   "ok": true
@@ -502,8 +502,8 @@
   "--dock-gap 700": {
    "generated_by": "design/substrate/shared-lock/fit/reach_lid.py --dock-gap 700",
    "tag": "Calculation from CAD, nothing built. Agent-proposed.",
-   "generated_utc": "2027-01-01T07:23:32Z",
-   "seconds": 65,
+   "generated_utc": "2027-01-01T07:31:17Z",
+   "seconds": 58,
    "role": "variant",
    "carrier": {
     "carrier_l": 44.0,
@@ -1001,8 +1001,8 @@
   "--dock-gap 1000": {
    "generated_by": "design/substrate/shared-lock/fit/reach_lid.py --dock-gap 1000",
    "tag": "Calculation from CAD, nothing built. Agent-proposed.",
-   "generated_utc": "2027-01-01T07:24:41Z",
-   "seconds": 66,
+   "generated_utc": "2027-01-01T07:32:21Z",
+   "seconds": 62,
    "role": "fault",
    "carrier": {
     "carrier_l": 44.0,

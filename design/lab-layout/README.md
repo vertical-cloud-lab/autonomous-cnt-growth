@@ -12,6 +12,11 @@ as an autonomous lab, is now the most likely home, and that it has a fume hood. 
 plan here keeps its assumed shape until the tidy room is measured; with option C and the sputter module it needs
 8.3 × 5.1 m, hood included ([`site-requirements.md`](site-requirements.md)).
 
+**Update (2027-01-01, issue 119):** with the shared load lock that Rob and Sterling agreed on (DEC-214 option B), the
+sputter module stands on the growth module's lock instead of at its own robot station, and the plan's 31 rules pass
+in 6.05 × 5.80 m (35.1 m²), hood included ([`shared-lock/fit/out/fit.md`](../substrate/shared-lock/fit/out/fit.md)).
+The 8.3 × 5.1 m above was option A, with two load locks.
+
 ![Floor area before and after: 35.0 m² to 27.9 m²](out/floor_area_before_after.png)
 
 ## The plan

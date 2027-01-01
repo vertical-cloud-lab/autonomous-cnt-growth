@@ -107,7 +107,7 @@ def steps():
         ("2.2", 2, "Forest cools to 60 C on the sled (REQ-705; cycle_time.py, helium or argon fill)", "0.9 bar Ar", cool_sled, "cool", wait),
         ("2.3", 2, "Lid opens", "room air comes in", lid, "common", wait),
         ("2.4", 2, "Lift raises forest N clear of the tube sled (15 mm)", "room air", mv(15, 5, 20), "common", wait),
-        ("2.5", 2, "Tube arm moves the empty sled 75 mm toward +x", "room air", mv(75, 10, 15), "common", wait),
+        ("2.5", 2, "Tube arm moves the empty sled 45 mm toward +x (spot 2 in the CAD)", "room air", mv(45, 10, 15), "common", wait),
         ("2.6", 2, "Lift raises forest N to the lid (about 110 mm)", "room air", mv(110, 10, 20), "common", wait),
         ("2.7", 2, "Robot takes forest N", "room air", (0.5, 1.0), "common", wait),
         ("2.8", 2, "Lid closes; tube arm brings the sled back under the lift", "room air", (lid[0] + 0.08, lid[1] + 0.13), "common", wait),

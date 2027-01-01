@@ -8,6 +8,16 @@ twins, and an argon transfer to keep moisture out. Everything else is agent-prop
 has been built, measured or quoted. The layout is modeled in CAD from the makers' drawings and checked against Lesker's
 own CAD files (section 2).
 
+**Update (2027-01-01, issue 119): the load lock is now shared.** Rob and Sterling agreed on one load lock for the
+sputter chamber and the growth tube, so the iron never meets air (DEC-214 option B). Sterling: "we both agreed on the
+shared load lock design that allows us to perform growth without exposing the iron to air." The module's own load lock
+and tray (SB47, SB48), its turbo set (SB34 to SB39, replaced by Rob's proposed HiCube 300 Neo, SL20), its chiller (SB45,
+building water proposed by Rob) and the purged cover over the tube's shelf (SP21 to SP23) are at quantity 0. The
+sputter sled now runs through the gate into option C's lock on a 24 in. arm (SB32). The shared lock is drawn and checked
+in [`../shared-lock/`](../shared-lock/README.md). What follows describes option A (two load locks), which is superseded
+but kept for reference: the chamber, gun, mask, ellipsometer and their checks still hold, and the sputter model is
+reused by the shared lock's model with the sled's face at z = 21 mm.
+
 **In short**
 
 - **Concept:** alumina goes on in the BYU cleanroom, blanket or patterned, because its thickness does not need to vary.

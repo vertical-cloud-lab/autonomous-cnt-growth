@@ -4,6 +4,37 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2027-01-01: agent run, issue 119, the shared load lock drawn and checked ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/53100088280))
+
+- **Decided by people:** Rob and Sterling agreed on the shared load lock (DEC-214 option B), quoted in the decision log.
+  Rob's other proposals (HiCube, lock pump, building water, rack, infiltration stack) are labeled proposed.
+- **Changed:**
+  - `design/substrate/shared-lock/`: CONCEPT, a CadQuery model with 38 checks and 5 planted faults, renders, the
+    robot's reach at the lid, the room fit, and the process study (transfer, pumps, safety).
+  - `operations/maintenance-automation/`: every recurring task, the tube swap, and a recommendation.
+  - Records: BOM lines SL01 to SL40 and the quantity changes; DEC-215 to DEC-225 and DEC-966 to DEC-969; REQ-207 to
+    REQ-210, REQ-923 to REQ-925, REQ-933 and REQ-952 to REQ-958, with REQ-306 rewritten; RISK-215 to RISK-222 and
+    RISK-966 to RISK-972; IF-26 to IF-28; the overview, lab layout and sputter README.
+- **Checks that failed and how they were fixed:**
+  - The first model run hit four interferences (the deck and the pump hose, the lock gauge and the wall, the bypass
+    line and the turbo, the gun's head and the wall). Fixed by a deck hole, moving the gauge and the vent, rerouting
+    the bypass, and stepping the wall back behind the sputter module.
+  - The bypass line's union of tangent cylinders was an invalid solid that "intersected" the whole turbo. Fixed by a
+    `pipe()` helper, with check 0 (every part a valid solid) added.
+  - The rod-to-sled margin sat exactly at 3.0 mm; the sputter sled was raised 1 mm, to a 21 mm face.
+  - From the 700 mm dock the robot needs 1,140 of 1,125 mm; it now docks at the lab plan's 590 mm.
+  - The process study moved the tube sled 75 mm aside against the CAD's 45 mm; fixed to 45 (runs a day unchanged).
+- **Found:**
+  - Option C's request falls to $938,118 to $1,367,441 ($32,559 under $1.4M at the high end).
+  - Runs a day: 36 to 43 against option A's 40.
+  - The smallest room is 6.05 x 5.80 m.
+  - Option C's furnace lid strikes the side camera's lens at 69.4 degrees (maintenance study).
+- **Open:**
+  - Whether the iron's dose before hydrogen matters (REQ-209, needs an experiment).
+  - Facilities' answers on building water.
+  - The EHS list in the shared lock's README.
+  - The maintenance items are not in the BOM until Sterling accepts them.
+
 ## 2027-01-01: PR 123 combined with PR 126 (Raman out), by Sterling's Claude Code session
 
 - **Changed:** `main` merged into PR 123; overlaps in the overview, this log and the generated cost files resolved; roll-up

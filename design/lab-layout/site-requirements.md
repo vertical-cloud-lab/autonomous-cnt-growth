@@ -28,8 +28,10 @@ the row is instrument data only. Any other entry is a fact from the repo, with i
 
 **The fume hood is already in the plan.** Every plan in this repo includes one: a 4 ft bench-top hood (the Labconco
 Protector XStream's footprint, 1,219 × 959 mm, on its base) in the north-west corner, with 1,000 mm in front of its
-sash kept free of robot motion and the hood more than 10 ft from the door. With option C and the sputter module the
-room needs 8.3 × 5.1 m (42.3 m²), hood included; option C alone needs 6.0 × 5.1 m, also with the hood (section 11;
+sash kept free of robot motion and the hood more than 10 ft from the door. With option C and the sputter module on the
+shared load lock (DEC-214 option B, 2027-01-01) the room needs 6.05 × 5.80 m (35.1 m²), hood included
+([`shared-lock/fit/out/fit.md`](../substrate/shared-lock/fit/out/fit.md)); with two load locks (option A, superseded)
+it needed 8.3 × 5.1 m (42.3 m²); option C alone needs 6.0 × 5.1 m, also with the hood (section 11;
 [`fit.md`](../substrate/sputter-module/fit/out/fit.md)). Because the tidy room has its own hood, none is bought (LL3
 and LL4 stay at quantity 0). Its width, wall and sash still go into the layout check when Facilities sends the plan:
 a hood on another wall can change the room's size.
@@ -41,7 +43,8 @@ a hood on another wall can change the room's size.
   robot's 1,450 mm corridor and 1,800 mm turning circle set the size, so a room with no hood is only 50 mm
   narrower: 6.0 × 4.60 m (search). REQ-930 still asks for 40 m²; DEC-937 proposes 28 m² for the cell, with the
   operator's desk and the HEPA enclosure outside the robot's lane. With option C (the hot-wall tube, DEC-340) and the
-  sputter module the plan needs 8.3 × 5.1 m (42.3 m²), hood included (section 11).
+  sputter module on the shared load lock the plan needs 6.05 × 5.80 m (35.1 m²), hood included (section 11; 8.3 × 5.1 m
+  with option A's two load locks).
 - **Exhaust.** 750 cfm of non-recirculating exhaust for the instrument (REQ-931), plus 286 to 476 cfm for a 4 ft
   fume hood: 1,036 to 1,226 cfm in the room (calcs).
 - **Power.** Six dedicated 120 V 20 A circuits and a lockable disconnect (REQ-932). The robot's charger is safer
@@ -64,7 +67,7 @@ a hood on another wall can change the room's size.
 
 | Item | Instrument needs (source) | Rob's lab | Tidy room |
 |---|---|---|---|
-| Floor plan | 8.3 × 5.1 m with option C and the sputter module, 6.0 × 5.1 m with option C alone, both with the hood (section 11); the earlier plan without them, 6.0 × 4.65 m (6.0 × 4.60 m with no hood; search). Another shape works if the layout checks pass on it (RN, last section) | Plan assumes 6.0 × 4.65 m. To measure, or a dimensioned plan (PDF or CAD) | The most likely home (DEC-939): a dimensioned plan, Facilities to supply; add room for a desk and the HEPA enclosure, 908 × 740 mm (SF28): REQ-930's 40 m² counted both |
+| Floor plan | 6.05 × 5.80 m with option C and the sputter module on the shared load lock (8.3 × 5.1 m with option A's two load locks), 6.0 × 5.1 m with option C alone, both with the hood (section 11); the earlier plan without them, 6.0 × 4.65 m (6.0 × 4.60 m with no hood; search). Another shape works if the layout checks pass on it (RN, last section) | Plan assumes 6.0 × 4.65 m. To measure, or a dimensioned plan (PDF or CAD) | The most likely home (DEC-939): a dimensioned plan, Facilities to supply; add room for a desk and the HEPA enclosure, 908 × 740 mm (SF28): REQ-930's 40 m² counted both |
 | Ceiling | 3.0 m or more (REQ-930) | Plan assumes 3.0 m. To measure | Facilities to supply |
 | Clear height under ducts, pipes and lights | The tallest items stand 2.40 m (hood on its base) and 2.10 m (growth enclosure) and need 18 in. (457 mm) clear below sprinkler deflectors (RN 9). Gas lines and exhaust drops run at 2.15 to 2.4 m (RN 1) | To measure | Facilities to supply |
 | Benches, hood, columns, sinks, fixed casework | Their positions decide where each station goes; the robot lane is 1,450 mm wide (DEC-931) | Two long benches and a fume hood (v3 video, 4:40). Bench length, depth, top height and legs; hood model, width, sash height and wall: to measure | It has a fume hood (Sterling, 2026-12-31), so LL3 and LL4 stay at quantity 0. Hood model, width, sash height and wall, and any benches and casework: Facilities to supply |
@@ -172,11 +175,11 @@ The e-beam version of this section (208 V three-phase, X-ray survey) is in this 
 
 | Item | Instrument needs (source) | Rob's lab | Tidy room |
 |---|---|---|---|
-| Floor plan | About 8.3 × 5.1 m (42.3 m²) for option C and the sputter module (the e-beam needed 8.4 × 5.1 m); about 6.0 × 5.1 m for option C alone (RISK-343). Both include the 4 ft hood in the north-west corner | Facilities to supply | Facilities to supply |
+| Floor plan | About 6.05 × 5.80 m (35.1 m²) for option C and the sputter module on the shared load lock (issue 119, 2027-01-01; shared-lock/fit/out/fit.md); 8.3 × 5.1 m (42.3 m²) with option A's two load locks (the e-beam needed 8.4 × 5.1 m); about 6.0 × 5.1 m for option C alone (RISK-343). Both include the 4 ft hood in the north-west corner | Facilities to supply | Facilities to supply |
 | Ceiling | About 2.25 m clear over the module for a target change: the gun lifts 0.29 m out of its nipple, its top reaches 2.08 m, and 0.15 m is kept for hands; about 1.96 m if the nipple comes off with the gun (top at 1.81 m) (sputter-module/cad/out/report.md) | to measure | to measure |
 | 208 V three-phase | Not needed: it was for the e-beam supply, which is gone | none needed | none needed |
 | 120 V | Two 20 A circuits at the module: the chiller alone on one; the DC sputter supply (PD500X2, 1 kW out), turbo controller, scroll pump, gauges, crystal monitor and argon flow controller on the other. The supply's input rating is not yet read from Lesker's sheet | Facilities to supply | Facilities to supply |
-| Cooling water | None from the building: the chiller (SB45, 1.4 kW) cools the gun (about 200 W at the highest film power), the turbo and the crystal monitor; the gun's minimum flow is not published (the vendor draft asks) | none needed | none needed |
+| Cooling water | Proposed (Rob, 2027-01-01; DEC-217): building chilled water for the gun and the crystal sensor instead of the chiller, about 3.8 L/min at 15 to 25 C and 2 C above the dew point, conductivity to check if the gun's water is at cathode potential (REQ-933; shared-lock/process/README.md section 4 lists the questions for Facilities). Before: none from the building: the chiller (SB45, 1.4 kW) cools the gun (about 200 W at the highest film power), the turbo and the crystal monitor; the gun's minimum flow is not published (the vendor draft asks) | none needed | none needed |
 | Argon | One UHP argon cylinder for the gun (SP04, SP08): at most about 41 sccm while sputtering (2 mTorr at the turbo's 260 l/s; sputter-module/out/results.md); separate from the growth gases or shared, as Facilities and EHS prefer | Cylinder spot: to check | Facilities to supply |
 | Floor load | Less than the evaporator's 306 kg (one 10 in. cross instead of two, no source cross); the rack is smaller (about 110 kg, an assumption) | Rated live load: Facilities to supply | Facilities to supply |
 | Nitrogen and compressed air | Dry nitrogen to vent the load lock and chamber; compressed air for the gate valve, lid and shutter (SB33, SB44, SB48, SP17) | House nitrogen or air at the instrument? (question 12) | Facilities to supply |

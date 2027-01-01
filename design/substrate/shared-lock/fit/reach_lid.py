@@ -50,9 +50,10 @@ R = RS.R                                    # ping A's robot model, with the mes
 M = _load(ROOT / "design" / "substrate" / "shared-lock" / "cad" / "model.py", "shared_lock_model")
 Z0 = 1066.6                                 # tube axis above the floor (option C)
 FACE_Y = -345.0                             # option C's enclosure face line (model_c.y_positions face), carried east
-DOCK_GAP = 550.0                            # 150 mm closer than the sputter and e-beam docks (700): at 700 the via
-                                            # 160 mm over the carrier needs 1,127 mm of the arm's 1,125 mm (95 %)
-                                            # reach (variant below); at 550 the top module is still 290 mm from the wall
+DOCK_GAP = 590.0                            # the lab plan's growth dock (design/lab-layout/layout.py: the station
+                                            # face gap 300 plus half the robot's 580 mm width); at the sputter and
+                                            # e-beam docks' 700 the via 160 mm over the carrier needs 1,140 mm of the
+                                            # arm's 1,125 mm (95 %) reach (variant below)
 HUB_OUT = 300.0                             # hub 300 mm in front of the carrier, as the sputter check's HUB_Y
 PAYLOAD = ("carrier", "coupon")
 
