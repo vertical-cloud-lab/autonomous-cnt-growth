@@ -7,7 +7,7 @@ It is here so that Sterling can follow the thinking, comment on it, and point ot
 |---|---|
 | [2026-12-29](2026-12-29.md) | starting out: the repository, Rob's papers, the deadline |
 | [2026-12-30](2026-12-30.md) | sputtered iron, ellipsometry before air, patterned forests, the drop test |
-| [2026-12-31](2026-12-31.md) | the shared load lock, the robot, iron thickness, working through GitHub |
+| [2026-12-31](2026-12-31.md) | the shared load lock, the robot, iron thickness, working through GitHub, Raman, a second furnace |
 
 **How to read it**
 
