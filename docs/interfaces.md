@@ -46,6 +46,9 @@ person; the "owner" column names the task folder that should carry the change.
 | IF-20 | Camera mount at the growth deck's edge | **open** (not scripted): drawn shelf, deck taps, no BOM line; the structural FEA proposes carrying it from the cell stands (PR 42) | in-situ with growth |
 | IF-24 | Process exhaust to the growth enclosure's exhaust collar | **open** (not scripted): two open ends with an air gap, never sealed to the duct | growth with lab layout and safety |
 | IF-25 | Water line into the process gas, and its check at the exhaust cross | **open** (not scripted): mixing tee 150 mm before the inlet cap; hygrometer on the cross | growth with control |
+| IF-26 | The shared load lock between the growth tube and the sputter chamber | **proposed** (agent, issue 119; DEC-214 option B agreed, DEC-225's layout proposed): 38 CAD checks pass | substrate with growth |
+| IF-27 | The robot's way into the shared lock (top lid) | **proposed** (issue 119): the robot docks 590 mm from the growth face, not 700 | robotics with substrate |
+| IF-28 | Utilities at the shared lock and the sputter gun | **open** (not scripted): building water for the gun (REQ-933), the lock pump's exhaust, the argon purifiers, the flush's flow switch | facility with substrate and safety |
 
 ## 2. Fixed at integration
 
@@ -247,6 +250,12 @@ upper floor at the VC-A limit every vibration number rises about eight times: th
 or its own isolation (run 10 H6, from Amick et al. 2005; the mapping from resolution to curve is agent-derived).
 Measure the floor at the chosen spot for a day with an accelerometer before the build.
 
+**Since issue 119 (2027-01-01):** with option C, the shared lock and the sputter module on it, the catalyst fit's 31
+layout rules pass in a room of at least 6.05 x 5.80 m (35.1 m2; option C alone needs 6.00 x 5.10 m, option A needed
+8.30 x 5.10 m). The sputter module adds 1,935 mm behind the growth face, against 1,251 mm for option C alone
+([`design/substrate/shared-lock/fit/out/fit.md`](../design/substrate/shared-lock/fit/out/fit.md)). REQ-930's 40 m2
+still applies.
+
 ### IF-10 Interlock inputs
 
 [`design/safety/interlocks.md`](../design/safety/interlocks.md) has 13 inputs; six are not in
@@ -339,6 +348,10 @@ so IF-13 closes for C. Option B keeps the cooled cross and IF-13 as it is, and a
 at 104 °C and the second heater's PEEK connector reads 160 to 181 °C, above PEEK's 143 °C glass transition
 (RISK-348).
 
+**Since issue 119 (2027-01-01):** option C has no water-cooled cell, so G57, its hose inserts and the coil's fittings
+come out in option C (DEC-218, proposed by Rob and checked). IF-13 applies only if the cold-wall cell (DEC-301) is
+built. The sputter gun's water is IF-28.
+
 ### IF-14 Gas set and probe mount (not scripted)
 
 The growth module runs five gases: C2H4, H2, Ar, He and 1 % O2 in Ar, the last burned with H2 in the
@@ -402,6 +415,10 @@ floor on the way up; at rest it spans 442.7 to 500.5 mm from the base's front ed
 behind the base, so the space behind the furnace stays clear (reconstruction run 1, PR 40; was 571 mm high,
 442 mm deep, fidelity task 8). Robot paths stay out of that volume, or the lid opens only in a
 service state with the robot locked out (REQ-930). **Owner:** robotics, with growth.
+
+**Since issue 119 (2027-01-01):** the maintenance study found that option C's growth-furnace lid strikes the side
+camera's lens at 69.4 degrees of its opening. The camera needs to slide back about 95 mm before the lid opens (RISK-966,
+REQ-952; [`operations/maintenance-automation/out/swap_checks.md`](../operations/maintenance-automation/out/swap_checks.md)).
 
 ### IF-20 Camera mount at the growth deck's edge (not scripted)
 
@@ -490,6 +507,55 @@ than the tee so liquid cannot drain toward the tube (REQ-378). The hygrometer G4
 -X port and reads the water that left the tube (F25, REQ-377). Control reads MFC-W (IO-46), the TC-720 (IO-47),
 the water valves (IO-48) and the hygrometer (IO-49); water is a recipe step's `water_ppm`. **Owner:** growth
 (plumbing) with control (cntctl/water.py, envelope `water`).
+
+### IF-26 The shared load lock between the growth tube and the sputter chamber (proposed, issue 119)
+
+Rob and Sterling agreed on 2027-01-01 that the iron goes from deposition to growth without meeting air (DEC-214,
+option B). The layout that the CAD checks pass with (DEC-225, agent-proposed;
+[`design/substrate/shared-lock/`](../design/substrate/shared-lock/README.md)) is option C's 6 in. load lock (GC10),
+with four ports assigned:
+
+- -x: option C's inner gate and tube, unchanged;
+- +x: option C's 36 in. tube arm (GC12), which keeps the quartz sled on the tube side and steps it 45 mm aside in the
+  lock;
+- +y: the sputter gate (SB33), the spool and the sputter chamber's 10 in. cross. Its 24 in. arm (SB32) on the far
+  multiport drives an aluminum sputter sled in rails through the spool into the lock;
+- -z: a 6 to 4.5 in. reducer and a lower cross (SL02, SL03) carrying the lift (SL09), the lock pump's line (G39, G40),
+  the gauge, the vent and the bypass valve (SL08). The bypass valve's 3/4 in. line runs into the far multiport's
+  lower port.
+
+The top port takes a powered lid (SL01) that the robot loads through. The lift carries the carrier between the two
+sleds and up through the lid. The sputter sled's face is at z = 21 mm in the growth frame, the sputter model's
+`z_face`, so the sputter module's mask and aperture heights follow it. The lock pump and the sputter module stand
+outside the growth enclosure; only the KF40 adapter passes its wall, in a boot. Both modules now stop together if the
+lock fails (RISK-967 and the process study's RISK-215 to RISK-222). **Owner:** substrate (the lock's parts, the sputter
+sled and arm) with growth (the tube arm, the inner gate and the enclosure wall).
+
+### IF-27 The robot's way into the shared lock (proposed, issue 119)
+
+The robot loads a bare coupon and takes a finished forest out through the lid, from above. From the 700 mm dock used
+for option C, the approach needs 1,140 mm of reach against the arm's 1,125 mm. From 590 mm (the lab plan's growth
+dock, a 300 mm face gap plus 290 mm) it needs 1,051 mm, with 84.6 degrees of joint margin and 1.8 mm between the open
+fingers and the lift's prongs ([`fit/out/reach_lid.md`](../design/substrate/shared-lock/fit/out/reach_lid.md)). The
+lift rises above the flange only with the lid fully open (100 degrees, hinge toward +y); the lid swing is checked with
+the forest held at the "clear" height. **Owner:** robotics (dock and path) with substrate (lid and lift interlock).
+
+The infiltration furnace stacked above the growth furnace (proposed (Rob), DEC-270 to DEC-277) needs the robot to
+park 255 mm from the growth face to reach both the lid and the upper tube; from 590 mm the upper tube is 1 mm out of
+reach ([`design/growth/infiltration-stack/cad/out/robot_path.md`](../design/growth/infiltration-stack/cad/out/robot_path.md)).
+From that spot the lid pick also passes with the shared lock's CAD (819 of 1,125 mm,
+[`reach_lid.md`](../design/substrate/shared-lock/fit/out/reach_lid.md)), and the robot's base clears the lock's parts in plan
+by 50 mm or more; the lab fit's lane and turning rules have not been rerun with the closer spot (RISK-272).
+
+### IF-28 Utilities at the shared lock and the sputter gun (not scripted)
+
+Rob proposed building chilled water for the gun in place of the SB45 chiller (DEC-217). Option C draws no water line
+(DEC-218, G57 out). If the gun's water is at cathode potential, the building water's conductivity decides whether it
+can be used directly or needs a clean loop (RISK-219, REQ-933). The lock pump's exhaust and the lock's argon flush go
+to the lab exhaust through a check valve (REQ-923). Two point-of-use purifiers (SP20) feed the lock's and the tube's
+argon (DEC-220). **Owner:** facility (water, exhaust) with substrate and safety. Facilities' answers on the water's
+temperature, pressure, conductivity and outage schedule are open (design/substrate/shared-lock/process/README.md,
+section 4).
 
 ### Placement used by the animation (agent-proposed)
 

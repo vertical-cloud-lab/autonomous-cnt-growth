@@ -37,6 +37,12 @@ REMOVE = {
         ("growth", "G65", 1, "2.75 in. top hardware"), ("growth", "G66", 1, "2.75 in. top hardware"),
         ("growth", "G110", 1, "2.75 in. top hardware"),
         ("growth", "G50", 2, "no cold wall, no cooling coil (IF-13)"), ("growth", "G51", 1, "no cooling water"),
+        # issue 119 (shared lock, 2027-01-01): proposed (Rob), agent checked (design/substrate/shared-lock/process/out/
+        # pumps.md (c)): nothing in option C uses water, so its chiller and the coil's leftover fittings go too (DEC-218)
+        ("growth", "G57", 1, "no water-cooled part in option C (DEC-218, proposed by Rob)"),
+        ("growth", "G57a", 2, "the chiller's hose inserts"),
+        ("growth", "G50a", None, "the cooling coil's fittings"), ("growth", "G50e", None, "the coil's hose and clamps"),
+        ("growth", "G50f", None, "the coil's loop clamps"),
         ("growth", "G84", 1, "the button heater's DC supply; the furnaces carry their own"),
         ("in-situ", "C10", 2, "two of the three purged viewports: the camera looks through the furnace slot"),
         ("in-situ", "C11", 2, "viewport purge spacers"), ("in-situ", "C12", 1, "viewport purge MFC"),

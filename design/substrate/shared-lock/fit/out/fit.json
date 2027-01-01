@@ -1,0 +1,76 @@
+{
+ "generated_utc": "2027-01-01T07:49:54Z",
+ "seconds": 33,
+ "footprint_growth_frame": {
+  "x": [
+   -910,
+   2300
+  ],
+  "y_face": -345.0,
+  "y_back": 1590,
+  "deepest_part": "sputter_arm",
+  "depth_behind_face": 1935,
+  "option_c_depth_behind_face": 1251
+ },
+ "smallest_room_option_c_alone": {
+  "L": 6000.0,
+  "W": 5100.0
+ },
+ "smallest_room_shared_lock": {
+  "L": 6050.0,
+  "W": 5800.0,
+  "area_m2": 35.09
+ },
+ "rules": {
+  "n": 31,
+  "n_fail": 0
+ },
+ "today_room_6000x4650": {
+  "shared lock": {
+   "n": 39,
+   "n_fail": 26,
+   "fails": [
+    "MiR Charge 48V front 2,800 mm: growth_enclosure, vl_growth inside",
+    "MiR corridor 1,450 mm: charger->hotel leg (4208,2000)->(2460,2397): growth_enclosure, vl_mechanical, vl_growth inside",
+    "MiR corridor 1,450 mm: growth->mechanical leg (1402,2397)->(4903,2397): growth_enclosure, vl_growth inside",
+    "MiR corridor 1,450 mm: hotel->charger leg (2460,2397)->(4208,2000): growth_enclosure, vl_mechanical, vl_growth inside",
+    "MiR corridor 1,450 mm: hotel->growth leg (2460,2397)->(1402,2397): growth_enclosure inside",
+    "MiR corridor 1,450 mm: mechanical->hotel leg (4903,2397)->(2460,2397): growth_enclosure, vl_growth inside",
+    "MiR pivot circle 1,800 mm: charger->hotel turn at (2460, 2397): hits growth_enclosure",
+    "MiR pivot circle 1,800 mm: charger->hotel turn at (4208, 2000): hits growth_enclosure"
+   ]
+  }
+ },
+ "dc_cable_run_mm": 3447,
+ "dc_cable_mm": 4572.0,
+ "dc_cable_ok": true,
+ "rack": {
+  "w": 600.0,
+  "d": 600.0,
+  "h": 900.0,
+  "src": "the sputter fit's rack (design/substrate/sputter-module/fit/fit.py RACK)"
+ },
+ "rack_front_mm": 914.0,
+ "docks": {
+  "hotel": [
+   610.0,
+   1262.0,
+   180.0
+  ],
+  "mechanical": [
+   3053.0,
+   1540.0,
+   180.0
+  ],
+  "growth": [
+   3252.4,
+   3274.8,
+   0.0
+  ],
+  "charger": [
+   5458.4,
+   2000.0,
+   0.0
+  ]
+ }
+}

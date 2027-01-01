@@ -1,0 +1,92 @@
+id,group,task,as_drawn_events,as_drawn_person_h,as_drawn_down_h,as_drawn_batched,recommended_events,recommended_person_h,recommended_down_h,recommended_batched,automated_events,automated_person_h,automated_down_h,automated_batched
+MA-01,growth tube and furnaces,Swap the quartz tube for the baked spare (planned),8.31,16.6,67.4,0,9.15,7.2,67.4,0,9.21,1.8,47.0,0
+MA-02,growth tube and furnaces,Air bake of the tube and its window flats in place (DEC-343),2769.8,0.0,1685.0,0,3051.56,0.0,1474.9,0,3069.0,0.0,1483.3,0
+MA-03,growth tube and furnaces,"Wipe soot and tar from the tube's outlet end, the exhaust tee, the reducer and the inlet cap",8.31,2.8,2.1,0,9.15,3.1,2.3,0,9.21,3.1,2.3,0
+MA-04,growth tube and furnaces,Replace the couplings' O-rings on the quartz,8.31,0.0,0.0,0,9.15,1.5,0.0,0,9.21,1.5,0.0,0
+MA-05,growth tube and furnaces,Clean the growth furnace's slot covers,12.0,6.0,6.0,0,12.0,2.0,2.0,0,12.0,2.0,2.0,0
+MA-06,growth tube and furnaces,"Clean the side camera's lens, filter and the backlight outside the furnace",12.0,6.0,6.0,0,12.0,6.0,2.0,0,12.0,6.0,2.0,0
+MA-07,growth tube and furnaces,"Thermocouple drift check of both furnaces (aluminum point, 660.3 C)",4.0,8.0,8.0,0,4.0,0.7,3.0,0,4.0,0.7,3.0,0
+MA-08,growth tube and furnaces,Replace a drifted furnace thermocouple,3.32,5.0,27.8,0,4.58,6.9,0.0,1,4.6,6.9,0.0,1
+MA-09,growth tube and furnaces,"Inspect furnace lids, hinges, latches and insulation; vacuum loose fiber",8.31,1.4,1.4,0,9.15,1.5,1.5,0,9.21,1.5,1.5,0
+MA-10,growth tube and furnaces,Clean the tube arm's rod and alumina key; inspect the tube sled,8.31,1.4,1.4,0,9.15,1.5,1.5,0,9.21,1.5,1.5,0
+MA-11,growth tube and furnaces,Swap the carbon-coated tube sled for the baked spare,52.29,26.1,34.9,0,1.02,0.1,0.0,1,1.02,0.1,0.0,1
+MA-12,growth tube and furnaces,Bake the used carriers as a batch off line,52.29,26.1,0.0,0,52.29,26.1,0.0,0,52.29,26.1,0.0,0
+MA-13,exhaust and gas,Change the soot and tar trap element and clean its screen,6.28,5.8,7.9,0,6.92,2.9,0.0,0,6.96,2.9,0.0,0
+MA-14,exhaust and gas,Replace the bubbler's oil,4.0,1.0,1.3,0,2.29,0.6,0.0,1,2.3,0.6,0.0,1
+MA-15,exhaust and gas,Check the flashback arrestor (flow resistance and integrity),1.0,1.0,1.5,0,1.02,0.5,0.0,1,1.02,0.5,0.0,1
+MA-16,exhaust and gas,Function-test the exhaust check valve and the two 0.5 psig reliefs,1.0,1.2,1.5,0,1.02,0.8,0.0,1,1.02,0.8,0.0,1
+MA-17,exhaust and gas,Zero-check the tube pressure transmitter and trip-test the pressure switch,2.0,1.0,1.0,0,2.29,1.1,0.0,1,2.3,1.2,0.0,1
+MA-18,exhaust and gas,Send the exhaust hygrometer for calibration,0.5,0.8,1.4,0,0.51,0.5,0.0,1,0.51,0.5,0.0,1
+MA-19,exhaust and gas,Refill the water saturator and change its droplet filter,2.0,0.7,0.0,0,2.0,0.7,0.0,0,2.0,0.7,0.0,0
+MA-20,exhaust and gas,Replace the inline gas filters F1 to F5,1.0,2.6,3.8,0,1.02,2.5,0.0,1,1.02,2.6,0.0,1
+MA-21,exhaust and gas,Re-make gas fittings broken outside scheduled tasks,2.0,2.2,3.5,0,2.29,2.3,0.0,1,2.3,2.3,0.0,1
+MA-22,exhaust and gas,Recalibrate the eight mass flow controllers at Alicat,1.0,7.1,8.2,0,1.02,7.1,0.0,1,1.02,7.2,0.0,1
+MA-23,exhaust and gas,Change a hydrogen cylinder,49.84,62.3,62.3,0,54.91,68.6,0.0,0,55.22,69.0,0.0,0
+MA-24,exhaust and gas,Change an ethylene cylinder,3.61,4.5,4.5,0,3.98,5.0,5.0,0,4.0,5.0,0.0,0
+MA-25,exhaust and gas,Change an argon cylinder,91.93,68.9,0.0,0,6.75,3.4,0.0,0,6.79,3.4,0.0,0
+MA-26,exhaust and gas,Change the argon purifier cartridge (lock and sputter argon),1.0,0.8,0.5,0,1.02,0.8,0.0,1,1.02,0.8,0.0,1
+MA-27,exhaust and gas,Change the purifier cartridges on the tube's hydrogen and argon lines (if fitted),1.0,1.1,1.2,0,1.02,1.0,0.0,1,1.02,1.0,0.0,1
+MA-28,shared load lock,Wipe the lock lid's O-ring and sealing face,52.29,4.4,4.4,0,13.07,1.1,1.1,0,13.07,0.0,0.4,0
+MA-29,shared load lock,Replace the lock lid's O-ring,4.0,2.0,2.7,0,3.05,0.5,0.0,1,3.07,0.5,0.0,1
+MA-30,shared load lock,"Inspect the lid's hinge, air cylinder and closed switches",4.0,1.3,1.3,0,4.58,1.5,0.0,1,4.6,1.5,0.0,1
+MA-31,shared load lock,Clean soot from the lift's four prongs,52.29,8.7,8.7,0,13.07,2.2,2.2,0,13.07,0.0,0.7,0
+MA-32,shared load lock,Replace the lift's bellows linear feedthrough,0.5,1.1,1.2,0,0.34,0.7,0.0,1,0.34,0.7,0.0,1
+MA-33,shared load lock,"Vacuum CNT debris and quartz chips from the lock floor, the lower cross and the pump-port screen",52.29,13.1,17.4,0,52.29,7.0,4.4,0,52.29,0.0,4.4,0
+MA-34,shared load lock,Wipe the inside of the lock's front viewport,4.0,1.0,1.0,0,4.58,1.1,0.0,1,4.6,1.2,0.0,1
+MA-35,shared load lock,Check the lock gauge's zero and atmosphere point,1.0,0.5,0.5,0,1.0,0.0,0.0,0,1.0,0.0,0.0,0
+MA-36,shared load lock,"Rebuild the lock's pneumatic valves (soft-start roughing, vent, bypass)",0.33,0.6,0.6,0,0.34,0.5,0.0,1,0.34,0.5,0.0,1
+MA-37,shared load lock,Inspect and wipe the inner gate's seal and bore,1.0,1.5,1.8,0,1.02,1.0,0.0,1,1.02,1.0,0.0,1
+MA-38,shared load lock,Replace the inner gate's seal kit,0.17,0.4,0.5,0,0.18,0.4,0.0,1,0.18,0.4,0.0,1
+MA-39,shared load lock,Inspect the sputter gate from the lock side,1.0,0.4,0.6,0,1.02,0.3,0.0,1,1.02,0.3,0.0,1
+MA-40,shared load lock,Replace the sputter gate's seal and bellows,0.17,0.4,0.4,0,0.18,0.4,0.0,1,0.18,0.4,0.0,1
+MA-41,shared load lock,Service the lock pump (tip seals or diaphragms),0.88,1.9,3.8,0,0.92,1.8,0.0,1,0.88,2.0,0.4,0
+MA-42,shared load lock,Function-test the shared lock's gate and lid interlocks,2.0,2.0,2.0,0,2.29,2.3,0.0,1,2.3,2.3,0.0,1
+MA-43,sputter module,Change the iron target,4.62,9.2,28.9,0,9.15,18.3,0.0,1,9.21,18.4,0.0,1
+MA-44,sputter module,Clean the chimney and the shutter disk,4.62,1.5,1.5,0,9.15,3.1,0.0,1,9.21,3.1,0.0,1
+MA-45,sputter module,Swap the border mask,4.62,4.6,4.6,0,9.15,1.5,0.0,1,9.21,0.0,0.0,1
+MA-46,sputter module,Clean the aperture plate,2.31,0.8,0.8,0,3.05,1.0,0.0,1,3.07,1.0,0.0,1
+MA-47,sputter module,Change the crystal monitor's crystal,4.62,0.8,0.8,0,9.15,1.5,0.0,1,9.21,1.5,0.0,1
+MA-48,sputter module,Clean or replace the ellipsometer windows; check the snouts; re-read the standards,1.0,1.5,2.5,0,1.02,1.5,0.0,1,1.02,1.5,0.0,1
+MA-49,sputter module,Replace a clouded sputter viewport,0.5,0.2,0.2,0,0.51,0.3,0.0,1,0.51,0.3,0.0,1
+MA-50,sputter module,"Inspect the sputter sled, its PEEK pads and rails; replace the pads",1.0,1.2,1.3,0,1.02,1.0,0.0,1,1.02,1.0,0.0,1
+MA-51,sputter module,Inspect the transfer arms and the shutter drive; replace the shutter drive's bellows,1.0,1.5,1.5,0,1.02,1.5,0.0,1,1.02,1.5,0.0,1
+MA-52,sputter module,Check the gun's cooling water and test its flow switch,2.0,0.7,0.7,0,2.29,0.8,0.0,1,2.3,0.8,0.0,1
+MA-53,sputter module,Function-test the sputter interlock chain,2.0,2.0,2.0,0,2.29,2.3,0.0,1,2.3,2.3,0.0,1
+MA-54,sputter module,Service the HiCube's diaphragm backing pump,0.59,0.6,0.6,0,0.61,0.6,0.0,1,0.61,0.6,0.0,1
+MA-55,sputter module,Replace the turbo's operating fluid reservoir,0.25,0.2,0.2,0,0.25,0.3,0.0,1,0.26,0.3,0.0,1
+MA-56,sputter module,Turbo bearing service at the maker (a loaner fitted meanwhile),0.22,0.4,0.9,0,0.22,0.4,0.0,1,0.22,0.4,0.0,1
+MA-57,sputter module,Clean the cold-cathode gauges; check the capacitance manometer's zero,0.5,0.4,0.4,0,0.51,0.4,0.0,1,0.51,0.4,0.0,1
+MA-58,robot and gripper,"UR12e monthly: bolt torques, pendant E-stop, backdrive, safety inputs",12.0,9.0,9.0,0,12.0,9.0,9.0,0,12.0,9.0,9.0,0
+MA-59,robot and gripper,"UR12e every 6 months: lids, cable, joint screws, freedrive",2.0,3.0,3.0,0,2.29,3.4,0.0,1,2.3,3.5,0.0,1
+MA-60,robot and gripper,"UR12e control box yearly: grounding, mains",1.0,0.5,0.5,0,1.02,0.5,0.0,1,1.02,0.5,0.0,1
+MA-61,robot and gripper,"Clean the Hand-E gripper, pads and coupling",52.29,13.1,13.1,0,13.07,3.3,0.0,0,13.07,3.3,0.0,0
+MA-62,robot and gripper,Inspect the Hand-E fingers and fingertips,12.0,3.0,3.0,0,12.0,3.0,0.0,0,12.0,3.0,0.0,0
+MA-63,robot and gripper,MiR250 weekly: scanners and covers,52.29,5.2,5.2,0,52.29,5.2,0.0,0,52.29,5.2,0.0,0
+MA-64,robot and gripper,"MiR250 monthly: 3D cameras, lights, hardware health, charging pads",12.0,6.0,6.0,0,12.0,6.0,6.0,0,12.0,6.0,6.0,0
+MA-65,robot and gripper,MiR250 quarterly: every stop and control button,4.0,1.0,1.0,0,4.0,1.0,0.0,0,4.0,1.0,0.0,0
+MA-66,robot and gripper,"MiR250 every 6 months: battery connections, wheel diameters",2.0,3.0,3.0,0,2.29,3.4,0.0,1,2.3,3.5,0.0,1
+MA-67,robot and gripper,MiR250 yearly wheel replacement and IMU calibration,1.0,2.0,2.0,0,1.02,2.0,0.0,1,1.02,2.0,0.0,1
+MA-68,robot and gripper,"MiR charger: clean connectors, check vents",12.0,1.2,1.2,0,12.0,1.2,0.0,0,12.0,1.2,0.0,0
+MA-69,robot and gripper,Wipe the robot's and stations' camera lenses,12.0,6.0,6.0,0,12.0,6.0,6.0,0,12.0,6.0,6.0,0
+MA-70,balance,Routine test of the balance with an external check weight,52.29,13.1,0.0,0,52.29,0.0,0.0,0,52.29,0.0,0.0,0
+MA-71,balance,"Clean the balance pan, draft shield and ionizer tips of CNT debris",52.29,8.7,0.0,0,52.29,8.7,0.0,0,52.29,8.7,0.0,0
+MA-72,balance,Balance service calibration by the maker,1.0,1.0,0.0,0,1.0,1.0,0.0,0,1.0,1.0,0.0,0
+MA-73,safety sensors and checks,Bump-test the combustible gas detectors,12.0,12.0,12.0,0,12.0,12.0,12.0,0,12.0,1.0,1.0,0
+MA-74,safety sensors and checks,Bump-test the room O2 monitor,12.0,3.0,3.0,0,12.0,3.0,3.0,0,12.0,1.0,1.0,0
+MA-75,safety sensors and checks,Calibrate the combustible gas detectors,1.0,1.5,1.5,0,1.02,1.5,0.0,1,1.02,1.5,0.0,1
+MA-76,safety sensors and checks,Replace the combustible gas sensors at end of life,0.2,0.3,0.3,0,0.2,0.3,0.0,1,0.2,0.3,0.0,1
+MA-77,safety sensors and checks,Replace the room O2 sensor,0.5,0.4,0.4,0,0.51,0.4,0.0,1,0.51,0.4,0.0,1
+MA-78,safety sensors and checks,Test the safety UPS on battery,1.0,1.0,1.0,0,1.02,1.0,0.0,1,1.02,1.0,0.0,1
+MA-79,safety sensors and checks,Replace the UPS batteries,0.25,0.1,0.1,0,0.25,0.1,0.0,1,0.26,0.1,0.0,1
+MA-80,safety sensors and checks,Re-commission the safety controller (every input and output),2.0,3.0,3.0,0,2.29,3.4,0.0,1,2.3,3.5,0.0,1
+MA-81,safety sensors and checks,Trip-test the exhaust flow switches,2.0,2.0,2.0,0,2.29,2.3,0.0,1,2.3,2.3,0.0,1
+MA-82,safety sensors and checks,Trip-test the over-temperature limits,2.0,1.5,1.5,0,2.29,1.7,0.0,1,2.3,1.7,0.0,1
+MA-83,safety sensors and checks,E-stops and door switches by hand,12.0,6.0,6.0,0,12.0,6.0,6.0,0,12.0,6.0,6.0,0
+MA-84,safety sensors and checks,Time the flammable gas valves' closing,1.0,2.0,2.0,0,1.02,2.0,0.0,1,1.02,2.0,0.0,1
+MA-85,safety sensors and checks,Inspect the exhausted gas cabinet,1.0,0.5,0.0,0,1.0,0.5,0.0,0,1.0,0.5,0.0,0
+MA-86,safety sensors and checks,Face velocity of the gas cabinet and the nanomaterial enclosure (EHS),1.0,0.5,0.0,0,1.0,0.5,0.0,0,1.0,0.5,0.0,0
+MA-87,safety sensors and checks,"Look over the control and safety enclosures, locked out",1.0,1.0,1.0,0,1.02,1.0,0.0,1,1.02,1.0,0.0,1
+MA-88,safety sensors and checks,Replace the nanomaterial enclosure's ULPA filter,0.33,0.5,0.0,0,0.33,0.5,0.0,0,0.33,0.5,0.0,0
+MA-89,automated checks,24 h interlock self-test (REQ-920),366.0,0.0,61.0,0,366.0,0.0,61.0,0,366.0,0.0,61.0,0
+MA-90,automated checks,Pressure-decay test of the flammable lines before each unattended stretch (REQ-907),240.0,0.0,60.0,0,240.0,0.0,60.0,0,240.0,0.0,60.0,0
+MA-91,unplanned,"Broken tube: safe stop, cleanup of quartz and nanotube debris, swap, leak check",1.66,5.8,33.4,0,1.83,4.6,35.9,0,1.84,4.7,36.1,0

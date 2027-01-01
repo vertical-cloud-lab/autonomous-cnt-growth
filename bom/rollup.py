@@ -44,6 +44,8 @@ SOURCES = [  # (module, path): one subsystem BOM each, in build order
     ("lab-layout", "design/lab-layout/bom.csv"),
     ("substrate", "design/substrate/sputter-module/bom.csv"),   # sputtered Fe on cleanroom Al2O3 (DEC-210); the
     # e-beam evaporator's BOM (design/substrate/bom.csv) stays as the superseded design's record, out of the roll-up
+    ("shared-lock", "design/substrate/shared-lock/bom.csv"),   # the load lock the sputter chamber and the tube share
+    # (DEC-214 option B, issue 119); its own BOM so that its model's parts list checks it
     ("electronics", "electronics/bom-electronics.csv"),
     ("fab", "fab/bom-fab.csv"),
     ("tools", "tools/bom-tools.csv"),

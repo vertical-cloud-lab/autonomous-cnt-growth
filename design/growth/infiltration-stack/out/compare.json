@@ -1,0 +1,35 @@
+{
+ "stack_parts_usd": [
+  17471,
+  31021
+ ],
+ "route_c_parts_usd": [
+  22078,
+  40078
+ ],
+ "saving_usd": [
+  4607,
+  9057
+ ],
+ "route_c_ps50_fixed_usd": [
+  22180,
+  40180
+ ],
+ "upper_tube_cycle_min": [
+  15.1,
+  35.7
+ ],
+ "growth_cycle_min": [
+  34.0,
+  57.0
+ ],
+ "runs_per_day": [
+  25,
+  42
+ ],
+ "robot_extra_min": [
+  3.0,
+  5.0
+ ],
+ "tube_volume_l": 1.52
+}

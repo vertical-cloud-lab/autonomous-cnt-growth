@@ -40,10 +40,15 @@ fit, and every open question for Rob and Brian.
 - Catalyst (2026-12-31): a small sputter gun on the instrument adds the iron to alumina coupons made beforehand in BYU's
   cleanroom, replacing the e-beam evaporator (DEC-210, proposed by Rob and agreed by Sterling). Its CAD, checks, lab fit
   and costs are in [`design/substrate/sputter-module/`](design/substrate/sputter-module/README.md)
-- Baseline parts $451,983 to $668,081 ([`bom/cost.md`](bom/cost.md), rolled up on 2027-01-01 with the sputter module
-  and the bench balance, without Raman, DEC-424); with the hot-wall tube (option C), the MRI request is $945,177 to $1,368,579 with placeholder
-  personnel rates, $31,421 under $1.4M at the high end
-- Interfaces between the subsystems, 17 still open (8 checked by script, 9 noted) and one proposed: [`docs/interfaces.md`](docs/interfaces.md)
+- Shared load lock (2027-01-01): Rob and Sterling agreed that the sputter chamber and the tube share one load lock, so
+  the iron goes from deposition to growth without meeting air (DEC-214 option B). Drawn and checked, with its transfer,
+  pumps, safety and a maintenance study, in [`design/substrate/shared-lock/`](design/substrate/shared-lock/README.md)
+- Baseline parts $455,746 to $685,517 ([`bom/cost.md`](bom/cost.md), rolled up on 2027-01-01 with the sputter module
+  on the shared load lock, the bench balance and the droplet station, without Raman, DEC-424); with the hot-wall tube
+  (option C), the MRI request is $936,390 to $1,365,313 with placeholder personnel rates, $34,687 under $1.4M at the
+  high end
+- Interfaces between the subsystems, 18 still open (8 checked by script, 10 noted) and three proposed (IF-13, and the
+  shared lock's IF-26 and IF-27): [`docs/interfaces.md`](docs/interfaces.md)
 - Every check: `python .claude/skills/autonomous-prototyping/scripts/check_all.py`
 
 ## Layout

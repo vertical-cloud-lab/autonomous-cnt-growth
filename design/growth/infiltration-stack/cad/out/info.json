@@ -1,0 +1,191 @@
+{
+ "checks": [
+  {
+   "name": "interference, state 'run' (new parts against all parts)",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "interference, state 'park' (new parts against all parts)",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "interference, state 'load' (new parts against all parts)",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "drawer sweeps its stroke clear (9 points, furnace parked, port open)",
+   "ok": true,
+   "detail": "clear"
+  },
+  {
+   "name": "upper tube axis 5.5 ft above the floor, 12 in. to the side (proposed (Rob))",
+   "ok": true,
+   "detail": "axis 1676.4 mm above the floor (z = 609.8), y = -304.8 mm (front); carrier center 90 mm past the tube's sealed end (the shut cap's face) when open"
+  },
+  {
+   "name": "growth furnace lid opens 0 to 104 deg clear of the upper stack (limit 25 mm)",
+   "ok": true,
+   "detail": "closest 50.1 mm at 60 deg"
+  },
+  {
+   "name": "side camera field clear of the stack",
+   "ok": true,
+   "detail": "clear; nearest stack part 280 mm"
+  },
+  {
+   "name": "backlight field clear of the stack",
+   "ok": true,
+   "detail": "clear; nearest stack part 246 mm"
+  },
+  {
+   "name": "lock lid corridor (x = 856 +- 150, y = -700 to +150, above the lid) free of the stack with the drawer shut",
+   "ok": true,
+   "detail": "clear; nearest 208 mm"
+  },
+  {
+   "name": "upper tube O-rings 100 mm or more from the furnace's end caps (run: load end; park: gas end)",
+   "ok": true,
+   "detail": "load end 100 mm, gas end 130 mm"
+  },
+  {
+   "name": "sample 150 mm or more outside the parked furnace's end cap",
+   "ok": true,
+   "detail": "213 mm"
+  },
+  {
+   "name": "drawer rod sag with the sled (limit 1.0 mm, the tube's bevel) and under a 5 N place (limit 0.5 mm, REQ-702's placement error)",
+   "ok": true,
+   "detail": "0.03 mm over 284 mm; 0.24 mm with the gripper's 5 N (no shelf: the cap sweeps where it would stand)"
+  },
+  {
+   "name": "sled in the 44 mm bore (option C's transfer check, same sled and tube)",
+   "ok": true,
+   "detail": "1.56 mm at the worst point (design/growth/options/cad/out/report_c.md); the drawer moves it along x only"
+  },
+  {
+   "name": "Hand-E body (radius 37.5 mm) over the carrier clears the hood's +x wall by 10 mm or more",
+   "ok": true,
+   "detail": "18.5 mm (carrier center 90 mm past the shut cap's face; at 76.2 mm (3 in.) it would be 4.7 mm)"
+  },
+  {
+   "name": "upper furnace lid opens 60 deg or more inside the hood (tube service; 10 mm clear)",
+   "ok": true,
+   "detail": "65 deg (10 mm clear); MTI's stop is 104 deg"
+  },
+  {
+   "name": "hood top 300 mm or more below the 3.0 m ceiling",
+   "ok": true,
+   "detail": "hood top 1997 mm above the floor, 1003 mm under the ceiling"
+  },
+  {
+   "name": "hood bottom over the aisle (info: a head-strike height, marked in the risks)",
+   "ok": true,
+   "detail": "1344 mm above the floor, overhanging option C's enclosure face (y = -345) by 215 mm"
+  }
+ ],
+ "layout": {
+  "z_u": 609.8,
+  "y_u": -304.8,
+  "x_run": 150.0,
+  "x_park": -250.0,
+  "t0": -565.0,
+  "t1": 435.0,
+  "cpl0": 400.0,
+  "kf": 460.0,
+  "x_door": 464.0,
+  "o_in": -545.0,
+  "o_out": 415.0,
+  "x_load": 554.0,
+  "stroke": 404.0,
+  "rod_len": 284.0,
+  "x_post": 30.0,
+  "z_feet": 327.3,
+  "z_carr": 314.6,
+  "z_rail0": 290.6,
+  "z_sup0": 277.9,
+  "z_beam0": 237.9,
+  "x_wall": 496.0
+ },
+ "extents": {
+  "upper": {
+   "x": [
+    -780,
+    496
+   ],
+   "y": [
+    -560,
+    -10
+   ],
+   "z": [
+    -1067,
+    893
+   ]
+  },
+  "hood": {
+   "x": [
+    -722,
+    498
+   ],
+   "y": [
+    -566,
+    -48
+   ],
+   "z": [
+    291,
+    1933
+   ]
+  }
+ },
+ "side": "front (-y), toward the robot: from a dock in front of the lock the arm reaches a carrier 5.5 ft up only within about 650 mm of its shoulder in plan, so a rear tube (about 1,000 mm away) is out of reach; the rear also holds the side camera and the growth furnace's lid swing (hinges at the rear, up to z = +291)",
+ "params": {
+  "axis_above_floor": 1676.4,
+  "side_offset": -304.8,
+  "d_out": 90.0,
+  "x_run": 150.0,
+  "slide_stroke": 400.0,
+  "seal_rule": 100.0,
+  "tube_len": 1000.0,
+  "plate_t": 12.7,
+  "rail_h": 24.0,
+  "rail_y": 150.0,
+  "beam": 40.0,
+  "cap_t": 12.0,
+  "rod_d": 10.0,
+  "slide_y": 195.0,
+  "slide_z": -60.0,
+  "hood_x0": -720.0,
+  "hood_gap_x": 20.0,
+  "hood_y0": -560.0,
+  "hood_y1": -50.0,
+  "hood_top": 930.0,
+  "wall_t": 2.0,
+  "port_y": [
+   -45.0,
+   235.0
+  ],
+  "port_z": [
+   -65.0,
+   45.0
+  ],
+  "duct_d": 101.6,
+  "ceiling": 3000.0,
+  "post_x": [
+   -760.0,
+   330.0
+  ],
+  "post_y": [
+   -530.0,
+   -290.0
+  ],
+  "lid_open_deg": 100.0,
+  "carrier_at_lid_z": 170.0,
+  "beam_drop": 0.0
+ },
+ "inputs_sha256": {
+  "model.py": "f6216158b9659d484895b6d63308c4894e3bd11416997f8ffed82c34e3e67b2a",
+  "model_c.py": "8bb2e4c7418d8cdc7a2abb670f65d50ffebbe3e9e256a6661627dbc50119c020"
+ }
+}

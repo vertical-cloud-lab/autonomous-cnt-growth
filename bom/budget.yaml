@@ -58,6 +58,15 @@ scenarios:
       the runs a day.
     option: C
     add: [PS50, PS51, PS52, PS53, PS54, PS55, PS56]
+  - name: Hot-wall tube (option C) + stacked infiltration furnace (robot-loaded)
+    note: >-
+      Option C plus route C's infiltration furnace stacked above the growth furnace and loaded by the robot
+      (proposed (Rob), issue 119; design/growth/infiltration-stack/, agent-proposed details): no load lock or
+      transfer arm (PS52) and no bench (PS56); a furnace slide, drawer, frame, ventilated hood, argon purge
+      controller and O2 sensor instead (PS70 to PS79). From the lab plan's 590 mm dock the upper tube is 1 mm out
+      of the robot's reach; a closer parking spot or moving the tube about 50 mm toward the robot fixes it.
+    option: C
+    add: [PS50, PS51, PS53, PS54, PS55, PS70, PS71, PS72, PS73, PS74, PS75, PS76, PS77, PS78, PS79]
 
 development_months: 36
 personnel:
