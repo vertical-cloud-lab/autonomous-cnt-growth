@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-31",
+  "client": "edison-client 0.19.0",
+  "endpoint": "https://api.platform.edisonscientific.com",
+  "jobs": {
+    "q1-droplet-on-cnt-forests": "job-futurehouse-paperqa3",
+    "q2-byu-reproducibility": "job-futurehouse-paperqa3",
+    "q3-pore-size-methods": "job-futurehouse-paperqa3",
+    "q4-wicking-pore-size": "job-futurehouse-paperqa3"
+  },
+  "tasks": {
+    "q1-droplet-on-cnt-forests": "5d7acd96-5901-44fa-92df-13a67a76e0b6",
+    "q2-byu-reproducibility": "5c5bff6c-c916-4c73-addf-59434912d848",
+    "q3-pore-size-methods": "6182a1d2-c40d-4e27-ba0c-08bf00cbcdcb",
+    "q4-wicking-pore-size": "7cfa81e0-fa56-4511-b5f3-8f49196ce8f2"
+  },
+  "submitted_at": {
+    "q1-droplet-on-cnt-forests": "2026-12-31T22:44:14Z",
+    "q2-byu-reproducibility": "2026-12-31T22:44:14Z",
+    "q3-pore-size-methods": "2026-12-31T22:44:15Z",
+    "q4-wicking-pore-size": "2026-12-31T22:44:16Z"
+  },
+  "errors": {}
+}

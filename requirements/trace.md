@@ -1,17 +1,17 @@
 # Trace summary
 
-21 science questions, 122 requirements; 0 errors, 2 warnings.
+21 science questions, 125 requirements; 0 errors, 2 warnings.
 
 | Question | Status | Requirements | Verified |
 |---|---|---|---|
 | SQ-01 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-307, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-380, REQ-401, REQ-403, REQ-404, REQ-405, REQ-420, REQ-421, REQ-422, REQ-423, REQ-424, REQ-501, REQ-502, REQ-503, REQ-504, REQ-251 | 1 of 28 |
-| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-402, REQ-403, REQ-404, REQ-421, REQ-424, REQ-701, REQ-710, REQ-251, REQ-201, REQ-202, REQ-203, REQ-205, REQ-206, REQ-204, REQ-376 | 0 of 30 |
+| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-402, REQ-403, REQ-404, REQ-421, REQ-424, REQ-701, REQ-710, REQ-251, REQ-201, REQ-202, REQ-203, REQ-205, REQ-206, REQ-261, REQ-262, REQ-204, REQ-376 | 0 of 32 |
 | SQ-03 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-420, REQ-376, REQ-377 | 0 of 16 |
 | SQ-04 | proposed | REQ-402, REQ-404, REQ-501, REQ-502, REQ-503, REQ-504, REQ-505, REQ-506, REQ-507, REQ-508, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514, REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710, REQ-251, REQ-201, REQ-202, REQ-205, REQ-206 | 0 of 26 |
 | SQ-05 | proposed | REQ-501, REQ-502, REQ-503, REQ-515 | 0 of 4 |
 | SQ-06 | proposed | REQ-301, REQ-307, REQ-309, REQ-701, REQ-710 | 0 of 5 |
-| SQ-07 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312, REQ-407, REQ-507, REQ-508 | 0 of 9 |
-| SQ-08 | proposed | REQ-303, REQ-305, REQ-401, REQ-406, REQ-420, REQ-421, REQ-423, REQ-708, REQ-710, REQ-251, REQ-201, REQ-205, REQ-206, REQ-204, REQ-376 | 1 of 15 |
+| SQ-07 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312, REQ-407, REQ-507, REQ-508, REQ-261, REQ-262 | 0 of 11 |
+| SQ-08 | proposed | REQ-303, REQ-305, REQ-401, REQ-406, REQ-420, REQ-421, REQ-423, REQ-708, REQ-710, REQ-251, REQ-201, REQ-205, REQ-206, REQ-261, REQ-262, REQ-263, REQ-204, REQ-376 | 1 of 18 |
 | SQ-31 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-314, REQ-341, REQ-344, REQ-380, REQ-421 | 0 of 13 |
 | SQ-32 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-344, REQ-420, REQ-376, REQ-377 | 0 of 12 |
 | SQ-33 | proposed | REQ-301, REQ-307, REQ-309 | 0 of 3 |
@@ -125,6 +125,9 @@
 - REQ-203: Coat coupons with Fe at least as fast as the growth tube uses them, one carrier at a time, at both ends of option C's 34 to 57 min cycle (about 40 runs a day at the fast end), with each coupon loaded face up in its growth carrier by the UR12e and Hand-E: no tool change, no deposition carrier and no flip, unattended except for restocking the hotel with cleanroom coupons.
 - REQ-205: Measure the Fe by ellipsometry inside the deposition chamber, before it is exposed to air, on every blanket coupon and, for patterned samples, on the plain twin coated in the same exposure (REQ-206), with the Al2O3 measured at the same spot just before the Fe, for Fe of 0.3 to 10 nm (usual film 2 nm): Fe repeatable to 0.02 nm (1 sigma) and within 0.1 nm or 10 % of an independent method (whichever is larger), in 1 minute or less added per coupon.
 - REQ-206: Take pairs of 7 x 15 mm pieces side by side, split along the gas flow: a sample with one lithographic pattern (3 to 10 um walls, 5 to 200 um openings) and a plain twin, neither with features added for measurement; deposit Fe that varies by 2 % or less across the 13 mm window; and keep the sample's average Fe within 1 % of the Fe read on its twin.
+- REQ-261: Read the pore structure of every run's plain twin without a person. Weigh the carrier with both pieces after growth (and after infiltration when the run has one); then lift the twin out, bring a needle of n-hexadecane into contact with its forest, film the drop from the side, hold the drop's foot about 1 mm wide with the pump, and log the volume fed until the 6 x 13 mm window is full (3.6 to 53 uL in 11 to 17 min on filled forests). Report the flow spacing (the tube spacing that the uptake rate implies, given the solid fraction from weighing) with a run-to-run random error of 10 % or less (one standard deviation), the porosity from the total uptake to 5 points or better, and the gap between tubes within 15 % once the reading is calibrated against SEM cross sections of the same forest type. Give the carrier back within 2 min of its arrival and finish the reading within 20 min.
+- REQ-262: Make forests repeatable from run to run, beside REQ-206's catalyst limits: for repeat runs of one recipe, keep the coefficient of variation across runs, after the measurement's own noise is removed, at or below 5 % for forest height, 10 % for wall width, 5 % for opening width, 10 % for areal density (forest mass per area and height), 10 % for flow spacing (REQ-261) and 10 % for the carbon added by infiltration. Show each with a one-sided 95 % upper confidence bound from repeat runs: 20 repeat runs show every limit for a process whose true spread is half the limit (80 % power), except the density of 50 um forests, which needs about 50 because weighing noise is 9 % there.
+- REQ-263: Keep the test liquid out of everything that goes back into vacuum or heat: the station lifts the twin out of the carrier before the drop and strips the oiled twin into a closed waste box; no piece that has met the liquid enters the carrier, the hotel, a load lock, the sputter chamber or a furnace tube; the station's box is exhausted, and a witness piece kept beside the hotel for a week gains under 0.001 mg.
 - REQ-204: Record for every coupon its minutes in air, from the sputter module's load-lock vent to the start of the growth load lock's pump-down, in the run's record; keep it under 120 min unless the run plan sets a longer exposure on purpose.
 - REQ-371: Keep the growth tube between -1.0 and 2.5 kPa gauge at the exhaust cross in operation, read by a pressure transmitter (PT-1) that the supervisor checks: F10 above 2.5, F23 below -1.0 or under 0.5 kPa for 10 s while gas flows (a crack or an open joint). A pressure switch (PS-1) in the safety chain at 4.5 kPa closes flammable gas, heat and the purge stop. Every level sits below the quartz tube's 3 psig (20.7 kPa).
 - REQ-372: Relieve the tube through a passive relief that needs no power or air, with no valve in its path, on its own line to an open end at the exhaust collar, sized to pass every MFC at full scale plus the purge (6.1 slpm) below the pressure switch's set, and each orifice-limited cylinder release below half the tube's rating.
@@ -217,6 +220,7 @@
 | shared: SQ-02 + SQ-04 + SQ-08 + SQ-53 + SQ-72 | 2 | 6,750 | 9,250 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-08 + SQ-72 | 44 | 73,686 | 91,186 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-53 + SQ-72 | 1 | 1,500 | 3,000 | 0 |
+| shared: SQ-02 + SQ-07 + SQ-08 | 46 | 10,839 | 14,769 | 0 |
 | shared: SQ-02 + SQ-08 | 4 | 2,950 | 8,200 | 0 |
 | shared: SQ-02 + SQ-72 | 9 | 20,051 | 34,501 | 0 |
 | shared: SQ-03 + SQ-32 + SQ-35 | 4 | 1,129 | 1,249 | 0 |

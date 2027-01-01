@@ -1,0 +1,85 @@
+{
+  "data": [
+    {
+      "id": 33055034,
+      "data_storage_id": "d292ae15-c2c1-408b-83e1-0a84fea7b887",
+      "operation": "create",
+      "actor_id": "6182a1d2-c40d-4e27-ba0c-08bf00cbcdcb",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-31T22:51:52.298778Z",
+      "data_storage": {
+        "name": "pqa:docs:6182a1d2-c40d-4e27-ba0c-08bf00cbcdcb",
+        "description": null,
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "[redacted]",
+        "group_id": null,
+        "created_by": null,
+        "label": "bc72f74b7a58",
+        "parent_id": null,
+        "dataset_id": "bc554f45-4d5a-4ad6-ae17-4d2f56a3cab7",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "d292ae15-c2c1-408b-83e1-0a84fea7b887",
+        "path": "bc72f74b7a58",
+        "created_at": "2026-12-31T22:51:52.206252Z",
+        "modified_at": "2026-12-31T22:51:55.765853Z",
+        "tags": null,
+        "file_path": "/tmp/tmpnb4bfmjh.pkl",
+        "metadata": {
+          "size": 138586102
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 33055018,
+      "data_storage_id": "8c3a4d9d-df73-4175-8423-4105bb0215c7",
+      "operation": "create",
+      "actor_id": "6182a1d2-c40d-4e27-ba0c-08bf00cbcdcb",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-31T22:51:06.947323Z",
+      "data_storage": {
+        "name": "Quantitative CNT Porosity Benchmarks",
+        "description": "Method-specific values for CNT forests, coated forests, composites, and comparison materials. Direct measurements are distinguished from fitted or inferred quantities so results from unlike specimens are not treated as interchangeable.",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "[redacted]",
+        "group_id": null,
+        "created_by": null,
+        "label": "ae0d43dc0d8b",
+        "parent_id": null,
+        "dataset_id": "ac470fae-4cb1-4fe4-8084-c4c0fef79523",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "8c3a4d9d-df73-4175-8423-4105bb0215c7",
+        "path": "ae0d43dc0d8b",
+        "created_at": "2026-12-31T22:51:06.912782Z",
+        "modified_at": "2026-12-31T22:51:06.912782Z",
+        "tags": null,
+        "file_path": null,
+        "metadata": {
+          "session_id": "6182a1d2-c40d-4e27-ba0c-08bf00cbcdcb",
+          "artifact_id": "617d1143-6172-4e7a-b409-92b7b53ce003",
+          "state_artifact_id": "artifact-00",
+          "artifact_type": "table",
+          "artifact_title": "Quantitative CNT Porosity Benchmarks",
+          "artifact_caption": "Method-specific values for CNT forests, coated forests, composites, and comparison materials. Direct measurements are distinguished from fitted or inferred quantities so results from unlike specimens are not treated as interchangeable."
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    }
+  ]
+}

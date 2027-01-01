@@ -4,6 +4,144 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2027-01-01: PR 123 combined with PR 126 (Raman out), by Sterling's Claude Code session
+
+- **Changed:** `main` merged into PR 123; overlaps in the overview, this log and the generated cost files resolved; roll-up
+  regenerated; request numbers in `metrology/pore-structure/` updated.
+- **Found:** with the droplet station and without Raman, option C's request is $956,016 to $1,383,348 ($16,652 under $1.4M
+  at the high end), and $978,094 to $1,423,426 with the infiltration furnace.
+
+## 2027-01-01: agent run, PR 123 (issue 122 follow-up), the droplet station revised to fit Rob's list in PR 124 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/53064665796))
+
+- **Asked for:** a follow-up on [PR 123](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/123), written
+  by Claude Code from Sterling's earlier prompts (Sterling did not write or review it): fit the droplet station to
+  Rob's list in [PR 124](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/124) ("What the test has to
+  respect", in `porosity-test.md` at 1e24cf6), checking the rest of that page rather than copying it. In order: make
+  the side camera the main reading with PR 124's needle-in-drop method, checked for a forest of finite height in a
+  6 x 13 mm window (the front reaching the base and the edges, holding the spot's width, the pump's resolution,
+  evaporation and creep); reconcile PR 124's 4 % with this PR's 8 to 9 % and 14 % in one model, the 8 % kept visible
+  as an assumption, saying which pore size each number means; redesign the station and its CAD (drop the top camera or
+  keep it as an option with a test, temperature control if hexadecane needs it, checks, render, BOM, request range);
+  agree on the twin format; update POC-261; fix the text, link PR 124 and list where
+  `proposal/reproducibility-theme.md` and PR 124's `lead-questions.md` disagree. PR 124's branch untouched. Follow-up
+  (01:16): PR 121 is merged, so merge `main` instead, take the sputter module, the bench balance and the request range
+  from there, and repeat none of the 12 questions in PR 121's report.
+- **Changed:**
+  - `metrology/pore-structure/droplet/side_view.py` and `figure_side_view.py`: a fill model of the 6 x 13 mm window
+    (a grid solver corrected for its stepped source, so three grids agree to 0.03 %), the foot's effective radius for
+    forests of finite height (an axisymmetric solve), and one 600-run Monte Carlo of three readings (the free drop from
+    above, PR 124's circular phase, the needle's whole curve) with the same noise; outputs in `droplet/out/`.
+  - `station/cad/model.py` and `render.py` redone: DEC-208's pair with the 1 mm rib, the fork along the gas-flow axis,
+    pins on the twin's center line, one side camera north across the twin's width, the backlight south, a vertical
+    needle, a fan heater, no top camera; 35 poses checked, the planted fault caught; STEP, checks and render.
+  - `metrology/bom.csv`: PS2, PS4, PS8 to PS10 (the top view) to qty 0 as options; PS12 a 100 uL syringe; PS33 to PS35
+    (heater, RTDs, relay and a 50 C cutout); notes and CAD names to match; roll-up, BOM summary and trace regenerated.
+  - DEC-267 (side view only, whole-curve reading), DEC-268 (the box at 28 C, the syringe jacketed), DEC-269 (DEC-208's
+    format in the station); REQ-261 rewritten for the needle method; RISK-261 and RISK-263 revised, RISK-266 (the heater
+    stuck on) added.
+  - New `metrology/pore-structure/side-view.md`; README sections 1, 2, 4, 9, 10, 12 and 13 rewritten; POC-261
+    rewritten; notes in `literature/droplet-physics.md` and `station/survey.md`; IF-01 in `docs/interfaces.md`; the
+    overview's row, cost table and a closing section; `bom/budget.yaml`'s note.
+  - Merged `main` (026cc0a, PR 121 merged).
+  - After the checks, while recounting the report's numbers: POC-261's cost corrected to about $440 to $600 (its own
+    lines add up to that; it said about $450); a control-loop estimate in `side-view.md` section 1.3 (one pump step
+    moves the foot's radius by about a pixel, so a loop at 10 frames a second should hold the width to 1 to 2 %, and
+    the foot spreads easily but hardly shrinks, so the loop aims low); the survey's top-lens item marked optional.
+- **Found:**
+  - The side view works on filled forests, on paper. A filled window drinks 3.6 to 53 uL in 11 to 17 min; the foot acts
+    as a source 0.97 to 0.55 times its size as the forest grows from 50 to 700 um; the front meets the long edges after
+    131 to 227 s.
+  - The foot's width enters D with a sensitivity of about 0.5 to 0.9, so the whole-curve reading fits the source
+    radius instead of taking it from the image; the side camera only has to hold it steady. Pump steps (2.1 nL),
+    evaporation (1 to 2 nL) and creep are small; the syringe's thermal expansion (0.11 uL per K) is not, hence 28 C.
+  - Gap error on filled forests: about 2 % from the instrument (whole curve), 2 to 7 % for the other readings; 8 to
+    10 % run to run once the assumed 8 % model error is in, whatever the reading; 13 to 14 % after SEM calibration for
+    the whole curve (13 to 16 % across the three readings).
+    PR 124's 4 % is the instrument-only kind. 4V/S errors are within 2 points of the gap's.
+  - PR 124's twin format is DEC-208; only this PR's station CAD had the pieces turned 90 degrees.
+  - Station parts $10,839 to $14,769 (was $12,241 to $15,781); request with option C $1,003,911 to $1,468,798, with
+    the infiltration furnace $1,025,989 to $1,508,876.
+  - PR 124's script mixes the transverse permeability prefactor with the parallel constants (about 1.4 % in D).
+- **Checked:** `check_all.py` (the PR's copy, run with `/tmp/cadvenv`) on the tree after the merge of `main`, 02:05 to
+  03:29 UTC: 111 of 115 pass. The 4 failures are the same stale manifests the last two runs reported
+  (`design/integrated/out`, `design/substrate/catalyst-module/out`, `simulation/power-utilities/out`, `twin/econ_out`),
+  which any BOM change makes stale. The droplet station's CAD, outside `check_all.py`'s globs: 0 failures over 35
+  poses, and the planted fault fails 2 checks. After the last edit to REQ-261, `trace_check.py` 0 errors (the 2
+  warnings from before). cringe-filter lint on the new and changed prose: 0 errors once one POC-261 sentence was reworded (one flag stays
+  in the survey's original text, which is kept as written). `proposal/canonical.yaml` does not
+  exist yet, so the consistency check does not apply. Every number in the final report was recounted from its output
+  (the error table from `side_view.json` at full precision, volumes and times from `side_view.md`, costs from
+  `metrology/bom.csv` and `bom/cost.md`, `main`'s request from `main`'s `cost.md`). The 0.025 mm grid, run once at
+  04:07 UTC (26 min, not kept as an output): time to fill the window 2.917979e-5 m2, against 2.917982e-5 at 0.05 mm
+  and 2.917723e-5 at 0.1 mm, so the three grids agree within 0.01 %.
+- **Next:** Rob's twelve questions (README section 12); POC-261 with microcapillaries; whether any goniometer maker's
+  software can hold a foot's width by pump rate; the carrier drawing adopting the pin holes (IF-01).
+- **Time:** agent about 3.5 h (00:50 to 04:20 UTC); person hands-on 0 h.
+
+## 2026-12-31: agent run, issue 122, pore structure on every run and run-to-run repeatability, with PR 121 merged ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/53049707540))
+
+- **Asked for:** Sterling, on [issue 122](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/122): design
+  how the instrument measures pore structure on every run and how repeatable it is from run to run. What to measure,
+  with published spreads; the droplet test (soak-in speed against pore size, wetted area against porosity, contact
+  angle, liquid and volume, densification, simulated error per forest type, the simplest version, whether the twin is
+  used up), with a literature search including Edison; a commercial goniometer against a built station, with a concept
+  CAD layout; SEM on a few samples; a repeatability requirement beside REQ-206; an optimizer option, off by default,
+  compared in simulation with random search and one factor at a time (published results and the supercomputer plan
+  untouched, nothing submitted); a cheap first test; the BOM, the request range, the overview and the science
+  questions. The oil-drop reading is Claude's interpretation, not Rob's words. Follow-up (23:01): the drop probably
+  needs infiltrated forests (compare infiltration in the tube with a burn-off, a removable liner and a separate furnace;
+  what infiltration does to the reading; what the repeatability number covers); make reproducibility a main science
+  theme; optionally a paragraph on synchrotron SAXS and nano-CT. A watcher checked issue 122 every 2 minutes; no other
+  follow-up came.
+- **Changed:**
+  - Merged PR 121's head twice (0c732e2, then 4f018ab): the droplet reading's solid fraction comes from its bench
+    balance (C72).
+  - New `metrology/pore-structure/`: README (short answers, sections 1 to 13, eleven questions for Rob); `droplet/`
+    (model and error figure); `station/` (survey of nine commercial lines, candidate BOM, a CadQuery concept checked for
+    interference over 30 poses, clearances, the comb's catch, line of sight, robot access and footprint, and a render);
+    `infiltration/routes.py` (A in the tube with a burn-off, A0 BYU's present practice, B a liner, C a second furnace);
+    `optimizer/` (16-seed comparison); `literature/` (two syntheses with bib files); `poc/POC-261-droplet-on-existing-forests/`.
+  - `twin/repeat_target.py` with 10 tests: a repeatability and density target, off by default, wired into no arm.
+  - `metrology/bom.csv`: PS1 to PS32 (the station, $12,241 to $15,781), PS50 to PS56 (route C, qty 0), PS60 to PS63
+    (route A, qty 0); `bom/budget.yaml` gains "Hot-wall tube (option C) + infiltration furnace"; roll-up regenerated.
+  - REQ-261 to REQ-263, RISK-261 to RISK-265, DEC-261 to DEC-266; SQ-08 revised in `questions.yaml` and
+    `science/questions.md`; Zhao et al. 2016 added to the science bibliography.
+  - `proposal/reproducibility-theme.md`: a draft lead for the proposal, causes against what the instrument controls or
+    measures, a study of about 130 runs, and how far to claim; cringe-filtered.
+  - `docs/overview.md` (a pore-structure row, the SQ-08 row, the cost table and the $1.4M sentence, a closing section)
+    and IF-01 in `docs/interfaces.md` (the carrier's two pin holes, open).
+  - Edison: four tasks in `research/edison/2026-12-31-pore-structure/`, every artifact fetched, compared with the
+    manual reading in its README.
+- **Found:**
+  - A drop's contact angle carries no pore size. The soak-in speed reports the radius of the posts the liquid flows
+    around; with the weighed solid fraction it gives the spacing and the gap. Simulated gap error: 8 to 9 % run to run,
+    about 14 % absolute after SEM calibration. Published capillary-pressure models differ 3 to 5 times on coated forests
+    and 12 to 40 times on bare ones, so there is no absolute pore size without SEM.
+  - The wetted area gives porosity only on heavily infiltrated forests (7 % error at 32 % solid) and is off by 530 to
+    860 % on as-grown ones. Bare forests fracture under an advancing liquid front (Zhao et al. 2016), so the twin is
+    infiltrated first.
+  - Routes: C keeps 25 to 42 runs a day for $22,078 to $40,078; A gives 12 to 22 for $4,041 to $8,141; B 15 to 28 for
+    $1,000 to $2,700; A0 16 to 30 with wall carbon building up run after run.
+  - Requests: option C $1,005,313 to $1,469,810 (over $1.4M by $69,810 at the high end); with the infiltration furnace
+    $1,027,391 to $1,509,888.
+  - Optimizer (simulated): a density target lifts Bayesian optimization's runs within 25 % of target from 9 % to 64 %.
+  - The first station layout failed 13 interference and line-of-sight checks; redesigned (the twin moves along y, the
+    cameras sit along x, the needle is tilted, the nest is outside the enclosure); now 0 failures, and a planted fault
+    (a 1 mm pin lift) fails 2.
+  - Corrected in this run: DEC-266 (a benchtop SEM resolves the 80 to 110 nm spacing but not the 10 to 50 nm gaps after
+    infiltration); route C's risk (RISK-264, not RISK-343); Zhao et al.'s test fed water from a capillary, it was not an
+    oil drop.
+- **Checked:** `check_all.py` did not finish inside a 50-minute limit (issue 119's run measured 63 minutes), so after the
+  last merge (00:40 to 00:55 UTC) the checks this run touches were run one by one: `trace_check.py` 0 errors (the 2
+  warnings from before); `bom/rollup.py --check` passes (761 lines); `bom_check.py` 0 errors; vendors pass; safety
+  calculations pass; bibliography 67 entries, 0 errors; memo quotes 80 checked, 0 errors; interfaces 6 pass, 8 open,
+  0 unexpected; station CAD 0 failures; `twin/tests/test_repeat_target.py` 10 pass; 85 manifests, 4 stale, the same four
+  issue 119's run expected (inherited from PR 121; `simulation/power-utilities/out` is stale on `main` too).
+- **Next:** Rob's eleven questions (README section 12); POC-261 on existing forests; DEC-262 (the infiltration route);
+  the carrier drawing adopting the two pin holes (IF-01); quotes for the station's stages and cameras; an SEM session
+  plan with BYU's facility.
+- **Time:** agent about 6 h; person hands-on 0 h.
+
 ## 2027-01-01: agent run for Rob, Raman out of the base instrument (DEC-424)
 
 - **Asked for:** Rob: "Crystal quality is not so critical for the forest structure work being done here and we can do

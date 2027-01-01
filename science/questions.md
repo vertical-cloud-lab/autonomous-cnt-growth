@@ -390,9 +390,14 @@ envelope; the growth and safety tasks (issues 19 and 25) need them early.
 
 ### SQ-08. Why do nominally identical runs differ, and can in-situ feedback remove the difference?
 
-What makes forests grown to the same recipe differ (moisture and oxygen transients, carbon built up in the
-reactor, catalyst film variation), how much of the spread each explains, and can measuring every run in
-situ and correcting the recipe during the run make forests reproducible?
+What makes forests grown to the same recipe differ, in height and density and in the pore structure, walls
+and openings that collimators, ultra-black coatings and chromatography plates depend on? How much of the
+spread does each cause explain (water and oxygen transients, the tube's history, the catalyst film and its
+minutes in air, the preheat, the position in the tube, infiltration), how much comes from growth and how much
+from infiltration, and can measuring every run and correcting the recipe during the run make forests
+reproducible? (Revised 2026-12-31, issue 122, agent-proposed: pore structure, patterned geometry and
+infiltration added after Sterling's follow-up; the draft for the proposal is
+[`proposal/reproducibility-theme.md`](../proposal/reproducibility-theme.md).)
 
 **Known and open.** Across 280 forests grown to one recipe, the coefficient of variation was 31 % for
 height and 63 % for density; humidity, barometric pressure and sample position contributed, and isolating
@@ -405,7 +410,10 @@ leaving the reactor idle for 90 days instead of 1 gave forests more than ten tim
 water from the walls ([Tomaraei et al. 2022](https://doi.org/10.1115/msec2022-85633)). In a commercial
 system the height rate drifted from run to run while the mass rate stayed steadier
 ([Meshot et al. 2020](https://doi.org/10.1016/j.carbon.2019.12.023)). How much of the spread comes from
-the catalyst, the reactor's history or the gas, run by run, is open.
+the catalyst, the reactor's history or the gas, run by run, is open. So is everything beyond height and
+density: no run-to-run spread of pore structure, of patterned walls and openings, or of infiltrated carbon
+has been published ([spreads-and-sem.md](../metrology/pore-structure/literature/spreads-and-sem.md)), and
+Rob's patterned, partly infiltrated forests need "reproducible geometry and pore structure" (PR 114).
 
 **Only this instrument.** Every run's kinetics, height and mass, logged with humidity, oxygen,
 temperature and reactor history on one time base (C1, C4), with correction during the run (C2). Much of
@@ -413,16 +421,21 @@ the variance budget can be built on a well-instrumented vendor-built reactor: Be
 height and logs humidity in a reactor CVD Equipment built to its design
 ([Lee et al. 2019a](https://doi.org/10.1115/msec2019-2847); Abdulhafez et al. 2020; Tomaraei et al. 2022). What needs this
 instrument is the per-run density, which height misreads (Meshot et al. 2020), and the correction during
-the run.
+the run; and, for pore structure, the catalyst read on every coupon before air (REQ-205), a plain twin
+beside every patterned sample (REQ-206), its mass and pore structure read after every run (REQ-424,
+REQ-261), and infiltration in its own furnace, so growth and infiltration separate (DEC-262).
 
 **Why a closed loop.** Correction has to happen during the run, from the forest's own signal; anomaly
 detection across hundreds of runs is a pattern problem suited to the agent.
 
 **Measurements.** SQ-01's height and mass; water and oxygen in the feed and exhaust at ppm level; reactor
-state (bake history, idle time, wall deposits) recorded per run.
+state (bake history, idle time, wall deposits) recorded per run; the twin's pore structure after
+infiltration (REQ-261), the carbon infiltration adds, and the sample's wall and opening widths.
 
-**An answer looks like.** A variance budget (how much of the spread in lifetime and height each factor
-explains), and the spread with and without feedback for one recipe over many runs.
+**An answer looks like.** A variance budget (how much of the spread in lifetime, height, density, pore
+structure and patterned geometry each factor explains, with growth and infiltration separated), and the
+spread with and without feedback for one recipe over many runs: about 130 runs over six to eight weeks
+([the study](../proposal/reproducibility-theme.md), section 4).
 
 **Riskiest part.** Low: it needs the instrument running many runs, which SQ-01 to SQ-07 provide.
 

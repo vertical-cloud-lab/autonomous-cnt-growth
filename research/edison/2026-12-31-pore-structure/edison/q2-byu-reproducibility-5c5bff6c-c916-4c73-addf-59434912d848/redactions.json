@@ -1,0 +1,26 @@
+[
+  {
+    "path": "task/permitted_accessors",
+    "kind": "account-field"
+  },
+  {
+    "path": "task/build_owner",
+    "kind": "account-field"
+  },
+  {
+    "path": "response/permitted_accessors",
+    "kind": "account-field"
+  },
+  {
+    "path": "response/build_owner",
+    "kind": "account-field"
+  },
+  {
+    "path": "files/data[0]/data_storage/user_id",
+    "kind": "account-field"
+  },
+  {
+    "path": "files/data[1]/data_storage/user_id",
+    "kind": "account-field"
+  }
+]

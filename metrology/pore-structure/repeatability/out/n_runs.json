@@ -1,0 +1,72 @@
+[
+ {
+  "key": "height",
+  "label": "Forest height",
+  "L": 0.05,
+  "m": 0.02,
+  "how": "in-situ camera, final reading",
+  "n_half": 15,
+  "n_34": 60,
+  "power10_half": 0.5994723856757651
+ },
+ {
+  "key": "wall",
+  "label": "Wall width (patterned sample)",
+  "L": 0.1,
+  "m": 0.05,
+  "how": "top-view image of the sample",
+  "n_half": 18,
+  "n_34": 72,
+  "power10_half": 0.4970415112329208
+ },
+ {
+  "key": "opening",
+  "label": "Opening or channel width",
+  "L": 0.05,
+  "m": 0.02,
+  "how": "top-view image of the sample",
+  "n_half": 15,
+  "n_34": 60,
+  "power10_half": 0.5994723856757651
+ },
+ {
+  "key": "density",
+  "label": "Mass density (twin, 500 um)",
+  "L": 0.1,
+  "m": 0.02,
+  "how": "weighing, 3 ug balance",
+  "n_half": 11,
+  "n_34": 46,
+  "power10_half": 0.7824032552735712
+ },
+ {
+  "key": "density_tlc",
+  "label": "Mass density (twin, 50 um)",
+  "L": 0.1,
+  "m": 0.09,
+  "how": "weighing, 3 ug balance",
+  "n_half": 48,
+  "n_34": 169,
+  "power10_half": 0.2283168558010763
+ },
+ {
+  "key": "spacing",
+  "label": "Flow spacing from the drop",
+  "L": 0.1,
+  "m": 0.03,
+  "how": "droplet soak-in speed",
+  "n_half": 12,
+  "n_34": 52,
+  "power10_half": 0.7002583889906527
+ },
+ {
+  "key": "carbon",
+  "label": "Infiltrated carbon mass",
+  "L": 0.1,
+  "m": 0.01,
+  "how": "weighing before and after",
+  "n_half": 10,
+  "n_34": 43,
+  "power10_half": 0.8335920296307756
+ }
+]

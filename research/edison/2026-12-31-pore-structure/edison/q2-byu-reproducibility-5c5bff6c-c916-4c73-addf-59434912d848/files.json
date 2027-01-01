@@ -1,0 +1,85 @@
+{
+  "data": [
+    {
+      "id": 33055042,
+      "data_storage_id": "f1808cb8-371c-4ca2-a1c4-8404424e8534",
+      "operation": "create",
+      "actor_id": "5c5bff6c-c916-4c73-addf-59434912d848",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-31T22:52:51.905186Z",
+      "data_storage": {
+        "name": "pqa:docs:5c5bff6c-c916-4c73-addf-59434912d848",
+        "description": null,
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "[redacted]",
+        "group_id": null,
+        "created_by": null,
+        "label": "97f27fb005f3",
+        "parent_id": null,
+        "dataset_id": "bac745e3-1a17-4394-ade8-4b185942c1dc",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "f1808cb8-371c-4ca2-a1c4-8404424e8534",
+        "path": "97f27fb005f3",
+        "created_at": "2026-12-31T22:52:51.811914Z",
+        "modified_at": "2026-12-31T22:52:54.744715Z",
+        "tags": null,
+        "file_path": "/tmp/tmpgdxib5b8.pkl",
+        "metadata": {
+          "size": 68550885
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 33055036,
+      "data_storage_id": "f9e8c099-5c29-4288-8a38-1bc0bcc41cf6",
+      "operation": "create",
+      "actor_id": "5c5bff6c-c916-4c73-addf-59434912d848",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-31T22:52:14.870331Z",
+      "data_storage": {
+        "name": "Verified CNT Reproducibility Metrics",
+        "description": "Verified numerical spreads and replication denominators for CNT-forest growth, infiltration, wetting, optical, mechanical, and TLC measurements. The table distinguishes true run or plate replication from repeated measurements within one sample.",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "[redacted]",
+        "group_id": null,
+        "created_by": null,
+        "label": "4d7e7349c435",
+        "parent_id": null,
+        "dataset_id": "7061d5cf-0750-4b90-a11b-00a39aa5910c",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "f9e8c099-5c29-4288-8a38-1bc0bcc41cf6",
+        "path": "4d7e7349c435",
+        "created_at": "2026-12-31T22:52:14.844180Z",
+        "modified_at": "2026-12-31T22:52:14.844180Z",
+        "tags": null,
+        "file_path": null,
+        "metadata": {
+          "session_id": "5c5bff6c-c916-4c73-addf-59434912d848",
+          "artifact_id": "467fdc94-e22c-4d9a-8a6f-5df0f9778a0c",
+          "state_artifact_id": "artifact-00",
+          "artifact_type": "table",
+          "artifact_title": "Verified CNT Reproducibility Metrics",
+          "artifact_caption": "Verified numerical spreads and replication denominators for CNT-forest growth, infiltration, wetting, optical, mechanical, and TLC measurements. The table distinguishes true run or plate replication from repeated measurements within one sample."
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    }
+  ]
+}

@@ -9,7 +9,7 @@ existence or topic, claim not checked). Full text came either open access or thr
 subscriptions, read in the lab Pi browser one paper at a time. The search log is in
 [`literature/sources.md`](literature/sources.md).
 
-66 papers.
+67 papers.
 
 ## Precedent: automated, high-throughput and closed-loop CNT synthesis
 
@@ -88,6 +88,10 @@ Chemistry C* 123, 28726-28738. [doi:10.1021/acs.jpcc.9b07894](https://doi.org/10
 - <a id="maschmann2015"></a>**Maschmann (2015)**, Integrated simulation of active carbon nanotube forest growth and mechanical compression. *Carbon* 86, 26-37. [doi:10.1016/j.carbon.2015.01.013](https://doi.org/10.1016/j.carbon.2015.01.013). `metadata-only`. Simulation of forest growth and compression, including growth-induced stress. Used in: SQ-06.
 - <a id="dee2019"></a>**Dee et al. (2019)**, In Situ Mechanochemical Modulation of Carbon Nanotube Forest Growth. *Chemistry of Materials* 31, 407-418. [doi:10.1021/acs.chemmater.8b03627](https://doi.org/10.1021/acs.chemmater.8b03627). `verified-full-text` (open access). Custom cold-wall reactor with a force-controlled probe: 1.2 to 125 kPa on a 1 mm forest during growth; 100x force gives about 4x slower lengthening; collapse stress comparable during and after growth; forests too small to weigh; effects obscured by density variations (Results pp. 3 to 6; Methods; OSTI 1498100 accepted manuscript). Used in: SQ-04;SQ-05.
 - <a id="hajilounezhad2019"></a>**Hajilounezhad et al. (2019)**, Evaluating the forces generated during carbon nanotube forest growth and self-assembly. *Materialia* 7, 100371. [doi:10.1016/j.mtla.2019.100371](https://doi.org/10.1016/j.mtla.2019.100371). `abstract-only`. Simulated forces at the catalyst of hundreds of nanonewtons for 10 % growth-rate deviations (abstract). Used in: SQ-05;SQ-06.
+
+## Porosity and mass density
+
+- <a id="zhao2016"></a>**Zhao et al. (2016)**, Liquid Imbibition in Ceramic-Coated Carbon Nanotube Films. *Langmuir* 32, 12686-12692. [doi:10.1021/acs.langmuir.6b03661](https://doi.org/10.1021/acs.langmuir.6b03661). `verified-full-text` (open access). Water fed from a fine capillary into Al2O3-coated forests 20 to 57 um tall spreads in a circle, and a radial Darcy model with the tube pitch as its only free parameter fits the front (77 to 78 nm); bare forests fracture and shrink locally as the meniscus advances, 8 nm of ALD Al2O3 stopped it and 4 nm left small cracks (the precedent for REQ-261's droplet reading; read from an author-hosted copy of the published paper) (Eqs. 1-5; Results; Conclusions). Used in: SQ-08.
 
 ## Coated and infiltrated forests; BYU's CNT-templated microfabrication
 

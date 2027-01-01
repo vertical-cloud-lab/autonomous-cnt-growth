@@ -1,0 +1,614 @@
+[
+ {
+  "i": 0,
+  "role": "user",
+  "text": "Use the tools to answer the question: Context: we are designing an autonomous instrument that grows vertically aligned carbon nanotube (CNT) forests (multiwall tubes about 5 to 15 nm across, Fe about 1 to 8 nm on Al2O3, ethylene and hydrogen near atmospheric pressure, 700 to 800 C) on 7 x 15 mm silicon pieces, often lithographically patterned (walls 3 to 10 um, openings 5 to 200 um), and partly infiltrated with carbon by CVD at about 900 C. Uses: x-ray and optical collimators, ultra-black absorbers and microfabricated thin-layer chromatography plates (BYU, Davis, Vanfleet, Linford and Jensen groups). Each run grows a patterned sample and a plain unpatterned twin side by side. We want to measure pore structure (porosity and pore size between nanotubes) on every run with a small liquid droplet placed on the twin and filmed by a camera (a contact-angle goniometer or a built camera station), weigh the pieces before and after growth for density, and check a few samples by cross-sectional SEM. Forests are 50 um to 1 mm tall; densities about 0.01 to 0.1 g/cm3 as grown. Question: in thin porous layers and micropillar or nanopillar arrays (including thin-layer chromatography plates, microfabricated pillar-array TLC and CNT-templated TLC plates, and superhydrophilic micropillar wicking studies such as Ishino et al. 2007, Xiao et al. 2010, Kim et al. and Krishnan et al. 2019), how does the wicking or solvent-front velocity constant (front distance squared over time) depend on pore size, pillar spacing, porosity, layer height, liquid surface tension, viscosity and contact angle? How precisely can pore size be inferred from a measured wicking rate, and what is the typical run-to-run precision of a velocity-constant measurement? Also, for a sessile drop absorbed by a thin porous layer of finite thickness on an impermeable substrate, how do absorption time and the final wetted spot area depend on porosity, pore radius and layer thickness? Give equations, numbers and DOIs.\n\nStart by making a plan, and update the plan as you go. Your answer will be returned to the user when all plan objectives are completed. Be thorough and ensure your evidence matches the user's question."
+ },
+ {
+  "i": 1,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_h6mYjONbw3N7gTMEhKvUxBqI",
+    "name": "create_plan",
+    "arguments": "{\"plan_json\": \"{\\\"objectives\\\":[{\\\"id\\\":1,\\\"objective\\\":\\\"Find primary models and measurements of front wicking in porous TLC, CNT forests, and micro/nanopillar arrays, including named studies and DOIs.\\\",\\\"rationale\\\":\\\"Derive appropriate geometric and fluid-parameter dependences from original studies.\\\",\\\"status\\\":\\\"in-progress\\\"},{\\\"id\\\":2,\\\"objective\\\":\\\"Find experimental reproducibility and pore-size inference limitations, with representative numerical parameters.\\\",\\\"rationale\\\":\\\"Quantify realistic measurement precision separately from model uncertainty.\\\",\\\"status\\\":\\\"pending\\\"},{\\\"id\\\":3,\\\"objective\\\":\\\"Find models of finite-thickness sessile-drop uptake and final wetted area on impermeable substrates.\\\",\\\"rationale\\\":\\\"Address the distinct lateral spreading and volume-capacity regime.\\\",\\\"status\\\":\\\"pending\\\"},{\\\"id\\\":4,\\\"objective\\\":\\\"Inspect a pertinent figure or table and assemble a sourced quantitative synthesis artifact.\\\",\\\"rationale\\\":\\\"Verify visual data and present a compact comparison.\\\",\\\"status\\\":\\\"pending\\\"},{\\\"id\\\":5,\\\"objective\\\":\\\"Call answer tool with complete cited response.\\\",\\\"rationale\\\":\\\"Submit the evidence-based response.\\\",\\\"status\\\":\\\"pending\\\"}]}\"}"
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "role": "tool",
+  "tool_call_id": "call_h6mYjONbw3N7gTMEhKvUxBqI",
+  "chars": 1638,
+  "sha256": "b90615a3ce36fb10e0d27be4eb1307525cc46c0e8804bbd827b9e1c36a86c7b0",
+  "cites": [],
+  "text": "Plan registered and formatted correctly, with some modifications:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find primary models and measurements of front wicking in porous TLC, CNT forests, and micro/nanopillar arrays, including named studies and DOIs.\",\n      \"rationale\": \"Derive appropriate geometric and fluid-parameter dependences from original studies.\",\n      \"status\": \"in-progress\",\n      \"result\": null,\n      \"evaluation\": null\n    },\n    {\n      \"id\": 2,\n      \"objective\": \"Find experimental reproducibility and pore-size inference limitations, with representative num"
+ },
+ {
+  "i": 3,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_8gjrQN9R0n0fIs0WKJCjr0sv",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"Ishino 2007 wicking superhydrophilic micropillar surfaces velocity pillar spacing contact angle\"}"
+   },
+   {
+    "id": "call_XVRvPIxNrfSfxir5FyrftSfv",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"Xiao 2010 superhydrophilic micropillar wicking velocity spacing height surface energy\"}"
+   },
+   {
+    "id": "call_71LAS8XGfm3rjMiYt6SCGSSH",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"Kim Krishnan 2019 micropillar array wicking velocity height porosity capillary\"}"
+   },
+   {
+    "id": "call_VZyHAcR1hVlVbHloJQ0WxFoB",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"Vanfleet Davis Linford Jensen carbon nanotube templated thin layer chromatography solvent front rate reproducibility porosity\"}"
+   },
+   {
+    "id": "call_Plk3B3ZGWLs28eNeG6m7cHII",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"sessile drop finite thickness porous coating impermeable substrate absorption time wetted area porosity pore size model\"}"
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "role": "tool",
+  "tool_call_id": "call_8gjrQN9R0n0fIs0WKJCjr0sv",
+  "chars": 10563,
+  "sha256": "215525ab33f7f16c33fbb73fa40203f288a3f11bdc06f22f31424f6e7cf8925d",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Liquid spreading on superhydrophilic micropillar arrays\nValid Text Names:\n'kim2011liquidspreadingon pages 1-3', 'kim2011liquidspreadingon pages 3-6', 'kim2011liquidspreadingon pages 6-8', 'kim2011liquidspreadingon pages 8-10', 'kim2011liquidspreadingon pages 10-11'\n\nBibTex:\n@article{kim2011liquidspreadingon,\n    author = \"KIM, SEONG JIN and MOON, MYOUNG-WOON and LEE, KWANG-RYEOL and LEE, DAE-YOUNG and CHANG, YOUNG SOO and KIM, HO-YOUNG\",\n    title = \"Liquid spreading on superhydrophilic micropillar arrays\",\n    year = \"2011\",\n    journal = \"Journal of Fluid Mechanics\",\n"
+ },
+ {
+  "i": 5,
+  "role": "tool",
+  "tool_call_id": "call_XVRvPIxNrfSfxir5FyrftSfv",
+  "chars": 17068,
+  "sha256": "69790b90fa9b53a34db5430391fae8a3565728285f4fd2c1d283c92988c0d91d",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Experimental study of drop spreading on textured superhydrophilic surfaces\nValid Text Names:\n'kim2013experimentalstudyof pages 1-3', 'kim2013experimentalstudyof pages 3-5', 'kim2013experimentalstudyof pages 5-8', 'kim2013experimentalstudyof pages 8-10', 'kim2013experimentalstudyof pages 10-11'\n\nBibTex:\n@article{kim2013experimentalstudyof,\n    author = \"Kim, Seong Jin and Kim, Jungchul and Moon, Myoung-Woon and Lee, Kwang-Ryeol and Kim, Ho-Young\",\n    title = \"Experimental study of drop spreading on textured superhydrophilic surfaces\",\n    year = \"2013\",\n    journal = \"P"
+ },
+ {
+  "i": 6,
+  "role": "tool",
+  "tool_call_id": "call_71LAS8XGfm3rjMiYt6SCGSSH",
+  "chars": 28685,
+  "sha256": "92e55c921d479df3425d6d9b3a55d5b9010310344b832f556f36781e21501cb9",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. A simple analytic model for predicting the wicking velocity in micropillar arrays\nValid Text Names:\n'krishnan2019asimpleanalytic pages 1-2', 'krishnan2019asimpleanalytic pages 2-3', 'krishnan2019asimpleanalytic pages 3-4', 'krishnan2019asimpleanalytic pages 4-6', 'krishnan2019asimpleanalytic pages 6-7', 'krishnan2019asimpleanalytic pages 7-8', 'krishnan2019asimpleanalytic pages 8-9', 'krishnan2019asimpleanalytic pages 9-9'\n\nBibTex:\n@article{krishnan2019asimpleanalytic,\n    author = \"Krishnan, Siva Rama and Bal, John and Putnam, Shawn A.\",\n    title = \"A simple analytic "
+ },
+ {
+  "i": 7,
+  "role": "tool",
+  "tool_call_id": "call_VZyHAcR1hVlVbHloJQ0WxFoB",
+  "chars": 11362,
+  "sha256": "9aa2205c7f3a683cd2b2cc81d38e81b76b2211b31516dca59b58fe4c0eec6b8a",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Carbon‐Nanotube‐Templated Microfabrication of Porous Silicon‐Carbon Materials with Application to Chemical Separations\nValid Text Names:\n'song2011carbon‐nanotube‐templatedmicrofabricationof pages 1-2', 'song2011carbon‐nanotube‐templatedmicrofabricationof pages 2-3', 'song2011carbon‐nanotube‐templatedmicrofabricationof pages 3-4', 'song2011carbon‐nanotube‐templatedmicrofabricationof pages 4-6', 'song2011carbon‐nanotube‐templatedmicrofabricationof pages 6-7', 'song2011carbon‐nanotube‐templatedmicrofabricationof pages 7-8', 'song2011carbon‐nanotube‐templatedmicrofabricatio"
+ },
+ {
+  "i": 8,
+  "role": "tool",
+  "tool_call_id": "call_Plk3B3ZGWLs28eNeG6m7cHII",
+  "chars": 26679,
+  "sha256": "9b00daf9df5e8e9a41359bb315d311ffbcbf871f956efdc47996e46cb444ae60",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Absorption and Spreading of a Liquid Droplet Over a Thick Porous Substrate\nValid Text Names:\n'chebbi2021absorptionandspreading pages 1-2', 'chebbi2021absorptionandspreading pages 2-3', 'chebbi2021absorptionandspreading pages 3-4', 'chebbi2021absorptionandspreading pages 4-5', 'chebbi2021absorptionandspreading pages 5-6', 'chebbi2021absorptionandspreading pages 6-7', 'chebbi2021absorptionandspreading pages 7-7'\n\nBibTex:\n@article{chebbi2021absorptionandspreading,\n    author = \"Chebbi, Rachid\",\n    title = \"Absorption and Spreading of a Liquid Droplet Over a Thick Porous S"
+ },
+ {
+  "i": 9,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_bltKHmDhbcwi4Lsse4udIXI7",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Extract explicit quantitative wicking laws x\\u00b2/t or x\\u00b2=Dt, capillary pressure permeability porosity pore size viscosity surface tension intrinsic contact angle and height pillar width spacing, and experimentally measured wicking constants, fit reproducibility error or standard deviation from Ishino 2007 Xiao 2010 Kim 2011/2013/2016 Krishnan 2019 and micropillar/nanopillar and TLC studies; cite exact equations, numbers and DOI.\"}"
+   }
+  ]
+ },
+ {
+  "i": 10,
+  "role": "tool",
+  "tool_call_id": "call_bltKHmDhbcwi4Lsse4udIXI7",
+  "chars": 14311,
+  "sha256": "7733230cba9f158ae979bd193fcee4cfe378384b61bbfc11c64ad9aa1ccef7e4",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000000\n\nFrom text 'krishnan2019asimpleanalytic pages 6-7'.\n\nSiva Rama Krishnan, John Bal, and Shawn A. Putnam. A simple analytic model for predicting the wicking velocity in micropillar arrays. Scientific Reports, Dec 2019. URL: https://doi.org/10.1038/s41598-019-56361-7, doi:10.1038/s41598-019-56361-7. This article has 39 citations and is from a peer-reviewed journal.\n\nThis excerpt provides Krishnan et al. (2019)'s explicit spreading interpretation and comparison with earlier micropillar models. The wicking front is treated diffusively as L² = Dᵢt"
+ },
+ {
+  "i": 11,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_eysGuwL58aKyJUqZwzFhVSyG",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Ishino\\\" \\\"2007\\\" wicking micropillar DOI\"}"
+   },
+   {
+    "id": "call_2Guz8yqXGDYukA34ZmL3EwF1",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"carbon nanotube microfabricated pillar thin layer chromatography wicking velocity constant reproducibility % RSD solvent front\"}"
+   },
+   {
+    "id": "call_RSZYXIdCRL23dJW8EJaRIqlK",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"thin layer chromatography plate capillary rise velocity constant repeatability % relative standard deviation porosity pore size\"}"
+   },
+   {
+    "id": "call_wSKKr3WW5W0HZFsA2gsRa99W",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"sessile drop absorption finite thin porous layer impermeable base saturation wetted area thickness absorption time\"}"
+   },
+   {
+    "id": "call_jwDxj4loSWCIyJldaytn8Emm",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"kim2011liquidspreadingon pages 3-6\", \"kim2013experimentalstudyof pages 3-5\", \"song2011carbon\\u2010nanotube\\u2010templatedmicrofabricationof pages 4-6\", \"natarajan2020predictinghemiwickingdynamics pages 18-22\", \"johnson2019kineticsofspreading pages 5-9\"]}"
+   }
+  ]
+ },
+ {
+  "i": 12,
+  "role": "tool",
+  "tool_call_id": "call_eysGuwL58aKyJUqZwzFhVSyG",
+  "chars": 4157,
+  "sha256": "51bcadd30bcc842061d93cf2c29345c77c6182affe32884dbccf81d6e5a354b2",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Capillary Wicking on Heliamphora minor-Mimicking Mesoscopic Trichomes Array\nValid Text Names:\n'chen2024capillarywickingon pages 1-2', 'chen2024capillarywickingon pages 2-5', 'chen2024capillarywickingon pages 5-8', 'chen2024capillarywickingon pages 8-10', 'chen2024capillarywickingon pages 10-12', 'chen2024capillarywickingon pages 12-14', 'chen2024capillarywickingon pages 14-15', 'chen2024capillarywickingon pages 15-15'\n\nBibTex:\n@misc{chen2024capillarywickingon,\n    author = \"Chen, Fenglin and Cheng, Ziyang and Jiang, Lei and Dong, Zhichao\",\n    title = \"Capillary Wicking"
+ },
+ {
+  "i": 13,
+  "role": "tool",
+  "tool_call_id": "call_2Guz8yqXGDYukA34ZmL3EwF1",
+  "chars": 31880,
+  "sha256": "52048c066736e7eb10b0b195b35c41273c6bc087c666d9aded1cf79de124a6ee",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Origami-Paper\nMicrofluidics for Point-of-Need Analysis\nValid Text Names:\n'pan2026origamipapermicrofluidicsfor pages 1-4', 'pan2026origamipapermicrofluidicsfor pages 4-7', 'pan2026origamipapermicrofluidicsfor pages 7-9', 'pan2026origamipapermicrofluidicsfor pages 9-12', 'pan2026origamipapermicrofluidicsfor pages 12-15', 'pan2026origamipapermicrofluidicsfor pages 15-19', 'pan2026origamipapermicrofluidicsfor pages 19-21', 'pan2026origamipapermicrofluidicsfor pages 21-23', 'pan2026origamipapermicrofluidicsfor pages 23-25', 'pan2026origamipapermicrofluidicsfor pages 25-27', "
+ },
+ {
+  "i": 14,
+  "role": "tool",
+  "tool_call_id": "call_RSZYXIdCRL23dJW8EJaRIqlK",
+  "chars": 9663,
+  "sha256": "0194cb39edea9ebdd5a30e2f46d466ca8fa8b0ddcd4ad944e277be2ae8ece1a4",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Study of the Performances of Thin Layer Chromatography. V. Flow Rate in Reversed Phase Plates\nValid Text Names:\n'guiochon1980studyofthe pages 1-2', 'guiochon1980studyofthe pages 2-3', 'guiochon1980studyofthe pages 3-4', 'guiochon1980studyofthe pages 4-6'\n\nBibTex:\n@article{guiochon1980studyofthe,\n    author = \"Guiochon, G. and Körösi, Gábor and Siouffi, A.\",\n    title = \"Study of the Performances of Thin Layer Chromatography. V. Flow Rate in Reversed Phase Plates\",\n    year = \"1980\",\n    journal = \"Journal of Chromatographic Science\",\n    volume = \"18\",\n    pages = \"324-"
+ },
+ {
+  "i": 15,
+  "role": "tool",
+  "tool_call_id": "call_wSKKr3WW5W0HZFsA2gsRa99W",
+  "chars": 17433,
+  "sha256": "64f86a2caeb2b8241d5b03a52fde5f3e7e84ad38a590c74da4e52ee37503dcae",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Techniques for characterising the wetting, coating and spreading of adhesives on surface.\nValid Text Names:\n'duncan2005techniquesforcharacterising pages 1-7', 'duncan2005techniquesforcharacterising pages 7-11', 'duncan2005techniquesforcharacterising pages 11-14', 'duncan2005techniquesforcharacterising pages 14-17', 'duncan2005techniquesforcharacterising pages 17-21', 'duncan2005techniquesforcharacterising pages 21-25', 'duncan2005techniquesforcharacterising pages 25-28', 'duncan2005techniquesforcharacterising pages 28-31', 'duncan2005techniquesforcharacterising pages 31"
+ },
+ {
+  "i": 16,
+  "role": "tool",
+  "tool_call_id": "call_jwDxj4loSWCIyJldaytn8Emm",
+  "chars": 45851,
+  "sha256": "ba30b825b8e3057e96dbba02555240afb8e67ccf5e0cae9ccb7e1ac0cdc0eca4",
+  "cites": [
+   {
+    "doc": "kim2013experimentalstudyof",
+    "pages": "3-5",
+    "context_id": "pqac-00000008"
+   },
+   {
+    "doc": "song2011carbon‐nanotube‐templatedmicrofabricationof",
+    "pages": "4-6",
+    "context_id": "pqac-00000009"
+   },
+   {
+    "doc": "johnson2019kineticsofspreading",
+    "pages": "5-9",
+    "context_id": "pqac-00000010"
+   },
+   {
+    "doc": "kim2011liquidspreadingon",
+    "pages": "3-6",
+    "context_id": "pqac-00000011"
+   },
+   {
+    "doc": "natarajan2020predictinghemiwickingdynamics",
+    "pages": "18-22",
+    "context_id": "pqac-00000012"
+   }
+  ]
+ },
+ {
+  "i": 17,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_Szsmz2T4TySEx9w9PA9lWUtV",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 1, \"updated_plan_objective_json\": \"{\\\"id\\\":1,\\\"objective\\\":\\\"Find primary models and measurements of front wicking in porous TLC, CNT forests, and micro/nanopillar arrays, including named studies and DOIs.\\\",\\\"rationale\\\":\\\"Derive appropriate geometric and fluid-parameter dependences from original studies.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Located primary Kim, Krishnan, Natarajan and CNT-templated TLC papers and DOI for Ishino/Xiao; found Washburn and hemiwicking scaling and measured D compilations.\\\",\\\"evaluation\\\":\\\"Primary full texts and supporting compiled experimental datasets permit quantitative synthesis.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 18,
+  "role": "tool",
+  "tool_call_id": "call_Szsmz2T4TySEx9w9PA9lWUtV",
+  "chars": 1837,
+  "sha256": "3bdf26afd2614422702b244728a5e5764ae1860afe25ecd6193ec32f3bd60af2",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find primary models and measurements of front wicking in porous TLC, CNT forests, and micro/nanopillar arrays, including named studies and DOIs.\",\n      \"rationale\": \"Derive appropriate geometric and fluid-parameter dependences from original studies.\",\n      \"status\": \"completed\",\n      \"result\": \"Located primary Kim, Krishnan, Natarajan and CNT-templated TLC papers and DOI for Ishino/Xiao; found Washburn and hemiwicking scaling and measured D compilations.\",\n      \"evaluation\": \"Primary full texts and supporting compil"
+ },
+ {
+  "i": 19,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_IXJrAsoYAnWUzuv3pQK5iFrg",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"In Guiochon K\\u00f6r\\u00f6si Siouffi 1980 Study performances TLC V flow rate reversed phase plates (DOI 10.1093/chromsci/18.7.324), what exact standard deviation or reproducibility percentage of measured velocity constant on silica and plate to plate? Other experimentally reported coefficient D x\\u00b2/t repeatability percent in microfabricated TLC or pillar wicking? Distinguish fitting noise vs between plates vs fluid solvent conditions.\"}"
+   }
+  ]
+ },
+ {
+  "i": 20,
+  "role": "tool",
+  "tool_call_id": "call_IXJrAsoYAnWUzuv3pQK5iFrg",
+  "chars": 7452,
+  "sha256": "e520b264e7281dc90cd195db47bcd7d5ccf49ff560c1d7551d35688e162d4ae4",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000013\n\nFrom text 'guiochon1980studyofthe pages 3-4'.\n\nG. Guiochon, Gábor Körösi, and A. Siouffi. Study of the performances of thin layer chromatography. v. flow rate in reversed phase plates. Journal of Chromatographic Science, 18:324-329, Jul 1980. URL: https://doi.org/10.1093/chromsci/18.7.324, doi:10.1093/chromsci/18.7.324. This article has 36 citations and is from a peer-reviewed journal.\n\nThe excerpt reports a 13% standard deviation for 37 measurements of the velocity constant k0 made on silica. This is the only exact reproducibility percenta"
+ },
+ {
+  "i": 21,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_4rftKbip4cJtFN0MGsoSXIZH",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"guiochon1980studyofthe pages 1-2\", \"guiochon1980studyofthe pages 3-4\", \"kim2013experimentalstudyof pages 5-8\", \"natarajan2020predictinghemiwickingdynamics pages 22-27\", \"natarajan2020predictinghemiwickingdynamics pages 39-41\"]}"
+   }
+  ]
+ },
+ {
+  "i": 22,
+  "role": "tool",
+  "tool_call_id": "call_4rftKbip4cJtFN0MGsoSXIZH",
+  "chars": 44460,
+  "sha256": "022b62d5ef8b29040fe2f296779a63631ab285fd796140e9fbc225650d376b44",
+  "cites": [
+   {
+    "doc": "kim2013experimentalstudyof",
+    "pages": "5-8",
+    "context_id": "pqac-00000017"
+   },
+   {
+    "doc": "natarajan2020predictinghemiwickingdynamics",
+    "pages": "22-27",
+    "context_id": "pqac-00000018"
+   },
+   {
+    "doc": "natarajan2020predictinghemiwickingdynamics",
+    "pages": "39-41",
+    "context_id": "pqac-00000019"
+   },
+   {
+    "doc": "guiochon1980studyofthe",
+    "pages": "1-2",
+    "context_id": "pqac-00000020"
+   },
+   {
+    "doc": "guiochon1980studyofthe",
+    "pages": "3-4",
+    "context_id": "pqac-00000021"
+   }
+  ]
+ },
+ {
+  "i": 23,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_h2tRJKNBCgzIg0TSwAaCl1j1",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find Kim et al 2013 Experimental study of drop spreading on textured superhydrophilic surfaces DOI 10.1063/1.4821985 explicit Eq 5 time for complete absorption t0 in terms initial drop radius a, roughness r, height h, surface tension viscosity, and experimental accuracy / standard deviations of fitted slopes. Also find 2011 Kim 2016 geometry dependent propagation coefficient for square pillar arrays.\"}"
+   }
+  ]
+ },
+ {
+  "i": 24,
+  "role": "tool",
+  "tool_call_id": "call_h2tRJKNBCgzIg0TSwAaCl1j1",
+  "chars": 5322,
+  "sha256": "8456bd801a1a5a84178e8afb129cc337482c071fcd7243bbfe8d7ec866d5358f",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000022\n\nFrom text 'kim2013experimentalstudyof pages 8-10'.\n\nSeong Jin Kim, Jungchul Kim, Myoung-Woon Moon, Kwang-Ryeol Lee, and Ho-Young Kim. Experimental study of drop spreading on textured superhydrophilic surfaces. Physics of Fluids, 25:092110, Sep 2013. URL: https://doi.org/10.1063/1.4821985, doi:10.1063/1.4821985. This article has 59 citations and is from a peer-reviewed journal.\n\nThe excerpt identifies Eq. (5) as the time for complete spreading, denoted τe (which may correspond to the requested t0). It gives the dimensionless relation τeUc/a "
+ },
+ {
+  "i": 25,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_HSjUi31Crk1m7hEt7Rg5C3Ng",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"For finite thin layer on impermeable silicon, find direct experiments/theory sessile droplet absorption time wetted spot area scaling as V/(porosity*thickness), capillary pore radius permeability, t~ \\u03bc V/(\\u03b3 cos\\u03b8 porosity thickness pore radius), axisymmetric radial flow logarithm, and identify limitations partial saturation, evaporation. Look at Alleborn Raszillier 2004 layered porous substrates, Aslannejad 2021, Johnson Starov 2019 and Kim 2013.\"}"
+   }
+  ]
+ },
+ {
+  "i": 26,
+  "role": "tool",
+  "tool_call_id": "call_HSjUi31Crk1m7hEt7Rg5C3Ng",
+  "chars": 15348,
+  "sha256": "31754d6437db6ef9e12b1883f394ebf757bd4e6827fa0391a157bcc48be62e12",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000025\n\nFrom text 'alleborn2004spreadingandsorption pages 1-2'.\n\nN. Alleborn and H. Raszillier. Spreading and sorption of droplets on layered porous substrates. Journal of colloid and interface science, 280 2:449-64, Dec 2004. URL: https://doi.org/10.1016/j.jcis.2004.08.003, doi:10.1016/j.jcis.2004.08.003. This article has 75 citations and is from a peer-reviewed journal.\n\nThis excerpt establishes Alleborn and Raszillier (2004) as a theoretical and numerical source for droplet spreading and absorption in finite-thickness, anisotropic, layered porou"
+ },
+ {
+  "i": 27,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_B1Tx0DQoCrYnHeV229q9hobU",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"kim2013experimentalstudyof pages 8-10\", \"kim2011liquidspreadingon pages 6-8\", \"kim2016dynamicsofhemiwicking pages 6-8\", \"alleborn2004spreadingandsorption pages 3-5\", \"aslannejad2021liquiddropletimbibition pages 6-8\", \"song2011carbon\\u2010nanotube\\u2010templatedmicrofabricationof pages 6-7\"]}"
+   }
+  ]
+ },
+ {
+  "i": 28,
+  "role": "tool",
+  "tool_call_id": "call_B1Tx0DQoCrYnHeV229q9hobU",
+  "chars": 55330,
+  "sha256": "fdf2908c158fcac0bb9062713f49890c00070f6d0602e355bb101c027f4a09af",
+  "cites": [
+   {
+    "doc": "kim2013experimentalstudyof",
+    "pages": "8-10",
+    "context_id": "pqac-00000033"
+   },
+   {
+    "doc": "song2011carbon‐nanotube‐templatedmicrofabricationof",
+    "pages": "6-7",
+    "context_id": "pqac-00000034"
+   },
+   {
+    "doc": "aslannejad2021liquiddropletimbibition",
+    "pages": "6-8",
+    "context_id": "pqac-00000035"
+   },
+   {
+    "doc": "kim2016dynamicsofhemiwicking",
+    "pages": "6-8",
+    "context_id": "pqac-00000036"
+   },
+   {
+    "doc": "kim2011liquidspreadingon",
+    "pages": "6-8",
+    "context_id": "pqac-00000037"
+   },
+   {
+    "doc": "alleborn2004spreadingandsorption",
+    "pages": "3-5",
+    "context_id": "pqac-00000038"
+   }
+  ]
+ },
+ {
+  "i": 29,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_NNe2UShzV7DWXqDjZdXzxywP",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 2, \"updated_plan_objective_json\": \"{\\\"id\\\":2,\\\"objective\\\":\\\"Find experimental reproducibility and pore-size inference limitations, with representative numerical parameters.\\\",\\\"rationale\\\":\\\"Quantify realistic measurement precision separately from model uncertainty.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Guiochon 1980 reports 13% SD of 37 silica k0 values; Kim 2016 reports \\u00b110% scattering of normalized slope (\\u2248\\u00b120% for squared D), with geometry \\u00b11.5 \\u00b5m; pillar models show factor-of-several systematic uncertainties.\\\",\\\"evaluation\\\":\\\"Explicit measured precisions and distinct modeling errors identified; no direct CNT-run reproducibility claimed.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 30,
+  "role": "tool",
+  "tool_call_id": "call_NNe2UShzV7DWXqDjZdXzxywP",
+  "chars": 2161,
+  "sha256": "e2a64eeb6a233ab9b80fdec57f3bef6b64cae93fcf02b74195482c8263ba027a",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find primary models and measurements of front wicking in porous TLC, CNT forests, and micro/nanopillar arrays, including named studies and DOIs.\",\n      \"rationale\": \"Derive appropriate geometric and fluid-parameter dependences from original studies.\",\n      \"status\": \"completed\",\n      \"result\": \"Located primary Kim, Krishnan, Natarajan and CNT-templated TLC papers and DOI for Ishino/Xiao; found Washburn and hemiwicking scaling and measured D compilations.\",\n      \"evaluation\": \"Primary full texts and supporting compil"
+ },
+ {
+  "i": 31,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_RqgH2IqacgmH5XrlfRC75tx8",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 3, \"updated_plan_objective_json\": \"{\\\"id\\\":3,\\\"objective\\\":\\\"Find models of finite-thickness sessile-drop uptake and final wetted area on impermeable substrates.\\\",\\\"rationale\\\":\\\"Address the distinct lateral spreading and volume-capacity regime.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Kim 2013 provides finite-volume footprint R/a=0.62(\\u03b3t/\\u03bca)^(1/4), uptake time 12\\u03bca\\u00b3/(\\u03b3\\u03c6\\u00b2h\\u00b2), capacity A=V/(\\u03c6h), alongside finite impermeable-backed Darcy theory Alleborn 2004 and two-regime porous layer experiments.\\\",\\\"evaluation\\\":\\\"Explicit, dimensionally checked equations and applicability restrictions secured.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 32,
+  "role": "tool",
+  "tool_call_id": "call_RqgH2IqacgmH5XrlfRC75tx8",
+  "chars": 2454,
+  "sha256": "d18a11a1391af87670dd85e27c4453e66ba655ea7dcb5ca40e2bd29c68fe2c76",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find primary models and measurements of front wicking in porous TLC, CNT forests, and micro/nanopillar arrays, including named studies and DOIs.\",\n      \"rationale\": \"Derive appropriate geometric and fluid-parameter dependences from original studies.\",\n      \"status\": \"completed\",\n      \"result\": \"Located primary Kim, Krishnan, Natarajan and CNT-templated TLC papers and DOI for Ishino/Xiao; found Washburn and hemiwicking scaling and measured D compilations.\",\n      \"evaluation\": \"Primary full texts and supporting compil"
+ },
+ {
+  "i": 33,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_yNaRYFzt3khkzdIB8zk6kjSz",
+    "name": "view_images",
+    "arguments": "{\"text_name\": \"natarajan2020predictinghemiwickingdynamics pages 39-41\", \"query\": \"Crop Table S1 with measured D (mm\\u00b2/s), theta, height, diameter, pitch, viscosity and surface tension for Mai Ishino Xiao and Kim; include column headings and numeric rows, not full page.\"}"
+   }
+  ]
+ },
+ {
+  "i": 34,
+  "role": "tool",
+  "tool_call_id": "call_yNaRYFzt3khkzdIB8zk6kjSz",
+  "chars": 1222,
+  "sha256": "e29d6539e5aace126cfa2749af70f9c925a850ad29581442584289dd21750b67",
+  "cites": [],
+  "text": "Retrieved 1 image(s) from natarajan2020predictinghemiwickingdynamics.\n## Context ID: pqac-00000039\n\nTable S1 from page 40 displays the experimental data for model validation, including measured D (mm²/s), contact angle (Theta), height, diameter, pitch, viscosity, and surface tension (γLV) for the studies by Mai et al., Ishino et al., Xiao et al., and Kim et al.\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009,"
+ },
+ {
+  "i": 35,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_MvzyxducjQnNW3on0DXQllna",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find exact correct pore radius models Lucas Washburn porous layers k=epsilon r\\u00b2/(8 tortuosity) Pc=2gamma cos theta/r and D=2k Pc/(epsilon mu)=gamma r cos theta/(2mu tortuosity); CNT forests 5-15 nm outer diameter density 0.01-0.1 g/cm3 porosity estimated from graphitic 2 g/cm3 and spacing with square lattice and infiltration effects. Find CNT forest wicking wetting contact angles and collapse effects relevant.\"}"
+   }
+  ]
+ },
+ {
+  "i": 36,
+  "role": "tool",
+  "tool_call_id": "call_MvzyxducjQnNW3on0DXQllna",
+  "chars": 11957,
+  "sha256": "e9975f442aa3427434e3c3b2e956d3d7d591e1b8463aac3f5d39f381ab5881f3",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000040\n\nFrom text 'lee2021liquidtransportin pages 45-50'.\n\nJ Lee. Liquid transport in hierarchical surfaces for heat transfer application. Unknown journal, 2021.\n\nThe excerpt does not discuss CNT forests, their 5–15 nm outer diameters, 0.01–0.1 g/cm³ densities, graphitic-density porosity estimates, square-lattice spacing, or CNT-specific infiltration and collapse effects. It does provide analogous measurements for aligned Cu nanowire and oxidized CuO nanocactus layers that may inform porous-layer Lucas–Washburn modeling. As-fabricated Cu nanowires "
+ },
+ {
+  "i": 37,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_uByWKB33GKLNv3FBH22doL2V",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"natarajan2020predictinghemiwickingdynamics pages 1-5\", \"natarajan2020predictinghemiwickingdynamics pages 5-9\", \"kim2016dynamicsofhemiwicking pages 3-6\", \"alleborn2004spreadingandsorption pages 1-2\", \"schoelkopf2002observationandmodelling pages 103-105\"]}"
+   }
+  ]
+ },
+ {
+  "i": 38,
+  "role": "tool",
+  "tool_call_id": "call_uByWKB33GKLNv3FBH22doL2V",
+  "chars": 46443,
+  "sha256": "1fa5aa2482439916c968c180d2eae05e86b7beea6519d839f04fbf581706ac90",
+  "cites": [
+   {
+    "doc": "schoelkopf2002observationandmodelling",
+    "pages": "103-105",
+    "context_id": "pqac-00000047"
+   },
+   {
+    "doc": "kim2016dynamicsofhemiwicking",
+    "pages": "3-6",
+    "context_id": "pqac-00000048"
+   },
+   {
+    "doc": "natarajan2020predictinghemiwickingdynamics",
+    "pages": "1-5",
+    "context_id": "pqac-00000049"
+   },
+   {
+    "doc": "natarajan2020predictinghemiwickingdynamics",
+    "pages": "5-9",
+    "context_id": "pqac-00000050"
+   },
+   {
+    "doc": "alleborn2004spreadingandsorption",
+    "pages": "1-2",
+    "context_id": "pqac-00000051"
+   }
+  ]
+ },
+ {
+  "i": 39,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_kChQl8LvHxU9Z3MX5iQ4UWBk",
+    "name": "create_artifact",
+    "arguments": "{\"artifact_type\": \"table\", \"description\": \"Compact quantitative comparison table of wicking systems with source DOI and x\\u00b2/t D in mm\\u00b2/s, including nanopillars Mai 0.07\\u20130.17 (10.1021/la302262g), Ishino 0.10\\u20133.55 (10.1209/0295-5075/79/56005), Xiao 40.14\\u2013105.27 (10.1021/la102645u; mixed Xiao 2010/2011 compilation so flag), Kim 2016 1.14\\u2013169.00 (10.1017/jfm.2016.386), conventional TLC Guiochon 13% SD across 37 k0 values (10.1093/chromsci/18.7.324), Kim 2016 normalized sqrt(D) coefficient \\u00b110% geometric scatter (NOT measured run-to-run). Clarify compiled numbers from Natarajan supporting Table S1 DOI 10.1021/acs.langmuir.0c02737 and no same conditions across range. Keep readable and avoid conflating slopes vs D.\"}"
+   }
+  ]
+ },
+ {
+  "i": 40,
+  "role": "tool",
+  "tool_call_id": "call_kChQl8LvHxU9Z3MX5iQ4UWBk",
+  "chars": 3746,
+  "sha256": "0269735c51fd474c2377977cfde59621db6467ef772cd35a043b949e2908abf4",
+  "cites": [],
+  "text": "### Artifact (ID artifact-00)\n\n| System / source study | Reported \\(D=x^2/t\\) (mm²/s) | Conditions represented | Precision / interpretation | DOI |\n|---|---:|---|---|---|\n| Si nanopillars — Mai et al. | 0.07–0.17 | Different pillar heights (0.275–7 µm); \\(\\theta=18^\\circ\\), \\(\\mu=39.4\\) mPa·s | Range across geometries, **not** replicate run-to-run scatter | [10.1021/la302262g](https://doi.org/10.1021/la302262g) |\n| Micropillar forests — Ishino et al. | 0.10–3.55 | Heights 4–26 µm and viscosities 4.6–97 mPa·s; 2.6 µm diameter, 10 µm pitch, \\(\\theta=0^\\circ\\) | Range across height and liquid vis"
+ },
+ {
+  "i": 41,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_gzmn8No6VMo8K2NpjaQURblo",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 4, \"updated_plan_objective_json\": \"{\\\"id\\\":4,\\\"objective\\\":\\\"Inspect a pertinent figure or table and assemble a sourced quantitative synthesis artifact.\\\",\\\"rationale\\\":\\\"Verify visual data and present a compact comparison.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Inspected cropped Table S1 Natarajan 2020 and created artifact-00 comparing D ranges, DOIs, and correctly qualified precision.\\\",\\\"evaluation\\\":\\\"Image citation pqac-00000039 verifies compiled figures, table artifact available.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 42,
+  "role": "tool",
+  "tool_call_id": "call_gzmn8No6VMo8K2NpjaQURblo",
+  "chars": 2659,
+  "sha256": "8980e0d7cbbccb0b02a7f366886db95521656137825574862111b1cef1603ac1",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find primary models and measurements of front wicking in porous TLC, CNT forests, and micro/nanopillar arrays, including named studies and DOIs.\",\n      \"rationale\": \"Derive appropriate geometric and fluid-parameter dependences from original studies.\",\n      \"status\": \"completed\",\n      \"result\": \"Located primary Kim, Krishnan, Natarajan and CNT-templated TLC papers and DOI for Ishino/Xiao; found Washburn and hemiwicking scaling and measured D compilations.\",\n      \"evaluation\": \"Primary full texts and supporting compil"
+ },
+ {
+  "i": 43,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_aUMAi09FBECiWEzWTgkpu4yo",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 5, \"updated_plan_objective_json\": \"{\\\"id\\\":5,\\\"objective\\\":\\\"Call answer tool with complete cited response.\\\",\\\"rationale\\\":\\\"Submit the evidence-based response.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Prepared cited synthesis including finite-reservoir distinction, demonstrated numerical scales, inverse inference errors, and DOI-linked source artifact.\\\",\\\"evaluation\\\":\\\"Ready for immediate answer submission.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 44,
+  "role": "tool",
+  "tool_call_id": "call_aUMAi09FBECiWEzWTgkpu4yo",
+  "chars": 3196,
+  "sha256": "7250ba04faf95ae465f3774edaa00301a23fb1033f736801a60a2cf7df408acf",
+  "cites": [],
+  "text": "Plan is complete, but no answer has been generated yet. Adding an additional objective.\nUpdated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Find primary models and measurements of front wicking in porous TLC, CNT forests, and micro/nanopillar arrays, including named studies and DOIs.\",\n      \"rationale\": \"Derive appropriate geometric and fluid-parameter dependences from original studies.\",\n      \"status\": \"completed\",\n      \"result\": \"Located primary Kim, Krishnan, Natarajan and CNT-templated TLC papers and DOI for Ishino/Xiao; found Washburn and hemiwicking scaling and "
+ },
+ {
+  "i": 45,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_i46gMI1Gzo4RUMsd4hXKE9sT",
+    "name": "answer",
+    "arguments": "{\"answer\": \"# Wicking as a CNT-forest process measurement\\n\\n**The key distinction is between a sustained solvent supply and a finite droplet.** With a reservoir feeding a sufficiently uniform, wetted layer, a front often obeys \\\\(x^{2}=Dt\\\\), where \\\\(D\\\\) has units of area/time. A droplet can instead spread, drain, and disappear while its contact radius and the *subsurface* wetted radius follow different trajectories. A single droplet-disappearance time is therefore not, by itself, a measurement of \\\\(D\\\\) or nanotube spacing. (pqac-00000020, pqac-00000017, pqac-00000051)\\n\\n## 1. What sets the front coefficient?\\n\\nFor a saturated, sharp-front porous medium, Darcy flow gives\\n\\\\[\\n\\\\epsilon\\\\frac{dx}{dt}=\\\\frac{kP_c}{\\\\mu x},\\\\qquad\\nD\\\\equiv\\\\frac{x^2}{t}=\\\\frac{2kP_c}{\\\\epsilon\\\\mu},\\n\\\\]\\nwhere \\\\(\\\\epsilon\\\\) is **accessible** porosity, \\\\(k\\\\) permeability, \\\\(P_c\\\\) capillary suction, and \\\\(\\\\mu\\\\) liquid viscosity. For an *idealized bundle of straight cylindrical pores* of effective radius \\\\(r_p\\\\), \\\\(k=\\\\epsilon r_p^2/(8\\\\tau)\\\\) and \\\\(P_c=2\\\\gamma\\\\cos\\\\theta/r_p\\\\), giving\\n\\\\[\\n\\\\boxed{D=\\\\frac{\\\\gamma r_p\\\\cos\\\\theta}{2\\\\mu\\\\tau}}.\\n\\\\]\\nHere \\\\(\\\\tau=1\\\\) only for the ideal straight-tube bundle; in a real forest, pore connectivity, path length, constrictions, and incomplete saturation must instead be folded into effective hydraulic parameters. **Larger pores increase this ideal-bundle \\\\(D\\\\)**: although their capillary *pressure* is smaller, their permeability increases faster. The equation does not imply that every larger-spaced open-pillar array wicks faster. A published nanowire-layer analysis likewise expresses its measured coefficient as \\\\(D=4\\\\gamma k/(\\\\epsilon\\\\mu R_{\\\\rm eff})\\\\), with \\\\(R_{\\\\rm eff}=r_p/\\\\cos\\\\theta\\\\). (pqac-00000027, pqac-00000041, pqac-00000047)\\n\\nOpen pillar arrays require an additional **hemiwicking threshold** because advancing liquid creates a free liquid\\u2013air surface. For pillars of height \\\\(h\\\\), dry top-area fraction \\\\(\\\\phi_t\\\\), and actual-to-projected solid-area ratio \\\\(r_s\\\\), spontaneous advance requires\\n\\\\[\\n\\\\cos\\\\theta>\\\\frac{1-\\\\phi_t}{r_s-\\\\phi_t}.\\n\\\\]\\nThe corresponding driving pressure is \\\\(P_c=\\\\gamma[\\\\cos\\\\theta(r_s-\\\\phi_t)-(1-\\\\phi_t)]/[(1-\\\\phi_t)h]\\\\). Thus changing surface chemistry can stop an open-array front altogether, even when geometry is unchanged; the relevant \\\\(\\\\theta\\\\) is the intrinsic liquid\\u2013solid angle, not the apparent angle measured on top of an absorbing drop. For cylindrical pillars of diameter \\\\(d\\\\) on square pitch \\\\(p\\\\), \\\\(\\\\phi_t=\\\\pi d^2/(4p^2)\\\\), void fraction \\\\(\\\\epsilon=1-\\\\phi_t\\\\), and \\\\(r_s=1+\\\\pi dh/p^2\\\\). For square pillars of width \\\\(w\\\\), \\\\(\\\\epsilon=1-w^2/p^2\\\\) and \\\\(r_s=1+4wh/p^2\\\\). Natarajan *et al.* derive \\\\(D=(2\\\\gamma h/3\\\\mu\\\\beta)[\\\\cos\\\\theta(r_s-\\\\phi_t)/(1-\\\\phi_t)-1]\\\\), where \\\\(\\\\beta\\\\) accounts for geometric viscous resistance: porosity alone does not determine \\\\(D\\\\). DOI: **10.1021/acs.langmuir.0c02737**. (pqac-00000002, pqac-00000018, pqac-00000050)\\n\\n**Height and spacing are regime-dependent.** In the short-cylinder-pillar limit \\\\(h\\\\ll p\\\\), Natarajan *et al.* obtain\\n\\\\[\\nD\\\\simeq\\\\frac{2\\\\pi\\\\gamma d h^2}{3\\\\mu[p^2-\\\\pi d^2/4]}\\\\quad(\\\\theta=0),\\n\\\\]\\nso increasing height greatly accelerates wicking. When \\\\(h\\\\gg p\\\\), sidewall drag makes height much less influential; Ishino *et al.* identified these two regimes. At fixed diameter, changing pitch can produce a **maximum**, rather than a monotonic change in \\\\(D\\\\), because capillary driving and drag change together. Kim *et al.* express their intermediate-regime scaling as \\\\(D\\\\sim(\\\\gamma h/\\\\mu)\\\\eta\\\\), \\\\(\\\\eta=(r_s-1)/[1+h(r_s-1)/(p-d)]\\\\) for their pillar geometry: the clear gap \\\\(p-d\\\\), not just porosity, matters. DOIs: Ishino **10.1209/0295-5075/79/56005**; Kim **10.1017/jfm.2016.386**; Xiao, Enright and Wang **10.1021/la102645u**; Krishnan, Bal and Putnam **10.1038/s41598-019-56361-7**. These pillar equations are mechanistic analogues, **not calibrated equations for entangled CNT forests**. (pqac-00000007, pqac-00000012, pqac-00000036, pqac-00000049, pqac-00000000)\\n\\nThe relevant published magnitudes and the two distinct precision statements are summarized below. These ranges compare **different geometries or liquids**, not repeated runs. The cropped source table was checked directly. (pqac-00000019, pqac-00000039)\\n\\n<artifact id=\\\"artifact-00\\\"/>\\n\\nThere is also an important experimental exception to assuming \\\\(x^2\\\\propto t\\\\): Kim *et al.* found that a thin film fed through a pipette on square micropillars advanced by row-by-row \\u201czipping,\\u201d with \\\\(x\\\\propto t^{1/3}\\\\); a fringe pushed by a spreading bulk droplet instead approached \\\\(x\\\\propto t^{1/2}\\\\). **Test the exponent before fitting a constant \\\\(x^2/t\\\\).** DOI: **10.1017/jfm.2011.210**. CNT-templated TLC adds another length scale: Song *et al.* report approximately **100\\u2013150 nm** mean CNT separation in their process and made chromatographic hedges **4 \\u00b5m** wide separated by **7 \\u00b5m** channels. Those open micrometre-scale channels aided flow, so a front on a patterned TLC specimen would not isolate inter-CNT pores. DOI: **10.1002/adfm.201001851**. (pqac-00000037, pqac-00000009, pqac-00000034)\\n\\n## 2. Can one invert \\\\(D\\\\) to obtain nanotube pore size?\\n\\nOnly as a **calibrated hydraulic effective radius**. The ideal-tube inversion, \\\\(r_p=2\\\\mu\\\\tau D/(\\\\gamma\\\\cos\\\\theta)\\\\), shows the identifiability problem: one rate measures a combination of radius, tortuosity/connectivity, and wetting. For example, for water-like \\\\(\\\\gamma=0.072\\\\) N/m and \\\\(\\\\mu=0.001\\\\) Pa\\u00b7s, *assuming* \\\\(r_p=50\\\\) nm, \\\\(\\\\theta=0\\\\), and \\\\(\\\\tau=1\\\\) gives \\\\(D=1.8\\\\) mm\\u00b2/s; a 1-mm front would take about **0.56 s**. This is an illustrative calculation from the ideal-bundle model, **not** a predicted CNT-forest rate. The same measured \\\\(D\\\\) would imply twice the radius if the effective \\\\(\\\\cos\\\\theta/\\\\tau\\\\) were half as large. Published comparisons of pore radii inferred from imbibition with independently assessed radii have differed by factors of two and, in other particulate materials, **one to two orders of magnitude**, attributed in part to pore networks and uncertain contact angles. (pqac-00000041, pqac-00000047)\\n\\n**Precision is not accuracy.** Guiochon *et al.* report **13% standard deviation across 37 determinations** of a reduced silica-TLC velocity constant; they identify plate porosity, solvent-vapor conditions, and local permeability/wettability as contributors. That is a historical TLC benchmark, **not a measured CNT run-to-run specification**. Kim *et al.* found slopes of their normalized pillar-wicking plots scattered within approximately **\\u00b110%** across experimental geometries; squaring a distance-versus-\\\\(\\\\sqrt t\\\\) slope corresponds to roughly **\\u00b120% in \\\\(D\\\\)**, but this is model/geometry scatter, **not same-sample repeatability**. Another pillar study reports model prediction errors below **20%** over its tested geometric range, likewise not measurement precision. No validated run-to-run precision for the proposed CNT twins was established by these sources. DOIs: **10.1093/chromsci/18.7.324**, **10.1017/jfm.2016.386**, **10.1063/5.0158385**. (pqac-00000013, pqac-00000021, pqac-00000036)\\n\\nFor the proposed instrument, measure the front at several distances/times on the **unpatterned twin**, fit \\\\(x^2=D(t-t_0)+b\\\\) only over an observed square-root regime, and report the fit and independently measured between-twin/between-run variation separately. Keep liquid composition, temperature, vapor exposure, dispensing volume, and surface preparation fixed; image the *wetted-region front* separately from the drop edge. Pre/post-growth mass divided by forest volume gives apparent bulk density; converting it to void fraction additionally requires an appropriate skeletal density and allowance for deposited carbon and inaccessible voids. Cross-sectional SEM can constrain height and packing, while calibration against independent pore imaging or uptake is needed before labeling \\\\(D\\\\) a nanometre-scale pore-size measurement. These cautions follow especially from the observed vapor/porosity sensitivity of TLC and the different drop and fringe trajectories. (pqac-00000014, pqac-00000017, pqac-00000021, pqac-00000035)\\n\\n## 3. Finite sessile drop on a layer backed by impermeable silicon\\n\\nAfter through-thickness wetting, let \\\\(V_0\\\\) be the deposited volume, \\\\(H\\\\) layer height, and \\\\(\\\\epsilon S\\\\) the fraction of its pore volume actually filled, with \\\\(S=1\\\\) for full saturation. If evaporation, residual surface liquid, and lateral edge losses are negligible, **volume conservation** gives\\n\\\\[\\n\\\\boxed{A_{\\\\rm final}\\\\simeq\\\\frac{V_0}{\\\\epsilon S H}},\\\\qquad\\nR_{\\\\rm final}\\\\simeq\\\\sqrt{\\\\frac{V_0}{\\\\pi\\\\epsilon S H}}.\\n\\\\]\\nThe spot therefore grows when accessible porosity or layer height decreases; at fixed \\\\(\\\\epsilon,S,H,V_0\\\\), **pore radius does not directly set its final area**. Pore radius instead changes suction, permeability and filling kinetics, and can indirectly change \\\\(S\\\\) or evaporation losses. An impermeable bottom and finite thickness are explicitly treated in the axisymmetric Darcy model of Alleborn and Raszillier, DOI **10.1016/j.jcis.2004.08.003**. Their finite-droplet treatment and thin-layer experiments distinguish surface-drop spreading from the wetted region within the layer. (pqac-00000025, pqac-00000038, pqac-00000051, pqac-00000026)\\n\\nFor scale, a **1-\\u00b5L** drop fully filling \\\\(\\\\epsilon=0.95\\\\) of a **100-\\u00b5m** forest requires about **10.5 mm\\u00b2**, or a circular spot of radius **1.83 mm**. At **1-mm** height the corresponding area is **1.05 mm\\u00b2** and radius **0.58 mm**. These are capacity calculations, not guarantees of complete wetting. A 7 \\u00d7 15 mm twin has 105 mm\\u00b2 projected area, making finite sample boundaries relevant if the capacity-limited spot approaches its edges. (pqac-00000051, pqac-00000033)\\n\\nA useful *specific* absorption-time result comes from Kim *et al.*\\u2019s highly wetting **micropillar** drops. Writing \\\\(a\\\\) for the radius of a sphere with initial drop volume \\\\(V_0=4\\\\pi a^3/3\\\\), \\\\(U_c=\\\\gamma/\\\\mu\\\\), and \\\\(f\\\\) for the inter-pillar void fraction, they measured an entire-footprint radius \\\\(R_t/a=0.62(U_ct/a)^{1/4}\\\\). Equating drop volume to the filled inter-pillar volume \\\\(\\\\pi R_t^2fh\\\\) gives\\n\\\\[\\n\\\\boxed{t_{\\\\rm disappear}\\\\simeq12\\\\,\\\\frac{\\\\mu a^3}{\\\\gamma f^2h^2}},\\\\qquad\\nR_{\\\\rm final}^2\\\\simeq\\\\frac{4a^3}{3fh}.\\n\\\\]\\nThus the time falls as \\\\(f^{-2}h^{-2}\\\\) **for that observed droplet-spreading regime**. It is *not* a general CNT law: notably, the empirical leading-order time has no separate pore-radius parameter. For a pore-network-controlled, radially advancing sharp front supplied at fixed inlet radius \\\\(r_0\\\\), Darcy flow instead yields\\n\\\\[\\nt\\\\simeq\\\\frac{\\\\epsilon\\\\mu}{2kP_c}\\n\\\\left[R^2\\\\ln\\\\!\\\\left(\\\\frac{R}{r_0}\\\\right)-\\\\frac{R^2-r_0^2}{2}\\\\right]\\n\\\\]\\nfor expansion from \\\\(r_0\\\\) to \\\\(R\\\\); a finite droplet also changes inlet size and pressure. Hence its characteristic time is governed by **radial hydraulic resistance and capillary suction**, approximately \\\\(R^2/D\\\\) with a logarithmic correction, rather than by capacity alone. Finally, initial vertical filling has its own scale \\\\(t_H\\\\sim H^2/D_\\\\perp\\\\); an anisotropic forest can have different vertical and lateral coefficients. These distinctions explain why neither a disappearance time nor a final spot area independently identifies pore radius. DOI for the experimentally based pillar-drop relation: **10.1063/1.4821985**. (pqac-00000008, pqac-00000017, pqac-00000033, pqac-00000051, pqac-00000038)\\n\\n**Practical interpretation:** use mass plus height for apparent density, a measured saturated spot area plus known drop volume for *accessible liquid capacity* when the assumptions hold, and time-resolved lateral motion for a *wicking coefficient*. Treat a pore radius calculated from the latter as an effective, fluid- and surface-state-dependent indicator until independently calibrated. (pqac-00000033, pqac-00000041, pqac-00000047, pqac-00000051)\"}"
+   }
+  ]
+ }
+]

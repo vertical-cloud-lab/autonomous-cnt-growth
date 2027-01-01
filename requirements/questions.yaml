@@ -507,9 +507,12 @@
 
 - id: SQ-08
   question: >-
-    What makes forests grown to the same recipe differ (moisture and oxygen transients, carbon built up
-    in the reactor, catalyst film variation), how much of the spread does each explain, and can
-    measuring every run in situ and correcting the recipe during the run make forests reproducible?
+    What makes forests grown to the same recipe differ, in height and density and in the pore structure,
+    walls and openings that collimators, ultra-black coatings and chromatography plates depend on? How much
+    of the spread does each cause explain (water and oxygen transients, the tube's history, the catalyst
+    film and its minutes in air, the preheat, the position in the tube, infiltration), how much comes from
+    growth and how much from infiltration, and can measuring every run and correcting the recipe during the
+    run make forests reproducible?
   why_it_matters: >-
     Across 280 forests grown to one standard recipe, the coefficient of variation was 31 % for height
     and 63 % for density; ambient humidity, barometric pressure and sample position contributed
@@ -519,10 +522,17 @@
     variation sixfold, the residual possibly from the catalyst's chemical state
     (doi:10.1021/acs.iecr.9b01725); a 90-day idle reactor gave forests more than ten times taller than a
     1-day one (doi:10.1115/msec2022-85633); in a commercial system the height rate drifted while the
-    mass rate was steadier (doi:10.1016/j.carbon.2019.12.023).
+    mass rate was steadier (doi:10.1016/j.carbon.2019.12.023). Rob's patterned, partly infiltrated
+    forests need "reproducible geometry and pore structure" (PR 114), and no run-to-run spread of pore
+    structure, patterned geometry or infiltrated carbon has been published
+    (metrology/pore-structure/literature/spreads-and-sem.md, issue 122).
   only_this_instrument: >-
     Every run's growth kinetics, not only its final height, are logged with humidity, oxygen,
-    temperature and reactor history on one time base (C1, C4), with correction during the run (C2). A
+    temperature and reactor history on one time base (C1, C4), with correction during the run (C2).
+    Every coupon's iron is read before air (REQ-205), every patterned sample has a plain twin beside it
+    (REQ-206), every twin is weighed and its pore structure read after the run (REQ-424, REQ-261), and
+    infiltration runs in its own furnace, so the spread from growth and from infiltration separate
+    (DEC-262). A
     commercial system logs set points and, at most, a humidity sensor someone adds; the variability is
     then seen only in the final forests. Much of the variance budget can be built on a well-instrumented
     vendor-built reactor (height camera, humidity logging); what needs this instrument is the per-run
@@ -545,6 +555,8 @@
     - "forest height and mass as SQ-01, every run"
     - "water and oxygen in the feed and exhaust: ppm level, every run"
     - "reactor state per run: bake history, time since cleaning, wall deposits"
+    - "pore structure of the plain twin, after infiltration, every run: flow spacing and gap (REQ-261)"
+    - "carbon added by infiltration, weighed before and after; wall and opening widths of the patterned sample"
   references:
     - "doi:10.1038/npjcompumats.2016.31"
     - "doi:10.48550/arXiv.2611.00739"
@@ -556,7 +568,8 @@
     - "doi:10.1115/msec2022-85633"
     - "doi:10.1016/j.carbon.2019.12.023"
     - "doi:10.1115/1.4046033"
-  source: "agent-proposed (issue 17) from the literature in science/bibliography.md; reproducibility also answers NSF's Gold Standard Science expectations (PR 15)"
+    - "doi:10.1021/acs.langmuir.6b03661"
+  source: "agent-proposed (issue 17) from the literature in science/bibliography.md; reproducibility also answers NSF's Gold Standard Science expectations (PR 15). Revised (issue 122, 2026-12-31, agent-proposed) after Sterling's follow-up making reproducibility a main science theme: pore structure, patterned geometry and infiltration added (proposal/reproducibility-theme.md)"
   status: proposed
   accepted_by: null
   accepted_date: null
