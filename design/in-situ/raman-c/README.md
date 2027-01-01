@@ -1,7 +1,8 @@
 # In-situ Raman for option C, the hot-wall baseline (issue 84)
 
 > **Option since 2027-01-01 (DEC-424, Rob):** the base instrument carries no Raman. The parts are at qty 0, and this
-> design is kept in case a later study needs it.
+> design is kept in case a later study needs it. What adding it would cost, with two vendors' ballpark prices:
+> [`vendor-ballparks.md`](vendor-ballparks.md).
 
 **Status (2026-12-17):** agent-proposed. The numbers come from models built on published constants, or
 from vendor pages and estimates; nothing here has been measured, built or quoted. Option C is the 50 mm
