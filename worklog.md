@@ -4,6 +4,70 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-31: agent run, issue 122, pore structure on every run and run-to-run repeatability, with PR 121 merged ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/53049707540))
+
+- **Asked for:** Sterling, on [issue 122](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/122): design
+  how the instrument measures pore structure on every run and how repeatable it is from run to run. What to measure,
+  with published spreads; the droplet test (soak-in speed against pore size, wetted area against porosity, contact
+  angle, liquid and volume, densification, simulated error per forest type, the simplest version, whether the twin is
+  used up), with a literature search including Edison; a commercial goniometer against a built station, with a concept
+  CAD layout; SEM on a few samples; a repeatability requirement beside REQ-206; an optimizer option, off by default,
+  compared in simulation with random search and one factor at a time (published results and the supercomputer plan
+  untouched, nothing submitted); a cheap first test; the BOM, the request range, the overview and the science
+  questions. The oil-drop reading is Claude's interpretation, not Rob's words. Follow-up (23:01): the drop probably
+  needs infiltrated forests (compare infiltration in the tube with a burn-off, a removable liner and a separate furnace;
+  what infiltration does to the reading; what the repeatability number covers); make reproducibility a main science
+  theme; optionally a paragraph on synchrotron SAXS and nano-CT. A watcher checked issue 122 every 2 minutes; no other
+  follow-up came.
+- **Changed:**
+  - Merged PR 121's head twice (0c732e2, then 4f018ab): the droplet reading's solid fraction comes from its bench
+    balance (C72).
+  - New `metrology/pore-structure/`: README (short answers, sections 1 to 13, eleven questions for Rob); `droplet/`
+    (model and error figure); `station/` (survey of nine commercial lines, candidate BOM, a CadQuery concept checked for
+    interference over 30 poses, clearances, the comb's catch, line of sight, robot access and footprint, and a render);
+    `infiltration/routes.py` (A in the tube with a burn-off, A0 BYU's present practice, B a liner, C a second furnace);
+    `optimizer/` (16-seed comparison); `literature/` (two syntheses with bib files); `poc/POC-261-droplet-on-existing-forests/`.
+  - `twin/repeat_target.py` with 10 tests: a repeatability and density target, off by default, wired into no arm.
+  - `metrology/bom.csv`: PS1 to PS32 (the station, $12,241 to $15,781), PS50 to PS56 (route C, qty 0), PS60 to PS63
+    (route A, qty 0); `bom/budget.yaml` gains "Hot-wall tube (option C) + infiltration furnace"; roll-up regenerated.
+  - REQ-261 to REQ-263, RISK-261 to RISK-265, DEC-261 to DEC-266; SQ-08 revised in `questions.yaml` and
+    `science/questions.md`; Zhao et al. 2016 added to the science bibliography.
+  - `proposal/reproducibility-theme.md`: a draft lead for the proposal, causes against what the instrument controls or
+    measures, a study of about 130 runs, and how far to claim; cringe-filtered.
+  - `docs/overview.md` (a pore-structure row, the SQ-08 row, the cost table and the $1.4M sentence, a closing section)
+    and IF-01 in `docs/interfaces.md` (the carrier's two pin holes, open).
+  - Edison: four tasks in `research/edison/2026-12-31-pore-structure/`, every artifact fetched, compared with the
+    manual reading in its README.
+- **Found:**
+  - A drop's contact angle carries no pore size. The soak-in speed reports the radius of the posts the liquid flows
+    around; with the weighed solid fraction it gives the spacing and the gap. Simulated gap error: 8 to 9 % run to run,
+    about 14 % absolute after SEM calibration. Published capillary-pressure models differ 3 to 5 times on coated forests
+    and 12 to 40 times on bare ones, so there is no absolute pore size without SEM.
+  - The wetted area gives porosity only on heavily infiltrated forests (7 % error at 32 % solid) and is off by 530 to
+    860 % on as-grown ones. Bare forests fracture under an advancing liquid front (Zhao et al. 2016), so the twin is
+    infiltrated first.
+  - Routes: C keeps 25 to 42 runs a day for $22,078 to $40,078; A gives 12 to 22 for $4,041 to $8,141; B 15 to 28 for
+    $1,000 to $2,700; A0 16 to 30 with wall carbon building up run after run.
+  - Requests: option C $1,005,313 to $1,469,810 (over $1.4M by $69,810 at the high end); with the infiltration furnace
+    $1,027,391 to $1,509,888.
+  - Optimizer (simulated): a density target lifts Bayesian optimization's runs within 25 % of target from 9 % to 64 %.
+  - The first station layout failed 13 interference and line-of-sight checks; redesigned (the twin moves along y, the
+    cameras sit along x, the needle is tilted, the nest is outside the enclosure); now 0 failures, and a planted fault
+    (a 1 mm pin lift) fails 2.
+  - Corrected in this run: DEC-266 (a benchtop SEM resolves the 80 to 110 nm spacing but not the 10 to 50 nm gaps after
+    infiltration); route C's risk (RISK-264, not RISK-343); Zhao et al.'s test fed water from a capillary, it was not an
+    oil drop.
+- **Checked:** `check_all.py` did not finish inside a 50-minute limit (issue 119's run measured 63 minutes), so after the
+  last merge (00:40 to 00:55 UTC) the checks this run touches were run one by one: `trace_check.py` 0 errors (the 2
+  warnings from before); `bom/rollup.py --check` passes (761 lines); `bom_check.py` 0 errors; vendors pass; safety
+  calculations pass; bibliography 67 entries, 0 errors; memo quotes 80 checked, 0 errors; interfaces 6 pass, 8 open,
+  0 unexpected; station CAD 0 failures; `twin/tests/test_repeat_target.py` 10 pass; 85 manifests, 4 stale, the same four
+  issue 119's run expected (inherited from PR 121; `simulation/power-utilities/out` is stale on `main` too).
+- **Next:** Rob's eleven questions (README section 12); POC-261 on existing forests; DEC-262 (the infiltration route);
+  the carrier drawing adopting the two pin holes (IF-01); quotes for the station's stages and cameras; an SEM session
+  plan with BYU's facility.
+- **Time:** agent about 6 h; person hands-on 0 h.
+
 ## 2026-12-31: agent run, issue 119, the catalyst module switched from e-beam to sputtered iron, with PR 114 merged ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/53027685105))
 
 - **Asked for:** Sterling, on [issue 119](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/119): switch
