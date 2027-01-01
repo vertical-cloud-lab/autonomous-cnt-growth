@@ -2502,6 +2502,121 @@
   evidence: "metrology/pore-structure/station/cad/out/checks.md"
   pass_fail: true
 
+# ===== Infiltration furnace stacked above the growth furnace (issue 119, 2027-01-01) =====
+# REQ-264 to REQ-270: design/growth/infiltration-stack/. The stack is Rob's proposal; every number is agent-proposed.
+
+- id: REQ-264
+  statement: >-
+    With the drawer open, the carrier's center sits 90 mm (+-5) past the upper tube's sealed end, outside the hood, with 10 mm or more between the gripper's body and the hood's wall.
+  traces_to: [SQ-07, SQ-08]
+  enabling: null
+  subsystem: metrology
+  source: >-
+    proposed (Rob), the stacked infiltration furnace (issue 119, 2027-01-01); numbers agent-proposed in
+    design/growth/infiltration-stack/ (records-proposals.md, requirement (a))
+  standard: null
+  verification: analysis
+  verified_by: "cad/model.py (report.md)"
+  result: null
+  result_note: null
+  evidence: "design/growth/infiltration-stack/README.md"
+
+- id: REQ-265
+  statement: >-
+    From one parking spot the robot places and picks at the upper tube and picks at the shared lock's lid with the arm at 95 % of its reach or less and 1.5 mm or more to every part, wrist camera and cables included.
+  traces_to: [SQ-07, SQ-08]
+  enabling: null
+  subsystem: metrology
+  source: >-
+    proposed (Rob), the stacked infiltration furnace (issue 119, 2027-01-01); numbers agent-proposed in
+    design/growth/infiltration-stack/ (records-proposals.md, requirement (b))
+  standard: null
+  verification: analysis
+  verified_by: "cad/robot_path.py (robot_path.md)"
+  result: null
+  result_note: null
+  evidence: "design/growth/infiltration-stack/README.md"
+
+- id: REQ-266
+  statement: >-
+    The upper stack leaves option C's side camera field, backlight field, growth furnace lid swing (0 to 104 deg, 25 mm or more) and the shared lock lid's corridor clear.
+  traces_to: [SQ-07, SQ-08]
+  enabling: null
+  subsystem: metrology
+  source: >-
+    proposed (Rob), the stacked infiltration furnace (issue 119, 2027-01-01); numbers agent-proposed in
+    design/growth/infiltration-stack/ (records-proposals.md, requirement (c))
+  standard: null
+  verification: analysis
+  verified_by: "cad/model.py (report.md)"
+  result: null
+  result_note: null
+  evidence: "design/growth/infiltration-stack/README.md"
+
+- id: REQ-267
+  statement: >-
+    The hood exhausts at least 100 cfm (estimate; BYU EHS sets the number; the upper furnace's 256 W warms it 4.5 K at 100 cfm), with a flow switch and a door switch that disable the upper tube's flammable valves.
+  traces_to: [SQ-07, SQ-08]
+  enabling: safety
+  subsystem: metrology
+  source: >-
+    proposed (Rob), the stacked infiltration furnace (issue 119, 2027-01-01); numbers agent-proposed in
+    design/growth/infiltration-stack/ (records-proposals.md, requirement (d))
+  standard: null
+  verification: review
+  verified_by: "design-for-x review; heat.md"
+  result: null
+  result_note: null
+  evidence: "design/growth/infiltration-stack/README.md"
+
+- id: REQ-268
+  statement: >-
+    Before the upper tube's flammable valves are enabled: at least 5 tube volumes of argon and O2 at or below 1 % at its exhaust (REQ-905 applied to the upper tube, which takes in air every run).
+  traces_to: [SQ-07, SQ-08]
+  enabling: safety
+  subsystem: metrology
+  source: >-
+    proposed (Rob), the stacked infiltration furnace (issue 119, 2027-01-01); numbers agent-proposed in
+    design/growth/infiltration-stack/ (records-proposals.md, requirement (e))
+  standard: null
+  verification: test
+  verified_by: "interlock test"
+  result: null
+  result_note: null
+  evidence: "design/growth/infiltration-stack/README.md"
+
+- id: REQ-269
+  statement: >-
+    The upper tube's cycle is no longer than the growth tube's, so infiltration never sets the pace (compare.py: 15 to 36 min against 34 to 57 min).
+  traces_to: [SQ-07, SQ-08]
+  enabling: null
+  subsystem: metrology
+  source: >-
+    proposed (Rob), the stacked infiltration furnace (issue 119, 2027-01-01); numbers agent-proposed in
+    design/growth/infiltration-stack/ (records-proposals.md, requirement (f))
+  standard: null
+  verification: test
+  verified_by: "timing on the first runs"
+  result: null
+  result_note: null
+  evidence: "design/growth/infiltration-stack/README.md"
+
+- id: REQ-270
+  statement: >-
+    The loading-end coupling's O-ring stays at or below 150 C with the upper furnace at 900 C.
+  traces_to: [SQ-07, SQ-08]
+  enabling: null
+  subsystem: metrology
+  source: >-
+    proposed (Rob), the stacked infiltration furnace (issue 119, 2027-01-01); numbers agent-proposed in
+    design/growth/infiltration-stack/ (records-proposals.md, requirement (g))
+  standard: null
+  verification: test
+  verified_by: "thermocouple measurement"
+  result: null
+  result_note: null
+  evidence: "design/growth/infiltration-stack/README.md"
+
 - id: REQ-204
   statement: >-
     Record for every coupon its minutes in air, from the sputter module's load-lock vent to the start of the

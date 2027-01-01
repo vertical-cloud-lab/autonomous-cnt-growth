@@ -1,0 +1,98 @@
+{
+ "shell_C": {
+  "growth_750_run5": 61.2,
+  "upper_900_run5": 72.0,
+  "mti_claim": "<70",
+  "upper_base_bottom": "30 to 45 (estimate: the controller base under the chamber)"
+ },
+ "holding_W": {
+  "growth_750": 188.8,
+  "upper_900": 255.8
+ },
+ "view_factors": {
+  "lid_to_floor": 0.3247,
+  "camera_to_floor": 0.0307,
+  "cap_to_heated_zone": 0.0075
+ },
+ "plume_centerline_dT_K_at_floor": [
+  22.4,
+  28.0
+ ],
+ "cases": {
+  "low": {
+   "inputs": {
+    "T_lid": 61.19752648991192,
+    "T_base": 30.0,
+    "eps": 0.1,
+    "dT_pl": 6.717307221532829,
+    "h_hood": 8.0
+   },
+   "T_floor_C": 22.6,
+   "floor_heat_W": {
+    "rad_from_lid_W": 0.72,
+    "warm_air_W": 0.39,
+    "from_upper_base_W": 1.8,
+    "out_W": 2.91
+   },
+   "dQ_growth_W": 0.4,
+   "dQ_frac_pct": 0.21,
+   "dT_growth_shell_K": 0.08,
+   "dT_camera_K": 0.009
+  },
+  "nominal": {
+   "inputs": {
+    "T_lid": 65.59876324495596,
+    "T_base": 35.0,
+    "eps": 0.1,
+    "dT_pl": 14.005255218475359,
+    "h_hood": 5.0
+   },
+   "T_floor_C": 23.2,
+   "floor_heat_W": {
+    "rad_from_lid_W": 0.81,
+    "warm_air_W": 0.81,
+    "from_upper_base_W": 2.88,
+    "out_W": 4.5
+   },
+   "dQ_growth_W": 0.46,
+   "dQ_frac_pct": 0.24,
+   "dT_growth_shell_K": 0.1,
+   "dT_camera_K": 0.02
+  },
+  "high": {
+   "inputs": {
+    "T_lid": 70.0,
+    "T_base": 45.0,
+    "eps": 0.85,
+    "dT_pl": 28.010510436950717,
+    "h_hood": 3.0
+   },
+   "T_floor_C": 24.5,
+   "floor_heat_W": {
+    "rad_from_lid_W": 6.73,
+    "warm_air_W": 1.61,
+    "from_upper_base_W": 5.12,
+    "out_W": 13.46
+   },
+   "dQ_growth_W": 0.79,
+   "dQ_frac_pct": 0.42,
+   "dT_growth_shell_K": 0.16,
+   "dT_camera_K": 0.04
+  }
+ },
+ "hood_exhaust_rise_K": {
+  "50": 9.0,
+  "100": 4.5,
+  "150": 3.0
+ },
+ "cap": {
+  "rad_W": 1.22,
+  "rod_W": 2.79,
+  "T_est_C": 55.0
+ },
+ "cool_minutes": {
+  "still_air": 11.6,
+  "hood_air_h10": 7.7,
+  "to_200C_then_shelf": 3.4
+ }
+}

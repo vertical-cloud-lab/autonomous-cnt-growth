@@ -12,6 +12,9 @@ release notes).
   - `design/substrate/shared-lock/`: CONCEPT, a CadQuery model with 38 checks and 5 planted faults, renders, the
     robot's reach at the lid, the room fit, and the process study (transfer, pumps, safety).
   - `operations/maintenance-automation/`: every recurring task, the tube swap, and a recommendation.
+  - `design/growth/infiltration-stack/`: Rob's infiltration furnace stacked above the growth furnace, with its CAD
+    checks, robot path, heat and cost against route C; PS70 to PS79 (qty 0), PS50 corrected to the 2 in. furnace, and a
+    budget scenario; DEC-270 to DEC-277, RISK-267 to RISK-275, REQ-264 to REQ-270.
   - Records: BOM lines SL01 to SL40 and the quantity changes; DEC-215 to DEC-225 and DEC-966 to DEC-969; REQ-207 to
     REQ-210, REQ-923 to REQ-925, REQ-933 and REQ-952 to REQ-958, with REQ-306 rewritten; RISK-215 to RISK-222 and
     RISK-966 to RISK-972; IF-26 to IF-28; the overview, lab layout and sputter README.
@@ -28,6 +31,8 @@ release notes).
   - Option C's request falls to $936,390 to $1,365,313 ($34,687 under $1.4M at the high end).
   - Runs a day: 36 to 43 against option A's 40.
   - The smallest room is 6.05 x 5.80 m.
+  - The stacked infiltration furnace fits and keeps option C under $1.4M ($953,861 to $1,396,334), but from the lab
+    plan's 590 mm dock its upper tube is 1 mm out of the robot's reach.
   - Option C's furnace lid strikes the side camera's lens at 69.4 degrees (maintenance study).
 - **Open:**
   - Whether the iron's dose before hydrogen matters (REQ-209, needs an experiment).

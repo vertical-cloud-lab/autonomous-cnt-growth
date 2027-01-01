@@ -175,7 +175,8 @@ subsystem BOMs, after removing parts two BOMs both counted):
 | Science case: adds in-situ mass (C20) | $467,746 to $730,517 | $944,371 to $1,392,505 |
 | Commercial indenter route (adds C20 and M90) | $652,746 to $1,185,517 | $1,129,371 to $1,847,505 |
 | **Hot-wall tube (option C), the proposed reactor, with the shared load lock** | $459,765 to $703,326 | **$936,390 to $1,365,313** |
-| Option C plus a second furnace for infiltration (PS50 to PS56, DEC-262) | $481,843 to $743,404 | $958,468 to $1,405,391 |
+| Option C plus a second furnace for infiltration (PS50 to PS56, DEC-262) | $481,945 to $743,506 | $958,570 to $1,405,493 |
+| Option C plus that furnace stacked above the growth furnace, loaded by the robot (proposed (Rob); PS50, PS51, PS53 to PS55, PS70 to PS79) | $477,236 to $734,347 | $953,861 to $1,396,334 |
 
 Every scenario includes the catalyst module (DEC-210, proposed by Rob and agreed by Sterling on 2026-12-31): a
 small sputter gun adds the iron to alumina coupons made in BYU's cleanroom, for $97,860 to $148,803 in parts with the
@@ -203,7 +204,8 @@ quantity 0. That takes $47,895 to $85,450 out of every scenario, and the scenari
 NSF 27-500 allows $100,000 to $4,000,000; above $1.4 million the proposal must also show regional or
 national impact and concrete plans for outside users. Without Raman, and with the bench balance and the droplet
 station, option C with the shared lock is under that line by $34,687 at the high end and the baseline by $52,495. Option C
-with the infiltration furnace passes it by $5,391, and the commercial indenter route by $447,505. BYU has no balance the
+with route C's infiltration furnace on its own bench passes it by $5,493; with the same furnace stacked above the growth
+furnace (Rob's proposal, issue 119) it stays under by $3,666. The commercial indenter route passes it by $447,505. BYU has no balance the
 instrument could use (Rob, 2027-01-01), so C72 stays. The simplest ways to make more room, smallest effort first:
 
 1. A Film Sense quote for the FS-8 head (MTR1, now a $25,000 to $60,000 placeholder).
@@ -1023,4 +1025,11 @@ Rob's proposals are marked proposed until he or Sterling confirms them.
   a camera slide mount, an automatic tube-side leak check and about ten small items ($5,641 to $14,193, not in the
   BOM yet). That cuts person-hours from 442 to 304 a year and person-task downtime from 434 to 134 h. The study also
   found that option C's furnace lid strikes the side camera's lens at 69.4 degrees (RISK-966).
+- **Infiltration furnace stacked above the growth furnace** (proposed (Rob), DEC-270 to DEC-277;
+  [`design/growth/infiltration-stack/`](../design/growth/infiltration-stack/README.md)): it fits, 305 mm in front of
+  the growth tube at 1.68 m, with a drawer, a sliding furnace and a ventilated hood. The heat between the furnaces is
+  negligible: the aluminum floor between them stays at 23 to 25 C. It costs $17,471 to $31,021 in parts, against route
+  C's $22,180 to $40,180, at the same pace (25 to 42 runs a day). The catch is the robot: from the lab plan's 590 mm dock
+  the upper tube is 1 mm out of reach. A parking spot 255 mm from the face serves both the lid and the upper tube, or
+  the tube could move about 50 mm toward the robot (not yet run).
 - **Questions for Rob and for BYU EHS** are in the shared lock's README, section 9.

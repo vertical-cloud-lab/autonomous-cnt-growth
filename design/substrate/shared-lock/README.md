@@ -193,6 +193,31 @@ The numbers are in [`process/out/pumps.md`](process/out/pumps.md).
 5. The outage schedule?
 6. Backflow rules, and whether a drip tray and leak sensor are required?
 
+## 5a. The infiltration furnace above the growth furnace (DEC-262, proposed (Rob))
+
+Drawn and checked in [`../../growth/infiltration-stack/`](../../growth/infiltration-stack/README.md) (DEC-270 to
+DEC-277, RISK-267 to RISK-275, REQ-264 to REQ-270; Rob's stack, with agent-proposed details):
+
+- **It fits.** The upper tube sits 1,676 mm above the floor and 305 mm in front of the growth tube, toward the robot; at
+  the rear it would be out of reach and would crowd the side camera and the growth lid. A drawer on the tube's end cap
+  pulls option C's sled out 90 mm (Rob said about 3 in.; at 76 mm the gripper clears the hood's wall by only 4.7 mm). The
+  furnace slides over the sample, and a ventilated hood surrounds it. The CAD checks pass, and a planted fault fails as it
+  should.
+- **The robot.** The robot path was checked against the hood's walls, top, shutter and duct, a stand-in growth
+  enclosure, option C's camera, bracket and backlight, the gas and exhaust lines, and the wrist camera's and gripper's
+  cables. One parking spot serves both hand-offs: 874 of 1,125 mm at the lid and 1,000 mm at the upper tube, with 3.9 mm
+  from the wrist to the hood's wall. That spot is 255 mm from the growth face. **From the lab plan's 590 mm dock the upper
+  tube is 1 mm out of reach (1,126 of 1,125 mm)**, so either the lab plan reserves the closer spot or the tube moves about
+  50 mm toward the robot (an estimate, not yet run). The wrist camera must face away from the hood.
+- **Heat.** The growth furnace's shell runs at 61 C at 750 C. The 12.7 mm aluminum floor between the furnaces stays at
+  22.6 to 24.5 C, and the growth furnace's heat loss changes by 0.4 to 0.8 W of 189 W, so no shield or water is needed.
+  Still to measure: the loading end's O-ring at 900 C, and the sample's cooling (3.4 to 11.6 min).
+- **Cost and pace against route C.** Parts cost $17,471 to $31,021, against route C's $22,180 to $40,180 (PS50 corrected
+  to the 2 in. furnace). Growth still makes 25 to 42 runs a day, because the upper tube's cycle (15 to 36 min) is shorter
+  than the growth tube's. The robot time added is the same as route C's. The drawer lets air into the tube every run, so
+  an argon purge and an O2 reading of 1 % or less come before the flammable gas opens. **Option C with the stacked furnace:
+  request $953,861 to $1,396,334, $3,666 under $1.4M; with route C it is $958,570 to $1,405,493.**
+
 ## 6. The 10-sample rack (option, quantity 0)
 
 It stays an option. DEC-222 leaves the 2-slot buffer and Rob's rack out of the base, because both keep fresh forests
@@ -245,6 +270,7 @@ $14,193, less the catch tray already in SL40 (count it once).
 | requirements | REQ-207 to REQ-210, REQ-923 to REQ-925, REQ-933, REQ-952 to REQ-958 added; REQ-306 rewritten for a tube at the room's pressure and the shared lock; REQ-204 points to REQ-208 |
 | risks | RISK-215 to RISK-222 (process), RISK-966 to RISK-972 (maintenance) |
 | interfaces | IF-26 (the lock), IF-27 (the robot's way in), IF-28 (utilities); notes on IF-08, IF-13 and IF-19 |
+| infiltration stack | DEC-270 to DEC-277, RISK-267 to RISK-275, REQ-264 to REQ-270; PS70 to PS79 (qty 0) and PS50's furnace corrected in `metrology/bom.csv`; a budget scenario in `bom/budget.yaml` |
 | BOM | SL01 to SL40 in this folder's [`bom.csv`](bom.csv), checked against the model's own parts (`cad/out/parts.txt`) and rolled up as the module `shared-lock`; SB34 to SB39, SB42, SB43, SB45, SB46, SB47, SB48 and SP21 to SP23 to 0 (SB40's second gauge and SB44's second vent valve now serve the shared lock); SB32 to 24 in.; SP20 to two purifiers; option C quantities for one lock; G57 and its fittings out of option C |
 
 ## 9. Open questions
@@ -259,6 +285,8 @@ $14,193, less the catch tray already in SL40 (count it once).
 6. The rack or the 2-slot buffer: is the aim hours without the robot, or pace? Both keep fresh forests in the lock
    while the sputter gate is open.
 7. Is the round trip of REQ-209 the right experiment for whether the iron's dose matters, and which holds and gases?
+8. For the stacked infiltration furnace: is 90 mm out (not 3 in.) OK? May the drawer open at 200 C? Weigh before
+   infiltration? Reserve a closer parking spot for the robot, or move the upper tube about 50 mm toward it?
 
 **For BYU safety (EHS)** (shortest first; [`process/safety.md`](process/safety.md) section 3):
 
@@ -272,6 +300,10 @@ $14,193, less the catch tray already in SL40 (count it once).
 8. The gun's 1 kV beside the lock, outside the flammable-gas enclosure.
 9. The inner gate as the boundary between the flammable-gas tube and a lock pumped during growth.
 10. Cleanup after a broken tube (RISK-971), and whether it needs a written procedure under the respirator program.
+11. For the stacked infiltration furnace: the head-strike edge of the hood's floor at 1,344 mm; air in the upper tube
+    every run, cleared by a purge and an O2 check; service above a running growth enclosure; whether the hood, its
+    switches and a detector at its top suffice for ethylene and hydrogen at 900 C, 1.3 to 2.0 m up, and at what exhaust
+    rate (100 cfm assumed).
 
 **Need an experiment, open:** whether the iron's oxygen and water dose before the hydrogen step changes growth
 (REQ-209, DEC-223); the forest's cooling on the prongs; how much soot reaches the sputter chamber (REQ-210); the lock's

@@ -540,6 +540,11 @@ fingers and the lift's prongs ([`fit/out/reach_lid.md`](../design/substrate/shar
 lift rises above the flange only with the lid fully open (100 degrees, hinge toward +y); the lid swing is checked with
 the forest held at the "clear" height. **Owner:** robotics (dock and path) with substrate (lid and lift interlock).
 
+The infiltration furnace stacked above the growth furnace (proposed (Rob), DEC-270 to DEC-277) needs the robot to
+park 255 mm from the growth face to reach both the lid and the upper tube; from 590 mm the upper tube is 1 mm out of
+reach ([`design/growth/infiltration-stack/cad/out/robot_path.md`](../design/growth/infiltration-stack/cad/out/robot_path.md)).
+The lab fit has not been rerun with the closer spot (RISK-272).
+
 ### IF-28 Utilities at the shared lock and the sputter gun (not scripted)
 
 Rob proposed building chilled water for the gun in place of the SB45 chiller (DEC-217). Option C draws no water line

@@ -1,0 +1,1 @@
+- `model.py --plant-fault` (hood floor and rear wall 200 mm further back, over the growth lid's swing; must FAIL): **FAIL (as it must)**; failing: growth furnace lid opens 0 to 104 deg clear of the upper stack (limit 25 mm) (2027-01-01 09:00 UTC)
