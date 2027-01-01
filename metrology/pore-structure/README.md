@@ -353,15 +353,15 @@ CHESS, ALS, SSRL), which take months. Worth one proposal once POC-261 has shown 
 
 1. Is an oil drop what you meant by the "oil test of pore size"?
 2. Did you mean a tilting-stage goniometer (advancing and receding angles)?
-3. Which forest types need the pore-structure reading: chromatography, collimators, ultra-black?
-4. Does your group have run-to-run records of wall width, opening, density or infiltrated mass?
-5. Are the limits in REQ-262 right (5 % height and openings, 10 % walls, density, spacing, carbon)?
-6. Would you infiltrate the twin alone, leaving an ultra-black sample as grown?
-7. Do bare forests survive an oil front in your experience, and how much carbon stops it?
-8. Second infiltration furnace, burn-off in the growth tube, or neither for now?
-9. Does your group condition its tube on purpose (seasoning), or burn it clean between runs?
-10. Which pore size matters for each use: the gap between tubes, between bundles, or the bottleneck a liquid sees?
-11. Should reproducibility lead the proposal's science case, ahead of growth kinetics (SQ-01)?
+3. Would you infiltrate the twin alone, leaving an ultra-black sample as grown?
+4. Second infiltration furnace, burn-off in the growth tube, or neither for now?
+5. Do bare forests survive an oil front in your experience, and how much carbon stops it?
+6. Does your group condition its tube on purpose (seasoning), or burn it clean between runs?
+7. Should reproducibility lead the proposal's science case, ahead of growth kinetics (SQ-01)?
+8. Does your group have run-to-run records of wall width, opening, density or infiltrated mass?
+9. Which forest types need the pore-structure reading: chromatography, collimators, ultra-black?
+10. Are the limits in REQ-262 right (5 % height and openings, 10 % walls, density, spacing, carbon)?
+11. Which pore size matters for each use: the gap between tubes, between bundles, or the bottleneck a liquid sees?
 
 ## 13. Files
 

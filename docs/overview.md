@@ -969,5 +969,5 @@ below is agent-proposed and simulated; nothing was bought or sent. Details are i
   [`proposal/reproducibility-theme.md`](../proposal/reproducibility-theme.md); SQ-08 is revised to match. An optimizer
   option that steers toward repeatable recipes (`twin/repeat_target.py`) is off by default and wired into no arm.
 - **Rob:** the eleven questions in the README, section 12; the shortest are whether an oil drop is what he meant by the
-  "oil test of pore size", whether "a rotating angle goniometer" meant a tilting stage, and which forest types need the
-  reading.
+  "oil test of pore size", whether "a rotating angle goniometer" meant a tilting stage, and whether he would
+  infiltrate the twin alone, leaving an ultra-black sample as grown.
