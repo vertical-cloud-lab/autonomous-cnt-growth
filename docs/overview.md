@@ -178,10 +178,12 @@ subsystem BOMs, after removing parts two BOMs both counted):
 | Option C plus a second furnace for infiltration (PS50 to PS56, DEC-262) | $481,843 to $743,404 | $958,468 to $1,405,391 |
 
 Every scenario includes the catalyst module (DEC-210, proposed by Rob and agreed by Sterling on 2026-12-31): a
-small sputter gun adds the iron to alumina coupons made in BYU's cleanroom, for $97,860 to $148,803 in parts
+small sputter gun adds the iron to alumina coupons made in BYU's cleanroom, for $97,860 to $148,803 in parts with the
+shared load lock ($71,529 to $105,329 for the sputter module and $26,331 to $43,474 for the lock)
 ([`design/substrate/sputter-module/`](../design/substrate/sputter-module/README.md)). Since issue 119 (2027-01-01) the
 sputter chamber and the tube share one load lock (DEC-214 option B, agreed by Rob and Sterling), so the iron never
-meets air; its parts (SL01 to SL40, $26,331 to $43,474 with Rob's proposed HiCube) are in the sputter module's BOM,
+meets air; its parts (SL01 to SL40, $26,331 to $43,474 with Rob's proposed HiCube) have their own BOM
+([`design/substrate/shared-lock/bom.csv`](../design/substrate/shared-lock/bom.csv)),
 and the sputter module's own load lock, turbo set, chiller and purged cover come out
 ([`design/substrate/shared-lock/`](../design/substrate/shared-lock/README.md)).
 The e-beam evaporator it replaces was an add-on scenario at $136,724 to $181,374 in parts. The at-line

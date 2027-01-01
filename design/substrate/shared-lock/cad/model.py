@@ -987,6 +987,10 @@ def main() -> int:
         lines.append("- not run yet")
     lines += ["", "## Layout", "", "```json", json.dumps(I, indent=1), "```"]
     (a.out / "report.md").write_text("\n".join(lines) + "\n")
+    # the parts this model adds and prices in its own BOM (design/substrate/shared-lock/bom.csv): bom_check.py's
+    # --model-parts list, so every SL line's cad_part is drawn and every drawn SL part has a line
+    own = sorted(k for k, v in build(CONFIGS["growth"]).items() if str(v["bom"] or "").startswith("SL"))
+    (a.out / "parts.txt").write_text("\n".join(own) + "\n")
     (a.out / "checks.json").write_text(json.dumps(dict(checks=[dict(name=n, ok=r, detail=d) for n, r, d in R], **I), indent=1))
     if not a.no_step:
         parts = build(CONFIGS["growth"])

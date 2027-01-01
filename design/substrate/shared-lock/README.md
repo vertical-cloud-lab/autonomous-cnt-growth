@@ -12,6 +12,7 @@ quoted, and no vendor has been contacted.
 | Folder | What it gives |
 |---|---|
 | [`CONCEPT.md`](CONCEPT.md) | the hardware by port, and one run step by step: the concept every script here works from |
+| [`bom.csv`](bom.csv) | the shared lock's parts, SL01 to SL40 (`python bom/rollup.py` rolls it up with the other BOMs) |
 | [`cad/model.py`](cad/model.py) → [`cad/out/report.md`](cad/out/report.md) | CadQuery model of the lock, the sputter cross, the tube's end, both gates, both arms, the lift, the lid, the pumps and the enclosure wall: 38 checks over every step of the motion, five planted faults, STEP |
 | [`cad/render.py`](cad/render.py) → [`cad/out/stills/`](cad/out/stills/) | renders (whole arrangement, lock with the carrier presented, the exchange, plan view) |
 | [`fit/reach_lid.py`](fit/reach_lid.py) → [`fit/out/reach_lid.md`](fit/out/reach_lid.md) | the robot's arm at the open lid: reach, joints, collisions, fingers against the lift's prongs |
@@ -163,8 +164,8 @@ The safety case is in [`process/safety.md`](process/safety.md):
   its lower limit (REQ-925).
 - **Pump ratings for flammable gas, in the makers' words.** The HiPace and MVP manuals list explosive media as improper
   use. The IDP-3's newer instructions allow flammable gas below a quarter of the lower limit. Vacuubrand's MD 4C EX is
-  ATEX rated inside, if BYU EHS asks for that. The HiCube never sees the tube's gas: the sputter gate opens only at
-  0.05 mbar after the flush and pumping.
+  ATEX rated inside, if BYU EHS asks for that. The HiCube sees only traces of the tube's gas: after the flush the lock
+  holds under 0.005 % (tube purged), and three dilution cycles follow before the bypass opens.
 - **Soot and loose nanotubes.** Two sleds keep the tube's sled out of the sputter chamber. The forest is lifted out
   before pumping. Venting is soft and the bypass orifice-limited, and the gate opens only at 0.05 mbar. A baffle and a
   catch tray (SL40) catch debris. We would notice through the bare Al2O3 reading, the crystal monitor's idle mass
@@ -244,7 +245,7 @@ $14,193, less the catch tray already in SL40 (count it once).
 | requirements | REQ-207 to REQ-210, REQ-923 to REQ-925, REQ-933, REQ-952 to REQ-958 added; REQ-306 rewritten for a tube at the room's pressure and the shared lock; REQ-204 points to REQ-208 |
 | risks | RISK-215 to RISK-222 (process), RISK-966 to RISK-972 (maintenance) |
 | interfaces | IF-26 (the lock), IF-27 (the robot's way in), IF-28 (utilities); notes on IF-08, IF-13 and IF-19 |
-| BOM | SL01 to SL40 in the sputter module's BOM; SB34 to SB39, SB42, SB43, SB45, SB46, SB47, SB48 and SP21 to SP23 to 0 (SB40's second gauge and SB44's second vent valve now serve the shared lock); SB32 to 24 in.; SP20 to two purifiers; option C quantities for one lock; G57 and its fittings out of option C |
+| BOM | SL01 to SL40 in this folder's [`bom.csv`](bom.csv), checked against the model's own parts (`cad/out/parts.txt`) and rolled up as the module `shared-lock`; SB34 to SB39, SB42, SB43, SB45, SB46, SB47, SB48 and SP21 to SP23 to 0 (SB40's second gauge and SB44's second vent valve now serve the shared lock); SB32 to 24 in.; SP20 to two purifiers; option C quantities for one lock; G57 and its fittings out of option C |
 
 ## 9. Open questions
 
