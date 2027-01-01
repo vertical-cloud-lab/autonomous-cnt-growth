@@ -1,29 +1,33 @@
 # Pore structure on every run, and how repeatable forests are from run to run (issue 122)
 
-**Status (2026-12-31, agent-proposed).** A design study ahead of any design freeze. Every number is agent-proposed until Rob
-sets it, and every error estimate is SIMULATED: no drop has touched one of these forests yet. Nothing was bought, quoted
-or sent, and no vendor or person was contacted. Rob's group's unpublished results are not used.
+**Status (2026-12-31, revised 2027-01-01 for PR 124; agent-proposed).** A design study ahead of any design freeze.
+Every number is agent-proposed until Rob sets it, and every error estimate is SIMULATED: no drop has touched one of
+these forests yet. Nothing was bought, quoted or sent, and no vendor or person was contacted. Rob's group's unpublished
+results are not used.
 
-**The oil drop is Claude's interpretation, not Rob's words.** Rob's PR 114 mentions an "oil test of pore size" on the
-plain twin, with no method; Sterling recalled Rob mentioning "a rotating angle goniometer or something like that". This
-study reads them as a drop of oil filmed as it soaks into the twin, and lists both for Rob to confirm (section 12).
-Sterling's own words fix the rest: "We'd use cross-sectional SEM to verify pore sizes on a few samples but use a droplet
-measurement device."
+**What Rob asks for.** Rob's list in PR 124's [`porosity-test.md`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/blob/1e24cf6/research/proposal-background/porosity-test.md) ("What the test has to respect") settles
+the method's frame: many samples, each simple and with no test features; porosity for every sample; a dispenser that
+brings a drop into contact, filmed from the side as in a contact angle goniometer, with no camera above, because the
+forest is too black to show the wet front; a liquid that does not evaporate; and a twin tested in place of the sample.
+The rest of that page is Claude's and untested; [`side-view.md`](side-view.md) checks it, and this study now follows
+its method (DEC-267). Sterling's own words fix the rest: "We'd use cross-sectional SEM to verify pore sizes on a few
+samples but use a droplet measurement device."
 
 ![The station concept](station/cad/out/station.png)
 
 ## Short answers
 
-1. **Can a drop measure pore size on these forests?** Partly, and not through the contact angle. The contact angle is
-   set by the top surface's chemistry and solid fraction, not the pore size, and a wetting oil spreads at nearly zero
-   angle. What carries the information is how fast the drop soaks in sideways. That speed mostly reports the radius of
-   the posts the liquid flows around (single tubes, or bundles of tubes), and weighing (the C72 bench balance, PR 121)
-   gives the solid fraction, so together they give the spacing and the gap between tubes that flow sees. Simulated with
-   hexadecane, the run-to-run random error of that gap is **8 to 9 %** for every forest type, and **about 14 %**
-   absolute once calibrated against SEM cross sections of the same forest type. Before calibration the drop gives no
-   absolute pore size: published models of the capillary pressure differ by 3 to 5 times on coated forests and 12 to
-   40 times on bare ones. Zhao, Jacob, Stone and Hart (2016) ran a close version of this test, feeding water from a fine
-   capillary into coated forests, and fitted the tube pitch.
+1. **Can a drop measure pore size on these forests?** Yes on filled forests, read from the side with the needle kept
+   in the drop (PR 124's method), and not through the contact angle, which a wetting oil takes to nearly zero. The pump
+   holds the drop's foot about 1 mm wide and logs the volume the forest drinks; how fast it drinks reports the radius of
+   the posts the liquid flows around (single tubes or bundles), and weighing (the C72 bench balance, PR 121) gives the
+   solid fraction, so together they give the spacing and the gap between tubes. Simulated with hexadecane on filled
+   6 x 13 mm windows, the instrument's own noise is **about 2 %**; with an **assumed 8 % per-run model error** the gap's
+   run-to-run error is **8 to 9 %** for every forest type, and **13 to 16 %** absolute once calibrated against SEM
+   cross sections of the same forest type. PR 124's 4 % is the first kind, with no model error in it
+   ([`side-view.md`](side-view.md), section 2). Before calibration the drop gives no absolute pore size: published
+   models of the capillary pressure differ by 3 to 5 times on coated forests. Zhao, Jacob, Stone and Hart (2016) ran a
+   close version of this test, feeding water from a fine capillary into coated forests, and fitted the tube pitch.
 2. **It needs infiltrated forests.** In Zhao et al.'s test, a bare forest "fractures and shrinks locally as the
    meniscus advances"; 8 nm of coating stopped it. So the likely route is the one Sterling named: infiltrate the twin
    first, then drop. Infiltration narrows the gaps but keeps each tube's center where it was, so weighing before and
@@ -33,16 +37,19 @@ measurement device."
    burn-off after every run costs $4,041 to $8,141 but halves the runs a day (12 to 22). Infiltrating in the growth tube
    without a burn-off, as BYU does now, lets wall carbon build up run after run, which is tube history the instrument
    is meant to control (DEC-262).
-4. **The wetted area and density.** The final wetted area gives porosity only on heavily infiltrated forests (7 % error
-   at 32 % solid); on as-grown forests it reports height, not porosity (an error of 530 to 860 %). Density comes from
-   the balance on every run: 2 % on 500 um twins, 9 % on 50 um twins.
-5. **The station: build it, for $12,241 to $15,781 in parts.** No commercial goniometer among the nine surveyed
+4. **Porosity for every sample, two ways.** The total the window drinks before it is full (the plateau) gives porosity
+   to 1.6 to 4.2 points on filled forests; the balance gives density on every run (2 % on 500 um twins, 9 % on 50 um
+   twins), and with height, porosity again. PR 124 notes that the two together give the carbon's density, or the
+   sealed-off void once the filling is heavy.
+5. **The station: build it, for $10,839 to $14,769 in parts.** No commercial goniometer among the nine surveyed
    publishes an interface the instrument's code could call (only KRUSS names a "Remote Control API", terms not public,
-   on a unit estimated at $60,000 to $100,000), and few offer the top view the soak-in speed needs. The built station has
-   two USB3 cameras (side, with a telecentric lens and backlight; top, with a ring light), a self-refilling valve
-   syringe pump, a 20 mm needle lift and a 200 mm fork stage on a 450 x 450 mm breadboard in a vented box. The robot
-   sets the carrier into a nest; two pins lift the twin; a fork carries it to the drop and then past a comb into a
-   waste box, so no oiled piece ever goes back (REQ-263). The concept CAD passes 30 collision checks.
+   on a unit estimated at $60,000 to $100,000), and none found holds the foot's width by pump rate from the image. The
+   built station has one USB3 camera with a telecentric lens looking across the twin at the drop against a backlight,
+   no camera above (DEC-267), a self-refilling valve syringe pump with a 100 uL syringe, a vertical needle on a 20 mm
+   lift and a 200 mm fork stage on a 450 x 450 mm breadboard, in a box held at 28 C because hexadecane melts at 18 C and
+   the syringe's volume moves 0.11 uL per K (DEC-268). The robot sets the carrier into a nest; two pins lift the twin;
+   a fork carries it to the needle and then past a comb into a waste box, so no oiled piece ever goes back (REQ-263).
+   The concept CAD, in DEC-208's twin format (PR 124's), passes 35 collision checks.
 6. **SEM on a few samples.** About 6 twins per forest type for the first calibration, in BYU's Electron Microscopy
    Facility: cleaved for height and tube diameter, and epoxy-filled and broad-beam polished for the gaps (section 5).
 7. **Repeatability requirement.** REQ-262, beside REQ-206: run-to-run spread at or below 5 % for height and openings
@@ -51,15 +58,17 @@ measurement device."
 8. **Optimizer.** An option, off by default, scores repeatability and a density target. In a 16-seed simulation, a
    density target lifts Bayesian optimization's on-target runs from 9 % to 64 %; scoring repeatability from two runs per
    recipe mostly costs height. The twin has no pore size, so a pore-size target cannot be tested yet (section 8).
-9. **The cheap first test** uses forests the group already has, a pipette, a phone camera and about 8 h of BYU SEM
-   time: about $400 and no equipment (POC-261, section 9).
-10. **Budget.** With option C's tube, the request moves from $993,072 to $1,454,029 (PR 121) to **$1,005,313 to
-    $1,469,810** with the station, and to $1,027,391 to $1,509,888 with the infiltration furnace. It straddles the
-    $1.4 million line either way (section 10).
+9. **The cheap first test** uses filled forests the group already has, glass microcapillaries touched to the forest
+   and filmed from the side as their level falls (PR 124's January test), a minute or two of video from above to see
+   whether the wet front shows at all, and about 8 h of BYU SEM time: about $450 and no equipment (POC-261, section 9).
+10. **Budget.** With option C's tube, the request moves from $993,072 to $1,454,029 on `main` (PR 121, with the bench
+    balance and the sputter module) to **$1,003,911 to $1,468,798** with the station, and to $1,025,989 to $1,508,876
+    with the infiltration furnace. It straddles the $1.4 million line either way (section 10).
 11. **Reproducibility can lead the science case.** Earlier work showed what moves forest height and density from run
     to run; nobody has measured the run-to-run spread of pore structure or patterned geometry, or separated growth from
     infiltration. A draft for the proposal is in [`proposal/reproducibility-theme.md`](../../proposal/reproducibility-theme.md),
-    with a revised SQ-08 (section 7).
+    with a revised SQ-08 (section 7). PR 124's `lead-questions.md` leads with the same theme but a different study;
+    the differences are listed for Rob in [`side-view.md`](side-view.md), section 5.
 
 ## 1. What to measure, and what "reproducible" could mean (item 1)
 
@@ -87,49 +96,54 @@ infiltrated carbon mass, nothing between runs is published; Rob's group's own re
 
 ## 2. The droplet test (item 2)
 
-The model is [`droplet/model.py`](droplet/model.py) (a forward model of the wetted front and a 1,500-draw Monte Carlo
-for each forest type); the literature is [`literature/droplet-physics.md`](literature/droplet-physics.md), which reads
-in full the papers it relies on and tags the rest.
+Since 2027-01-01 the reading is PR 124's: the needle stays in the drop, a side camera holds the drop's foot about
+1 mm wide through the pump, and the pumped volume against time is the uptake (DEC-267). The physics, the errors and
+the comparison with the earlier top view are in [`side-view.md`](side-view.md), from
+[`droplet/side_view.py`](droplet/side_view.py) (a fill model of the 6 x 13 mm window for forests of finite height, and
+a 600-run Monte Carlo per forest type). The earlier model of a free drop seen from above,
+[`droplet/model.py`](droplet/model.py), is kept as reading A in that comparison. The literature is
+[`literature/droplet-physics.md`](literature/droplet-physics.md).
 
 ### 2.1 What each reading can and cannot give
 
-| Reading | What it reports | On as-grown forests | On infiltrated forests |
+| Reading | What it reports | On as-grown forests | On filled forests |
 |---|---|---|---|
-| Contact angle (side camera) | the top surface's chemistry and solid fraction (Cassie-Baxter); a wetting oil goes to nearly zero | no pore size | no pore size |
-| Soak-in speed: the wetted spot's radius against time (top camera) | the product of permeability and capillary pressure, which for sparse arrays goes as the post radius times ln(1/solid fraction) | the radius of the posts the liquid flows around (tubes or bundles), so the spacing once weighing gives the solid fraction | the coated radius, so the spacing and the gap |
-| Final wetted area | the drop's volume over porosity times height | height, not porosity (an error of 530 to 860 %) | porosity, at 39 to 66 % error with 10 nm of carbon and 7 % with 25 nm |
-| The balance (C72, before and after growth and infiltration) | mass per area, so density and solid fraction once height is known | 2 % (500 um) to 9 % (50 um) | 2 to 5 % |
+| Contact angle (side camera) | the top surface's chemistry and solid fraction (Cassie-Baxter); a wetting oil goes to nearly zero | no pore size | no pore size; a check that the oil wets the carbon (POC-261) |
+| Uptake rate: the volume the forest drinks from the needle against time, foot held 1 mm wide (side camera and pump) | the product of permeability and capillary pressure, which for sparse arrays goes as the post radius times ln(1/solid fraction) | not read: the front collapses a bare forest (Zhao et al. 2016; PR 124) | the coated radius, so the spacing and the gap: about 2 % from the instrument, 8 to 9 % run to run with the assumed 8 % model error |
+| Total uptake (the plateau, window full) | porosity times height times the window's area | not read | porosity to 1.6 to 4.2 points |
+| Wet front seen from above | the spot's radius against time | Rob: the forest is too black to show it; POC-261 checks in a minute or two | the same |
+| The balance (C72, before and after growth and filling) | mass per area, so density and solid fraction once height is known | 2 % (500 um) to 9 % (50 um) | 2 to 5 % |
 
-The soak-in speed depends mainly on the post radius and only weakly on the spacing (Ishino et al. 2007 found the same
+The uptake rate depends mainly on the post radius and only weakly on the spacing (Ishino et al. 2007 found the same
 for tall pillars). That is why the drop must be read together with weighing: the balance gives the solid fraction, the
 drop gives the radius of the flowing structure, and the two give the spacing. What the drop adds over weighing and a
 TEM tube diameter is the structure that flow actually sees, bundles and waviness included; chromatography and the gas
 reaching the inside of a forest during infiltration both depend on it.
 
-### 2.2 Liquid and drop volume
+### 2.2 Liquid and volume
 
-**n-Hexadecane** (DEC-263): it wets carbon, has a vapor pressure of about 0.2 Pa so the drop does not dry and pull the
-forest together during the test, gives tests of 27 to 68 s at 3 mPa s, and burns off without the silica a silicone oil
-leaves near a CVD tool. Water sat on an as-grown film at 165 degrees for 5 min without entering (Boncel et al. 2011), though
-Zhou et al. 2019 saw it soak in after about 3 min (Edison, not checked); isopropanol dries in about 1.5 min.
+**n-Hexadecane** (DEC-263): it wets carbon, has a vapor pressure of about 0.2 Pa, so it does not evaporate in a test
+(1 to 2 nL lost) as Rob's list asks, and burns off without the silica a silicone oil leaves near a CVD tool. It melts
+at 18 C, so the station holds it at 28 C (DEC-268). Water sat on an as-grown film at 165 degrees for 5 min without
+entering (Boncel et al. 2011); isopropanol dries in about 1.5 min.
 
-The issue's estimate holds: a 50 um twin's 6 x 13 mm window holds 3.9 uL of pore volume, so 1 uL fills about a quarter
-of it. The model picks the volume that leaves a 2 mm wetted radius, so the front is read well inside the window:
+A filled 6 x 13 mm window drinks 3.6 to 53 uL in 11 to 17 min (table from `droplet/out/side_view.md`; errors are the
+whole-curve reading, one standard deviation):
 
-| Forest (twin) | Solid fraction | Drop (uL) | Test (s) | Gap, run to run | Gap, after SEM calibration |
-|---|---|---|---|---|---|
-| Chromatography, as grown, 50 um | 0.6 % | 0.62 | 45 | 9 % (18 % with a 0.02 mg balance) | 15 % |
-| Chromatography, infiltrated 10 nm C, 50 um | 7 % | 0.56 | 27 | 9 % | 14 % |
-| Collimator, as grown, 500 um | 0.6 % | 6.2 | 44 | 8 % | 14 % |
-| Collimator, infiltrated 10 nm C, 500 um | 7 % | 5.7 | 27 | 9 % | 14 % |
-| Collimator, infiltrated 25 nm C, 500 um | 32 % | 5.7 | 55 | 9 % | 14 % |
-| Ultra-black, as grown, 700 um | 0.4 % | 8.7 | 68 | 9 % | 14 % |
+| Filled forest (twin) | Solid | Uptake (uL) | Full (min) | Gap: instrument | run to run | after SEM |
+|---|---|---|---|---|---|---|
+| Chromatography, 10 nm C, 50 um | 7 % | 3.6 | 10.7 | 2.1 % | 8.0 % | 14.4 % |
+| PR 124's example, 18 nm C, 100 um | 18 % | 6.4 | 12.2 | 2.1 % | 8.0 % | 13.3 % |
+| Collimator, 10 nm C, 500 um | 7 % | 36.1 | 12.3 | 2.3 % | 8.3 % | 13.1 % |
+| Collimator, 25 nm C, 500 um | 32 % | 26.6 | 16.9 | 2.3 % | 8.7 % | 13.7 % |
+| Ultra-black twin, 5 nm C, 700 um | 3 % | 53.0 | 15.5 | 2.1 % | 8.1 % | 14.4 % |
 
-With the needle's own noise only (drop volume, the front's edge in 8 um pixels, height at the drop), the error is 3 to
-4 %; the rest is an assumed 8 % per-run model error (bundling and crust differing from run to run), which only the
-first test can measure. The as-grown rows hold only if the liquid leaves the forest intact, which it likely does not.
+The run-to-run column is almost all the **assumed 8 % per-run model error** (bundling and crust differing from run to
+run), which only the first test can measure; the after-SEM column adds the campaign's systematics (viscosity, surface
+tension, the carbon's density, the permeability ratio and a 10 % calibration residual, all assumed). The mean pore size
+4V/S, 3 to 7 times the gap on these forests, has errors within 2 points of the gap's.
 
-![Expected measurement error](droplet/out/fig_error.png)
+![Expected measurement error](droplet/out/fig_side_view_errors.png)
 
 ### 2.3 Does the liquid pull bare nanotubes together?
 
@@ -143,10 +157,9 @@ it. So: **treat the drop as destructive on as-grown twins, and plan on infiltrat
 
 ### 2.4 The simplest useful version, and the twin is used up
 
-One drop, one top camera, the balance. The side camera adds the drop volume as it leaves the needle (2 % to 1.5 %) and
-the contact angle as a check on wetting, but the reading comes from the top view. The twin is used up: it carries oil,
-it never returns to the carrier (REQ-263), and an SEM calibration twin is wetted at one end only, so the dry end serves
-as its own reference.
+One needle, one side camera, the pump's log and the balance. The twin is used up: it carries oil and never returns to
+the carrier (REQ-263). An SEM calibration twin is stopped before the front reaches the window's ends (about 4 mm
+from the needle, read in the circular phase as PR 124 does), so its dry ends serve as its own reference.
 
 ## 3. Infiltrate first: where, and what the reading then means (Sterling's follow-up, item 1)
 
@@ -190,33 +203,46 @@ lead times with their basis) and the concept is [`station/cad/model.py`](station
 
 | | Commercial goniometer | Built station (recommended, DEC-265) |
 |---|---|---|
-| Price | Ossila $3,000 and Droplet Lab $6,485 (manual or phone-based, no interface); KRUSS, DataPhysics, Biolin, FTA, Kyowa by quote, estimates $15,000 to $100,000 | $12,241 to $15,781 in parts (PS1 to PS32; 16 of 29 lines at fetched prices) |
+| Price | Ossila $3,000 and Droplet Lab $6,485 (manual or phone-based, no interface); KRUSS, DataPhysics, Biolin, FTA, Kyowa by quote, estimates $15,000 to $100,000 | $10,839 to $14,769 in parts (PS1 to PS35 at qty above 0; PS33 to PS35 estimated) |
 | Interface the instrument can drive (REQ-101) | none published; KRUSS's DSA100 lists an optional "Remote Control API" whose terms are not public | cameras through VmbPy (BSD-2) or any GenICam library; Zaber ASCII; the pump's serial protocol (open drivers exist); lights from digital outputs |
-| Top view of the wetted spot | DataPhysics (TV-VS accessory) and FTA (transparent samples) only | yes, the main reading |
+| Side view with the needle kept in the drop | every goniometer films from the side; holding the foot's width by pump rate from the image is not a published mode (not checked in the makers' manuals) | yes, the main reading (DEC-267) |
+| Temperature | some offer heated stages or chambers at extra cost | the box at 28 C, the syringe jacketed (DEC-268) |
 | Lead time | not published; estimate 6 to 20 weeks | Zaber 1 to 5 days; Edmund lenses in stock, backlight 2 to 8 weeks; breadboard 1 to 4 weeks; pump by quote (estimate 2 to 8 weeks) |
 | Robot loading | open front; the nest, the twin's removal and the waste are custom either way | built around the robot (below) |
 
-**How it works with the robot.** The mobile manipulator sets the carrier into a nest at the front of the station, from
-above, through a clear 70 x 60 x 220 mm column. Two 1.5 mm pins rise 3 mm through holes in the carrier's floor and lift
-the twin; a fork of two 0.3 mm tines slides under it (1.7 mm under the twin, 0.7 mm over the carrier); the pins drop and
-the fork carries the twin 100 mm into the vented box. The needle comes down to 0.3 mm above the forest at 45 degrees, so
-the top camera sees past it, and the pump feeds the drop. Then the fork runs on under a comb tooth that holds the twin
-back, and the twin slides off the tines into the waste box. The robot takes the carrier, with the patterned sample
-still in it, back to the hotel. The carrier needs two 1.8 mm holes under the twin's place: a change to IF-01 (DEC-264).
+**How it works with the robot.** The carrier holds the pair in DEC-208's format, which is PR 124's: two 7 x 15 mm
+pieces side by side, split along the gas flow, with a 1 mm rib (the comparison is in [`side-view.md`](side-view.md),
+section 4; DEC-269). The mobile manipulator sets the carrier into a nest at the front of the station, from above,
+through a clear 70 x 60 x 220 mm column, with the gas-flow axis along the station and the twin nearer the robot. Two
+1.5 mm pins rise 3 mm through holes on the twin's center line and lift it; a fork of two 0.3 mm tines slides under it
+along the gas-flow axis (1.7 mm under the twin, 0.7 mm over the carrier and the rib, 1.4 mm clear of the sample); the
+pins drop and the fork carries the twin 110 mm into the box. The needle comes straight down to 0.3 mm above the
+forest, the pump feeds a drop until it touches, and the side camera, looking across the twin's 7 mm width against a
+collimated backlight, holds the foot about 1 mm wide through the pump until the window is full. Then the fork runs on
+under a comb tooth that holds the twin back, and the twin slides off the tines into the waste box. The robot takes the
+carrier, with the patterned sample still in it, back to the hotel as soon as the twin is on the fork. The carrier needs
+two 1.8 mm holes under the twin: a change to IF-01 (DEC-264, moved by DEC-269).
 
 **Footprint:** a 450 x 450 mm breadboard on bench S2 east of the at-line enclosure in the current layout (509 x 914 mm
 free); to be re-checked once the room is chosen (PR 121, DEC-939).
 
-**Vapor and cleanup.** Hexadecane's vapor pressure is about 0.2 Pa. A wetted 2 mm spot loses about 0.6 ng a second by
-diffusion (estimate), so about 70 ng a test; the box is exhausted and the waste box closed. An oiled twin riding back
+**Vapor and cleanup.** Hexadecane's vapor pressure is about 0.2 Pa. The drop and the wetted window lose 1 to 2 nL (1 to
+1.5 ug) in a whole test by diffusion (estimate); the box is exhausted and the waste box closed. An oiled twin riding back
 with the sample would lose about 50 ug a day near clean pieces, which is why REQ-263 forbids it. A person empties the
 waste box (gloves, a written procedure); hexadecane burns off clean if a piece is ever baked.
 
-**What the checks show** (exact booleans over every pair of parts, 30 poses of the sequence): no collisions; tines
-1.25 mm beside the patterned sample's forest, 1.0 mm beside the pins and 0.75 mm beside the comb; the side camera sees
-the drop over 9 rays and the top camera the spot's edge over 12 (one crosses the needle's 0.24 mm shadow, by design).
-A planted fault (pins lifting 1 mm instead of 3) fails two checks. Every part is an envelope with its source stated,
-not the maker's CAD; no vendor file was used or committed.
+**Temperature** (DEC-268). A fan heater on the station computer's PID, through a relay, holds the box at 28 C, above
+any expected room temperature so heating alone can hold it; a 50 C snap-disc thermostat in series cuts the heater
+without software. The syringe and the first 0.3 m of line sit in an aluminum jacket with its own RTD, because 0.05 K of
+drift moves their 100 to 125 uL by 4 to 6 nL, and D is corrected to the logged temperature (1.6 % per K). PR 124 asks
+for 25 C, which would need cooling on warm days.
+
+**What the checks show** (exact booleans over every pair of parts, 35 poses of the sequence): no collisions; tines
+1.7 mm under the lifted twin, 0.7 mm over the carrier, 1.4 mm beside the patterned sample, 1.65 mm beside the pins and
+1.4 mm beside the comb; 177.5 mm of the stage's 203.2 mm used; 25 rays from the camera to the backlight clear across
+the drop from 0.1 to 3 mm above a 700 um forest, and 0.1 mm above a 50 um one. A planted fault (pins lifting 1 mm
+instead of 3) fails two checks. The backlight's 107 mm housing sets the working height, 61 mm above the board. Every
+part is an envelope with its source stated, not the maker's CAD; no vendor file was used or committed.
 
 ## 5. SEM on a few samples (item 4)
 
@@ -317,21 +343,29 @@ the details. No published twin result and nothing on the supercomputer changed.
 
 ## 9. The cheap first test (item 7)
 
-[`poc/POC-261-droplet-on-existing-forests/`](poc/POC-261-droplet-on-existing-forests/README.md): 12 pieces of forests
-the group already has (as grown and infiltrated, about 50 and 500 um, three from one run each), hexadecane and
-dodecane from a pipette, a phone or lab camera above, and about 8 h of BYU SEM time. About $400, no equipment. Pass
-limits, set before any data: the spot's edge found in 90 % of frames; the soak-in model fits within 3 % of the radius;
-the wetted half within 10 % of the dry half in SEM (expected to fail as grown and pass infiltrated); three twins from
-one run within 10 %; the two liquids' speeds in the ratio of surface tension over viscosity within 15 %.
+[`poc/POC-261-droplet-on-existing-forests/`](poc/POC-261-droplet-on-existing-forests/README.md), rewritten
+2027-01-01 for the side view: about 10 filled pieces the group already has (about 50 and 500 um, three from one run
+each, one of each cut to a 6 x 13 mm window), hexadecane and dodecane fed from glass microcapillaries touched to the
+forest and filmed from the side as their level falls (PR 124's January test: the tube is the volume gauge, and its tip
+fixes the foot, so no pump is needed), a flat carbon-coated chip for the contact angle, one or two minutes of video
+from above per forest kind to see whether the wet front shows at all, and about 8 h of BYU SEM time. About $450, no
+equipment. Pass limits, set before any data: the meniscus and the foot found in 90 % of frames; the fill model fits
+within 3 % of the uptake; a filled forest unchanged in SEM; three pieces from one run within 10 % (the first
+measurement of the assumed 8 % model error); the two liquids within 15 % of the model's ratio; a contact angle of 10
+degrees or less on the carbon chip.
 
 ## 10. Budget (item 8)
 
 | | Parts | Request with option C's tube | Against $1.4 million |
 |---|---|---|---|
-| Before this study (PR 121, with the C72 balance) | | $993,072 to $1,454,029 | high end over by $54,029 |
-| With the built station (PS1 to PS32, now in every scenario) | +$12,241 to +$15,781 | $1,005,313 to $1,469,810 | high end over by $69,810 |
-| Also the infiltration furnace (route C, its own scenario) | +$22,078 to +$40,078 | $1,027,391 to $1,509,888 | high end over by $109,888 |
-| Or the burn-off parts instead (route A) | +$4,041 to +$8,141 | not a scenario; about $1,009,000 to $1,478,000 | high end over by about $78,000 |
+| Before this study (`main` after PR 121: the sputter module and the C72 balance) | | $993,072 to $1,454,029 | high end over by $54,029 |
+| With the built station, side view only (PS1 to PS35, now in every scenario) | +$10,839 to +$14,769 | $1,003,911 to $1,468,798 | high end over by $68,798 |
+| Also the infiltration furnace (route C, its own scenario) | +$22,078 to +$40,078 | $1,025,989 to $1,508,876 | high end over by $108,876 |
+| Or the burn-off parts instead (route A) | +$4,041 to +$8,141 | not a scenario; about $1,008,000 to $1,477,000 | high end over by about $77,000 |
+
+The side view took $1,402 to $1,012 off the station: the top camera, its lens, ring light, supply and cable ($1,652)
+became options, and the 100 uL syringe, the heater, its sensors and cutout ($150 to $440) and larger shop parts came
+in.
 
 From [`bom/cost.md`](../../bom/cost.md); parts are budgeted as fabricated equipment, outside the indirect base, and the
 personnel rates are placeholders. The request straddles the $1.4 million line in every case; RISK-957 (PR 121) covers
@@ -351,30 +385,42 @@ CHESS, ALS, SSRL), which take months. Worth one proposal once POC-261 has shown 
 
 ## 12. Questions only Rob can answer (shortest first, for January 7)
 
-1. Is an oil drop what you meant by the "oil test of pore size"?
-2. Did you mean a tilting-stage goniometer (advancing and receding angles)?
-3. Would you infiltrate the twin alone, leaving an ultra-black sample as grown?
-4. Second infiltration furnace, burn-off in the growth tube, or neither for now?
-5. Do bare forests survive an oil front in your experience, and how much carbon stops it?
-6. Does your group condition its tube on purpose (seasoning), or burn it clean between runs?
-7. Should reproducibility lead the proposal's science case, ahead of growth kinetics (SQ-01)?
-8. Does your group have run-to-run records of wall width, opening, density or infiltrated mass?
-9. Which forest types need the pore-structure reading: chromatography, collimators, ultra-black?
-10. Are the limits in REQ-262 right (5 % height and openings, 10 % walls, density, spacing, carbon)?
-11. Which pore size matters for each use: the gap between tubes, between bundles, or the bottleneck a liquid sees?
+Rob's list in PR 124 settled two earlier questions: a drop is meant (of a liquid that does not evaporate, so an oil
+such as hexadecane), and the goniometer he recalled is for the side view, not tilting-stage angles. None of these
+repeats the 12 questions in PR 121's report (issue 119).
+
+1. How much filling keeps a forest intact when the oil front passes?
+2. Would you fill the twin alone, leaving an ultra-black sample as grown?
+3. Does your group condition its tube on purpose, or burn it clean between runs?
+4. Which forest types need the pore reading: chromatography, collimators, ultra-black?
+5. Is a density target for the optimizer still worth proposing, given Zhu 2026 (PR 124)?
+6. Does your group have run-to-run records of wall width, opening, density or filled mass?
+7. Are the limits in REQ-262 right (5 % height and openings, 10 % walls, density, spacing, filled carbon)?
+8. Which pore size matters for each use: the gap between tubes, or the mean 4V/S that PR 124 says transport needs?
+9. Should reproducibility lead the proposal's science case, ahead of growth kinetics (SQ-01)? Both drafts propose it.
+10. Should SEM calibrate the drop's absolute pore size (about 6 twins per forest type) or only check it on about a dozen
+    pieces (PR 124)?
+11. Where should filling happen: a second furnace, the growth tube with a burn-off after every fill, or PR 124's batches
+    in the growth tube with short 4 to 12 min fills, weighing partway and topping up, then a burn-off?
+12. Which study: 130 runs changing water, tube history, alumina lot, preheat, position and minutes in air one at a time,
+    or PR 124's 76 runs in four groups (iron on target or shifted, loading under argon or in room air, corrected or not)?
+
+Questions 5, 8, 10, 11 and 12 are where [`proposal/reproducibility-theme.md`](../../proposal/reproducibility-theme.md)
+and PR 124's `lead-questions.md` disagree; the full comparison is in [`side-view.md`](side-view.md), section 5.
 
 ## 13. Files
 
 | Folder | What | Rerun |
 |---|---|---|
-| [`droplet/`](droplet/) | forward model, Monte Carlo, error budget, figure | `python droplet/model.py --n 1500; python droplet/figure_error.py` (about 4 min) |
+| [`side-view.md`](side-view.md) | the side view with the needle in the drop: physics, errors of both methods, the twin format, differences from PR 124 | |
+| [`droplet/`](droplet/) | side view: fill model, a 600-run Monte Carlo of three readings, figure; the earlier free-drop model | `python droplet/side_view.py --solve` (the fill curve, about 30 s) then `python droplet/side_view.py` (600 runs per forest type, a few minutes on 2 cores) and `python droplet/figure_side_view.py`; earlier: `python droplet/model.py --n 1500; python droplet/figure_error.py` |
 | [`repeatability/`](repeatability/) | repeat runs needed per limit | `python repeatability/n_runs.py` |
 | [`infiltration/`](infiltration/) | infiltration routes: time, runs a day, parts | `python infiltration/routes.py` |
-| [`station/`](station/) | survey, candidate BOM, concept CAD, checks, render | `python station/cad/model.py` (40 s, CadQuery), `xvfb-run -a python station/cad/render.py` |
+| [`station/`](station/) | survey, candidate BOM, concept CAD (side view only), checks, render | `python station/cad/model.py` (20 s, CadQuery), `xvfb-run -a python station/cad/render.py` |
 | [`optimizer/`](optimizer/) | option comparison on the twin | see [`optimizer/README.md`](optimizer/README.md) (about 5 min) |
 | [`literature/`](literature/) | droplet physics, spreads and SEM methods, with sources and BibTeX | |
-| [`poc/`](poc/) | POC-261, the cheap first test | |
+| [`poc/`](poc/) | POC-261, the cheap first test (side view, microcapillaries) | |
 | [`../../research/edison/2026-12-31-pore-structure/`](../../research/edison/2026-12-31-pore-structure/) | four Edison literature tasks, fetched | |
 
-Records: REQ-261 to REQ-263, RISK-261 to RISK-265, DEC-261 to DEC-266, BOM lines PS1 to PS32 and PS50 to PS63 in
+Records: REQ-261 to REQ-263, RISK-261 to RISK-265, DEC-261 to DEC-269, BOM lines PS1 to PS35 and PS50 to PS63 in
 [`../bom.csv`](../bom.csv).

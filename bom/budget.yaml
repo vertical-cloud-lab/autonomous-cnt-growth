@@ -49,8 +49,8 @@ scenarios:
       (design/substrate/bom.csv, DEC-203 and DEC-204, superseded) priced $136,724 to $181,374 in parts.
       Since Sterling's follow-up on issue 119, every scenario also has the bench balance the robot loads
       (C72, C76 to C78: $42,312 to $43,962; design/in-situ/analysis/out/bench_balance.md).
-      Since issue 122, every scenario also has the built droplet station (metrology/bom.csv PS1 to PS32,
-      $12,241 to $15,781; metrology/pore-structure/station/).
+      Since issue 122, every scenario also has the built droplet station (metrology/bom.csv PS1 to PS35,
+      $10,839 to $14,769 since its side-view revision for PR 124; metrology/pore-structure/station/).
     option: C
     add: []
   - name: Hot-wall tube (option C) + infiltration furnace

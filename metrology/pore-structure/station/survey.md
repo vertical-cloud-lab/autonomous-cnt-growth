@@ -1,5 +1,12 @@
 # Droplet station: commercial goniometer or a built station (issue 122)
 
+**Revised 2027-01-01:** the station no longer has a top camera. Rob's list in PR 124 ([`porosity-test.md`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/blob/1e24cf6/research/proposal-background/porosity-test.md))
+asks for a side view as in a contact angle goniometer and says a camera above would not help; the needle stays in the
+drop and the pump's volume is the reading (DEC-267, [`../side-view.md`](../side-view.md)). The top view's parts stay in
+the BOM as options at qty 0 (PS2, PS4, PS8 to PS10). The survey below is kept as written; where it counts the top view
+against the commercial units, that reason no longer applies, and DEC-265 rests on the interface (REQ-101), the custom
+handling and the price.
+
 **Status (2026-12-31): survey, agent-proposed.** Nothing here was sent, quoted or bought; no vendor was contacted and
 no form was filled. Prices are public list prices, search snippets or estimates, each marked. The candidate BOM lines
 are in [`candidate-bom.csv`](candidate-bom.csv) (PS1 to PS45, the columns of [`../../bom.csv`](../../bom.csv)); they are

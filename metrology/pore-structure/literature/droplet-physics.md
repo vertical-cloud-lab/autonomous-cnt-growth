@@ -395,7 +395,10 @@ Implications:
    so Zhao et al.'s Eq. 5 applies and l*/r0 is large; meter 0.1 to 0.5 uL so the spot stays inside the 6 mm width;
    film the front from above and the drop and needle from the side. Zhao et al. imaged from below through quartz; on
    silicon the front must be seen from above on a black surface, and its contrast is untested (gap; oblique light may
-   help because the filled surface turns glossy, `own`).
+   help because the filled surface turns glossy, `own`). **Superseded 2027-01-01:** Rob's list in PR 124
+   ([`porosity-test.md`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/blob/1e24cf6/research/proposal-background/porosity-test.md)) says a camera above would not help, because the forest is too black to show the wet
+   front; the reading is now the volume fed through a needle kept in the drop, filmed from the side
+   ([`../side-view.md`](../side-view.md), DEC-267). POC-261 still spends a minute or two checking the view from above.
 4. **The test is destructive for an as-grown twin.** Expect local cracking at the front (Zhao et al., Boncel et al.),
    and any later evaporation densifies. Weigh first, take SEM from a region away from the drop, or keep one twin per
    run for the drop alone. Infiltrated forests are expected to survive.
@@ -432,7 +435,8 @@ which is the lower end of the range here.
 7. Which capillary-pressure form applies to sparse forests (energy/Carman versus Zhao's `2 gamma/r_m`) is unresolved;
    it changes the inferred spacing by more than 10x for as-grown forests.
 8. Imaging contrast of a wetted front on a black forest from above, and how the top crust affects entry and the
-   apparent spot.
+   apparent spot. Rob expects no contrast (PR 124); the side view no longer needs it, and POC-261 checks it in a minute
+   or two. How the crust affects entry still matters.
 9. Sideways creep after the drop is gone (Danino and Marmur's limited reservoir; Pitt et al.'s secondary migration)
    has not been measured for forests.
 10. Kissa, Marmur 1988 and later Starov work on thick layers were not reached.

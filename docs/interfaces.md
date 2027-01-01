@@ -127,12 +127,14 @@ gets a 1 mm rib that holds the patterned sample and its plain twin, two 7 x 15 m
 (DEC-208); the CAD check of the rib, the mask and the robot's blades in the load lock is in
 [`design/substrate/sputter-module/cad/out/report.md`](../design/substrate/sputter-module/cad/out/report.md).
 
-**Pore-structure station (issue 122, 2026-12-31; DEC-264, REQ-263, agent-proposed):** the droplet station lifts the
-plain twin out of the carrier on two 1.5 mm pins that rise 3 mm through two 1.8 mm holes in the pocket's floor under
-the twin, and a fork carries it to the drop, so the oiled twin never goes back into the carrier. The holes are drawn
-only in the station's concept model ([`metrology/pore-structure/station/cad/model.py`](../metrology/pore-structure/station/cad/model.py));
-the growth, sputter-module and robot models do not have them yet, and what two holes under the twin do on the heater
-and under the sputter mask is not checked. Open until the carrier drawing adopts them.
+**Pore-structure station (issue 122, 2026-12-31, revised 2027-01-01; DEC-264, DEC-269, REQ-263, agent-proposed):** the
+droplet station takes the carrier with DEC-208's pair (PR 124's format), lifts the plain twin out on two 1.5 mm pins
+that rise 3 mm through two 1.8 mm holes in the pocket's floor, on the twin's center line 4 mm either side of its
+center, and slides a fork under it along the gas-flow axis, clear of the rib and 1.4 mm clear of the sample, so the
+oiled twin never goes back into the carrier. The holes are drawn only in the station's concept model
+([`metrology/pore-structure/station/cad/model.py`](../metrology/pore-structure/station/cad/model.py)); the growth,
+sputter-module and robot models do not have them yet, and what two holes under the twin do on the heater and under the
+sputter mask is not checked. Open until the carrier drawing adopts them.
 
 ### IF-02 and IF-03 Transfer into the cell, and its height
 
