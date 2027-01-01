@@ -942,9 +942,10 @@ below is agent-proposed and simulated; nothing was bought or sent. Details are i
   balance (C72) gives the solid fraction, and together they give the spacing and the gap between tubes. Simulated
   run-to-run error of the gap: 8 to 9 %; about 14 % absolute after SEM calibration; no absolute pore size before it,
   because published models differ 3 to 5 times on coated forests and 12 to 40 times on bare ones. Zhao, Jacob, Stone and
-  Hart (2016, doi:10.1021/acs.langmuir.6b03661) ran nearly this test.
-- **It needs infiltrated forests** (Sterling's follow-up): Zhao et al.'s bare forests fractured under the advancing oil, and
-  8 nm of coating stopped it. Infiltration keeps each tube's center, so weighing before and after it separates growth
+  Hart (2016, doi:10.1021/acs.langmuir.6b03661) ran a close version of this test, feeding water from a fine capillary
+  into coated forests, and fitted the tube pitch.
+- **It needs infiltrated forests** (Sterling's follow-up): Zhao et al.'s bare forests fractured as the water front advanced,
+  and 8 nm of coating stopped it. Infiltration keeps each tube's center, so weighing before and after it separates growth
   (spacing) from infiltration (carbon added); the gap covers both, and REQ-262 sets a limit on each.
 - **Where to infiltrate** (DEC-262, open): a second small furnace (route C, PS50 to PS56, $22,078 to $40,078) keeps 25 to
   42 runs a day and keeps infiltration carbon out of the growth tube; a burn-off in the growth tube after each run (route

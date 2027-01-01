@@ -44,7 +44,7 @@ requirements are all enabling (safety, facility, operation, proposal) are alloca
 | SQ-05: When a forest grows against a load, does the load slow each tube, or stop tubes so that fe... | 20 | $9,457 to $20,320 | $3,023 to $6,633 |
 | SQ-06: Grown on thin stainless steel foil, how much stress does a forest exert on its substrate a... | 134 | $302,799 to $446,623 | $79,964 to $118,053 |
 | SQ-07: How do an as-grown forest's density profile and the infiltration conditions set how carbon... | 95 | $43,092 to $57,575 | $11,784 to $16,395 |
-| SQ-08: What makes forests grown to the same recipe differ (moisture and oxygen transients, carbon... | 204 | $315,016 to $488,069 | $80,611 to $124,983 |
+| SQ-08: What makes forests grown to the same recipe differ, in height and density and in the pore ... | 204 | $315,016 to $488,069 | $80,611 to $124,983 |
 | enabling only: facility, operation | | | $160 to $240 |
 | enabling only: operation | | | $697 to $749 |
 | enabling only: operation, regulatory | | | $43 |

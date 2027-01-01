@@ -14,7 +14,7 @@
 
 1. Does the wetted spot show from above on a black forest?
 2. Does the spot grow the way the radial soak-in model says, with one fitted constant?
-3. Does the liquid change the forest? Zhao et al. 2016 saw a bare forest "fracture and shrink locally as the meniscus
+3. Does the liquid change the forest? Zhao et al. 2016 saw that a bare forest "fractures and shrinks locally as the meniscus
    advances" ([droplet-physics.md](../../literature/droplet-physics.md)).
 4. Do three twins from one run give the same reading?
 5. Do two liquids give soak-in constants in the ratio of their surface tension over viscosity, as the model says?

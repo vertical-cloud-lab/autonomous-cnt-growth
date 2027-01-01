@@ -22,8 +22,8 @@ measurement device."
    hexadecane, the run-to-run random error of that gap is **8 to 9 %** for every forest type, and **about 14 %**
    absolute once calibrated against SEM cross sections of the same forest type. Before calibration the drop gives no
    absolute pore size: published models of the capillary pressure differ by 3 to 5 times on coated forests and 12 to
-   40 times on bare ones. Zhao, Jacob, Stone and Hart (2016) ran almost exactly this test on coated forests and fitted
-   the tube pitch.
+   40 times on bare ones. Zhao, Jacob, Stone and Hart (2016) ran a close version of this test, feeding water from a fine
+   capillary into coated forests, and fitted the tube pitch.
 2. **It needs infiltrated forests.** In Zhao et al.'s test, a bare forest "fractures and shrinks locally as the
    meniscus advances"; 8 nm of coating stopped it. So the likely route is the one Sterling named: infiltrate the twin
    first, then drop. Infiltration narrows the gaps but keeps each tube's center where it was, so weighing before and
@@ -136,7 +136,7 @@ first test can measure. The as-grown rows hold only if the liquid leaves the for
 Drying is the main driver of densification: freeze-dried arrays formed no cells (Chakrapani et al. 2004), and forests
 held wet for more than 5 min did not deform until they dried (Yoshimoto et al. 2019). Hexadecane barely evaporates, so
 drying is avoided. But the advancing front itself can damage a bare forest: Zhao et al. 2016 saw it fracture and shrink
-as the meniscus passed, and Boncel et al. 2011 saw "a slight depression" where oils entered an as-grown film. Coating
+as the meniscus passed, and Boncel et al. 2011 saw a "slight depression" where organic liquids entered an as-grown film. Coating
 stops it: 8 nm of ALD alumina gave "no densification or cracking", 4 nm gave small cracks (Zhao et al. 2016), and 5 to
 30 nm of a polymer also held forests (Sojoudi et al. 2017). No threshold for CVD carbon is published; POC-261 measures
 it. So: **treat the drop as destructive on as-grown twins, and plan on infiltrating first.**
