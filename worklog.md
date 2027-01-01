@@ -158,7 +158,9 @@ release notes).
   before); `bom/rollup.py --check` passes (718 lines); `bom_check.py` 0 errors on the in-situ BOM and on `bom/bom.csv`;
   the manifests of `design/in-situ/analysis/out` and `design/substrate/sputter-module/out` match 5a07c05; memo quotes
   80 checked, 0 errors; every row of `decisions.csv`, `risks.csv` and the in-situ BOM has its header's column count,
-  and no id repeats.
+  and no id repeats. `check_all.py` on 4f018ab (00:11 to 01:12 UTC, CAD included): 112 of 116 pass, none skipped; the
+  same 4 stale manifests fail, and `design/integrated/out` now also lists the in-situ BOM (the balance lines), which
+  its video captions read. The first try at 23:16 was cut off by a 55 min timeout before it printed.
 - **Next:** Rob's nine questions (sputter README section 11), two on the balance (in-situ `options.md` section 9),
   one on the present furnaces (growth options README, question 7) and DEC-214 (one shared load lock or two); the
   tidy room's plan from Facilities, then the layout and fit checks re-run on it; quotes for the FS-8 head, the
