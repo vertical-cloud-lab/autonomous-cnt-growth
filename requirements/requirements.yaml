@@ -2267,7 +2267,7 @@
     (ping I, PR 70), which asked for 5 to 50 nm of Al2O3 and 0.3 to 5 nm of Fe in one pump-down.
   standard: null
   verification: test
-  verified_by: "calibration films of 0.3 to 8 nm read in the chamber, then by RBS (REQ-205); requested against read Fe on the first 30 coupons"
+  verified_by: "calibration films of 0.3 to 10 nm read in the chamber, then by RBS (REQ-205); requested against read Fe on the first 30 coupons"
   result: null
   result_note: null
   evidence: "design/substrate/sputter-module/README.md"
@@ -2316,19 +2316,26 @@
   statement: >-
     Measure the Fe by ellipsometry inside the deposition chamber, before it is exposed to air, on every blanket coupon and,
     for patterned samples, on the plain twin coated in the same exposure (REQ-206), with the
-    Al2O3 measured at the same spot just before the Fe, for Fe of 0.3 to 10 nm (usual film 2 nm): Fe repeatable to 0.02 nm (1 sigma) and within 0.1 nm or
-    10 % of an independent method (whichever is larger), in 1 minute or less added per coupon.
+    Al2O3 measured at the same spot just before the Fe, for Fe of 0.3 to 10 nm (usual film 2 nm): (a) reproducibility, which comes first: the
+    reading repeats from run to run to 0.02 nm or 1 % of the thickness, whichever is larger, and to 0.01 nm below 1 nm
+    (1 sigma); (b) absolute accuracy against an independent method: within 10 % of the thickness below 1 nm, 0.1 nm
+    from 1 to 4 nm and 0.2 nm above 4 nm (two standard errors); in 1 minute or less added per coupon.
   traces_to: [SQ-02, SQ-04, SQ-08, SQ-72]
   enabling: null
   subsystem: substrate
   source: >-
     Rob: measuring the iron before air exposure is critical, because oxidation complicates ellipsometry of iron
     (2026-12-30); 2 nm is reasonable, but the iron will probably range from less than 1 nm to over 4 nm (2026-12-31).
+    Accuracy: Rob, "Maybe 10% of the thickness below 1 nm and within 0.1 nm above", then "If we let the absolute accuracy
+    drop to 0.2 nm above 4 nm that should be fine" (2027-01-01); read as two standard errors by the agent. Simulated as
+    reachable from 0.3 to 8 nm with RBS good to 1 % (design/substrate/sputter-module/out/iron_calibration.md).
+    Reproducibility: Rob, "I also don't know that we need absolute accuracy as much as we need reliability"; the iron
+    reproducibility that growth needs is unknown until the instrument measures it, so (a) is a working number.
     Other numbers agent-proposed; repeatability from Allen et al. 2026, doi:10.1116/6.0005371 (about
     0.015 nm, p. 8)
   standard: null
   verification: test
-  verified_by: "calibration films of 0.3, 0.5, 1, 2, 4 and 8 nm measured in the chamber, then by RBS"
+  verified_by: "calibration films of 0.3, 0.5, 1, 2, 4, 8 and 10 nm measured in the chamber, then by RBS; five repeat films at 2 nm made on different days, read in the chamber, by the crystal monitor and by RBS"
   result: null
   result_note: null
   evidence: "design/substrate/sputter-module/README.md section 5"
