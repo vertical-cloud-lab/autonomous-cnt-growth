@@ -413,7 +413,7 @@ software interface. It shows one on a sputter chamber. Random error at 70 degree
 | 1.5 % and 1 % | 0.018 | 0.067 | 0.100 | **0.134** | 0.197 | **0.257** | **0.337** |
 | 2 % and 1 % | 0.022 | 0.084 | **0.126** | **0.168** | **0.248** | **0.327** | **0.423** |
 
-  - **RBS good to about 1 % meets the target from 0.3 to 8 nm.** About 1.5 % meets it up to 3 nm and from just above 5 to 6 nm. 2 % meets it up to about 2 nm,
+  - **RBS good to about 1 % meets the target from 0.3 to 8 nm.** About 1.5 % meets it up to 6 nm except between 3 and 4 nm. 2 % meets it up to about 2 nm,
     which covers the usual film. The relaxed target above 4 nm does not loosen the RBS, because 4 nm is the hardest point.
   - About 1 % (one standard error) is published for implanted reference samples ([Colaux and Jeynes 2014](https://doi.org/10.1039/c3ay41398e)),
     which adds that "1% accuracy is not always available". The lab has to be asked. If it costs much more, 2 % is the better buy, since RBS error that all
