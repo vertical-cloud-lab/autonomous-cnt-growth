@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-31T23:10:23Z",
-  "git_commit": "5a07c05bd3189bd0de6911dd3e7cee0e66cc8487",
+  "generated_utc": "2027-01-02T02:56:16Z",
+  "git_commit": "b9739a873ad98a4525e76467cc380aa6f169f2d8",
   "git_dirty": false,
   "sources": [
     "design/substrate/sputter-module/build.py",
@@ -10,14 +10,13 @@
     "design/substrate/sputter-module/patterned.py",
     "design/substrate/sputter-module/uniformity.py",
     "design/substrate/sputter-module/alumina_supply.py",
-    "design/substrate/sputter-module/load_lock_options.py"
+    "design/substrate/sputter-module/load_lock_options.py",
+    "design/substrate/sputter-module/iron_calibration.py"
   ],
-  "command": "build.py, options.py, insitu_se.py, argon_transfer.py, patterned.py, uniformity.py, alumina_supply.py and load_lock_options.py in design/substrate/sputter-module/",
-  "python": "3.12.16",
-  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
-  "packages": {
-    "matplotlib": "3.11.2"
-  },
+  "command": "build.py, options.py, insitu_se.py, iron_calibration.py, argon_transfer.py, patterned.py, uniformity.py, alumina_supply.py and load_lock_options.py in design/substrate/sputter-module/",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "packages": {},
   "files": [
     {
       "path": "alumina_supply.json",
@@ -48,6 +47,16 @@
       "path": "insitu_se.md",
       "bytes": 7239,
       "sha256": "73277a8e345825534e60a2cd9568a84850525d9df653a01d533ee66c9ba76305"
+    },
+    {
+      "path": "iron_calibration.json",
+      "bytes": 1697,
+      "sha256": "390f48a73c89ad73de335720819239aa1006894a9801804e90a3c31f6c0d566d"
+    },
+    {
+      "path": "iron_calibration.md",
+      "bytes": 1140,
+      "sha256": "8243257ca25b1cb7ada47dec462bb6f8416c21995955103695206af7d96b2cf8"
     },
     {
       "path": "load_lock_options.json",
