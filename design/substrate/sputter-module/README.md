@@ -383,10 +383,9 @@ software interface. It shows one on a sputter chamber. Random error at 70 degree
 | **FS-8 (proposed)** | 0.0010 nm | 0.10 nm | 0.048 nm | 0.029 nm |
 | Full spectrum, 400 to 1000 nm | 0.0006 nm | 0.046 nm | 0.018 nm | 0.011 nm |
 
-- **One angle works.** With known constants, every head is far below the 0.1 nm that REQ-205 asks for.
+- **One angle works.** With known constants, every head is far below what REQ-205 asks for.
 - **Iron range: 0.3 to 10 nm.** Rob expects about 2 nm as the usual film, ranging from less than 1 nm to over 4 nm (2026-12-31). At 0.3, 0.5 and 2 nm the FS-8's
-  random error is about 0.001 nm with known constants, and 0.07 to 0.10 nm before calibration. So the thinnest films are read well only after calibration. REQ-205
-  allows 0.1 nm of error, which is a third of a 0.3 nm film, and its 0.02 nm repeatability is 7 % of one. Iron below about 1 nm may be islands instead of a
+  random error is about 0.001 nm with known constants, and 0.07 to 0.10 nm before calibration. So the thinnest films are read well only after calibration. Iron below about 1 nm may be islands instead of a
   continuous film, and bulk constants then do not describe it, so the calibration needs films there too.
 - **Best wavelengths:** the short ones. At 370 nm, 1 nm of iron turns Delta by about 15 degrees per nm, against 3 at 450 nm.
   The best pair is 370 and 450 nm, and adding 525 and 595 nm gives most of what all eight do.
@@ -395,8 +394,25 @@ software interface. It shows one on a sputter chamber. Random error at 70 degree
   calibrated; before that it misses 0.1 nm at 1 nm of iron. Neither has a public price. The FS-8 is already in the budget
   (MTR1, $25,000 to $60,000, an estimate), so no extra full-spectrum head is needed.
 - **Calibration sets the accuracy.** If the assumed constants (n and k) are 5 % off, the iron reads wrong by 0.11 nm at
-  1 nm, 0.53 nm at 4 nm and 1.1 nm at 8 nm. The paper's constants are for evaporated, oxidized films, so about six
-  thicknesses of sputtered metal, from 0.3 to 8 nm, should be measured in the chamber and by an independent method such as RBS.
+  1 nm, 0.53 nm at 4 nm and 1.1 nm at 8 nm. The paper's constants are for evaporated, oxidized films, so about seven
+  thicknesses of sputtered metal, from 0.3 to 10 nm, should be measured in the chamber and by an independent method such as RBS.
+- **How accurate the iron reading can be** (simulated, [`iron_calibration.py`](iron_calibration.py), [`out/iron_calibration.md`](out/iron_calibration.md)).
+  Rob's target is "Maybe 10% of the thickness below 1 nm and within 0.1 nm above" (2027-01-01). After calibration the error follows the RBS, not the
+  ellipsometer. Entries are two standard errors:
+
+| RBS uncertainty (shared by all films, and per film) | 0.5 nm (target 0.05) | 1 nm (0.1) | 2 nm (0.1) | 4 nm (0.1) | 8 nm (0.1) |
+|---|---|---|---|---|---|
+| 1 % and 1 % | 0.014 nm | 0.026 nm | 0.051 nm | 0.101 nm | 0.189 nm |
+| 2 % and 1 % | 0.022 nm | 0.043 nm | 0.084 nm | 0.168 nm | 0.327 nm |
+| 3 % and 2 % | 0.032 nm | 0.063 nm | 0.126 nm | 0.250 nm | 0.491 nm |
+
+  - Below 1 nm the target is met in every case, and at the usual 2 nm with RBS of 2 % or better.
+  - At 4 nm it needs the best RBS. About 1 % (one standard error) is published for implanted reference samples
+    ([Colaux and Jeynes 2014](https://doi.org/10.1039/c3ay41398e)), which adds that "1% accuracy is not always available". The lab has to be asked.
+  - Above 4 nm, 0.1 nm is out of reach. About 3 % of the thickness is, with the best RBS.
+  - Comparing two samples is easier than knowing either one, because an error shared by the RBS results moves both the same way.
+  - RBS counts iron atoms. So thickness here means atoms per area at bulk density, which still has a meaning if the thinnest films are islands.
+  - The model assumes that iron's constants drift by 5 % with thickness. At 10 % drift, 4 nm reads 0.106 nm. Real films have to show which holds.
 - **Read the alumina first, at the same spot.** With the FS-8, 1 nm of alumina error shifts the iron by 0.01 nm at 1 nm
   and about 0.25 nm at 4 to 8 nm.
 - **Assumptions:** bulk constants that do not change with thickness, and assumed noise. For the paper's own case (oxidized

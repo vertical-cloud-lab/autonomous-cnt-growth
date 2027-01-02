@@ -134,3 +134,4 @@ quoted in `decisions/decisions.csv`).
   A check that every part is a valid solid found the crystal monitor's tube missing from the model; it now feeds from the
   multiport's upper port, over the aperture plate, and a 23rd check slides the plate and the multiport in along +x.
 - **Next:** Rob's questions (sputter README, section 11); quotes; the plate's supports and wrench access in CAD.
+- **Iron accuracy** (Rob, 2027-01-01: "Maybe 10% of the thickness below 1 nm and within 0.1 nm above"): REQ-205 changed from "0.1 nm or 10 %, whichever is larger". `iron_calibration.py` (simulated) finds it reachable up to about 4 nm if RBS is good to 1 %, and about 3 % of the thickness above that. MTR15 keeps 12 RBS samples, now 7 films first and rechecks of 3 and 2.
